@@ -68,7 +68,6 @@ PAGE = """<!doctype html>
 {article}
   <footer class="post-end">
     <a href="/">&larr; All writings</a>
-    <a href="/feed.xml">Subscribe by feed</a>
   </footer>
 </article>
 </main>

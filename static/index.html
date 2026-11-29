@@ -5,38 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peter Shamoun</title>
 <meta name="description" content="Peter Shamoun, ML Engineer. Sharing what I think is cool.">
+<meta name="theme-color" content="#d9f3f8">
 <link rel="canonical" href="https://petershamoun.com/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Peter Shamoun: Writings" href="/feed.xml">
+<meta property="og:site_name" content="Peter Shamoun">
 <meta property="og:title" content="Peter Shamoun">
 <meta property="og:description" content="Sharing what I think is cool.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://petershamoun.com/">
-<meta property="og:image" content="https://petershamoun.com/og.png">
+<meta property="og:image" content="https://petershamoun.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon-32x32.png" type="image/png">
-<link rel="stylesheet" href="/aquarium/style.css">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/open-sans-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/water-1600.webp" media="(min-width: 701px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/water-960.webp" media="(max-width: 700px)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Peter Shamoun","url":"https://petershamoun.com/","jobTitle":"ML Engineer","sameAs":["https://github.com/Peter-Shamoun","https://www.linkedin.com/in/peter-shamoun"]}
+</script>
+<!-- Start loading a post as soon as its link is hovered or touched, so it opens instantly. -->
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"/writing/*"},"eagerness":"moderate"}]}
+</script>
 </head>
 <body>
-<header>
-  <div class="mast"><i aria-hidden="true"></i><strong>Peter Shamoun</strong></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-bar">
+  <div class="mast"><a href="/" aria-current="page"><span class="orb" aria-hidden="true"></span>Peter Shamoun</a></div>
 </header>
 
-<main>
-  <section class="profile">
+<main class="home" id="content">
+  <section class="profile glass" aria-labelledby="name">
     <div class="identity">
-      <img src="/sea/about/peter.webp" alt="Peter Shamoun" width="72" height="72">
+      <img src="/assets/img/peter.webp" alt="" width="72" height="72">
       <div>
-        <h1>Peter Shamoun</h1>
-        <small>ML Engineer</small>
+        <h1 id="name">Peter Shamoun</h1>
+        <p>ML Engineer</p>
       </div>
     </div>
-    <p>Sharing what I think is cool.</p>
-    <div class="links">
-      <a href="https://github.com/Peter-Shamoun">GitHub</a>
-      <a href="https://www.linkedin.com/in/peter-shamoun">LinkedIn</a>
-    </div>
+    <p class="tagline">Sharing what I think is cool.</p>
+    <ul class="links">
+      <li><a href="https://github.com/Peter-Shamoun">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/peter-shamoun">LinkedIn</a></li>
+    </ul>
 
-    <h2>Writings</h2>
-    <ol class="index">
+    <h2 id="writings">Writings</h2>
+    <ol class="index" aria-labelledby="writings">
       <li>
         <a class="work" href="/writing/checkm8-chat/">
           <span>Checkm8-Chat: Local model inference on an iPhone 6s Plus</span>
@@ -44,27 +62,28 @@
         </a>
       </li>
     </ol>
+    <p class="feed"><a href="/feed.xml">Subscribe by feed</a></p>
   </section>
 
-  <section class="viewer" aria-label="Featured blog post">
-    <div class="metal"><span>Featured writing</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <a class="screen" href="/writing/checkm8-chat/" aria-label="Read Checkm8-Chat: Local model inference on an iPhone 6s Plus">
+  <section class="viewer" aria-labelledby="featured">
+    <div class="viewer-top"><h2 id="featured">Featured writing</h2><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <a class="screen" href="/writing/checkm8-chat/" tabindex="-1" aria-hidden="true">
       <span class="shot wide">
-        <img src="/aquarium/opened-iphone.jpg" alt="Red iPhone 8 Plus opened on the workbench">
-        <span class="caption"><b>Checkm8-Chat</b></span>
+        <img src="/assets/img/featured-checkm8-teardown.jpg" alt="" width="900" height="1200" fetchpriority="high">
+        <span class="caption">Checkm8-Chat</span>
       </span>
       <span class="shot tall">
-        <img src="/aquarium/chat-welcome.webp" alt="Checkm8-Chat welcome screen with suggested prompts" width="582" height="1036">
+        <img src="/assets/img/featured-checkm8-app.webp" alt="" width="582" height="1036">
       </span>
     </a>
-    <div class="controls">
+    <div class="viewer-bar">
       <span>November 2026</span>
-      <a class="read" href="/writing/checkm8-chat/">Read the post</a>
+      <a class="read" href="/writing/checkm8-chat/" aria-label="Read the post: Checkm8-Chat">Read the post</a>
     </div>
   </section>
 </main>
 
-<!-- Vercel Web Analytics: cookieless page views, same as the rest of the site. -->
+<!-- Vercel Web Analytics: cookieless page views. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

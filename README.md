@@ -1,70 +1,45 @@
-# Peter Shamoun: personal website
+# petershamoun.com
 
-The personal site of Peter Shamoun, live at [petershamoun.com](https://petershamoun.com), in the Frutiger Aero style of 2007. You scroll it like a dive. It opens in the air above a Maldives atoll, beside a large glass orb that hangs over the reef and shows the island upside down inside it (a WebGL shader that bends the photo through the glass). Below the waterline each section is a stop on the way down: About just under the waves, Experience over the sand with a turtle, Projects in the sun shafts, Research with the dolphins, the seven games in the deep blue, and Contact back up through a school of fish. Content sits on frosted glass plates; the games open in a glass dialog.
+Plain static files. There is no framework and no build step: Vercel publishes `static/` as it is
+(`vercel.json`), so a push to `main` is live in seconds.
 
-Built with [Gatsby](https://www.gatsbyjs.org/) 3, React 17 and styled-components. Content is kept in Markdown files.
-
-## Build and run
-
-Gatsby 3 needs Node 18 and the legacy OpenSSL provider.
-
-```sh
-source ~/.nvm/nvm.sh && nvm use 18.20.6
-export NODE_OPTIONS=--openssl-legacy-provider
-
-npm install            # first time only
-npx gatsby develop     # dev server, or: npm start
-npx gatsby clean && npx gatsby build
-npx gatsby serve       # preview the production build, or: npm run serve
+```
+static/
+  index.html                 home page: intro and the index of writings
+  404.html
+  assets/site.css            every page
+  assets/post.css            posts only
+  assets/fonts, assets/img   Open Sans, the water photo, icons
+  writing/<slug>/index.html  one folder per post, with its media/ next to it
+  feed.xml, sitemap.xml, robots.txt
+tools/import-post.py         turns a single-file HTML post into a post folder
 ```
 
-## Content
+## Preview
 
-Experience and Projects come from two folders under `content/`.
+```bash
+python3 -m http.server 8374 --directory static
+```
 
-- `content/jobs/`: one folder per role, newest first. Each `index.md` has `title`, `company`, `location`, `range`, `url` and `show`. Set `show: false` to hide a role. The bullets are the body.
-- `content/featured/`: the projects, in `date` order. Each `index.md` has `title`, `external` (the link), `summary` and optionally `tech` and a body paragraph. The screenshot for each lives in `static/sea/projects/` and is named in `SHOTS` in `src/components/sea/Projects.js`.
+## Add a post
 
-The About, Research and Contact words are in their components in `src/components/sea/`; the email and profile links are in `src/config.js`.
+Write the post as one HTML file with a `<title>` and an `<article>` (images and video may be
+embedded as base64). Then:
 
-## Games
+```bash
+python3 tools/import-post.py path/to/post.html my-slug --date 2026-12 --description "One sentence."
+```
 
-The Games stop holds seven small games: Minesweeper, Solitaire, Snake, Tetris, Breakout, Pong and Space Invaders. All of them are written for this site, with no images, sounds or outside code. Each opens in a glass dialog.
+It writes `static/writing/my-slug/` and prints three snippets to paste: the row for the Writings
+list in `static/index.html`, the entry for `static/feed.xml`, and the line for
+`static/sitemap.xml`. Run it again with the same slug to refresh a post after editing the source.
 
-- `src/components/games/<Name>.js`: one file per game. It is fetched only when it first opens.
-- `src/components/games/kit.js`: the parts they share (the box that scales a game to fit the screen, the game loop, keys, best scores, buttons and readouts).
-- `src/components/sea/games.js`: the list of games, their sizes and the hint on each tile. Add a game there and in `src/components/games/index.js`, and put a 400 px square frame of it in `static/sea/games/<id>.webp`.
+To feature a different post in the viewer on the home page, change the two images, the caption and
+the links inside `<section class="viewer">` in `static/index.html`.
 
-Best scores are kept in the visitor's own browser and nowhere else.
+## Notes
 
-## Analytics
-
-Visits are counted with Vercel Web Analytics (no cookies) and page speed with Vercel Speed Insights. Both are read in the Vercel dashboard. The code
-is in `src/components/tracking.js`.
-
-Each interaction is sent as a custom event and also as a virtual page view, so it appears in the
-Pages panel on Vercel's free plan. The address bar never changes. Virtual paths:
-
-| Path                                            | Meaning                                                                         |
-| ----------------------------------------------- | ------------------------------------------------------------------------------- |
-| `/`                                             | A real visit                                                                    |
-| `/game/<id>`                                    | The visitor opened that game                                                    |
-| `/click/email`                                  | Clicked an email link                                                           |
-| `/click/file`, `/click/phone`                   | Opened another file on the site, clicked a phone link                           |
-| `/out/<host>/<path>`                            | Clicked a link to another site                                                  |
-| `/engaged/15s`, `/engaged/60s`, `/engaged/180s` | Kept the tab visible that long                                                  |
-| `/from/<source>`                                | Arrived through a tagged link such as `https://petershamoun.com/?from=linkedin` |
-| `/error/js`, `/error/promise`                   | A script error happened on the page                                             |
-
-The `stop_reached` event (no virtual path) records how far down the page a visitor got.
-
-Because of the virtual paths, the dashboard's total page-view number counts actions as well as
-visits; the row for `/` is the number of real visits. Set `VIRTUAL_PAGEVIEWS` to `false` in
-`tracking.js` to turn them off.
-
-## Credits
-
-- The code is forked from Brittany Chiang's [v4](https://github.com/bchiang7/v4) site, released under the MIT licence. The licence and both copyright notices are in [LICENSE](LICENSE).
-- Typefaces: Segoe UI where it is installed, otherwise Open Sans (SIL Open Font License 1.1), shipped with the site.
-- Photos: seven CC0 Unsplash photographs by Ibrahim Asad, Krystian Tambur, Jeremy Bishop, Talia Cohen, Matt Alaniz and Jakob Owens. Sources and licences for every outside file are in [static/sea/CREDITS.md](static/sea/CREDITS.md).
-- Design: a homage to the Frutiger Aero look of 2004-2013. No real product logos or characters are used. The orb, bubbles, caustics and waterline are rendered for this site; their generators and the photo grading are in `design/sea/`, and the design notes in `.studio/DESIGN-PERFECT.md`.
+- `static/sw.js` unregisters the service worker that the old Gatsby site installed. Keep it.
+- `static/friendsgiving-5d7e892b4607/` is a private page; `vercel.json` marks it noindex.
+- Photo and font credits are in `CREDITS.md`. The Gatsby site is in the git history before
+  November 2026.

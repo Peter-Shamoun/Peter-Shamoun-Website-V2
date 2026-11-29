@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Peter Shamoun: Writings</title>
+  <subtitle>Sharing what I think is cool.</subtitle>
+  <link href="https://petershamoun.com/"/>
+  <link rel="self" href="https://petershamoun.com/feed.xml"/>
+  <id>https://petershamoun.com/</id>
+  <updated>2026-11-29T00:00:00Z</updated>
+  <author><name>Peter Shamoun</name></author>
+  <entry>
+    <title>Checkm8-Chat: Local model inference on an iPhone 6s Plus</title>
+    <link href="https://petershamoun.com/writing/checkm8-chat/"/>
+    <id>https://petershamoun.com/writing/checkm8-chat/</id>
+    <published>2026-11-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Jailbreaking an old iPhone 6s Plus with checkm8 and running Gemma on it with llama.cpp, after the first phone nearly caught fire.</summary>
+  </entry>
+</feed>

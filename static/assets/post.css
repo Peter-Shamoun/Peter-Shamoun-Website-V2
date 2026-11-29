@@ -32,15 +32,10 @@
 .sheet a { text-decoration-color: rgba(10, 93, 143, .45); transition: text-decoration-color .2s; }
 .sheet a:hover { text-decoration-color: currentColor; }
 
-.sheet blockquote {
-  margin: 0 0 1.05em;
-  padding: .85em 1.1em;
-  border: 1px solid #cfe6f0;
-  border-radius: 8px;
-  background: linear-gradient(#f6fcff, #ebf7fc);
-  box-shadow: inset 0 1px 0 #fff;
-  font-size: .96em;
-}
+.sheet ul, .sheet ol { margin: 0 0 1.05em; padding-left: 1.4em; }
+.sheet li { margin: .25em 0; padding-left: .2em; }
+.sheet li::marker { color: var(--link); }
+.sheet blockquote { margin: 0 0 1.05em 1.4em; padding: 0; }
 
 .sheet figure { margin: 1.9em 0; }
 .sheet figure img, .sheet figure video {

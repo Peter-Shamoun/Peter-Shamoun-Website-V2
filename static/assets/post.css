@@ -12,6 +12,9 @@
   font: 1.125rem/1.65 Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
+/* no sheen on the reading sheet: it sat behind the title as a stray arc */
+.sheet::before { content: none; }
+
 .sheet > header { margin-bottom: 2.1em; padding-bottom: 1.3em; border-bottom: 1px solid var(--rule); box-shadow: 0 1px 0 #fff; }
 .sheet h1 {
   margin: 0 0 .5em;

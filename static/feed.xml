@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Peter Shamoun: Writings</title>
-  <subtitle>Sharing what I think is cool.</subtitle>
+  <subtitle>Sharing what I think is cool</subtitle>
   <link href="https://petershamoun.com/"/>
   <link rel="self" href="https://petershamoun.com/feed.xml"/>
   <id>https://petershamoun.com/</id>

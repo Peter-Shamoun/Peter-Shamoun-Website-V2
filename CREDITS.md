@@ -13,7 +13,7 @@
 ## Drawn or rendered for the site
 
 - `static/assets/img/bubble.webp`: rendered for the earlier build of the site.
-- `static/assets/img/favicon.svg`, `apple-touch-icon.png`, `static/favicon.ico`: the orb from the site bar.
+- `static/assets/img/favicon.svg`, `apple-touch-icon.png`, `static/favicon.ico`: "PS" in the Virgil handwriting; the SVG turns white in dark browsers.
 - `static/assets/img/peter.webp`, `featured-checkm8-*`, and the media in each post: Peter's own photos and screenshots.
 
 ## Font

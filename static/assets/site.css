@@ -44,6 +44,13 @@ a:hover { text-decoration-color: currentColor; }
 .links { display: flex; gap: 1.4em; margin: 0; padding: 0; list-style: none; }
 .links a { display: inline-block; padding: 4px 0; }
 
+/* GitHub and LinkedIn as hand-drawn pen strokes (traced from Feather icons, MIT) */
+.links { gap: 14px; margin-left: -9px; }
+.links a.icon { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; color: var(--ink); transition: color .2s, transform .2s; }
+.links a.icon svg { width: 34px; height: 34px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.links a.icon:hover { color: var(--blue); transform: translateY(-2px) rotate(-3deg); }
+@media (prefers-reduced-motion: reduce) { .links a.icon { transition: color .2s; } .links a.icon:hover { transform: none; } }
+
 .writings { position: relative; margin-top: 70px; }
 .label { margin: 0 0 22px; font: 1.6rem var(--hand); }
 .card { display: block; padding: 20px 22px 22px; color: var(--ink); text-decoration: none; }

@@ -38,3 +38,7 @@ rough.js 4.6.6, `static/assets/rough.js`: draws the sketched circle, boxes, arro
 
 - Licence: MIT, Copyright (c) 2019 Preet Shihn (https://github.com/rough-stuff/rough)
 - Source: npm `roughjs` 4.6.6, `bundled/rough.js`, unmodified.
+
+GitHub and LinkedIn icons on the home page: traced from Feather icons (`github`, `linkedin`) and redrawn as wobbly pen strokes.
+
+- Licence: MIT, Copyright (c) 2013-2017 Cole Bemis (https://github.com/feathericons/feather)

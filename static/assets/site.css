@@ -45,7 +45,7 @@ a:hover { text-decoration-color: currentColor; }
 .links a { display: inline-block; padding: 4px 0; }
 
 /* GitHub and LinkedIn as hand-drawn pen strokes (traced from Feather icons, MIT) */
-.links { gap: 14px; margin-left: -9px; }
+.links:has(a.icon) { gap: 14px; margin-left: -9px; }
 .links a.icon { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; color: var(--ink); transition: color .2s, transform .2s; }
 .links a.icon svg { width: 34px; height: 34px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
 .links a.icon:hover { color: var(--blue); transform: translateY(-2px) rotate(-3deg); }

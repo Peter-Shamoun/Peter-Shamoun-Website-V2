@@ -24,3 +24,17 @@ Open Sans, `static/assets/fonts/` (400 and 600).
 - Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
 - Source: Fontsource `@fontsource/open-sans` 5.0.28, unmodified.
 - Segoe UI is named first in the font stack and is used where the visitor has it installed; it is not shipped.
+
+Virgil, `static/assets/fonts/Virgil.woff2`: the handwriting font for headings, dates and captions.
+
+- Licence: SIL Open Font License 1.1
+- Copyright 2020 Excalidraw (https://github.com/excalidraw/virgil)
+- Source: `@excalidraw/excalidraw` 0.17.6, `dist/excalidraw-assets/Virgil.woff2`, unmodified.
+- Open Sans is no longer used by any page; its files are kept for now.
+
+## Code
+
+rough.js 4.6.6, `static/assets/rough.js`: draws the sketched circle, boxes, arrow and photo frames (see `static/assets/sketch.js`).
+
+- Licence: MIT, Copyright (c) 2019 Preet Shihn (https://github.com/rough-stuff/rough)
+- Source: npm `roughjs` 4.6.6, `bundled/rough.js`, unmodified.

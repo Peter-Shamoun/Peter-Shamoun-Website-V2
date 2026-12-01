@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peter Shamoun</title>
 <meta name="description" content="Peter Shamoun, ML Engineer. Sharing what I think is cool">
-<meta name="theme-color" content="#d9f3f8">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://petershamoun.com/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -20,9 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/open-sans-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/water-1600.webp" media="(min-width: 701px)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/img/water-960.webp" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Virgil.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Peter Shamoun","url":"https://petershamoun.com/","jobTitle":"ML Engineer","sameAs":["https://github.com/Peter-Shamoun","https://www.linkedin.com/in/peter-shamoun"]}
@@ -31,20 +29,22 @@
 <script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/writing/*"},"eagerness":"moderate"}]}
 </script>
+<script defer src="/assets/rough.js"></script>
+<script defer src="/assets/sketch.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-bar">
-  <div class="mast"><a href="/" aria-current="page"><span class="orb" aria-hidden="true"></span>Peter Shamoun</a></div>
+  <div class="mast"><a href="/" aria-current="page">Peter Shamoun</a></div>
 </header>
 
 <main class="home" id="content">
-  <section class="profile glass" aria-labelledby="name">
-    <div class="identity">
-      <img src="/assets/img/peter.webp" alt="" width="72" height="72">
+  <section aria-labelledby="name">
+    <div class="hello">
+      <span class="photo" data-rough="circle"><img src="/assets/img/peter.webp" alt="" width="112" height="112"></span>
       <div>
         <h1 id="name">Peter Shamoun</h1>
-        <p>ML Engineer</p>
+        <p class="role">ML Engineer</p>
       </div>
     </div>
     <p class="tagline">Sharing what I think is cool</p>
@@ -52,35 +52,22 @@
       <li><a href="https://github.com/Peter-Shamoun">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/peter-shamoun">LinkedIn</a></li>
     </ul>
-
-    <h2 id="writings">Writings</h2>
-    <ol class="index" aria-labelledby="writings">
-      <li>
-        <a class="work" href="/writing/checkm8-chat/">
-          <span>Checkm8-Chat: Local model inference on an iPhone 6s Plus</span>
-          <time datetime="2026-11">Nov 2026</time>
-        </a>
-      </li>
-    </ol>
   </section>
 
-  <section class="viewer" aria-labelledby="featured">
-    <div class="viewer-top"><h2 id="featured">Featured writing</h2><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <a class="screen" href="/writing/checkm8-chat/" tabindex="-1" aria-hidden="true">
-      <span class="shot wide">
-        <img src="/assets/img/featured-checkm8-teardown.jpg" alt="" width="900" height="1200" fetchpriority="high">
-        <span class="caption">Checkm8-Chat</span>
-      </span>
-      <span class="shot tall">
+  <section class="writings" aria-labelledby="writings">
+    <h2 class="label" id="writings">Writings</h2>
+    <svg class="arrow" aria-hidden="true"></svg>
+    <a class="card" data-rough="box" href="/writing/checkm8-chat/">
+      <span class="title">Checkm8-Chat: Local model inference on an iPhone 6s Plus</span>
+      <time datetime="2026-11">November 2026</time>
+      <span class="pair" aria-hidden="true">
+        <img src="/assets/img/featured-checkm8-teardown.jpg" alt="" width="900" height="1200">
         <img src="/assets/img/featured-checkm8-app.webp" alt="" width="582" height="1036">
       </span>
     </a>
-    <div class="viewer-bar">
-      <span>November 2026</span>
-      <a class="read" href="/writing/checkm8-chat/" aria-label="Read the post: Checkm8-Chat">Read the post</a>
-    </div>
   </section>
 </main>
+<footer class="site-foot">Peter Shamoun, 2026</footer>
 
 <!-- Vercel Web Analytics: cookieless page views. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>

@@ -9,7 +9,8 @@ static/
   404.html
   assets/site.css            every page
   assets/post.css            posts only
-  assets/fonts, assets/img   Open Sans, the water photo, icons
+  assets/sketch.js           draws the hand-drawn boxes, arrow and photo frames (uses assets/rough.js)
+  assets/fonts, assets/img   Virgil (handwriting), the photos, icons
   writing/<slug>/index.html  one folder per post, with its media/ next to it
   feed.xml, sitemap.xml, robots.txt
 tools/import-post.py         turns a single-file HTML post into a post folder

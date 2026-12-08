@@ -21,6 +21,6 @@
   <text x="188" y="240" text-anchor="end" font-size="19">pairs</text>
   <path d="M200 344 C246 318, 296 300, 342 288" stroke="#868e96" stroke-width="2" stroke-dasharray="6 6" data-strokes="1"/>
   <path d="M200 344 C246 312, 296 274, 342 240" stroke="#1971c2" stroke-width="3"/>
-  <text x="342" y="312" text-anchor="end" font-size="19" fill="#868e96">1946 guess</text>
+  <text x="342" y="312" text-anchor="end" font-size="19" fill="#868e96">guess</text>
   <text x="300" y="250" text-anchor="end" font-size="19" fill="#1971c2">found</text>
 </svg>

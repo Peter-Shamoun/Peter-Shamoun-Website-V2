@@ -7,6 +7,11 @@
 //   ... --png <dir>      also render each output to <dir>/<id>.png (needs playwright)
 //   ... --sheet <file>   also write a contact-sheet HTML of the outputs built
 //
+// Animation: a source whose <g> elements carry data-anim (see ANIM below and PALETTE.md) also gets
+// illus/<id>.anim.svg. The plain illus/<id>.svg is built exactly as if data-anim were absent, and
+// illus/anim.json lists every id that has an .anim.svg. The engine shows .anim.svg only when the
+// reader hasn't asked for reduced motion; the file also carries its own reduced-motion off-switch.
+//
 // Same pen as the site: static/assets/rough.js, loaded into a vm sandbox (its
 // generator needs no DOM). Each shape gets a seed derived from a hash of the id
 // and its position in the file, so the output is deterministic: rebuilding an
@@ -158,14 +163,32 @@ function textPath(el) {
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function build(id) {
+// ---- animation vocabulary. Keep it small: stillness is what makes the few moving drawings land.
+// Every motion's resting state is the static drawing; keyframes start elsewhere and end there, so
+// with animation off you see exactly illus/<id>.svg. {P} is replaced by a per-id prefix so inlined
+// SVGs can't collide.
+const ANIM = {
+  // play once on arrival
+  light: (P, d) => `.${P}light{animation:${P}light ${d || "1.8s"} .8s both}@keyframes ${P}light{0%,30%{opacity:0}34%{opacity:1}38%{opacity:.15}46%{opacity:1}52%{opacity:.4}60%,100%{opacity:1}}`,
+  pop: (P, d) => `.${P}pop{transform-box:fill-box;transform-origin:center;animation:${P}pop ${d || ".5s"} .6s both}@keyframes ${P}pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:none}}`,
+  drop: (P, d) => `.${P}drop{transform-box:fill-box;transform-origin:center;animation:${P}drop ${d || ".9s"} .6s both cubic-bezier(.5,0,.75,0)}@keyframes ${P}drop{0%{transform:translate(0,-150px);opacity:0}15%{opacity:1}80%{transform:none}88%{transform:translate(0,-6px)}100%{transform:none}}`,
+  grow: (P, d) => `.${P}grow{transform-box:fill-box;transform-origin:50% 100%;animation:${P}grow ${d || "3s"} .4s both cubic-bezier(.3,.6,.2,1)}@keyframes ${P}grow{0%{transform:scale(1.6,.08);opacity:0}15%{opacity:1}100%{transform:none}}`,
+  // loop, slow and subtle
+  pulse: (P, d) => `.${P}pulse{animation:${P}pulse ${d || "2.4s"} infinite ease-in-out both}@keyframes ${P}pulse{0%,100%{opacity:1}50%{opacity:.25}}`,
+  boil: null, // N hand-drawn takes shown in turn (data-anim-frames 2|3, default 3)
+  move: null, // follow data-anim-path offsets "x,y x,y ... 0,0" (loops; data-anim-once="1" plays once)
+};
+
+function build(id, anim = false) {
   const src = fs.readFileSync(path.join(SRC, id + ".svg"), "utf8");
   const doc = new DOMParser().parseFromString(src, "image/svg+xml");
   const root = doc.querySelector("svg");
   if (!root) throw new Error("no <svg> root");
   const vb = root.getAttribute("viewBox") || "0 0 400 400";
-  const base = hash(id);
+  let base = hash(id);
   let n = 0;
+  const P = id.replace(/[^a-z0-9]/gi, "") + "-";
+  const css = new Map();
   const title = root.querySelector("title")?.textContent.trim() || id;
 
   // A flat list of output paths, merged when consecutive paths share attributes.
@@ -184,6 +207,39 @@ function build(id) {
       const tf = el.getAttribute("transform");
       const op = el.getAttribute("opacity");
       if (t === "g") {
+        const a = el.getAttribute("data-anim");
+        if (a && !(a in ANIM)) throw new Error(`data-anim="${a}" is not one of ${Object.keys(ANIM)}`);
+        if (a && anim) {
+          const dur = el.getAttribute("data-anim-dur"), delay = el.getAttribute("data-anim-delay");
+          const style = (delay ? `animation-delay:${delay};` : "") + (dur && a !== "boil" && a !== "move" ? `animation-duration:${dur};` : "");
+          let inner;
+          if (a === "boil") {
+            const k = Math.min(3, Math.max(2, +(el.getAttribute("data-anim-frames") || 3)));
+            const n0 = n, b0 = base, takes = [];
+            for (let f = 0; f < k; f++) { n = n0; base = b0 + 104729 * f; takes.push(walk(el)); }
+            base = b0;
+            const name = `${P}b${k}`;
+            if (!css.has(name)) {
+              let c = `.${name}{visibility:hidden}.${name}-0{visibility:visible}`;
+              for (let f = 0; f < k; f++) c += `.${name}-${f}{animation:${name}-${f} ${dur || ".6s"} infinite steps(1)}@keyframes ${name}-${f}{` +
+                [...Array(k).keys()].map(j => `${(100 * j / k).toFixed(1)}%{visibility:${j === f ? "visible" : "hidden"}}`).join("") + "}";
+              css.set(name, c);
+            }
+            inner = takes.map((g, f) => ({ group: g, cls: `${name} ${name}-${f}`, style }));
+          } else if (a === "move") {
+            const pts = (el.getAttribute("data-anim-path") || "0,0").trim().split(/\s+/).map(q => q.split(",").map(Number));
+            const name = `${P}mv${css.size + 1}`, once = el.getAttribute("data-anim-once") === "1";
+            const kf = pts.map(([x, y], i) => `${(100 * i / Math.max(1, pts.length - 1)).toFixed(1)}%{transform:translate(${x}px,${y}px)}`).join("");
+            css.set(name, `.${name}{animation:${name} ${dur || "3s"} ${once ? "1 both" : "infinite"} linear}@keyframes ${name}{${kf}}`);
+            inner = [{ group: walk(el), cls: name, style }];
+          } else {
+            if (!css.has(a)) css.set(a, ANIM[a](P, null));
+            inner = [{ group: walk(el), cls: P + a, style }];
+          }
+          // outer <g> keeps the SVG transform; the inner one carries the CSS animation
+          out.push({ group: inner, transform: tf, opacity: op });
+          cur = null; continue;
+        }
         out.push({ group: walk(el), transform: tf, opacity: op });
         cur = null; continue;
       }
@@ -216,7 +272,8 @@ function build(id) {
 
   const ser = items => items.map(it => {
     if (it.group) {
-      const a = (it.transform ? ` transform="${esc(it.transform)}"` : "") + (it.opacity ? ` opacity="${esc(it.opacity)}"` : "");
+      const a = (it.transform ? ` transform="${esc(it.transform)}"` : "") + (it.opacity ? ` opacity="${esc(it.opacity)}"` : "") +
+        (it.cls ? ` class="${it.cls}"` : "") + (it.style ? ` style="${it.style}"` : "");
       return `<g${a}>${ser(it.group)}</g>`;
     }
     const { fill, stroke, sw, dash } = it.attrs;
@@ -229,8 +286,9 @@ function build(id) {
   }).join("\n");
 
   const body = ser(walk(root));
+  const style = css.size ? `<style>${[...css.values()].join("")}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>\n` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${esc(title)}">` +
-    `<title>${esc(title)}</title>\n<g fill="none" stroke="${INK}" stroke-width="${PEN.strokeWidth}" stroke-linecap="round" stroke-linejoin="round">\n${body}\n</g></svg>\n`;
+    `<title>${esc(title)}</title>\n${style}<g fill="none" stroke="${INK}" stroke-width="${PEN.strokeWidth}" stroke-linecap="round" stroke-linejoin="round">\n${body}\n</g></svg>\n`;
 }
 
 // ---- cli
@@ -246,9 +304,22 @@ for (const id of ids) {
     const svg = build(id);
     fs.writeFileSync(path.join(OUT, id + ".svg"), svg);
     const kb = (Buffer.byteLength(svg) / 1024).toFixed(1);
-    console.log(`${id.padEnd(22)} ${kb.padStart(6)} KB${kb > 25 ? "  <- over 25 KB budget" : ""}`);
+    let note = "";
+    const animFile = path.join(OUT, id + ".anim.svg");
+    if (/data-anim=/.test(fs.readFileSync(path.join(SRC, id + ".svg"), "utf8"))) {
+      const a = build(id, true);
+      fs.writeFileSync(animFile, a);
+      const akb = (Buffer.byteLength(a) / 1024).toFixed(1);
+      note = `  + anim ${akb} KB${akb > 25 ? " <- over 25 KB budget" : ""}`;
+    } else if (fs.existsSync(animFile)) fs.unlinkSync(animFile);
+    console.log(`${id.padEnd(22)} ${kb.padStart(6)} KB${kb > 25 ? "  <- over 25 KB budget" : ""}${note}`);
   } catch (e) { failed++; console.error(`${id}: ${e.message}`); }
 }
+
+// anim.json: every id that currently has an .anim.svg (whatever was built this run)
+const animIds = fs.readdirSync(OUT).filter(f => f.endsWith(".anim.svg")).map(f => f.slice(0, -9)).sort();
+fs.writeFileSync(path.join(OUT, "anim.json"), JSON.stringify(animIds) + "\n");
+if (animIds.length) console.log(`anim.json: ${animIds.length} animated (${animIds.join(", ")})`);
 
 if (sheet) {
   const cells = ids.map(id => `<figure><img src="file://${path.join(OUT, id + ".svg")}" width="300" height="300"><figcaption>${id}</figcaption></figure>`).join("");

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: valve radio</title>
+  <g opacity="0.7">
+  <rect x="36" y="82" width="88" height="68" rx="12" stroke-width="1.5" fill="#ffd8a8" data-fill="hachure" data-gap="6"/>
+  <circle cx="62" cy="114" r="18" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <path d="M90 100 L114 100" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="102" cy="128" r="7" stroke-width="1.4" data-strokes="1"/>
+  <line x1="50" y1="104" x2="50" y2="124" stroke="#868e96" stroke-width="1" data-rough="0.2" data-strokes="1"/>
+  <line x1="56" y1="104" x2="56" y2="124" stroke="#868e96" stroke-width="1" data-rough="0.2" data-strokes="1"/>
+  <line x1="62" y1="104" x2="62" y2="124" stroke="#868e96" stroke-width="1" data-rough="0.2" data-strokes="1"/>
+  <line x1="68" y1="104" x2="68" y2="124" stroke="#868e96" stroke-width="1" data-rough="0.2" data-strokes="1"/>
+  <line x1="74" y1="104" x2="74" y2="124" stroke="#868e96" stroke-width="1" data-rough="0.2" data-strokes="1"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: snowy pine</title>
+  <g opacity="0.7">
+  <line x1="80" y1="150" x2="80" y2="134.6" stroke-width="2"/>
+  <polygon points="40.4,134.6 80,97.2 119.6,134.6" stroke-width="1.5" fill="#b2f2bb" data-fill="hachure" data-gap="6"/>
+  <path d="M56 126 C 68 119, 92 119, 104 126" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <polygon points="50.3,108.2 80,70.8 109.7,108.2" stroke-width="1.5" fill="#b2f2bb" data-fill="hachure" data-gap="6"/>
+  <path d="M62 99 C 71 93, 89 93, 98 99" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <polygon points="60.2,81.8 80,44.4 99.8,81.8" stroke-width="1.5" fill="#b2f2bb" data-fill="hachure" data-gap="6"/>
+  <path d="M68 73 C 74 66, 86 66, 92 73" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M46 150 C 60 142, 100 142, 114 150 Z" stroke="#868e96" stroke-width="1.2" fill="#ffffff" data-fill="solid"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: laptop on stool</title>
+  <g opacity="0.7">
+  <rect x="52" y="104" width="56" height="6" stroke-width="1.4" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <line x1="58" y1="110" x2="54" y2="150" stroke-width="1.5"/>
+  <line x1="102" y1="110" x2="106" y2="150" stroke-width="1.5"/>
+  <line x1="56" y1="132" x2="104" y2="132" stroke-width="1.2" data-strokes="1"/>
+  <polygon points="60,104 100,104 104,100 56,100" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <polygon points="62,100 66,72 98,72 98,100" stroke-width="1.4" fill="#e9ecef" data-fill="solid"/>
+  </g>
+</svg>

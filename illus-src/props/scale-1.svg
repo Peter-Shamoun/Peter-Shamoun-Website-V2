@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: cooling tower</title>
+  <g opacity="0.7">
+  <path d="M44 150 C 56 110, 58 86, 52 52 L108 52 C 102 86, 104 110, 116 150 Z" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <path d="M56 46 C 44 30, 64 14, 80 24 C 90 8, 116 14, 110 32 C 122 36, 112 50, 104 46" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  </g>
+</svg>

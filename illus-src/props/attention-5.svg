@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: fingerpost</title>
+  <g opacity="0.7">
+  <line x1="80" y1="150" x2="80" y2="30" stroke-width="2.2"/>
+  <polygon points="80,33 124,33 132,40 124,47 80,47" stroke-width="1.4" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <polygon points="80,53 36,53 28,60 36,67 80,67" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <polygon points="80,73 124,73 132,80 124,87 80,87" stroke-width="1.4" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  </g>
+</svg>

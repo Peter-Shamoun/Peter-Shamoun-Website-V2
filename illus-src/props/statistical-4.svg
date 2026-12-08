@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: reading lamp</title>
+  <g opacity="0.7">
+  <line x1="72" y1="150" x2="104" y2="150" stroke-width="2"/>
+  <line x1="88" y1="150" x2="76" y2="90" stroke-width="1.8"/>
+  <line x1="76" y1="90" x2="100" y2="64" stroke-width="1.8"/>
+  <polygon points="92,58 118,52 112,74" stroke-width="1.4" fill="#ffec99" data-fill="solid"/>
+  </g>
+</svg>

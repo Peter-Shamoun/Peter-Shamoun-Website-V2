@@ -47,11 +47,16 @@
   <circle cx="292" cy="184" r="30" fill="#ffec99"/>
   <text x="292" y="194" text-anchor="middle" font-size="30">Σ</text>
   <path d="M292 214 V254 M284 242 L292 254 L300 242"/>
+  <circle cx="292" cy="284" r="20" fill="#ffffff" data-fill="solid"/>
+  <g data-anim="light">
   <circle cx="292" cy="284" r="20" fill="#ffec99" data-fill="solid"/>
+    <g data-anim="boil" data-anim-frames="2" data-anim-dur=".5s">
+    <line x1="265.7" y1="274.4" x2="254.4" y2="270.3" stroke-width="1.6"/>
+    <line x1="278.0" y1="259.8" x2="272.0" y2="249.4" stroke-width="1.6"/>
+    <line x1="306.0" y1="259.8" x2="312.0" y2="249.4" stroke-width="1.6"/>
+    <line x1="318.3" y1="274.4" x2="329.6" y2="270.3" stroke-width="1.6"/>
+  </g>
+  </g>
   <rect x="282" y="302" width="20" height="14" fill="#868e96" data-fill="solid" data-rough="0.5"/>
-  <line x1="265.7" y1="274.4" x2="254.4" y2="270.3" stroke-width="1.6"/>
-  <line x1="278.0" y1="259.8" x2="272.0" y2="249.4" stroke-width="1.6"/>
-  <line x1="306.0" y1="259.8" x2="312.0" y2="249.4" stroke-width="1.6"/>
-  <line x1="318.3" y1="274.4" x2="329.6" y2="270.3" stroke-width="1.6"/>
   <text x="342" y="292" font-size="24">left</text>
 </svg>

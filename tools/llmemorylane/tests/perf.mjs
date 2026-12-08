@@ -5,7 +5,9 @@
 //
 // Budgets (spec.md): first view < 150 KB before illustrations, Lighthouse perf and a11y >= 95.
 
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+const run = promisify(execFile); // async: the test server lives in this process and must keep answering
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { serve } from "./serve.mjs";
@@ -38,7 +40,7 @@ for (const preset of process.env.SKIP_LH ? [] : ["mobile", "desktop"]) {
     // a fresh run can be noisy in a busy container: take the best of two for performance
     const runs = [];
     for (let k = 0; k < 2; k++) {
-      execFileSync(existsSync(lhBin) ? lhBin : "npx", existsSync(lhBin) ? args : ["lighthouse", ...args], { env: { ...process.env, CHROME_PATH: chromePath() }, stdio: "pipe", timeout: 240000 });
+      await run(existsSync(lhBin) ? lhBin : "npx", existsSync(lhBin) ? args : ["lighthouse", ...args], { env: { ...process.env, CHROME_PATH: chromePath() }, timeout: 240000, maxBuffer: 64 << 20 });
       runs.push(JSON.parse(readFileSync(out, "utf8")));
     }
     const best = runs.sort((a, b) => b.categories.performance.score - a.categories.performance.score)[0];

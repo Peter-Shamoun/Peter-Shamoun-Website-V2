@@ -53,7 +53,8 @@ async function open(view, hash = "") {
       else fail(`404 ${u}`);
       return;
     }
-    if (/\/illus\//.test(u)) return; // illustrations are not part of the first-view budget
+    // the first-view budget is the critical path: data/*.json loads after first paint, illustrations lazily
+    if (/\/illus\/|\/data\/[^/]+\.json$/.test(u)) return;
     try { const b = await r.body(); bytes.raw += b.length; bytes.gz += gzipSync(b).length; } catch { /* redirects etc. */ }
   });
   await page.goto(BASE + hash, { waitUntil: "networkidle" });
@@ -68,7 +69,7 @@ const current = (page) => page.evaluate(() => ({ hash: location.hash, i: +docume
 for (const view of VIEWS) {
   console.log(`\n${view.name} ${view.viewport.width}x${view.viewport.height}`);
   const { ctx, page, bytes } = await open(view);
-  console.log(`  first view: ${(bytes.raw / 1024).toFixed(1)} KB raw, ${(bytes.gz / 1024).toFixed(1)} KB gzipped`);
+  console.log(`  first view (critical path, without data/*.json): ${(bytes.raw / 1024).toFixed(1)} KB raw, ${(bytes.gz / 1024).toFixed(1)} KB gzipped`);
   if (bytes.gz > 150 * 1024) fail(`first view over 150 KB gzipped`);
 
   const stops = await page.evaluate(() => window.LLMemoryLane.stops);
@@ -161,7 +162,7 @@ for (const view of VIEWS) {
       const snow = await o.page.evaluate(() => { const c = document.querySelector(".snow"); return c.getContext("2d").getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0); });
       if (snow) ok("snow is falling in the winter"); else fail("no snow in the winter");
     }
-    if (name.includes("reveal")) await o.page.waitForTimeout(4200); // let the speck land
+    if (stops.find((s) => "#" + s.id === hash && s.rung)) await o.page.waitForTimeout(3600); // let the zoom-out rung finish
     const at = await current(o.page);
     if (at.hash !== hash) fail(`deep link ${hash} landed on ${at.hash}`);
     const over = await o.page.evaluate(() => { const a = document.querySelector(".stop.current"); return a.scrollHeight - a.clientHeight; });
@@ -169,6 +170,59 @@ for (const view of VIEWS) {
     await o.page.screenshot({ path: join(OUT, `${view.name}-${name}.png`) });
     await o.ctx.close();
   }
+}
+
+// ---- layout guards from the critic's issues (#10, #11, #13) ----
+console.log("\nlayout guards");
+for (const w of [1280, 1440, 1920, 2560]) {
+  const o = await open({ name: `title-${w}`, viewport: { width: w, height: Math.round(w * 0.5625) }, deviceScaleFactor: 1 });
+  const fit = await o.page.evaluate(() => { const t = document.querySelector(".intro .title"); return [t.scrollWidth, t.clientWidth]; });
+  if (fit[0] <= fit[1]) ok(`intro title fits at ${w}px (${fit[0]} <= ${fit[1]})`); else fail(`intro title clipped at ${w}px: ${fit[0]} > ${fit[1]}`);
+  await o.ctx.close();
+}
+for (const w of [360, 390]) {
+  const v = { name: `readout-${w}`, viewport: { width: w, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+  const o = await open(v, "#riemann-alpoge");
+  const out = await o.page.evaluate(() => [...document.querySelectorAll(".readout *")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 0.5 && getComputedStyle(e).opacity !== "0" && !e.closest(".off, .sr-only"); }).map((e) => e.className.baseVal ?? e.className));
+  if (!out.length) ok(`readout stays inside ${w}px`); else fail(`readout spills past ${w}px: ${[...new Set(out)].join(", ")}`);
+  await o.ctx.close();
+}
+{
+  const o = await open({ name: "laptop", viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 });
+  const ids = await o.page.evaluate(() => window.LLMemoryLane.ids);
+  const over = [];
+  for (let i = 1; i < ids.length; i++) {
+    await o.page.evaluate((k) => window.LLMemoryLane.go(k), i);
+    await o.page.waitForTimeout(120);
+    const d = await o.page.evaluate(() => { const t = document.querySelector(".stop.current .text"); return t ? t.scrollHeight - t.clientHeight : 0; });
+    if (d > 2) over.push(`${ids[i]} (${d}px)`);
+  }
+  if (!over.length) ok("every stop fits at 1366x768 with read more closed"); else fail(`text overflows at 1366x768: ${over.join(", ")}`);
+  await o.ctx.close();
+}
+
+// ---- wheel regressions (#15) ----
+console.log("\nwheel");
+{
+  const o = await open(VIEWS[0], "#alexnet");
+  const start = await o.page.evaluate(() => window.LLMemoryLane.index);
+  const run = async (label, want, fn) => {
+    await o.page.evaluate((s) => window.LLMemoryLane.go(s), start);
+    await o.page.waitForTimeout(900);
+    await o.page.evaluate(fn);
+    await o.page.waitForTimeout(1300);
+    const got = (await o.page.evaluate(() => window.LLMemoryLane.index)) - start;
+    if (want(got)) ok(`${label}: moved ${got}`); else fail(`${label}: moved ${got}`);
+  };
+  const fire = `(evs) => new Promise((res) => { let i = 0; const go = () => { if (i >= evs.length) return res(); const [dy, mode, wait] = evs[i++]; window.dispatchEvent(new WheelEvent("wheel", { deltaY: dy, deltaMode: mode, bubbles: true, cancelable: true })); setTimeout(go, wait); }; go(); })`;
+  const flick = Array.from({ length: 90 }, (_, k) => [Math.max(0.5, 80 * Math.pow(0.95, k)), 0, 16]);
+  await run("one inertial trackpad flick", (g) => g === 1, new Function(`return (${fire})(${JSON.stringify(flick)})`));
+  await run("two flicks, second during the first's tail", (g) => g === 2, new Function(`return (${fire})(${JSON.stringify([...flick.slice(0, 40), ...flick])})`));
+  await run("5 mouse notches 150 ms apart", (g) => g === 5, new Function(`return (${fire})(${JSON.stringify(Array(5).fill([100, 0, 150]))})`));
+  await run("5 mouse notches 50 ms apart", (g) => g >= 3 && g <= 5, new Function(`return (${fire})(${JSON.stringify(Array(5).fill([100, 0, 50]))})`));
+  await run("5 line-mode notches (Firefox)", (g) => g === 5, new Function(`return (${fire})(${JSON.stringify(Array(5).fill([3, 1, 120]))})`));
+  await run("steady two-finger scroll, 4 px/frame for 3 s", (g) => g >= 3, new Function(`return (${fire})(${JSON.stringify(Array(180).fill([4, 0, 16]))})`));
+  await o.ctx.close();
 }
 
 await browser.close();

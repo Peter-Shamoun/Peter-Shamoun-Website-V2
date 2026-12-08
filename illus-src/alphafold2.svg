@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>AlphaFold 2: a string of amino acids, and the folded shape it turns into, with coiled helices and arrow-shaped sheets</title>
+  <path d="M100 244 C 100 296, 150 304, 160 282" stroke-width="2"/>
+  <path d="M208 140 C 214 108, 250 108, 256 140" stroke-width="2"/>
+  <path d="M208 280 C 214 314, 250 314, 256 280" stroke-width="2"/>
+  <path d="M304 140 C 334 122, 334 80, 312 70" stroke-width="2"/>
+  <path d="M196 70 C 180 66, 174 54, 182 44" stroke-width="2"/>
+  <path d="M70 58 C 86 50, 100 60, 100 78" stroke-width="2"/>
+  <polygon points="170,286 210,168 219,171 208,140 180,158 189,161 150,278" fill="#ffec99" data-gap="5"/>
+  <polygon points="246,136 206,252 197,249 208,280 236,262 227,259 266,144" fill="#ffec99" data-gap="5"/>
+  <polygon points="266,284 306,168 315,171 304,140 276,158 285,161 246,276" fill="#ffec99" data-gap="5"/>
+  <polyline points="100,78 96,80 91,83 88,86 85,90 83,95 82,99 82,104 84,108 86,113 89,116 93,119 98,122 102,123 107,124 111,125 114,124 116,123 118,122 118,121 117,119 115,118 112,118 109,118 104,118 100,120 96,122 91,124 88,128 85,132 83,136 82,141 82,145 84,150 86,154 89,158 93,161 98,163 102,165 107,166 111,166 114,166 116,165 118,164 118,162 117,161 115,160 112,159 109,159 104,160 100,161 96,163 91,166 88,169 85,173 83,178 82,182 82,187 84,191 86,196 89,199 93,202 98,205 102,206 107,207 111,208 114,207 116,206 118,205 118,204 117,202 115,201 112,201 109,201 104,201 100,202 96,205 91,207 88,211 85,215 83,219 82,224 82,228 84,233 86,237 89,241 93,244 98,246 102,248 107,249 111,249 114,249 116,248 118,247 118,245 117,244 115,243 112,242 109,242 104,243 100,244" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <polyline points="312,70 310,66 308,63 305,60 302,58 298,56 294,55 290,55 286,56 282,57 279,59 276,62 273,65 271,69 270,72 269,76 269,79 269,81 270,83 271,85 272,85 273,85 274,83 275,81 275,79 275,76 274,72 273,69 271,65 268,62 265,59 262,57 258,56 254,55 250,55 246,56 242,58 239,60 236,63 234,66 232,70 231,74 230,77 230,80 231,82 232,84 233,85 234,85 235,84 236,83 236,81 236,78 236,75 235,71 234,68 231,64 229,61 225,59 222,57 218,55 214,55 210,55 206,57 203,59 199,61 197,64 194,68 193,71 192,75 192,78 192,81 192,83 193,84 194,85 195,85 196,84 197,82 198,80 198,77 197,74 196,70" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <polyline points="70,352 88,356 107,357 126,354 144,350 162,347 181,348 200,352 218,356 236,357 255,354 274,350 292,347 310,348 329,352" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="70" cy="352" r="6" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="88" cy="356" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="107" cy="357" r="6" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="126" cy="354" r="6" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="144" cy="350" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="162" cy="347" r="6" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="181" cy="348" r="6" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="200" cy="352" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="218" cy="356" r="6" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="236" cy="357" r="6" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="255" cy="354" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="274" cy="350" r="6" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="292" cy="347" r="6" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="310" cy="348" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <circle cx="329" cy="352" r="6" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <path d="M52 336 C 38 316, 40 292, 54 276" stroke="#868e96" stroke-width="1.8"/>
+  <polyline points="42,282 55,275 58,290" stroke="#868e96" stroke-width="1.8" data-strokes="1"/>
+</svg>

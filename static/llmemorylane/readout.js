@@ -1,21 +1,41 @@
 // The readout pinned to the top: the year, the era, and the training-compute gauge (log scale).
+//
+// Two moments live here. The gauge starts zoomed in (10^3..10^15); when a stop runs off the end,
+// the needle overshoots, the scale holds for a beat, then zooms out to make room. And long jumps
+// (Home/End, the scrubber) don't animate the stage through every stop: the year and the
+// needle "whoosh" from where they were to where they land.
 
-import { ERAS, FLOP_MIN, FLOP_MAX } from "./data.js";
+import { ERAS, FLOP_MIN } from "./data.js";
 import { flopHTML, compare, power, bigNumber } from "./format.js";
 import { line, rect, hachure, path, el, svg, rng } from "./sketch.js";
 
 const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const HOLD = 650, ZOOM = 1200, WHOOSH = 620;
 
 export class Readout {
   constructor(root, stops) {
     this.root = root;
     this.stops = stops;
+    this.whenEl = root.querySelector(".when");
     this.yearEl = root.querySelector(".year");
     this.eraEl = root.querySelector(".era");
     this.flopEl = root.querySelector(".flop");
     this.cmpEl = root.querySelector(".compare");
     this.box = root.querySelector(".gauge-art");
-    this.last = { year: null, flop: null, near: -1 };
+    this.maxRange = Math.max(...stops.map((s) => s.range || 15));
+    this.last = { year: null, flop: null, near: -1, max: -1 };
+    this.cur = { year: stops[0].year || 0, log: FLOP_MIN, max: stops[0].range || 15 };
+    this.hold = null;
+    this.tw = null;
+    const off = document.createElement("span");
+    off.className = "offscale";
+    off.setAttribute("aria-hidden", "true");
+    off.textContent = "off the scale!";
+    root.querySelector(".gauge").appendChild(off);
+    this.speed = svg(64, 40, "speed", this.whenEl);
+    path(line(4, 10, 54, 9, 3, { rough: 0.6, once: true }) + line(14, 20, 60, 20, 4, { rough: 0.6, once: true }) + line(2, 30, 50, 31, 5, { rough: 0.6, once: true }), { "stroke-width": 1.8 }, this.speed);
     this.draw();
   }
 
@@ -26,7 +46,7 @@ export class Readout {
     this.box.textContent = "";
     const s = svg(w, h, "gauge-svg", this.box);
     const bx = 2, by = 4, bw = w - 4, bh = narrow ? 16 : 20;
-    this.geo = { bx, bw };
+    this.geo = { bx, by, bw, bh, h };
     // frost texture and icicles, faded in by CSS in the winters
     const frost = el("g", { class: "frost-art" }, s);
     path(hachure(bx + 1, by + 1, bw - 2, bh - 2, 5, { gap: 7, angle: 41, rough: 0.6 }), { class: "rime", "stroke-width": 1 }, frost);
@@ -41,44 +61,105 @@ export class Readout {
     const clip = el("clipPath", { id: "gauge-clip" }, el("defs", {}, s));
     this.clipRect = el("rect", { x: bx, y: by - 2, width: 0, height: bh + 4 }, clip);
     path(hachure(bx + 1, by + 1, bw - 2, bh - 2, 3, { gap: 4.5, rough: 0.5 }), { class: "fill", "stroke-width": 1.6, "clip-path": "url(#gauge-clip)" }, s);
-    // outline and decade ticks
     path(rect(bx, by, bw, bh, 7, { rough: 0.8 }), { class: "outline", "stroke-width": 1.5 }, s);
-    let ticks = "";
-    const every = narrow ? 6 : 3;
-    for (let e = FLOP_MIN; e <= FLOP_MAX; e++) {
-      const x = bx + ((e - FLOP_MIN) / (FLOP_MAX - FLOP_MIN)) * bw;
-      const major = e % every === 0;
-      if (e > FLOP_MIN && e < FLOP_MAX) ticks += `M${x.toFixed(1)} ${by + bh - (major ? 7 : 4)}L${x.toFixed(1)} ${by + bh}`;
-      if (major) {
-        const t = el("text", { x: x.toFixed(1), y: h - 2, "text-anchor": e === FLOP_MIN ? "start" : e === FLOP_MAX ? "end" : "middle", class: "tick-label" }, s);
-        t.textContent = "10";
-        el("tspan", { dy: -5, class: "tick-exp" }, t).textContent = String(e);
-      }
+    // one tick and one label per decade; layout() slides them when the scale zooms
+    this.ticks = [];
+    const tg = el("g", { class: "ticks" }, s);
+    for (let e = FLOP_MIN + 1; e <= this.maxRange; e++) {
+      const t = el("line", { y1: by + bh - (e % 3 ? 4 : 7), y2: by + bh, "stroke-width": 1 }, tg);
+      const lab = el("text", { y: h - 2, "text-anchor": "middle", class: "tick-label" }, s);
+      lab.textContent = "10";
+      el("tspan", { dy: -5, class: "tick-exp" }, lab).textContent = String(e);
+      this.ticks.push({ e, t, lab });
     }
-    path(ticks, { class: "ticks", "stroke-width": 1 }, s);
+    const first = el("text", { x: bx, y: h - 2, "text-anchor": "start", class: "tick-label" }, s);
+    first.textContent = "10";
+    el("tspan", { dy: -5, class: "tick-exp" }, first).textContent = String(FLOP_MIN);
     // the needle
     this.needle = el("g", { class: "needle" }, s);
     path(line(0, by - 3, 0, by + bh + 3, 5, { rough: 0.5 }), { "stroke-width": 2.2 }, this.needle);
     this.last.near = -1;
+    this.last.max = -1;
   }
 
+  layout(max) {
+    const { bx, bw } = this.geo;
+    const span = max - FLOP_MIN;
+    const every = (bw / span) * 3 >= 44 ? 3 : 6;
+    for (const { e, t, lab } of this.ticks) {
+      const x = bx + ((e - FLOP_MIN) / span) * bw;
+      const inside = e < max - 0.05;
+      t.setAttribute("x1", x.toFixed(1));
+      t.setAttribute("x2", x.toFixed(1));
+      t.style.opacity = inside ? 1 : 0;
+      lab.setAttribute("x", x.toFixed(1));
+      lab.setAttribute("text-anchor", Math.abs(e - max) < 0.05 ? "end" : "middle");
+      lab.classList.toggle("off", e % every !== 0 || e > max + 0.05);
+    }
+  }
+
+  // A stop was chosen. Stepping forward onto a stop that outgrows the scale arms the overshoot.
+  arrive(i, prev) {
+    const s = this.stops[i];
+    this.hold = !still.matches && s.rezoom && prev === i - 1 ? { i, from: this.stops[prev].range, settleAt: 0 } : null;
+  }
+
+  // A long jump: glide the readout from what it shows now to wherever pos ends up.
+  whoosh(dir) {
+    if (still.matches) return;
+    this.tw = { y0: this.cur.year, l0: this.cur.log, r0: this.cur.max, t0: performance.now() };
+    this.whenEl.classList.remove("whoosh", "back");
+    void this.whenEl.offsetWidth;
+    this.whenEl.classList.add("whoosh");
+    this.whenEl.classList.toggle("back", dir < 0);
+  }
+
+  busy() { return !!(this.tw || this.hold); }
+
   // pos is a fractional stop index; the year and the gauge glide between neighbours.
-  render(pos) {
+  render(pos, target, settled) {
+    const now = performance.now();
     const st = this.stops, n = st.length;
     const a = Math.max(0, Math.min(n - 1, Math.floor(pos))), b = Math.min(n - 1, a + 1), t = Math.max(0, Math.min(1, pos - a));
     const near = Math.round(Math.max(0, Math.min(n - 1, pos)));
     const A = st[a], B = st[b], N = st[near];
 
-    const ya = A.year, yb = B.year == null ? ya : B.year;
-    const year = ya == null ? "" : String(Math.round(lerp(ya, yb, t)));
-    if (year !== this.last.year) { this.yearEl.textContent = year; this.last.year = year; }
+    let year = lerp(A.year || 0, B.year == null ? A.year || 0 : B.year, t);
+    let log = lerp(A.gaugeLog == null ? FLOP_MIN : A.gaugeLog, B.gaugeLog == null ? FLOP_MIN : B.gaugeLog, t);
+    let max = lerp(A.range, B.range, t);
 
-    const la = A.gaugeLog == null ? FLOP_MIN : A.gaugeLog, lb = B.gaugeLog == null ? FLOP_MIN : B.gaugeLog;
-    const log = lerp(la, lb, t);
+    if (this.tw) {
+      const k = Math.min(1, (now - this.tw.t0) / WHOOSH), e = ease(k);
+      year = lerp(this.tw.y0, year, e);
+      log = lerp(this.tw.l0, log, e);
+      max = lerp(this.tw.r0, max, e);
+      if (k >= 1) { this.tw = null; this.whenEl.classList.remove("whoosh"); }
+    }
+    let over = false;
+    const H = this.hold;
+    if (H) {
+      if (target !== H.i) this.hold = null;
+      else {
+        if (settled && !H.settleAt) H.settleAt = now;
+        const k = H.settleAt ? Math.min(1, Math.max(0, (now - H.settleAt - HOLD) / ZOOM)) : 0;
+        max = lerp(H.from, max, ease(k));
+        over = k < 0.35;
+        if (k >= 1) this.hold = null;
+      }
+    }
+    this.cur = { year, log, max };
+
+    const ys = A.year == null ? "" : String(Math.round(year));
+    if (ys !== this.last.year) { this.yearEl.textContent = ys; this.last.year = ys; }
+
+    if (Math.abs(max - this.last.max) > 0.001) { this.layout(max); this.last.max = max; }
     const { bx, bw } = this.geo;
-    const x = bx + ((log - FLOP_MIN) / (FLOP_MAX - FLOP_MIN)) * bw;
-    this.clipRect.setAttribute("width", Math.max(0, x - bx).toFixed(1));
+    let x = bx + ((log - FLOP_MIN) / (max - FLOP_MIN)) * bw;
+    const beyond = x > bx + bw + 0.5;
+    if (beyond) x = bx + bw + Math.min(18, 7 + (x - bx - bw) * 0.04) + (over ? Math.sin(now / 45) * 1.5 : 0);
+    this.clipRect.setAttribute("width", Math.max(0, Math.min(bw, x - bx)).toFixed(1));
     this.needle.setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    this.root.classList.toggle("over", beyond && !!H);
     this.root.classList.toggle("empty", log <= FLOP_MIN + 0.01);
 
     const ft = N.type === "intro" || (N.gaugeLog == null && log <= FLOP_MIN + 0.01) ? "no training yet" : flopHTML(log);
@@ -101,6 +182,7 @@ export class Readout {
       const lo = Math.min(...known.map((x) => x.log)), hi = Math.max(...known.map((x) => x.log));
       return `From ${power(lo)} to ${power(hi)} FLOP: ${bigNumber(Math.pow(10, hi - lo))} times more arithmetic`;
     }
+    if (s.type === "era") return s.gaugeLog == null ? "Nothing has been trained yet, so the meter is empty" : compare(s.gaugeLog);
     if (s.log != null) return compare(s.log);
     if (s.gaugeLog == null) return "Nothing was trained here, so the meter stays empty";
     return "No training run here, so the meter holds the last number";

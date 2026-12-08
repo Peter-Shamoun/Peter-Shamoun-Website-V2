@@ -19,59 +19,69 @@ export class Scrubber {
     path(ellipse(17, 17, 24, 24, 4, { rough: 0.8 }), { "stroke-width": 1.8 }, ring);
     this.bind();
     this.draw();
+    new ResizeObserver(() => this.draw()).observe(this.rail);
   }
 
   x(i) { return this.pad + (i / Math.max(1, this.stops.length - 1)) * (this.w - this.pad * 2); }
   index(px) { return Math.round(((px - this.pad) / (this.w - this.pad * 2)) * (this.stops.length - 1)); }
 
+  // Everything is placed from stop indices with the same x(), so bands, ticks, years and the
+  // handle always agree. A band runs from the tick of its first stop (the era card) to the
+  // tick where the next band starts.
   draw() {
     const w = (this.w = this.rail.clientWidth), H = this.rail.clientHeight;
+    if (!w) return;
     this.pad = 14;
-    this.rail.querySelectorAll(".band, svg.base").forEach((n) => n.remove());
+    this.rail.querySelectorAll(".band, .yr, svg.base").forEach((n) => n.remove());
     const base = svg(w, H, "base", null);
     this.rail.prepend(base);
     const y = Math.round(H * 0.62);
-    // bands: runs of stops in the same era
-    const st = this.stops;
-    const step = (w - this.pad * 2) / Math.max(1, st.length - 1);
-    let i = 1;
-    while (i < st.length - 1) {
-      let j = i;
-      while (j + 1 < st.length - 1 && st[j + 1].era === st[i].era) j++;
+    const st = this.stops, last = st.length - 1;
+    const starts = [];
+    for (let i = 1; i < last; i++) if (st[i].era !== st[i - 1].era) starts.push(i);
+    let prevYearRight = -Infinity;
+    starts.forEach((i, k) => {
+      const end = k + 1 < starts.length ? starts[k + 1] : last;
+      const left = this.x(i), right = this.x(end);
       const band = document.createElement("div");
       band.className = "band";
       band.dataset.era = st[i].era;
-      const left = this.x(i) - step / 2, right = this.x(j) + step / 2;
-      band.style.left = left + "px";
-      band.style.width = right - left + "px";
+      band.setAttribute("aria-hidden", "true");
+      band.style.left = left.toFixed(1) + "px";
+      band.style.width = (right - left).toFixed(1) + "px";
       const name = document.createElement("span");
       name.textContent = ERAS[st[i].era].name.replace(/^the /, "");
       band.appendChild(name);
-      const yr = document.createElement("i");
-      yr.textContent = st[i].year || "";
-      band.appendChild(yr);
-      band.setAttribute("aria-hidden", "true");
       this.rail.insertBefore(band, base.nextSibling);
-      requestAnimationFrame(() => {
-        band.classList.toggle("tight", name.scrollWidth > right - left - 8);
-        band.classList.toggle("tiny", right - left < 34);
-      });
-      i = j + 1;
-    }
-    let ticks = "";
-    for (let k = 0; k < st.length; k++) {
+      requestAnimationFrame(() => band.classList.toggle("tight", name.scrollWidth > right - left - 6));
+      // the year under the band's first tick, unless it would collide with the last one
+      const yr = document.createElement("span");
+      yr.className = "yr";
+      yr.setAttribute("aria-hidden", "true");
+      yr.textContent = st[i].year || "";
+      yr.style.left = left.toFixed(1) + "px";
+      const half = 17;
+      if (left - half < prevYearRight + 6) yr.hidden = true;
+      else prevYearRight = left + half;
+      this.rail.appendChild(yr);
+    });
+    let ticks = "", tall = "";
+    for (let k = 0; k <= last; k++) {
       const x = this.x(k).toFixed(1);
-      const tall = k === 0 || k === st.length - 1;
-      ticks += `M${x} ${y - (tall ? 7 : 4)}L${x} ${y + (tall ? 7 : 4)}`;
+      if (k === 0 || k === last || starts.includes(k)) tall += `M${x} ${y - 8}L${x} ${y + 8}`;
+      else ticks += `M${x} ${y - 4}L${x} ${y + 4}`;
     }
     path(line(4, y, w - 4, y, 21, { rough: 0.9, bow: 0.4 }), { class: "axis", "stroke-width": 1.6 }, base);
-    path(ticks, { class: "stop-ticks", "stroke-width": 1.2 }, base);
+    path(ticks, { class: "stop-ticks", "stroke-width": 1.1 }, base);
+    path(tall, { class: "axis", "stroke-width": 1.5 }, base);
     this.y = y;
     this.handle.style.top = y + "px";
+    if (this.pos != null) this.render(this.pos, this.valueNow);
   }
 
   // Follow the animated position (unless the user is holding the handle).
   render(pos, target) {
+    this.pos = pos;
     if (!this.dragging) this.handle.style.transform = `translate(${this.x(pos).toFixed(1)}px, -50%)`;
     if (target !== this.valueNow) {
       this.valueNow = target;

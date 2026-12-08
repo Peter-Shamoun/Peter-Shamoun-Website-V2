@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>A claimed proof of the Riemann hypothesis: a four-page note beside 17 million lines of Lean that the machine accepts and no person has yet read through</title>
+  <line x1="36" y1="344" x2="364" y2="344" stroke="#868e96" stroke-width="1.4"/>
+  <g transform="rotate(-1.5 192.0 344)">
+  <rect x="150" y="52" width="84" height="292" fill="#ffffff" data-fill="solid"/>
+  <path d="M153 60 H231 M153 67 H231 M153 74 H231 M153 81 H231 M153 88 H231 M153 95 H231 M153 102 H231 M153 109 H231 M153 116 H231 M153 123 H231 M153 130 H231 M153 137 H231 M153 144 H231 M153 151 H231 M153 158 H231 M153 165 H231 M153 172 H231 M153 179 H231 M153 186 H231 M153 193 H231 M153 200 H231 M153 207 H231 M153 214 H231 M153 221 H231 M153 228 H231 M153 235 H231 M153 242 H231 M153 249 H231 M153 256 H231 M153 263 H231 M153 270 H231 M153 277 H231 M153 284 H231 M153 291 H231 M153 298 H231 M153 305 H231 M153 312 H231 M153 319 H231 M153 326 H231 M153 333 H231 M153 340 H231" stroke="#868e96" stroke-width="1" data-strokes="1" data-rough="0.6"/>
+  <path d="M156 52 L162 46 H240 L234 52 M240 46 V338 L234 344" stroke-width="1.8"/>
+  </g>
+  <rect x="140" y="176" width="104" height="62" fill="#ffec99" data-fill="solid" transform="rotate(-4 192.0 207)"/>
+  <g transform="rotate(-4 192.0 207)">
+  <text x="192.0" y="202" text-anchor="middle" font-size="21">17M lines</text>
+  <text x="192.0" y="227" text-anchor="middle" font-size="21">of Lean</text>
+  </g>
+  <circle cx="192.0" cy="280" r="20" fill="#b2f2bb" data-fill="solid"/>
+  <path d="M182.0 280 L190.0 289 L203.0 271" stroke-width="3"/>
+  <rect x="52" y="268" width="58" height="76" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="58" y="262" width="58" height="76" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="64" y="256" width="58" height="76" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="70" y="250" width="58" height="76" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M80 262 H120 M80 272 H112 M80 282 H118 M80 292 H104" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <text x="92" y="236" text-anchor="middle" font-size="20">4 pages</text>
+  <circle cx="312" cy="262" r="17" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M282 344 C282 304, 296 286, 312 286 C328 286, 342 304, 342 344 Z" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="304" cy="226" r="3" stroke-width="1.6"/>
+  <circle cx="296" cy="212" r="5" stroke-width="1.6"/>
+  <circle cx="286" cy="180" r="24" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <text x="286" y="194" text-anchor="middle" font-size="34">?</text>
+</svg>

@@ -13,9 +13,9 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
-  const { events, from } = await loadEvents();
+  const { events, from, eras } = await loadEvents();
   if (from && from.includes("fixture")) console.info("LLMemoryLane: data/events.json not found, showing the fixture");
-  const stops = buildStops(events);
+  const stops = buildStops(events, eras);
   const n = stops.length;
   const stageEl = $(".stage");
 
@@ -24,9 +24,10 @@ async function boot() {
     const s = stops[i];
     if (s.type === "intro") return "Start: LLMemoryLane";
     if (s.type === "outro") return "The end, for now";
+    if (s.type === "era") return `${s.year || ""}, ${s.info.title}`;
     return `${s.year || ""}, ${s.raw.title}`;
   };
-  const scrub = new Scrubber($(".scrub"), stops, { seek: (i, live) => go(i, live), label });
+  const scrub = new Scrubber($(".scrub"), stops, { seek: (i) => go(i), label });
   const readout = new Readout($(".readout"), stops);
   const weather = new Weather($(".snow"));
   const live = $("#live");
@@ -45,7 +46,7 @@ async function boot() {
 
   function render() {
     stage.frame(pos);
-    readout.render(pos);
+    readout.render(pos, target, pos === target);
     scrub.render(pos, target);
     const k = Math.round(Math.max(0, Math.min(n - 1, pos)));
     if (k !== near) {
@@ -56,15 +57,16 @@ async function boot() {
     }
   }
 
-  function onTarget(fromUser) {
+  function onTarget(fromUser, prevTarget) {
     const hadFocus = document.activeElement && document.activeElement.closest(".stop");
     stage.current(target);
+    readout.arrive(target, prevTarget);
     stage.load(target, 0);
     prev.disabled = target === 0;
     next.disabled = target === n - 1;
     document.body.classList.toggle("at-intro", target === 0);
     if (hadFocus && fromUser) {
-      const h = stage.els[target].querySelector("h1, h2");
+      const h = stage.get(target).querySelector("h1, h2");
       if (h) h.focus({ preventScroll: true });
     }
     clearTimeout(settleTimer);
@@ -77,10 +79,26 @@ async function boot() {
     }, 280);
   }
 
-  function go(i, live) {
+  // Long jumps don't fly past every stop in between: the stage cuts to just short of the
+  // destination and fades in while the readout whooshes over the gap.
+  const FAR = 2.5;
+  function go(i) {
     i = Math.max(0, Math.min(n - 1, i));
-    if (i !== target) { target = i; onTarget(true); }
-    if (still.matches && !dragging) { pos = target; vel = 0; render(); return; }
+    if (i !== target) {
+      const prev = target;
+      target = i;
+      onTarget(true, prev);
+      if (!still.matches && !dragging && Math.abs(i - pos) > FAR) {
+        const dir = Math.sign(i - pos);
+        readout.whoosh(dir);
+        pos = i - dir * 0.45;
+        vel = dir * 1.2;
+        stageEl.classList.remove("cut");
+        void stageEl.offsetWidth;
+        stageEl.classList.add("cut");
+      }
+    }
+    if (still.matches && !dragging) { pos = target; vel = 0; render(); stage.settle(target, true); return; }
     kick();
   }
   const step = (dir) => go(target + dir);
@@ -102,10 +120,10 @@ async function boot() {
         vel += (w * w * (target - pos) - 2 * w * vel) * h;
         pos += vel * h;
       }
-      if (Math.abs(target - pos) < 0.0006 && Math.abs(vel) < 0.02) { pos = target; vel = 0; }
+      if (Math.abs(target - pos) < 0.0006 && Math.abs(vel) < 0.02) { pos = target; vel = 0; stage.settle(target, still.matches); }
     }
     render();
-    if (dragging || pos !== target) raf = requestAnimationFrame(tick);
+    if (dragging || pos !== target || readout.busy()) raf = requestAnimationFrame(tick);
   }
 
   const width = () => stageEl.clientWidth || innerWidth;
@@ -133,19 +151,29 @@ async function boot() {
   prev.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
   $(".hint").addEventListener("click", () => step(1));
-  const back = $(".stop.outro .back");
-  if (back) back.addEventListener("click", () => { go(0); $(".stop.intro h1").focus({ preventScroll: true }); });
+  stageEl.addEventListener("click", (e) => {
+    if (e.target.closest(".back")) { go(0); $(".stop.intro h1").focus({ preventScroll: true }); }
+  });
   addEventListener("hashchange", () => go(fromHash()));
 
   let rt = 0;
   addEventListener("resize", () => {
     clearTimeout(rt);
-    rt = setTimeout(() => { readout.draw(); scrub.draw(); render(); }, 90);
+    rt = setTimeout(() => { readout.draw(); render(); }, 90);
   });
   if (document.fonts) document.fonts.ready.then(() => { scrub.draw(); render(); });
 
-  onTarget(false);
+  // a small handle for tests and QA scripts
+  window.LLMemoryLane = {
+    ids: stops.map((s) => s.id),
+    stops: stops.map((s) => ({ id: s.id, type: s.type, era: s.era, rezoom: !!s.rezoom, reveal: !!s.reveal, claimed: !!s.claimed })),
+    go,
+    get index() { return target; },
+  };
+
+  onTarget(false, target);
   render();
+  stage.settle(target, still.matches);
   document.body.classList.add("ready");
 }
 

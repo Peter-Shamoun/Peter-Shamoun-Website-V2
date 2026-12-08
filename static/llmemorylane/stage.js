@@ -217,6 +217,7 @@ export class Stage {
 
   current(i) {
     this.cur = i;
+    this.get(i);
     this.els.forEach((a, j) => {
       if (!a) return;
       if (j !== 0 && Math.abs(j - i) > KEEP && !this.shown.has(j)) { a.remove(); this.els[j] = null; return; }
@@ -226,7 +227,6 @@ export class Stage {
       a.classList.toggle("current", on);
       if (!on) a.classList.remove("play");
     });
-    this.get(i);
   }
 
   // The stop has come to rest: play its scale reveal, if it has one.

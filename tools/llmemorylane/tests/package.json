@@ -1,0 +1,17 @@
+{
+  "name": "llmemorylane-tests",
+  "private": true,
+  "type": "module",
+  "description": "QA suite for /llmemorylane/: data checks, Playwright e2e, axe, Lighthouse and perf.",
+  "scripts": {
+    "test": "bash run-all.sh",
+    "data": "node check-data.mjs",
+    "e2e": "node e2e.mjs",
+    "a11y": "node a11y.mjs",
+    "perf": "node perf.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "lighthouse": "^12.0.0"
+  }
+}

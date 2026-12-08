@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The critical strip of the zeta function: zeros sit on the line Re(s) = 1/2, and the share proved to be there rose from 41.7% to 67.2%</title>
+  <rect x="44" y="44" width="130" height="290" fill="#e9ecef" data-fill="hachure" data-gap="11" stroke="none"/>
+  <path d="M44 40 V336 M174 40 V336" stroke-width="2"/>
+  <line x1="109" y1="40" x2="109" y2="336" stroke="#1971c2" stroke-width="2" stroke-dasharray="8 7" data-strokes="1"/>
+  <text x="109" y="30" text-anchor="middle" font-size="22">1/2</text>
+  <text x="44" y="362" text-anchor="middle" font-size="20">0</text>
+  <text x="174" y="362" text-anchor="middle" font-size="20">1</text>
+  <circle cx="109" cy="62" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="96" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="118" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="150" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="170" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="196" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="222" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="240" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="266" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="290" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="109" cy="312" r="7" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <rect x="292" y="130" width="40" height="210" fill="#ffffff" data-fill="solid"/>
+  <rect x="296" y="252" width="32" height="84" fill="#868e96" data-fill="hachure" data-gap="5" stroke="none"/>
+  <rect x="296" y="199" width="32" height="54" fill="#b2f2bb" data-fill="solid" stroke="none"/>
+  <path d="M286 252 H338 M286 199 H338" stroke-width="1.8" data-strokes="1"/>
+  <text x="280" y="259" text-anchor="end" font-size="19" fill="#868e96">41.7%</text>
+  <text x="280" y="206" text-anchor="end" font-size="22">67.2%</text>
+  <path d="M348 246 V207 M341 217 L348 205 L355 217" stroke="#1971c2" stroke-width="2.2"/>
+  <text x="312.0" y="368" text-anchor="middle" font-size="19">on the line</text>
+</svg>

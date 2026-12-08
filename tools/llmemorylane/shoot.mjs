@@ -71,10 +71,8 @@ for (const view of VIEWS) {
   console.log(`  first view: ${(bytes.raw / 1024).toFixed(1)} KB raw, ${(bytes.gz / 1024).toFixed(1)} KB gzipped`);
   if (bytes.gz > 150 * 1024) fail(`first view over 150 KB gzipped`);
 
-  const data = await page.evaluate(async () => {
-    for (const u of ["data/events.json", "data/fixture.json"]) { const r = await fetch(u); if (r.ok) return r.json(); }
-    return [];
-  });
+  const stops = await page.evaluate(() => window.LLMemoryLane.stops);
+  const events = stops.filter((s) => s.type === "event");
   await page.screenshot({ path: join(OUT, `${view.name}-0-intro.png`) });
 
   // no horizontal page scroll
@@ -85,7 +83,7 @@ for (const view of VIEWS) {
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(900);
   let c = await current(page);
-  if (c.i === 1 && c.hash === "#" + data[0].id) ok(`ArrowRight -> ${c.hash}, live: "${c.live}"`); else fail(`ArrowRight landed on ${JSON.stringify(c)}`);
+  if (c.i === 1 && c.hash === "#" + stops[1].id) ok(`ArrowRight -> ${c.hash}, live: "${c.live}"`); else fail(`ArrowRight landed on ${JSON.stringify(c)}`);
 
   if (!view.hasTouch) {
     // one trackpad flick with a long inertial tail must move exactly one stop
@@ -98,10 +96,39 @@ for (const view of VIEWS) {
     await page.waitForTimeout(900);
     c = await current(page);
     if (c.i === 0 && c.hash === "") ok("Home -> intro, hash cleared"); else fail(`Home landed on ${JSON.stringify(c)}`);
+    // a long jump cuts to the end instead of flying past every stop
+    await page.evaluate(() => {
+      window.__seen = new Set();
+      const t0 = performance.now();
+      const look = () => {
+        document.querySelectorAll(".stage .stop").forEach((a) => { if (a.style.visibility !== "hidden") window.__seen.add(a.dataset.i); });
+        if (performance.now() - t0 < 1200) requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
     await page.keyboard.press("End");
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1300);
     c = await current(page);
+    const seen = await page.evaluate(() => window.__seen.size);
     if (c.hash === "#end") ok("End -> outro"); else fail(`End landed on ${JSON.stringify(c)}`);
+    if (seen <= 4) ok(`End cut straight there (${seen} stops shown on the way)`); else fail(`End flew past ${seen} stops`);
+    const dom = await page.evaluate(() => ({ nodes: document.querySelectorAll("*").length, articles: document.querySelectorAll(".stage .stop").length, heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null }));
+    console.log(`  dom: ${dom.nodes} elements, ${dom.articles} articles built of ${stops.length}, JS heap ${dom.heap} MB`);
+    if (dom.articles > 14) fail(`${dom.articles} articles in the DOM; virtualisation is off`);
+    // the gauge runs off its scale and zooms out
+    const rz = stops.findIndex((s) => s.rezoom && s.type === "event");
+    if (rz > 0) {
+      await page.evaluate((i) => window.LLMemoryLane.go(i), rz - 1);
+      await page.waitForTimeout(1300);
+      await page.keyboard.press("ArrowRight");
+      await page.waitForTimeout(900);
+      const over = await page.evaluate(() => document.querySelector(".readout").classList.contains("over"));
+      await page.screenshot({ path: join(OUT, `${view.name}-6-offscale-${stops[rz].id}.png`) });
+      await page.waitForTimeout(2000);
+      const after = await page.evaluate(() => document.querySelector(".readout").classList.contains("over"));
+      await page.screenshot({ path: join(OUT, `${view.name}-6-rezoomed-${stops[rz].id}.png`) });
+      if (over && !after) ok(`gauge ran off the scale at ${stops[rz].id}, then zoomed out`); else fail(`off-scale moment at ${stops[rz].id}: over=${over} after=${after}`);
+    }
   } else {
     // swipe left with a real touch sequence
     const cdp = await ctx.newCDPSession(page);
@@ -116,10 +143,16 @@ for (const view of VIEWS) {
   await ctx.close();
 
   // deep links: three milestones, the first winter stop, the outro
-  const picks = data.slice(0, 3).map((e, k) => [`${k + 1}-${e.id}`, "#" + e.id]);
-  const winter = data.find((e) => /^winter/.test(e.era));
+  const picks = events.slice(0, 3).map((e, k) => [`${k + 1}-${e.id}`, "#" + e.id]);
+  const winter = events.find((e) => /^winter/.test(e.era));
   if (winter) picks.push([`4-winter-${winter.id}`, "#" + winter.id]); else fail("no winter stop in the data");
   picks.push(["5-outro", "#end"]);
+  const card = stops.find((s) => s.type === "era" && /^winter/.test(s.era)) || stops.find((s) => s.type === "era");
+  if (card) picks.push([`7-card-${card.id}`, "#" + card.id]);
+  const rev = stops.find((s) => s.reveal);
+  if (rev) picks.push([`8-reveal-${rev.id}`, "#" + rev.id]);
+  const cl = stops.find((s) => s.claimed);
+  if (cl) picks.push([`9-claimed-${cl.id}`, "#" + cl.id]);
   for (const id of (arg("extra", "") || "").split(",").filter(Boolean)) picks.push([`x-${id}`, "#" + id]);
   for (const [name, hash] of picks) {
     const o = await open(view, hash);
@@ -128,6 +161,7 @@ for (const view of VIEWS) {
       const snow = await o.page.evaluate(() => { const c = document.querySelector(".snow"); return c.getContext("2d").getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0); });
       if (snow) ok("snow is falling in the winter"); else fail("no snow in the winter");
     }
+    if (name.includes("reveal")) await o.page.waitForTimeout(4200); // let the speck land
     const at = await current(o.page);
     if (at.hash !== hash) fail(`deep link ${hash} landed on ${at.hash}`);
     const over = await o.page.evaluate(() => { const a = document.querySelector(".stop.current"); return a.scrollHeight - a.clientHeight; });

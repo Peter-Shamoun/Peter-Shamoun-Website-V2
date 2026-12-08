@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <title>The first AI winter: the same road under snow, a bare tree, and a funding sign frozen over</title>
+  <line x1="0" y1="188" x2="400" y2="188" stroke="#868e96" stroke-width="1.8"/>
+  <line x1="0" y1="224" x2="400" y2="224" stroke="#868e96" stroke-width="1.8"/>
+  <line x1="8" y1="206" x2="28" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="48" y1="206" x2="68" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="88" y1="206" x2="108" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="128" y1="206" x2="148" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="168" y1="206" x2="188" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="208" y1="206" x2="228" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="248" y1="206" x2="268" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="288" y1="206" x2="308" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="328" y1="206" x2="348" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="368" y1="206" x2="388" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <path d="M0 188 C 30 180, 60 182, 90 186 C 130 178, 170 180, 210 186 C 250 179, 300 180, 340 187 C 360 182, 384 182, 400 188" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <path d="M0 224 C 40 232, 90 230, 130 226 C 180 233, 240 232, 280 225 C 320 231, 370 231, 400 224" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="61.1" cy="145.6" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="300.2" cy="50.8" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="198.3" cy="81.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="257.6" cy="136.2" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="45.7" cy="14.5" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="327.6" cy="79.2" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="299.7" cy="10.3" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="179.2" cy="125.4" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="96.9" cy="161.2" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="352.5" cy="14.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="19.7" cy="96.6" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="366.9" cy="71" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="92.3" cy="77.5" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="21" cy="45.5" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="176.4" cy="89.3" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="98.6" cy="46.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="93.1" cy="83.5" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="120.1" cy="13.4" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <line x1="40" y1="184" x2="40" y2="96" stroke-width="2.6"/>
+  <path d="M40 130 L18 106" stroke-width="1.8" data-strokes="1"/>
+  <path d="M40 118 L64 94" stroke-width="1.8" data-strokes="1"/>
+  <path d="M40 104 L28 82" stroke-width="1.8" data-strokes="1"/>
+  <path d="M18 106 L12 96" stroke-width="1.8" data-strokes="1"/>
+  <path d="M64 94 L74 88" stroke-width="1.8" data-strokes="1"/>
+  <g transform="rotate(-8 128 150)">
+  <line x1="128" y1="184" x2="128" y2="140" stroke-width="2.6"/>
+  <rect x="82" y="108" width="92" height="34" fill="#e9ecef" data-fill="solid"/>
+  <text x="128" y="131" font-size="20" text-anchor="middle" fill="#868e96">funding</text>
+  <path d="M78 110 C 98 98, 128 100, 178 108 L 178 112 L 78 112 Z" stroke="#868e96" stroke-width="1.2" fill="#ffffff" data-fill="solid"/>
+  <polyline points="92,142 95,154 98,142" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <polyline points="142,142 145,158 148,142" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <polyline points="162,142 164,150 166,142" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  </g>
+  <line x1="308.2" y1="190" x2="308.2" y2="120" stroke-width="3"/>
+  <polygon points="254.4,96 374,96 392,114 374,132 254.4,132" fill="#ffec99" data-fill="hachure" data-gap="5"/>
+  <text x="316.2" y="121" font-size="20" text-anchor="middle">AI winter</text>
+  <path d="M250.39999999999998 98 C 264.4 86, 284.4 88, 298.4 92 C 324.4 84, 352 86, 378 96 Z" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+</svg>

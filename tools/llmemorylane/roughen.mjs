@@ -100,11 +100,12 @@ function drawShape(el, o) {
 
 // Virgil glyph outlines for a <text> element
 function textPath(el) {
-  const str = el.textContent.replace(/[\s,]+/g, " ").trim();
+  const str = el.textContent.replace(/\s+/g, " ").trim();
   if (!str) return "";
   const size = num(el, "font-size", 20);
   const s = size / font.unitsPerEm;
   const spacing = num(el, "letter-spacing", 0);
+  for (const ch of str) if (ch !== " " && !font.hasGlyphForCodePoint(ch.codePointAt(0))) throw new Error(`Virgil has no glyph for "${ch}" in "${str}"`);
   const run = font.layout(str);
   const width = run.advanceWidth * s + spacing * (run.glyphs.length - 1);
   const anchor = el.getAttribute("text-anchor") || "start";

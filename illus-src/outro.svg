@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The end of the walk, for now: a signpost reading you are here, footprints along the road, and the road running back to a 1943 milestone on the horizon</title>
+  <line x1="30" y1="190" x2="370" y2="190" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="20,400 172,190 180,190 290,400" stroke="none" fill="#e9ecef" data-fill="hachure" data-gap="9"/>
+  <line x1="24" y1="396" x2="172" y2="190"/>
+  <line x1="286" y1="396" x2="180" y2="190"/>
+  <line x1="155.8" y1="392" x2="158.3" y2="366.9" stroke="#868e96" stroke-width="2.9314285714285715" data-rough="0.5" data-strokes="1"/>
+  <line x1="161.3" y1="336.8" x2="163.2" y2="318" stroke="#868e96" stroke-width="2.458383673469388" data-rough="0.5" data-strokes="1"/>
+  <line x1="165.5" y1="295.5" x2="166.9" y2="281.4" stroke="#868e96" stroke-width="2.1042757784256554" data-rough="0.5" data-strokes="1"/>
+  <line x1="168.5" y1="264.6" x2="169.6" y2="254.1" stroke="#868e96" stroke-width="1.8392007255643477" data-rough="0.5" data-strokes="1"/>
+  <line x1="170.9" y1="241.4" x2="171.6" y2="233.5" stroke="#868e96" stroke-width="1.6407731145653117" data-rough="0.5" data-strokes="1"/>
+  <line x1="172.6" y1="224.1" x2="173.2" y2="218.2" stroke="#868e96" stroke-width="1.4922358743317474" data-rough="0.5" data-strokes="1"/>
+  <line x1="173.9" y1="211.1" x2="174.3" y2="206.7" stroke="#868e96" stroke-width="1.381045140214051" data-rough="0.5" data-strokes="1"/>
+  <line x1="174.9" y1="201.4" x2="175.2" y2="198.1" stroke="#868e96" stroke-width="1.297810933531661" data-rough="0.5" data-strokes="1"/>
+  <ellipse cx="167.8" cy="242.5" rx="3" ry="3.5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <ellipse cx="172.7" cy="267.7" rx="3.5" ry="4.2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <ellipse cx="159.8" cy="292.9" rx="4" ry="4.9" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <ellipse cx="170.5" cy="318.1" rx="4.4" ry="5.7" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <ellipse cx="151.9" cy="343.3" rx="4.9" ry="6.4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <ellipse cx="168.3" cy="368.5" rx="5.4" ry="7.1" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <line x1="320" y1="392" x2="320" y2="150" stroke-width="3.4"/>
+  <rect x="222" y="96" width="150" height="56" stroke-width="2.6" fill="#ffec99" data-fill="solid"/>
+  <text x="297" y="132" font-size="22" text-anchor="middle">you are here</text>
+  <circle cx="320" cy="90" r="7" stroke-width="1.8" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <path d="M167 190 L167 176 C 167 168, 185 168, 185 176 L185 190 Z" stroke-width="1.6" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <text x="176" y="156" font-size="20" text-anchor="middle">1943</text>
+  <line x1="176" y1="160" x2="176" y2="166" stroke="#1e1e1e" stroke-width="1.4"/>
+  <polyline points="173.5,161.7 176,166 178.5,161.7" stroke="#1e1e1e" stroke-width="1.4" data-strokes="1"/>
+</svg>

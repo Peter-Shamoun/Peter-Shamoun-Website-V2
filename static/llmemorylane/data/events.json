@@ -1542,7 +1542,7 @@
     "short": "AlphaFold 2",
     "kicker": "John Jumper, Demis Hassabis and colleagues · DeepMind",
     "blurb": "Predicting a protein's 3D shape from its amino-acid sequence had been an open problem for about fifty years, and since 1994 the CASP competition had scored attempts against lab-solved structures. At CASP14 in November 2020, AlphaFold 2 hit a median score of 92.4 out of 100, close to experimental accuracy. DeepMind later released predictions for over 200 million proteins, and Hassabis and Jumper shared the 2024 Nobel in Chemistry.",
-    "more": "The network reads the target sequence alongside alignments of related sequences from other species, works out which pairs of residues probably sit close together, and refines a 3D structure over several passes. Epoch AI puts it at about 93 million parameters and roughly 3×10^21 FLOP of training, small by later standards. The AlphaFold Protein Structure Database, run with EMBL-EBI, is free to use. The 2024 Nobel was split: half to David Baker for computational protein design, half to Hassabis and Jumper for structure prediction.",
+    "more": "The network reads the target sequence alongside alignments of related sequences from other species, works out which pairs of residues probably sit close together, and refines a 3D structure over several passes. Epoch AI puts it at about 93 million parameters and roughly 3×10^21 FLOP of training, small by later standards. The AlphaFold Protein Structure Database, run with EMBL-EBI, is free to use.",
     "era": "attention",
     "kind": "model",
     "compute_flop": 2.99e+21,
@@ -1751,8 +1751,8 @@
     "title": "DeepSeek-R1",
     "short": "DeepSeek-R1",
     "kicker": "DeepSeek · Hangzhou",
-    "blurb": "DeepSeek, a Hangzhou lab owned by a quant hedge fund, released R1 in January 2025: a reasoning model roughly level with o1, with open weights under an MIT licence. Its base model's final training run reportedly cost about $5.6 million in GPU time. On January 27 its app topped the US App Store and Nvidia shed about $589 billion in market value, a one-day record.",
-    "more": "The most interesting part of the paper is R1-Zero: plain reinforcement learning on a base model, rewarded only for correct answers and tidy formatting, with no human-written reasoning to copy. It learned to write longer chains of thought by itself, and in one logged run to stop and recheck its work, which the authors called an \"aha moment\". The $5.6 million figure left out research, failed runs and the hardware itself. A peer-reviewed version in Nature in September 2025 put the R1 reinforcement-learning stage alone at about $294,000.",
+    "blurb": "DeepSeek, a Hangzhou lab owned by a quant hedge fund, released R1 in January 2025: a reasoning model roughly level with o1, with open weights under an MIT licence, built on the V3 base model from a month earlier. On January 27 its app topped the US App Store and Nvidia shed about $589 billion in market value, a one-day record.",
+    "more": "The most interesting part of the paper is R1-Zero: plain reinforcement learning on a base model, rewarded only for correct answers and tidy formatting, with no human-written reasoning to copy. It learned to write longer chains of thought by itself, and in one logged run to stop and recheck its work, which the authors called an \"aha moment\". Investors took it as a sign that frontier models might be cheaper to build than the US labs' budgets suggested. A peer-reviewed version in Nature in September 2025 put the R1 reinforcement-learning stage at about $294,000.",
     "era": "scale",
     "kind": "model",
     "compute_flop": 3.3e+24,
@@ -1768,10 +1768,6 @@
       {
         "label": "DeepSeek-AI, \"DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning\", Nature (2025)",
         "url": "https://doi.org/10.1038/s41586-025-09422-z"
-      },
-      {
-        "label": "DeepSeek-AI, \"DeepSeek-V3 Technical Report\" (2024), for the $5.6M training-run figure",
-        "url": "https://arxiv.org/abs/2412.19437"
       },
       {
         "label": "Bloomberg, \"Nvidia's $589 Billion DeepSeek Rout Is Largest in Market History\"",
@@ -1969,8 +1965,8 @@
     "title": "Where we are now",
     "short": "GPT-6 Astra",
     "kicker": "December 2026",
-    "blurb": "From the perceptron's 700,000 or so operations to GPT-6 Astra's estimated 10^27 is a factor of about a billion trillion. At the top end, the strongest models now come in two versions. Anthropic's Claude Mythos, the public Fable with some safeguards lifted, is only for vetted cyber and biomedical organisations, and OpenAI's GPT-6 Astra arrived rated \"Critical\" for cyber risk.",
-    "more": "Some numbers, with error bars. Epoch AI's estimate for GPT-6 Astra has a plausible range of 5×10^26 to 2×10^27 FLOP, and OpenAI hasn't confirmed any of it. Even the low end is about a billion times AlexNet, trained in a bedroom 14 years earlier. And 71 years after a grant proposal named the field, a September executive order told US federal agencies to stop saying \"Artificial Intelligence\" and write \"Super Intelligence\" instead. Whether the models have earned the new name is an argument nobody has won. The gauge keeps climbing either way.",
+    "blurb": "From the perceptron's 700,000 or so operations to GPT-6 Astra's estimated 10^27 is a factor of about a billion trillion. Here's where things stand in December 2026. Anthropic's Claude Fable 5.2 and OpenAI's GPT-6.2 Astra went on sale eight days apart in November, at the same price: $8 per million tokens in, $40 out. The versions with the safety catches off go only to vetted organisations.",
+    "more": "Neither lab says how big its model is, so the top of the gauge is Epoch AI's estimate for the original Astra, somewhere between 5×10^26 and 2×10^27 FLOP, and OpenAI hasn't confirmed it. The autumn's maths claims check in Lean, and people are still working through them, slowly. Fable 5.2 also redid Anthropic's Fermat formalisation in 30 hours, against 11 days for the first attempt. As for the matching prices, eight days apart, that's either a coincidence or a market.",
     "era": "scale",
     "kind": "event",
     "compute_flop": 9.4e+26,
@@ -1980,24 +1976,20 @@
     "illus": "now",
     "sources": [
       {
+        "label": "Anthropic, \"Introducing Claude Fable 5.2 and Claude Mythos 5.2\" (9 Nov 2026)",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+      },
+      {
+        "label": "OpenAI, \"Introducing GPT-6.2 Astra and Sol\" (17 Nov 2026)",
+        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol"
+      },
+      {
         "label": "OpenAI, \"GPT-6 Astra\" (2026)",
         "url": "https://openai.com/index/gpt-6-astra/"
       },
       {
-        "label": "Anthropic, \"Claude Fable 5 and Claude Mythos 5\" (2026)",
-        "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
-      },
-      {
-        "label": "Anthropic, \"Introducing Claude Fable 5.2 and Claude Mythos 5.2\" (2026)",
-        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
-      },
-      {
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
-      },
-      {
-        "label": "Executive Order 14434, \"Inaugurating the Era of Super Intelligence\", Federal Register (2026)",
-        "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20321/inaugurating-the-era-of-super-intelligence"
       }
     ]
   }

@@ -1001,12 +1001,166 @@
     ]
   },
   {
+    "id": "zeta-zeros-two-thirds",
+    "date": "2026-08-10",
+    "title": "Two-thirds of the zeta zeros",
+    "kicker": "An unreleased Claude model, checked by Levent Alpöge & Ralph Furman · Anthropic",
+    "blurb": "The Riemann hypothesis says every nontrivial zero of the zeta function sits on one line. Since nobody could prove that, mathematicians proved that some fixed share of the zeros are simple and on it. The record was 5/12, a bit under 42%. In August 2026 an unreleased Claude model, running about 60 subagents for a day and a half, pushed the share past two-thirds, with a Lean proof attached.",
+    "more": "The model's first attempt produced 650 ideas, and none of them worked. The run that did work used about 31 million output tokens. Alpöge and Furman checked the paper, which went on arXiv under their names, and Brian Conrey and Dan Goldston, who have spent years on exactly this question, read it on short notice. With a refinement the figure is 67.25%. Three weeks later Youness Lamzouri posted an independent, simpler human proof of the same bound, so this one is on solid ground. Two-thirds is still not all of them. It was, though, the opening act of a very strange autumn for number theory.",
+    "era": "scale",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "illus": "zeta-zeros-two-thirds",
+    "sources": [
+      {
+        "label": "Anthropic, \"Claude and the zeros of the Riemann zeta function\" (2026)",
+        "url": "https://www.anthropic.com/research/riemann-zeta"
+      },
+      {
+        "label": "Alpöge & Furman, \"More than two thirds of the zeta zeros are simple and on the critical line\" (2026)",
+        "url": "https://arxiv.org/abs/2608.13637"
+      },
+      {
+        "label": "Lamzouri, \"A new proof that more than 2/3 of the zeros...\" (2026)",
+        "url": "https://arxiv.org/abs/2609.02882"
+      }
+    ]
+  },
+  {
+    "id": "ns-forced-blowup",
+    "date": "2026-09-08",
+    "title": "Navier–Stokes blows up (with a push)",
+    "kicker": "OpenAI · internal model, about 10,000 agents",
+    "blurb": "OpenAI announced on September 8 that about 10,000 agents running an internal model had spent 88 hours on one version of the Navier–Stokes Millennium Prize problem. Their 166-page proof claims a smooth fluid starting at rest can reach infinite speed in finite time, as long as a smooth outside force keeps pushing it. A Lean formalisation came with it. OpenAI said it would not claim the $1 million prize.",
+    "more": "The official problem can be won four ways, and only two allow an outside force. The no-force version most people picture was untouched. The announcement landed hours after NYU's Tristan Buckmaster said he and Levent Alpöge had related results for other fluid equations and accused OpenAI of building on their work, which OpenAI denies. The Clay Institute said the problem had \"apparently been settled\". In October three researchers showed the Lean proof and the written proof disagree in places. Then on November 30 Zhen Lei and Xiao Ren posted a simplified, self-contained human proof of the forced result, the best support it has. Nothing is peer-reviewed yet.",
+    "era": "scale",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "illus": "ns-forced-blowup",
+    "sources": [
+      {
+        "label": "OpenAI, \"Navier–Stokes solution\" (2026)",
+        "url": "https://openai.com/index/navier-stokes-solution/"
+      },
+      {
+        "label": "Clay Mathematics Institute, \"Navier-Stokes Announcement\" (11 Sept 2026)",
+        "url": "https://www.claymath.org/news/navier-stokes-announcement/"
+      },
+      {
+        "label": "Bastounis, Circelli & Hansen, \"Navier-Stokes lost in translation\" (2026)",
+        "url": "https://arxiv.org/abs/2610.08144"
+      },
+      {
+        "label": "Lei & Ren, \"A Simplified Proof of Finite-time Blowup of Navier-Stokes with Smooth Forcing\" (2026)",
+        "url": "https://arxiv.org/abs/2611.41379"
+      }
+    ]
+  },
+  {
+    "id": "quasi-riemann",
+    "date": "2026-10-06",
+    "title": "The quasi-Riemann hypothesis",
+    "kicker": "OpenAI · internal model",
+    "blurb": "In October OpenAI published hundreds of machine-written maths papers in one public batch. The one number theorists stopped to read proves that every nontrivial zeta zero has real part between 1/12 and 11/12, a narrower strip than anyone had managed. That's a \"quasi-Riemann hypothesis\". It isn't the real thing, which needs exactly 1/2, but Maksym Radziwiłł said the vast majority of consequences of RH already follow from it.",
+    "more": "There were two versions. A 199-page paper put the zeros between 1/8 and 7/8, and it was checked in Lean. A 49-page paper, the only one in the batch that a human edited, got the tighter 1/12 to 11/12 strip, and that's the one experts focused on. It isn't formally verified, but most of them think it's right. Radziwiłł also called both papers \"horribly written\", and Peter Sarnak said he won't consider it a theorem until humans have checked all the details. Alexander Dunn, whose older techniques it reuses, said: \"Nobody expected this.\"",
+    "era": "scale",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "illus": "quasi-riemann",
+    "sources": [
+      {
+        "label": "Quanta Magazine, \"AI proved the quasi-Riemann hypothesis. What happens now?\" (2026)",
+        "url": "https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/"
+      },
+      {
+        "label": "Liu, \"Improved zero-free half-planes for the quasi-Riemann hypothesis\" (2026)",
+        "url": "https://arxiv.org/abs/2610.12234"
+      }
+    ]
+  },
+  {
+    "id": "riemann-alpoge",
+    "date": "2026-11-20",
+    "title": "A claimed proof of the Riemann hypothesis",
+    "kicker": "Levent Alpöge, working with Claude · Anthropic",
+    "blurb": "On November 20 Levent Alpöge, a number theorist at Anthropic on leave from Harvard, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean code, about 175,000 files, covering the generalised version for Dirichlet L-functions too. Within a day independent checkers confirmed it compiles and rests only on Lean's standard axioms. There is no human-readable proof yet.",
+    "more": "Alpöge explained the Lean-only release himself: posting \"some massive unreadable travesty\" of a write-up would have been inappropriate, and he intends \"to write it properly\". A much shorter Lean version from Luke Sernau and colleagues, about 76,000 lines, also passed independent checks on November 26. James Maynard told Nature: \"I suspect that the proof will turn out to be correct.\" Andrew Granville said Alpöge should have prepared a clearer write-up first. And hours after the announcement, Stanford's Ravi Vakil posted a rival, \"all human\" proof by Alessandro Masullo, rushed out early. There's no peer review and no Clay decision for either.",
+    "era": "scale",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "illus": "riemann-alpoge",
+    "sources": [
+      {
+        "label": "Levent Alpöge, announcement note (2026)",
+        "url": "https://alpo.ge/remark.pdf"
+      },
+      {
+        "label": "Michael Rubinstein, verification log for the Alpöge/Claude proof (University of Waterloo)",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+      },
+      {
+        "label": "Nature, \"Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis\" (2026)",
+        "url": "https://www.nature.com/articles/d41586-026-03812-7"
+      }
+    ]
+  },
+  {
+    "id": "ns-unforced-claim",
+    "date": "2026-11-20",
+    "title": "Navier–Stokes, no push (claimed)",
+    "kicker": "Levent Alpöge & Tristan Buckmaster",
+    "blurb": "The same day as the Riemann announcement, Alpöge and NYU's Tristan Buckmaster posted a claimed proof that Navier–Stokes fluids can blow up in finite time with no outside force at all. That's the version of the Millennium problem most mathematicians actually care about. It comes with about 600,000 lines of Lean. The authors say pieces needed to check it aren't public yet.",
+    "more": "Their repository is candid about the gaps. A certificate whose hash the paper gives \"is not in this repository\". A rigorous interval-arithmetic computation the argument depends on \"is not part of the formalization\". And a patched package \"was not rebuilt when this repository was assembled\". Until those pieces are public and someone rebuilds them, this is a claim with a lot of scaffolding around it and no independent check. A day earlier, Alpöge, Buckmaster and Matei Coiculescu posted an arXiv paper constructing finite-time blowup for the 3D Euler equations, the frictionless cousin of Navier–Stokes.",
+    "era": "scale",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "illus": "ns-unforced-claim",
+    "sources": [
+      {
+        "label": "Alpöge & Buckmaster, \"Finite-time blow-up for the Navier–Stokes equations\" (repository)",
+        "url": "https://github.com/tristanbuckmaster/navier-stokes"
+      },
+      {
+        "label": "Alpöge, Buckmaster & Coiculescu, \"Finite-Time Singularity Formation for the Three-Dimensional Euler Equations\" (2026)",
+        "url": "https://arxiv.org/abs/2611.26772"
+      }
+    ]
+  },
+  {
+    "id": "clay-statement",
+    "date": "2026-12-04",
+    "title": "Clay says: take your time",
+    "kicker": "Clay Mathematics Institute · Oxford",
+    "blurb": "The Clay Mathematics Institute, which offers $1 million for each Millennium Problem, called the Riemann announcement \"a moment of enormous historic significance\" and declared nothing solved. Its standing rules want a solution published in a qualifying outlet, then at least two years of scrutiny and general acceptance before any prize. The statement ends: \"The unhurried nature of the evaluation process remains valuable.\" Translation: don't hold your breath.",
+    "more": "Clay's point is that a proof is meant to be understood as well as checked. The statement says the prize rules were written when formal verification was \"far less developed\", but that the principles behind them, correctness and \"the broad acceptance that flows from understanding\", still hold. It took the same line on Navier–Stokes in September. So as of this month there are machine-checked claims on two Millennium Problems, a further claim that nobody can check yet, and no prizes. Clay expects the road to \"rigorous human understanding\" to be \"arduous\", which sounds about right.",
+    "era": "scale",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "illus": "clay-statement",
+    "sources": [
+      {
+        "label": "Clay Mathematics Institute, \"Millennium Prize Problems Update\" (4 Dec 2026)",
+        "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+      },
+      {
+        "label": "Clay Mathematics Institute, rules for the Millennium Prize Problems",
+        "url": "https://claymath.org/millennium-problems/rules"
+      }
+    ]
+  },
+  {
     "id": "now",
     "date": "2026-12",
     "title": "Where we are now",
     "kicker": "December 2026",
-    "blurb": "By the end of 2026, the most capable models are being rationed. Anthropic never released Claude Mythos Preview publicly. From April it went to about 50 partners hunting software bugs, who say they found over ten thousand serious ones by May. OpenAI's GPT-6 Astra arrived in September rated \"Critical\" for cyber risk under OpenAI's own framework, and went to a small set of organisations before everyone else.",
-    "more": "Some numbers, with error bars. Epoch AI estimates GPT-6 Astra took around 10^27 FLOP to train, on 100,000 or more Nvidia GB200s in Abilene, Texas, with a plausible range of 5×10^26 to 2×10^27. OpenAI hasn't confirmed it. Even the low end is about a billion times AlexNet. And 71 years after a grant proposal named the field, a September executive order told US federal agencies to stop saying \"Artificial Intelligence\" and write \"Super Intelligence\" instead. Whether the models have earned the new name is an argument nobody has won. The gauge keeps climbing either way.",
+    "blurb": "By the end of 2026 the strongest models are being rationed, and they're doing research maths. Anthropic kept Claude Mythos Preview for about 50 security partners, and OpenAI's GPT-6 Astra arrived rated \"Critical\" for cyber risk. Between August and November, AI systems produced machine-checked claims on Navier–Stokes and the Riemann hypothesis. Mathematicians are still reading them. The Clay Institute is in no hurry.",
+    "more": "Some numbers, with error bars. Epoch AI estimates GPT-6 Astra took around 10^27 FLOP to train, with a plausible range of 5×10^26 to 2×10^27; OpenAI hasn't confirmed it. Even the low end is about a billion times AlexNet. The maths results check in Lean, but checking is not understanding, and the human-readable proofs are still being written. And 71 years after a grant proposal named the field, a September executive order told US federal agencies to stop saying \"Artificial Intelligence\" and write \"Super Intelligence\" instead. Whether the models have earned the new name is an argument nobody has won. The gauge keeps climbing either way.",
     "era": "scale",
     "kind": "event",
     "compute_flop": 9.4e+26,
@@ -1024,6 +1178,10 @@
       {
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "Clay Mathematics Institute, \"Millennium Prize Problems Update\" (4 Dec 2026)",
+        "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
       },
       {
         "label": "Executive Order 14434, \"Inaugurating the Era of Super Intelligence\", Federal Register (2026)",

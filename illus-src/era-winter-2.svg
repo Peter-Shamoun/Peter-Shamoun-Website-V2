@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>The second AI winter: snow again, the funding sign frozen over, an abandoned special-purpose machine, and a small net sprouting through</title>
+  <g transform="translate(0,-90)">
+  <circle cx="376.8" cy="11.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="289.7" cy="35.3" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="384.8" cy="12.7" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="344.2" cy="119" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="335.8" cy="170" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="101.1" cy="64.1" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  </g>
+  <g transform="translate(0,84)">
   <line x1="0" y1="188" x2="400" y2="188" stroke="#868e96" stroke-width="1.8"/>
   <line x1="0" y1="224" x2="400" y2="224" stroke="#868e96" stroke-width="1.8"/>
   <line x1="8" y1="206" x2="28" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
@@ -26,12 +35,6 @@
   <circle cx="179" cy="52.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <circle cx="23.7" cy="14.4" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <circle cx="186.7" cy="61" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="154.4" cy="152.7" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="209.8" cy="99.7" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="99.7" cy="13.8" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="133.6" cy="31.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="203.9" cy="169.8" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="266.3" cy="39.1" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <line x1="40" y1="184" x2="40" y2="96" stroke-width="2.6"/>
   <path d="M40 130 L18 106" stroke-width="1.8" data-strokes="1"/>
   <path d="M40 118 L64 94" stroke-width="1.8" data-strokes="1"/>
@@ -60,4 +63,12 @@
   <polygon points="254.4,96 374,96 392,114 374,132 254.4,132" fill="#ffec99" data-fill="hachure" data-gap="5"/>
   <text x="316.2" y="121" font-size="20" text-anchor="middle">AI winter</text>
   <path d="M250.39999999999998 98 C 264.4 86, 284.4 88, 298.4 92 C 324.4 84, 352 86, 378 96 Z" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  </g>
+  <path d="M88 371 C 94 363, 110 363, 116 371" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M51 361 C 57 353, 73 353, 79 361" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M37 345 C 43 337, 59 337, 65 345" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M366 344 C 372 336, 388 336, 394 344" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M237 353 C 243 345, 259 345, 265 353" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M169 354 C 175 346, 191 346, 197 354" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M75 366 C 81 358, 97 358, 103 366" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
 </svg>

@@ -97,6 +97,7 @@ function optionsFor(el, seed) {
   return o;
 }
 
+const small = (o, r) => (r < 16 && !("curveStepCount" in o) ? { ...o, curveStepCount: r < 6 ? 4 : 6 } : o);
 function drawShape(el, o) {
   const t = el.tagName.toLowerCase();
   switch (t) {
@@ -108,8 +109,9 @@ function drawShape(el, o) {
       }
       return gen.rectangle(x, y, w, h, o);
     }
-    case "circle": return gen.circle(num(el, "cx"), num(el, "cy"), num(el, "r") * 2, o);
-    case "ellipse": return gen.ellipse(num(el, "cx"), num(el, "cy"), num(el, "rx") * 2, num(el, "ry") * 2, o);
+    // small round things need fewer points to look round (and cost a third less)
+    case "circle": return gen.circle(num(el, "cx"), num(el, "cy"), num(el, "r") * 2, small(o, num(el, "r")));
+    case "ellipse": return gen.ellipse(num(el, "cx"), num(el, "cy"), num(el, "rx") * 2, num(el, "ry") * 2, small(o, Math.max(num(el, "rx"), num(el, "ry"))));
     case "line": return gen.line(num(el, "x1"), num(el, "y1"), num(el, "x2"), num(el, "y2"), o);
     case "polyline": return gen.linearPath(pts(el.getAttribute("points")), o);
     case "polygon": return gen.polygon(pts(el.getAttribute("points")), o);

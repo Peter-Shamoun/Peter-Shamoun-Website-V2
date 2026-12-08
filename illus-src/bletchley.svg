@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Bletchley Park AI Safety Summit: the outline of the mansion, and a round table ringed with little national flags</title>
+  <polyline points="60,176 60,96 84,72 108,96 108,176" stroke="#868e96" stroke-width="1.8"/>
+  <polyline points="108,120 150,120 150,90 176,60 202,90 202,120 250,120 250,100 274,80 298,100 298,176" stroke="#868e96" stroke-width="1.8"/>
+  <polyline points="298,140 340,140 340,176" stroke="#868e96" stroke-width="1.8"/>
+  <rect x="76" y="136" width="16" height="22" stroke="#868e96" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="126" y="136" width="16" height="22" stroke="#868e96" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="170" y="136" width="16" height="22" stroke="#868e96" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="222" y="136" width="16" height="22" stroke="#868e96" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="268" y="136" width="16" height="22" stroke="#868e96" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="314" y="136" width="16" height="22" stroke="#868e96" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="186" y="144" width="30" height="32" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <line x1="40" y1="176" x2="360" y2="176" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <ellipse cx="200" cy="270" rx="140" ry="50" fill="#ffd8a8" data-fill="hachure"/>
+  <line x1="320" y1="270" x2="320" y2="240" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="320" y="240" width="14" height="10" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="308.1" y1="287.4" x2="308.1" y2="257.4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="308.1" y="257.4" width="14" height="10" stroke-width="1.2" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="274.8" y1="301.3" x2="274.8" y2="271.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="274.8" y="271.3" width="14" height="10" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="226.7" y1="309" x2="226.7" y2="279" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="226.7" y="279" width="14" height="10" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="173.3" y1="309" x2="173.3" y2="279" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="173.3" y="279" width="14" height="10" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="125.2" y1="301.3" x2="125.2" y2="271.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="125.2" y="271.3" width="14" height="10" stroke-width="1.2" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="91.9" y1="287.4" x2="91.9" y2="257.4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="91.9" y="257.4" width="14" height="10" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="80" y1="270" x2="80" y2="240" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="80" y="240" width="14" height="10" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="91.9" y1="252.6" x2="91.9" y2="222.6" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="91.9" y="222.6" width="14" height="10" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="125.2" y1="238.7" x2="125.2" y2="208.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="125.2" y="208.7" width="14" height="10" stroke-width="1.2" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="173.3" y1="231" x2="173.3" y2="201" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="173.3" y="201" width="14" height="10" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="226.7" y1="231" x2="226.7" y2="201" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="226.7" y="201" width="14" height="10" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="274.8" y1="238.7" x2="274.8" y2="208.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="274.8" y="208.7" width="14" height="10" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="308.1" y1="252.6" x2="308.1" y2="222.6" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="308.1" y="222.6" width="14" height="10" stroke-width="1.2" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <text x="200" y="358" font-size="22" text-anchor="middle">28 countries + EU</text>
+</svg>

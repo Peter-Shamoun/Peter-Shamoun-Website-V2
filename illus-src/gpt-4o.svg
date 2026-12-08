@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GPT-4o: a phone between a spoken question and a spoken answer with almost no gap, and a stopwatch reading 0.32 seconds</title>
+  <rect x="140" y="90" width="120" height="240" rx="18" fill="#e9ecef" data-fill="solid"/>
+  <rect x="152" y="114" width="96" height="184" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <circle cx="200" cy="314" r="7" stroke-width="1.6" data-strokes="1"/>
+  <path d="M60 70 L150 70 C 160 70, 164 76, 164 84 L164 118 C 164 126, 158 130, 150 130 L96 130 L80 148 L84 130 L60 130 C 50 130, 46 124, 46 116 L46 84 C 46 76, 50 70, 60 70 Z" fill="#a5d8ff" data-fill="solid"/>
+  <polyline points="62,100 70,88 78,112 86,84 94,116 102,92 110,108 118,96 126,104 134,100 146,100" stroke="#1e1e1e" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M250 136 L340 136 C 350 136, 354 142, 354 150 L354 184 C 354 192, 350 196, 340 196 L316 196 L320 214 L304 196 L250 196 C 240 196, 236 190, 236 182 L236 150 C 236 142, 240 136, 250 136 Z" fill="#ffec99" data-fill="solid"/>
+  <polyline points="252,166 260,154 268,178 276,150 284,182 292,158 300,174 308,162 316,170 324,166 338,166" stroke="#1e1e1e" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M146 132 C 170 150, 210 146, 234 150" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="223.7,153.9 234,150 225.5,143" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <circle cx="84" cy="276" r="40" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <rect x="76" y="226" width="16" height="10" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <line x1="84" y1="276" x2="98" y2="252" stroke="#e03131" stroke-width="2.6"/>
+  <text x="84" y="346" font-size="24" text-anchor="middle">0.32 s</text>
+</svg>

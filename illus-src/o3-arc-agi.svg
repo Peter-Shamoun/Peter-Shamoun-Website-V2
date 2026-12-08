@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>o3 on ARC-AGI: a small coloured-grid puzzle solved, 87.5 percent, beside a tall stack of coins for what each task cost</title>
+  <rect x="40" y="60" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="62" y="60" width="22" height="22" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="60" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="82" width="22" height="22" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="62" y="82" width="22" height="22" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="82" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="104" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="62" y="104" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="104" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="114" y1="93" x2="146" y2="93" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="139.1,97 146,93 139.1,89" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="152" y="60" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="174" y="60" width="22" height="22" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="196" y="60" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="152" y="82" width="22" height="22" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="174" y="82" width="22" height="22" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="196" y="82" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="152" y="104" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="174" y="104" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="196" y="104" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="170" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="62" y="170" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="170" width="22" height="22" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="192" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="62" y="192" width="22" height="22" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="192" width="22" height="22" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="214" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="62" y="214" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="214" width="22" height="22" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="114" y1="203" x2="146" y2="203" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="139.1,207 146,203 139.1,199" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="152" y="170" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="174" y="170" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="196" y="170" width="22" height="22" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="152" y="192" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="174" y="192" width="22" height="22" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="196" y="192" width="22" height="22" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="152" y="214" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="174" y="214" width="22" height="22" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="196" y="214" width="22" height="22" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="146" y="164" width="78" height="78" stroke="#1971c2" stroke-width="2.4"/>
+  <text x="132" y="290" font-size="30" text-anchor="middle">87.5%</text>
+  <ellipse cx="310" cy="334" rx="40" ry="12" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="310" cy="316" rx="40" ry="12" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="310" cy="298" rx="40" ry="12" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="310" cy="280" rx="40" ry="12" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="310" cy="262" rx="40" ry="12" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="266" cy="334" rx="30" ry="10" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="262" cy="318" rx="30" ry="10" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <text x="296" y="80" font-size="20" text-anchor="middle" fill="#868e96">$ per task</text>
+  <path d="M296 90 C 300 120, 306 170, 310 200" stroke="#868e96" stroke-width="1.6"/>
+  <polyline points="303.3,191.3 310,200 314.2,189.8" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+</svg>

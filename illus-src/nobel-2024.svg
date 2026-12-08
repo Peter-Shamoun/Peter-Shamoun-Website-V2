@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Nobel Prizes 2024: two medals hanging from one nail, one engraved with a Hopfield energy landscape, the other with a folded protein</title>
+  <line x1="200" y1="40" x2="200" y2="56" stroke-width="3"/>
+  <circle cx="200" cy="40" r="4" stroke-width="1.2" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <polygon points="200,52 200,64 136,190 108,190" stroke-width="1.8" fill="#a5d8ff" data-fill="solid"/>
+  <circle cx="122" cy="250" r="68" stroke-width="2.6" fill="#ffec99" data-fill="solid"/>
+  <circle cx="122" cy="250" r="56" stroke="#ffd8a8" stroke-width="1.6" data-strokes="1"/>
+  <path d="M76 236 C 92 290, 108 232, 122 262 C 136 288, 150 220, 168 246" stroke-width="2.2"/>
+  <circle cx="120" cy="252" r="6" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <text x="122" y="350" font-size="22" text-anchor="middle">Physics</text>
+  <polygon points="200,52 200,64 292,190 264,190" stroke-width="1.8" fill="#ffc9c9" data-fill="solid"/>
+  <circle cx="278" cy="250" r="68" stroke-width="2.6" fill="#ffec99" data-fill="solid"/>
+  <circle cx="278" cy="250" r="56" stroke="#ffd8a8" stroke-width="1.6" data-strokes="1"/>
+  <path d="M238 230 C 258 200, 268 280, 284 250 C 298 222, 308 290, 288 286 C 268 282, 248 270, 242 280" stroke="#1971c2" stroke-width="3"/>
+  <text x="278" y="350" font-size="22" text-anchor="middle">Chemistry</text>
+</svg>

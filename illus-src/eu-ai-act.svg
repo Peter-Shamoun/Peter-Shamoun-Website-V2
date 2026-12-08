@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>EU AI Act: a four-tier risk pyramid from minimal to high, with the top tier of banned uses crossed out</title>
+  <polygon points="50,330 350,330 314,270 86,270" fill="#b2f2bb" data-fill="hachure"/>
+  <text x="200" y="310" font-size="22" text-anchor="middle">minimal</text>
+  <polygon points="86,270 314,270 278,210 122,210" fill="#ffec99" data-fill="hachure"/>
+  <text x="200" y="250" font-size="22" text-anchor="middle">limited</text>
+  <polygon points="122,210 278,210 242,150 158,150" fill="#ffd8a8" data-fill="hachure"/>
+  <text x="200" y="190" font-size="22" text-anchor="middle">high</text>
+  <polygon points="158,150 242,150 200,80" fill="#ffc9c9" data-fill="solid"/>
+  <text x="250" y="112" font-size="22" text-anchor="start" fill="#e03131">banned</text>
+  <line x1="170" y1="88" x2="230" y2="148" stroke="#e03131" stroke-width="3" data-strokes="1"/>
+  <line x1="170" y1="148" x2="230" y2="88" stroke="#e03131" stroke-width="3" data-strokes="1"/>
+  <text x="200" y="40" font-size="22" text-anchor="middle" fill="#868e96">risk tiers</text>
+</svg>

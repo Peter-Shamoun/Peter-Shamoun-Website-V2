@@ -143,7 +143,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 @keyframes cut { from { opacity: 0; } to { opacity: 1; } }
 
 /* claimed results get a rubber stamp */
-.kind.claim { color: #c92a2a; border-color: #ffa8a8; }
+.kind.claim { display: inline-block; color: #c92a2a; border-color: #ffa8a8; white-space: nowrap; line-height: 1.3; vertical-align: .1em; }
 .frame .stamp { position: absolute; top: 2%; right: -9%; width: 40%; max-width: 220px; min-width: 120px; overflow: visible; color: #e03131; transform: rotate(-9deg); opacity: .9; pointer-events: none; }
 .stamp path { stroke: currentColor; }
 .stamp-big { font: 38px var(--hand); letter-spacing: 4px; fill: #e03131; }
@@ -275,7 +275,11 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
   .gauge { padding-right: 0; }
   .g-head { margin-bottom: 3px; gap: 8px; }
   .g-label { font-size: .8rem; }
-  .flop { font-size: 1.05rem; }
+  .g-label .wide { display: none; }
+  .g-head { overflow: hidden; }
+  .kind { font-size: .66em; }
+  .flop { font-size: .98rem; }
+  .flop .est { display: none; }
   .gauge-art { height: 40px; }
   .compare { font-size: .8rem; line-height: 1.3; min-height: 2.6em; }
   .date { font-size: 1.15rem; }

@@ -72,7 +72,7 @@ export class Readout {
       el("tspan", { dy: -5, class: "tick-exp" }, lab).textContent = String(e);
       this.ticks.push({ e, t, lab });
     }
-    const first = el("text", { x: bx, y: h - 2, "text-anchor": "start", class: "tick-label" }, s);
+    const first = (this.firstLab = el("text", { x: bx, y: h - 2, "text-anchor": "start", class: "tick-label" }, s));
     first.textContent = "10";
     el("tspan", { dy: -5, class: "tick-exp" }, first).textContent = String(FLOP_MIN);
     // the needle
@@ -86,6 +86,7 @@ export class Readout {
     const { bx, bw } = this.geo;
     const span = max - FLOP_MIN;
     const every = (bw / span) * 3 >= 44 ? 3 : 6;
+    this.firstLab.classList.toggle("off", (bw / span) * (6 - FLOP_MIN) < 34);
     for (const { e, t, lab } of this.ticks) {
       const x = bx + ((e - FLOP_MIN) / span) * bw;
       const inside = e < max - 0.05;

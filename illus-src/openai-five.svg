@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>OpenAI Five: five tokens charge up the middle lane of a three-lane map towards the enemy towers, with an hourglass for 45,000 years of self-play</title>
+  <g transform="translate(20,40) scale(0.98) translate(-40,-40)">
   <rect x="40" y="40" width="256" height="256" stroke-width="2.6" fill="#b2f2bb" data-fill="hachure" data-gap="10"/>
   <path d="M66 270 L66 66 L270 66" stroke="#ffd8a8" stroke-width="12" data-rough="0.8"/>
   <path d="M66 270 L270 270 L270 66" stroke="#ffd8a8" stroke-width="12" data-rough="0.8"/>
@@ -21,9 +22,12 @@
   <circle cx="178" cy="148" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
   <line x1="170" y1="150" x2="200" y2="120" stroke="#1971c2" stroke-width="3"/>
   <polyline points="196.9,131.6 200,120 188.4,123.1" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
-  <rect x="306" y="196" width="64" height="8" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
-  <rect x="306" y="330" width="64" height="8" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
-  <path d="M314 204 C 314 240, 334 256, 338 266 C 334 276, 314 292, 314 330 L362 330 C 362 292, 342 276, 338 266 C 342 256, 362 240, 362 204 Z" stroke-width="2" fill="#ffffff" data-fill="solid"/>
-  <polygon points="324,326 338,290 352,326" stroke-width="1.4" fill="#ffec99" data-fill="solid" data-strokes="1"/>
-  <text x="168" y="350" font-size="24" text-anchor="middle">45,000 years of play</text>
+  </g>
+  <rect x="286" y="110" width="84" height="10" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="286" y="290" width="84" height="10" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <path d="M296 120 C 296 170, 322 190, 326 205 C 322 220, 296 240, 296 290 L360 290 C 360 240, 334 220, 330 205 C 334 190, 360 170, 360 120 Z" stroke-width="2.2" fill="#ffffff" data-fill="solid"/>
+  <polygon points="306,286 328,240 350,286" stroke-width="1.6" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <polygon points="310,134 346,134 330,160" stroke-width="1.4" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="328" y="330" font-size="26" text-anchor="middle">45,000</text>
+  <text x="328" y="358" font-size="24" text-anchor="middle">years</text>
 </svg>

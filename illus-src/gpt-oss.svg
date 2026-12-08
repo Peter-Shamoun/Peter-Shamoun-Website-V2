@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>gpt-oss: two open-weights crates, a big 120B one and a 20B one small enough to sit inside a laptop</title>
+  <polygon points="40,310 250,310 270,342 20,342" fill="#e9ecef" data-fill="solid"/>
+  <rect x="62" y="170" width="166" height="140" fill="#e9ecef" data-fill="solid"/>
+  <rect x="74" y="182" width="142" height="116" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="108" y="224" width="74" height="50" fill="#b2f2bb" data-fill="solid"/>
+  <line x1="111" y1="240.7" x2="179" y2="240.7" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="111" y1="257.3" x2="179" y2="257.3" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <polygon points="108,224 182,224 198,204 124,204" stroke-width="1.8" fill="#b2f2bb" data-fill="solid"/>
+  <text x="145" y="258" font-size="22" text-anchor="middle">20B</text>
+  <rect x="256" y="170" width="104" height="104" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="259" y1="204.7" x2="357" y2="204.7" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="259" y1="239.3" x2="357" y2="239.3" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <g transform="rotate(-28 256 170)">
+  <rect x="256" y="160" width="104" height="10" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  </g>
+  <rect x="270" y="204" width="76" height="34" stroke-width="1.6" fill="#ffffff" data-fill="solid"/>
+  <text x="308" y="229" font-size="24" text-anchor="middle">120B</text>
+  <line x1="240" y1="342" x2="360" y2="342" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <text x="310" y="304" font-size="20" text-anchor="middle" fill="#868e96">Apache 2.0</text>
+  <text x="146" y="150" font-size="20" text-anchor="middle" fill="#868e96">runs on a laptop</text>
+</svg>

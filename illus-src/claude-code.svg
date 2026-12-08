@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Claude Code: a terminal agent working down its own checklist, reading files, editing code and running the tests until they pass</title>
+  <rect x="36" y="60" width="328" height="270" fill="#ffffff" data-fill="solid"/>
+  <rect x="36" y="60" width="328" height="22" stroke-width="1.8" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <circle cx="48" cy="71" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="62" cy="71" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="76" cy="71" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <text x="52" y="112" font-size="20" text-anchor="start">$ fix the bug</text>
+  <rect x="58" y="146" width="24" height="24" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <polyline points="62.8,158 68.2,164.3 79,149.9" stroke="#1e1e1e" stroke-width="2.4" data-rough="0.6"/>
+  <text x="98" y="166" font-size="24" text-anchor="start">read files</text>
+  <rect x="58" y="194" width="24" height="24" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <polyline points="62.8,206 68.2,212.3 79,197.9" stroke="#1e1e1e" stroke-width="2.4" data-rough="0.6"/>
+  <text x="98" y="214" font-size="24" text-anchor="start">edit code</text>
+  <rect x="58" y="242" width="24" height="24" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <polyline points="62.8,254 68.2,260.3 79,245.9" stroke="#1e1e1e" stroke-width="2.4" data-rough="0.6"/>
+  <text x="98" y="262" font-size="24" text-anchor="start">run tests</text>
+  <rect x="98" y="292" width="12" height="22" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+</svg>

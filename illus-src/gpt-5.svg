@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GPT-5: a router sends each question either down a quick path or a long chain of thinking, and both paths end at one answer</title>
+  <rect x="30" y="170" width="70" height="50" fill="#a5d8ff" data-fill="solid"/>
+  <text x="65" y="204" font-size="28" text-anchor="middle">?</text>
+  <circle cx="132" cy="195" r="12" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <line x1="100" y1="195" x2="118" y2="195" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="111.9,198.5 118,195 111.9,191.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <text x="132" y="170" font-size="18" text-anchor="middle" fill="#868e96">router</text>
+  <path d="M144 190 C 180 120, 220 110, 280 110" stroke="#1971c2" stroke-width="2.4"/>
+  <polyline points="196,96 210,112 204,114 218,132" stroke="#1971c2" stroke-width="2.4"/>
+  <text x="200" y="84" font-size="20" text-anchor="middle" fill="#1971c2">quick</text>
+  <path d="M144 200 C 150 260, 160 290, 176 296" stroke="#1e1e1e" stroke-width="2"/>
+  <circle cx="186" cy="296" r="9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <circle cx="208" cy="296" r="9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <circle cx="230" cy="296" r="9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <circle cx="252" cy="296" r="9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <circle cx="274" cy="296" r="9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <path d="M290 296 C 310 296, 300 220, 306 216" stroke="#1e1e1e" stroke-width="2"/>
+  <text x="220" y="336" font-size="20" text-anchor="middle" fill="#868e96">think longer</text>
+  <path d="M280 110 C 300 110, 306 170, 306 182" stroke="#1971c2" stroke-width="2.4"/>
+  <rect x="300" y="180" width="60" height="40" fill="#b2f2bb" data-fill="solid"/>
+  <polyline points="322,198 328,205 340,189" stroke="#1e1e1e" stroke-width="2.6" data-rough="0.6"/>
+</svg>

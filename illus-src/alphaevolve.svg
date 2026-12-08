@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>AlphaEvolve: a family tree of code variants, most crossed out, one survivor that multiplies 4x4 matrices with 48 multiplications</title>
+  <rect x="172" y="40" width="56" height="34" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polyline points="180,51.1 186,50.8 192,53.4 198,54.8 204,52.5 210,49.4 216,49.6" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <polyline points="180,64 186,66.8 192,66 198,63.2 204,62.8" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <line x1="200" y1="74" x2="108" y2="110" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="80" y="110" width="56" height="34" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polyline points="88,122.1 94,119.8 100,120.9 106,124.2 112,125.3 118,122.8 124,120.5" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <polyline points="88,134 94,136.8 100,136 106,133.2 112,132.8" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <line x1="200" y1="74" x2="200" y2="110" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="172" y="110" width="56" height="34" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polyline points="180,121.1 186,120.8 192,123.4 198,124.8 204,122.5 210,119.4 216,119.6" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <polyline points="180,134 186,136.8 192,136 198,133.2 204,132.8" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <line x1="200" y1="74" x2="292" y2="110" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="264" y="110" width="56" height="34" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polyline points="272,119.1 278,121.2 284,123.5 290,122.3 296,119.4 302,119.2 308,122.2" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <polyline points="272,134 278,136.8 284,136 290,133.2 296,132.8" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <line x1="96" y1="115" x2="120" y2="139" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <line x1="96" y1="139" x2="120" y2="115" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <line x1="280" y1="115" x2="304" y2="139" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <line x1="280" y1="139" x2="304" y2="115" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <line x1="200" y1="144" x2="152" y2="180" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="124" y="180" width="56" height="34" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polyline points="132,189.1 138,191.2 144,193.5 150,192.3 156,189.4 162,189.2 168,192.2" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <polyline points="132,204 138,206.8 144,206 150,203.2 156,202.8" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <line x1="200" y1="144" x2="248" y2="180" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="220" y="180" width="56" height="34" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polyline points="228,192.1 234,189.8 240,190.9 246,194.2 252,195.3 258,192.8 264,190.5" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <polyline points="228,204 234,206.8 240,206 246,203.2 252,202.8" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <line x1="140" y1="185" x2="164" y2="209" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <line x1="140" y1="209" x2="164" y2="185" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <line x1="248" y1="214" x2="148" y2="250" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="120" y="250" width="56" height="34" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <polyline points="128,265 134,264.6 140,261.3 146,259.6 152,261.5 158,263.7 164,262.6" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <polyline points="128,274 134,276.8 140,276 146,273.2 152,272.8" stroke="#868e96" stroke-width="1.2" data-rough="0.8" data-strokes="1"/>
+  <
+  p
+  o
+  l
+  y
+  l
+  i
+  n
+  e
+   
+  p
+  o
+  i
+  n
+  t
+  s
+  =
+  "
+  1
+  9
+  7
+  .
+  2
+  ,
+  2
+  6
+  2
+   
+  2
+  0
+  3
+  .
+  8
+  ,
+  2
+  6
+  9
+  .
+  7
+   
+  2
+  1
+  7
+  ,
+  2
+  5
+  2
+  .
+  1
+  "
+   
+  s
+  t
+  r
+  o
+  k
+  e
+  =
+  "
+  #
+  1
+  e
+  1
+  e
+  1
+  e
+  "
+   
+  s
+  t
+  r
+  o
+  k
+  e
+  -
+  w
+  i
+  d
+  t
+  h
+  =
+  "
+  2
+  .
+  6
+  "
+   
+  d
+  a
+  t
+  a
+  -
+  r
+  o
+  u
+  g
+  h
+  =
+  "
+  0
+  .
+  6
+  "
+  /
+  >
+  <rect x="250" y="250" width="20" height="20" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="270" y="250" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="290" y="250" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="310" y="250" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="250" y="270" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="270" y="270" width="20" height="20" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="290" y="270" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="310" y="270" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="250" y="290" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="270" y="290" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="290" y="290" width="20" height="20" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="310" y="290" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="250" y="310" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="270" y="310" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="290" y="310" width="20" height="20" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="310" y="310" width="20" height="20" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <text x="290" y="354" font-size="22" text-anchor="middle">48 mults</text>
+  <text x="146" y="312" font-size="18" text-anchor="middle" fill="#868e96">survivor</text>
+</svg>

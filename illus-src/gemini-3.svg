@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Gemini 3: a wall of TPU racks with a leaderboard taped to the front, the top line crossed out and rewritten</title>
+  <rect x="60" y="60" width="84" height="290" fill="#e9ecef" data-fill="solid"/>
+  <rect x="68" y="76" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="68" y="122" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="68" y="168" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="68" y="214" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="68" y="260" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="68" y="306" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="156" y="60" width="84" height="290" fill="#e9ecef" data-fill="solid"/>
+  <rect x="164" y="76" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="164" y="122" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="164" y="168" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="164" y="214" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="164" y="260" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="164" y="306" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="252" y="60" width="84" height="290" fill="#e9ecef" data-fill="solid"/>
+  <rect x="260" y="76" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="260" y="122" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="260" y="168" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="260" y="214" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="260" y="260" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="260" y="306" width="68" height="28" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="40" y1="350" x2="360" y2="350" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <g transform="rotate(-4 200 200)">
+  <rect x="112" y="120" width="176" height="150" fill="#ffec99" data-fill="solid"/>
+  <text x="200" y="150" font-size="20" text-anchor="middle">leaderboard</text>
+  <text x="132" y="196" font-size="22" text-anchor="start">1.</text>
+  <polyline points="156,193.6 162,193.1 168,189.1 174,187.1 180,189.4 186,192 192,190.7 198,186.9 204,186.1 210,189.4 216,192.3 222,190.9 228,187.9 234,188.2 240,192" stroke="#1e1e1e" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  <line x1="150" y1="190" x2="250" y2="192" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <text x="176" y="182" font-size="22" text-anchor="start" fill="#1971c2">Gemini 3</text>
+  <text x="132" y="228" font-size="22" text-anchor="start">2.</text>
+  <polyline points="156,223.8 162,220.4 168,217.8 174,219.8 180,223.5 186,223.9 192,220.8 198,219.4 204,222.3 210,225.8 216,225.1 222,221.5 228,220.2 234,222.8 240,225.2" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  <text x="132" y="256" font-size="22" text-anchor="start">3.</text>
+  <polyline points="156,250.1 162,247.4 168,248.6 174,252.6 180,253.9 186,251 192,248.2 198,249.5 204,252.8 210,252.7 216,248.8 222,246.3 228,248.2" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  </g>
+  <rect x="186" y="112" width="30" height="12" stroke="#868e96" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+</svg>

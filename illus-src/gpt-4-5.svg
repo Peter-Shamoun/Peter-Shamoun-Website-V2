@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GPT-4.5: a very tall, very expensive model block towering over a benchmark bar that has only crept up a little</title>
+  <line x1="40" y1="340" x2="360" y2="340" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="60" y="44" width="140" height="296" fill="#e9ecef" data-fill="hachure"/>
+  <text x="130" y="200" font-size="30" text-anchor="middle">huge</text>
+  <rect x="176" y="60" width="60" height="30" stroke-width="1.8" fill="#ffec99" data-fill="solid"/>
+  <text x="206" y="82" font-size="20" text-anchor="middle">$$$</text>
+  <rect x="250" y="300" width="40" height="40" stroke="#868e96" stroke-width="1.6" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <rect x="300" y="294" width="40" height="46" fill="#b2f2bb" data-fill="solid"/>
+  <line x1="320" y1="284" x2="320" y2="264" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="323.5,270.1 320,264 316.5,270.1" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <text x="296" y="248" font-size="20" text-anchor="middle" fill="#868e96">a bit</text>
+  <text x="294" y="370" font-size="18" text-anchor="middle" fill="#868e96">benchmarks</text>
+</svg>

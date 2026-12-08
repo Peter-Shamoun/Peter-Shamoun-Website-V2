@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>Hebb's rule: when one cell keeps helping another fire, the connection between them grows stronger</title>
+  <g transform="translate(200 219) scale(1.1) translate(-200 -219)">
   <path d="M146 110 C190 102, 210 118, 254 110" stroke="#868e96" stroke-width="1.4"/>
   <path d="M96 98 C86 92 80 88 70 76 M80 87 C74 88 68 90 62 94 M96 122 C86 128 80 132 70 144 M80 133 C74 132 68 130 62 126 M94 110 L70 110" stroke-width="1.6"/>
   <circle cx="120" cy="110" r="26" fill="#ffffff" data-fill="solid"/>
@@ -19,4 +20,5 @@
   <text x="120" y="299" text-anchor="middle" font-size="24">A</text>
   <text x="280" y="299" text-anchor="middle" font-size="24">B</text>
   <text x="200" y="354" text-anchor="middle" font-size="22">stronger</text>
+  </g>
 </svg>

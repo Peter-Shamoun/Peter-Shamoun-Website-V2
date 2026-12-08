@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>A McCulloch-Pitts neuron: two inputs, a threshold of 2, and it behaves like an AND gate</title>
+  <g transform="translate(200 219) scale(1.06) translate(-200 -219)">
   <!-- inputs -->
   <circle cx="70" cy="110" r="20" fill="#b2f2bb" data-fill="solid"/>
   <text x="70" y="118" text-anchor="middle" font-size="22">1</text>
@@ -24,4 +25,5 @@
   <line x1="130" y1="296" x2="175" y2="296"/>
   <line x1="130" y1="329" x2="175" y2="329"/>
   <line x1="235" y1="312" x2="280" y2="312"/>
+  </g>
 </svg>

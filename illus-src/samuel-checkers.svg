@@ -1,39 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>Samuel's checkers player: a board, and a curve that climbs as the program plays more games</title>
-  <rect x="40" y="168" width="192" height="192" stroke-width="2.6"/>
-  <rect x="72" y="168" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="136" y="168" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="200" y="168" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="40" y="200" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="104" y="200" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="168" y="200" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="72" y="232" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="136" y="232" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="200" y="232" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="40" y="264" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="104" y="264" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="168" y="264" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="72" y="296" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="136" y="296" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="200" y="296" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="40" y="328" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="104" y="328" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <rect x="168" y="328" width="32" height="32" fill="#ffd8a8" data-fill="solid" stroke="none"/>
-  <circle cx="88.0" cy="184.0" r="12" fill="#ffc9c9" data-fill="solid" data-rough="0.6"/>
-  <circle cx="152.0" cy="184.0" r="12" fill="#ffc9c9" data-fill="solid" data-rough="0.6"/>
-  <circle cx="184.0" cy="216.0" r="12" fill="#ffc9c9" data-fill="solid" data-rough="0.6"/>
-  <circle cx="88.0" cy="248.0" r="12" fill="#ffc9c9" data-fill="solid" data-rough="0.6"/>
-  <circle cx="56.0" cy="216.0" r="12" fill="#ffc9c9" data-fill="solid" data-rough="0.6"/>
-  <circle cx="88.0" cy="312.0" r="12" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
-  <circle cx="120.0" cy="344.0" r="12" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
-  <circle cx="184.0" cy="280.0" r="12" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
-  <circle cx="184.0" cy="344.0" r="12" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
-  <circle cx="216.0" cy="312.0" r="12" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
+  <title>Samuel's checkers player: the corner of a checkers board, and a curve that climbs as the program plays more games</title>
+  <rect x="40" y="140" width="210" height="210" fill="#ffffff" data-fill="solid" stroke="none"/>
+  <rect x="40" y="140" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="100" y="140" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="160" y="140" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="220" y="140" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="70" y="170" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="130" y="170" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="190" y="170" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="40" y="200" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="100" y="200" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="160" y="200" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="220" y="200" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="70" y="230" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="130" y="230" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="190" y="230" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="40" y="260" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="100" y="260" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="160" y="260" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="220" y="260" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="70" y="290" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="130" y="290" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="190" y="290" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="40" y="320" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="100" y="320" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="160" y="320" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <rect x="220" y="320" width="30" height="30" fill="#868e96" data-fill="solid" stroke="none" data-rough="0.4"/>
+  <path d="M40 140 V350 H250" stroke-width="3.2"/>
+  <path d="M40 140 H250 V350" stroke="#868e96" stroke-width="1.2" stroke-dasharray="4 5" data-strokes="1"/>
+  <circle cx="55.0" cy="155.0" r="11" fill="#e03131" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="115.0" cy="155.0" r="11" fill="#e03131" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="175.0" cy="155.0" r="11" fill="#e03131" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="175.0" cy="215.0" r="11" fill="#e03131" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="85.0" cy="185.0" r="11" fill="#e03131" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="205.0" cy="185.0" r="11" fill="#e03131" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="115.0" cy="215.0" r="11" fill="#e03131" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="55.0" cy="335.0" r="11" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="115.0" cy="335.0" r="11" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="175.0" cy="335.0" r="11" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="85.0" cy="305.0" r="11" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="145.0" cy="305.0" r="11" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <circle cx="205.0" cy="245.0" r="11" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
   <rect x="232" y="44" width="136" height="140" fill="#ffec99" data-fill="solid" stroke-width="1.4" transform="rotate(3 300 114)"/>
   <g transform="rotate(3 300 114)">
   <path d="M248 58 V150 H356" stroke-width="1.8"/>
   <path d="M252 144 C278 142, 288 110, 308 90 C323 74, 338 68, 352 66" stroke="#1971c2" stroke-width="2.6"/>
   <text x="302" y="172" text-anchor="middle" font-size="21">games</text>
-  <text x="236" y="104" text-anchor="middle" font-size="21" transform="rotate(-90 236 104)">skill</text>
+  <text x="242" y="104" text-anchor="middle" font-size="21" transform="rotate(-90 242 104)">skill</text>
   </g>
 </svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>CIFAR's small programme kept neural-net research going: a warm cabin with net sketches in the window, in the snow of the second winter's long tail</title>
+  <path d="M36 330 C120 320, 280 336, 364 326" stroke="#868e96" stroke-width="1.6"/>
+  <polygon points="56,250 34,330 78,330" fill="#b2f2bb" data-fill="hachure" data-gap="6" stroke-width="1.8"/>
+  <path d="M46 294 L56 282 L66 294" stroke="#ffffff" stroke-width="4" data-strokes="1"/>
+  <polygon points="330,234 308,330 352,330" fill="#b2f2bb" data-fill="hachure" data-gap="6" stroke-width="1.8"/>
+  <path d="M320 287 L330 272 L340 287" stroke="#ffffff" stroke-width="4" data-strokes="1"/>
+  <polygon points="358,270 336,330 380,330" fill="#b2f2bb" data-fill="hachure" data-gap="6" stroke-width="1.8"/>
+  <path d="M348 303 L358 294 L368 303" stroke="#ffffff" stroke-width="4" data-strokes="1"/>
+  <rect x="110" y="200" width="190" height="130" fill="#ffd8a8" data-fill="hachure" data-gap="7"/>
+  <polygon points="96,204 205,130 314,204" fill="#e9ecef" data-fill="solid"/>
+  <rect x="132" y="226" width="92" height="66" fill="#ffec99" data-fill="solid" stroke-width="2"/>
+  <path d="M148 244 L178 236 M148 244 L178 259 M148 244 L178 282 M148 274 L178 236 M148 274 L178 259 M148 274 L178 282 M178 236 L208 259 M178 259 L208 259 M178 282 L208 259" stroke="#1971c2" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="148" cy="244" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="148" cy="274" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="178" cy="236" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="178" cy="259" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="178" cy="282" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="208" cy="259" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-strokes="1"/>
+  <rect x="244" y="248" width="40" height="82" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M264 262 L266 270 L272 266 L270 274 L278 274 L272 280 L274 284 L266 282 L266 290 L262 290 L262 282 L254 284 L256 280 L250 274 L258 274 L256 266 L262 270 Z" fill="#e03131" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="250" y="140" width="18" height="34" fill="#e9ecef" data-fill="solid" stroke-width="1.8"/>
+  <path d="M259 134 C250 120, 270 112, 260 98 C252 86, 268 78, 262 66" stroke="#868e96" stroke-width="1.6"/>
+  <path d="M75 90 H85 M80 85 V95 M76 86 L84 94 M84 86 L76 94" stroke="#868e96" stroke-width="1.2" data-strokes="1" data-rough="0.3"/>
+  <path d="M135 70 H145 M140 65 V75 M136 66 L144 74 M144 66 L136 74" stroke="#868e96" stroke-width="1.2" data-strokes="1" data-rough="0.3"/>
+  <path d="M325 150 H335 M330 145 V155 M326 146 L334 154 M334 146 L326 154" stroke="#868e96" stroke-width="1.2" data-strokes="1" data-rough="0.3"/>
+  <path d="M85 170 H95 M90 165 V175 M86 166 L94 174 M94 166 L86 174" stroke="#868e96" stroke-width="1.2" data-strokes="1" data-rough="0.3"/>
+  <path d="M195 90 H205 M200 85 V95 M196 86 L204 94 M204 86 L196 94" stroke="#868e96" stroke-width="1.2" data-strokes="1" data-rough="0.3"/>
+  <path d="M345 240 H355 M350 235 V245 M346 236 L354 244 M354 236 L346 244" stroke="#868e96" stroke-width="1.2" data-strokes="1" data-rough="0.3"/>
+  <text x="56" y="370" font-size="20">2004, while it was cold</text>
+</svg>

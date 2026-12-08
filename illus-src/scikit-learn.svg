@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>scikit-learn: a toolbox of classic methods, every drawer opened with the same handle, fit and predict</title>
+  <rect x="60" y="92" width="220" height="240" fill="#ffd8a8" data-fill="hachure" data-gap="8"/>
+  <path d="M140 92 V72 H200 V92" stroke-width="3"/>
+  <rect x="72" y="106" width="196" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M90 123 l0.1 0 M98 135 l0.1 0 M88 137 l0.1 0" stroke="#1971c2" stroke-width="6" data-rough="0" data-strokes="1"/>
+  <path d="M114 121 l0.1 0 M120 133 l0.1 0 M110 131 l0.1 0" stroke="#e03131" stroke-width="6" data-rough="0" data-strokes="1"/>
+  <path d="M100 115 L108 143" stroke-width="1.8" data-strokes="1"/>
+  <rect x="190" y="123" width="56" height="12" rx="6" fill="#868e96" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <rect x="72" y="162" width="196" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M88 193 l0.1 0 M96 187 l0.1 0 M104 189 l0.1 0 M112 181 l0.1 0 M120 177 l0.1 0" stroke="#1971c2" stroke-width="6" data-rough="0" data-strokes="1"/>
+  <path d="M84 197 L124 173" stroke-width="1.8" data-strokes="1"/>
+  <rect x="190" y="179" width="56" height="12" rx="6" fill="#868e96" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <rect x="72" y="218" width="196" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <circle cx="92" cy="237" r="8" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="114" cy="235" r="8" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="104" cy="250" r="8" fill="#b2f2bb" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="190" y="235" width="56" height="12" rx="6" fill="#868e96" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <rect x="72" y="274" width="196" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M88 285 H120 L108 299 V309 H100 V299 Z" fill="#e9ecef" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <rect x="190" y="291" width="56" height="12" rx="6" fill="#868e96" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <text x="300" y="176" font-size="20">fit()</text>
+  <text x="300" y="204" font-size="20">predict()</text>
+  <path d="M296 190 C280 190, 262 180, 250 136 M296 190 C280 190, 262 210, 250 248" stroke="#1971c2" stroke-width="1.6" stroke-dasharray="4 5" data-strokes="1"/>
+  <text x="170" y="368" text-anchor="middle" font-size="20">one interface</text>
+</svg>

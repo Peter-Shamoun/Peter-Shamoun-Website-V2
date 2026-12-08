@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>A support-vector machine draws the widest street between two classes; only the few points on the kerbs decide where it goes</title>
+  <g transform="translate(200 205) scale(0.92) translate(-200 -205)">
   <polygon points="26.4,290.2 330.4,62.2 373.6,119.8 69.6,347.8" fill="#ffec99" data-fill="hachure" data-gap="7" stroke="none"/>
   <line x1="26.4" y1="290.2" x2="330.4" y2="62.2" stroke-width="1.8" stroke-dasharray="9 8" data-strokes="1"/>
   <line x1="69.6" y1="347.8" x2="373.6" y2="119.8" stroke-width="1.8" stroke-dasharray="9 8" data-strokes="1"/>
@@ -20,4 +21,5 @@
   <path d="M282.4 98.2 L325.6 155.8" stroke-width="1.6"/>
   <path d="M291.2 101.6 L282.4 98.2 L283.2 107.6" stroke-width="1.6"/>
   <path d="M324.8 146.4 L325.6 155.8 L316.8 152.4" stroke-width="1.6"/>
+  </g>
 </svg>

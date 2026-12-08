@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Shakey the robot plans a path around a wall to reach a block; A* search was invented for exactly this</title>
+  <path d="M40 360 L110 200 H330 L360 360" stroke="#868e96" stroke-width="1.4"/>
+  <polygon points="196,232 284,232 284,288 196,288" fill="#e9ecef" data-fill="hachure" data-gap="5"/>
+  <path d="M196 232 L206 222 H294 L284 232 M294 222 V278 L284 288" stroke-width="1.8"/>
+  <rect x="300" y="300" width="40" height="40" fill="#ffc9c9" data-fill="solid"/>
+  <path d="M300 300 L310 290 H350 L340 300 M350 290 V330 L340 340" stroke-width="1.8"/>
+  <path d="M150 330 C180 328, 190 312, 190 300 C190 296, 196 294, 210 296 L282 300 C292 302, 290 312, 296 318" stroke="#1971c2" stroke-width="2.2" stroke-dasharray="4 7" data-strokes="1"/>
+  <text x="232" y="330" text-anchor="middle" font-size="22" fill="#1971c2">A*</text>
+  <rect x="128" y="214" width="26" height="26" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <rect x="62" y="300" width="68" height="34" fill="#e9ecef" data-fill="solid"/>
+  <circle cx="76" cy="340" r="9" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="116" cy="340" r="9" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M62 318 L50 312 M130 318 L142 312" stroke-width="1.6"/>
+  <rect x="70" y="210" width="52" height="90" fill="#ffd8a8" data-fill="hachure"/>
+  <path d="M78 228 H114 M78 240 H106" stroke-width="1.4" data-strokes="1"/>
+  <line x1="96" y1="210" x2="96" y2="150" stroke-width="3"/>
+  <rect x="74" y="118" width="44" height="32" fill="#e9ecef" data-fill="solid"/>
+  <circle cx="118" cy="134" r="9" fill="#a5d8ff" data-fill="solid"/>
+  <path d="M100 118 V96 M88 118 L78 92" stroke-width="1.6"/>
+  <path d="M128 134 L176 152 M128 134 L168 168" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 5" data-strokes="1"/>
+</svg>

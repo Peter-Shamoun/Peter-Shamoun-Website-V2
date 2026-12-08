@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The Logic Theorist searched backward from a theorem through a tree of rewrites until it reached the axioms</title>
+  <line x1="190" y1="90" x2="100" y2="150" stroke="#868e96" stroke-width="1.6"/>
+  <line x1="190" y1="90" x2="190" y2="150" stroke="#1971c2" stroke-width="2.6"/>
+  <line x1="190" y1="90" x2="290" y2="150" stroke="#868e96" stroke-width="1.6"/>
+  <line x1="100" y1="190" x2="60" y2="250" stroke="#868e96" stroke-width="1.6"/>
+  <line x1="100" y1="190" x2="130" y2="250" stroke="#868e96" stroke-width="1.6"/>
+  <line x1="190" y1="190" x2="230" y2="250" stroke="#1971c2" stroke-width="2.6"/>
+  <line x1="290" y1="190" x2="320" y2="250" stroke="#868e96" stroke-width="1.6"/>
+  <rect x="126" y="48" width="128" height="44" fill="#ffec99" data-fill="solid"/>
+  <text x="190" y="78" text-anchor="middle" font-size="22">theorem</text>
+  <rect x="70" y="150" width="60" height="40" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M82 166 H118 M82 176 H110" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="160" y="150" width="60" height="40" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M172 166 H208 M172 176 H200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="260" y="150" width="60" height="40" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M272 166 H308 M272 176 H300" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="32" y="250" width="56" height="40" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M51 261 L69 279 M69 261 L51 279" stroke="#e03131" stroke-width="2.4"/>
+  <rect x="102" y="250" width="56" height="40" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M121 261 L139 279 M139 261 L121 279" stroke="#e03131" stroke-width="2.4"/>
+  <rect x="202" y="250" width="56" height="40" fill="#b2f2bb" data-fill="solid" stroke-width="2"/>
+  <path d="M218 270 L227 280 L244 260" stroke-width="3"/>
+  <rect x="292" y="250" width="56" height="40" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M311 261 L329 279 M329 261 L311 279" stroke="#e03131" stroke-width="2.4"/>
+  <text x="230" y="314" text-anchor="middle" font-size="20">axiom</text>
+  <g transform="rotate(-4 300 356)">
+  <rect x="236" y="332" width="128" height="40" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <text x="300" y="360" text-anchor="middle" font-size="21">38 of 52</text>
+  </g>
+</svg>

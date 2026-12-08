@@ -15,7 +15,7 @@ const ERA_IDS = Object.keys(ERAS);
 
 // Log10 of training compute that maps to the smallest and the largest drawing.
 export const FLOP_MIN = 3, FLOP_MAX = 27;
-const SCALE_LO = 5, SCALE_HI = 26, K_MIN = 0.5, K_MAX = 1;
+const SCALE_LO = 5, SCALE_HI = 26, K_MIN = 0.3, K_MAX = 1;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -53,13 +53,15 @@ const rangeFor = (log) => {
   for (const L of LEVELS) if (log == null || log <= L - 0.2) return L;
   return Math.ceil((log + 0.2) / 3) * 3;
 };
-const REVEAL_AT = 24, REVEAL_REF = 17;
+// Rungs: the first time the record crosses each of these, the camera pulls back and the
+// last rung's record-holder shrinks to scale beside the new one.
+const RUNGS = [15, 21, 25, 26.5];
 
 export function buildStops(events, eras = []) {
   const eraInfo = new Map(eras.filter((x) => x && ERAS[x.id]).map((x) => [x.id, x]));
   const seen = new Set(), seenEra = new Set();
   const stops = [{ type: "intro", id: "", era: "intro" }];
-  let known = null, knownTitle = null, ref = null, revealed = false;
+  let known = null, rec = null, rungRef = null, rung = 0;
   for (const e of events) {
     if (!e || typeof e.id !== "string" || !e.title || seen.has(e.id)) continue;
     seen.add(e.id);
@@ -95,14 +97,26 @@ export function buildStops(events, eras = []) {
       estimate: typeof e.estimate === "string" ? e.estimate : null,
       jump: null,
     };
-    if (log != null && known != null && log - known >= 2) s.jump = { factor: Math.pow(10, log - known), than: knownTitle };
-    s.k = scaleFor(s.gaugeLog);
-    if (log != null && log >= REVEAL_REF && !ref && e.illus) ref = { title: e.title, illus: e.illus, log, k: s.k };
-    if (log != null && log >= REVEAL_AT && !revealed && ref) {
-      revealed = true;
-      s.reveal = { ...ref, ratio: Math.pow(10, ref.log - log) };
+    // the record so far, and how this stop compares with it
+    const name = e.compute_of || e.short || e.title;
+    s.name = e.short || e.title;
+    if (log != null && rec) {
+      if (log - rec.log >= 1) s.jump = { factor: Math.pow(10, log - rec.log), than: rec.name };
+      else if (log < rec.log - 0.3) s.below = { fraction: Math.pow(10, log - rec.log), of: rec.name };
     }
-    if (log != null) { known = log; knownTitle = e.title; }
+    const me = log != null && e.illus ? { name, title: e.title, illus: e.illus, log, year } : null;
+    if (log != null) {
+      let crossed = false;
+      while (rung < RUNGS.length && log >= RUNGS[rung] && (!rec || rec.log < RUNGS[rung])) { rung++; crossed = true; }
+      while (rung < RUNGS.length && rec && rec.log >= RUNGS[rung]) rung++;
+      if (crossed && rungRef && me) s.rung = { ...rungRef, ratio: Math.pow(10, rungRef.log - log) };
+      if (me && (!rungRef || crossed)) rungRef = me;
+      if (!rec || log > rec.log) rec = { log, name };
+    }
+    s.recLog = rec ? rec.log : null;
+    s.recName = rec ? rec.name : null;
+    s.k = scaleFor(log != null ? log : s.gaugeLog);
+    if (log != null) known = log;
     stops.push(s);
   }
   stops.push({ type: "outro", id: "end", era: "outro", gaugeLog: known, estimated: false });

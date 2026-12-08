@@ -22,6 +22,9 @@ One or two fills per drawing is the norm, three is the ceiling.
 | violet | `#d0bfff` | rare; at most one small area per drawing |
 | frost | `#e9ecef` | winter grey; metal, cabinets, the two AI winters |
 
+Chalk: `#ffffff` is allowed as stroke or text colour on an ink (blackboard) fill, and as a
+solid fill for things that are white (paper, unlit glass) where the canvas would show through.
+
 Accent strokes (lines only, never fills, use sparingly):
 `#1971c2` (blue pen, same as the site's link colour) for signal and data flow arrows,
 `#e03131` (red pen) for error, correction and "X".
@@ -94,7 +97,7 @@ Anything else (gradients, filters, `use`, `image`, `clipPath`, `tspan`, `style`)
 | `data-bowing` | bowing for this shape |
 | `data-gap`, `data-angle`, `data-weight` | hachure gap, angle, line weight |
 | `data-strokes="1"` | draw the outline once instead of twice (cleaner, smaller; good for dense grids) |
-| `stroke-dasharray` | dashed rough line |
+| `stroke-dasharray` | dashed line; pair it with `data-strokes="1"` or the two passes blur the dashes |
 | `transform`, `opacity` | kept as a wrapping `<g>` |
 
 The `<title>` in the source becomes the output's `<title>` and `aria-label`.

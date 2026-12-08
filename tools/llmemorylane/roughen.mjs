@@ -57,6 +57,27 @@ const num = (el, a, d = 0) => { const v = el.getAttribute(a); return v == null |
 const pts = s => (s || "").trim().split(/[\s,]+/).map(Number).reduce((a, v, i, arr) => (i % 2 ? a : a.concat([[v, arr[i + 1]]])), []);
 // shorten "M10.0 20.5" style output: drop ".0", leading zeros, spaces before minus
 const tidy = d => d.replace(/-?\d*\.?\d+(e-?\d+)?/g, m => String(r1(parseFloat(m)))).replace(/[\s,]+/g, " ").replace(/ ?([MLCQZmlcqz]) ?/g, "$1").replace(/ -/g, "-").trim();
+// rough.js emits absolute M/L/C/Q/Z; rewrite as relative (about 35% smaller), rounding
+// each absolute point first so errors never accumulate
+function relative(d) {
+  const tok = d.match(/[MLCQZ]|-?\d*\.?\d+(?:e-?\d+)?/gi);
+  if (!tok || /[a-z]/.test(d.replace(/e-?\d/g, ""))) return d; // already relative or unexpected
+  let out = "", cmd = "", cx = 0, cy = 0, sx = 0, sy = 0, i = 0;
+  const n = { M: 2, L: 2, C: 6, Q: 4, Z: 0 };
+  while (i < tok.length) {
+    if (/[A-Z]/i.test(tok[i])) cmd = tok[i++].toUpperCase();
+    if (cmd === "Z") { out += "z"; cx = sx; cy = sy; continue; }
+    const a = tok.slice(i, i + n[cmd]).map(v => r1(parseFloat(v))); i += n[cmd];
+    const first = !out;
+    const rel = [];
+    for (let k = 0; k < a.length; k += 2) rel.push(r1(a[k] - cx), r1(a[k + 1] - cy));
+    out += first ? `M${a[0]} ${a[1]}` : cmd.toLowerCase() + rel.join(" ");
+    cx = a[a.length - 2]; cy = a[a.length - 1];
+    if (cmd === "M") { sx = cx; sy = cy; }
+    if (cmd === "M") cmd = "L";
+  }
+  return out.replace(/ -/g, "-");
+}
 
 function optionsFor(el, seed) {
   const o = { ...PEN, seed };
@@ -73,8 +94,6 @@ function optionsFor(el, seed) {
   const map = { "data-rough": "roughness", "data-bowing": "bowing", "data-gap": "hachureGap", "data-angle": "hachureAngle", "data-weight": "fillWeight" };
   for (const [a, k] of Object.entries(map)) if (el.hasAttribute(a)) o[k] = num(el, a);
   if (el.getAttribute("data-strokes") === "1") { o.disableMultiStroke = true; o.disableMultiStrokeFill = true; }
-  const dash = el.getAttribute("stroke-dasharray");
-  if (dash) o.strokeLineDash = pts(dash).flat().filter(n => !isNaN(n));
   return o;
 }
 
@@ -175,12 +194,14 @@ function build(id) {
       }
       const seed = (base + (++n) * 7919) % 2147483646 + 1;
       const drawable = drawShape(el, optionsFor(el, seed));
-      const parts = gen.toPaths(drawable).map(p => ({
+      const dash = el.getAttribute("stroke-dasharray");
+      const parts = gen.toPaths(drawable).map((p, i) => ({
         attrs: {
           fill: p.fill && p.fill !== "none" ? p.fill : "none",
           stroke: p.stroke && p.stroke !== "none" ? p.stroke : "none",
           ...(p.stroke && p.stroke !== "none" ? { sw: r1(p.strokeWidth) } : {}),
-        }, d: tidy(p.d),
+          ...(dash && drawable.sets[i]?.type === "path" ? { dash } : {}),
+        }, d: relative(tidy(p.d)),
       }));
       if (tf || op) {
         const g = { group: [], transform: tf, opacity: op };
@@ -196,11 +217,12 @@ function build(id) {
       const a = (it.transform ? ` transform="${esc(it.transform)}"` : "") + (it.opacity ? ` opacity="${esc(it.opacity)}"` : "");
       return `<g${a}>${ser(it.group)}</g>`;
     }
-    const { fill, stroke, sw } = it.attrs;
+    const { fill, stroke, sw, dash } = it.attrs;
     let a = "";
     if (fill !== "none") a += ` fill="${fill}"`;
     if (stroke !== INK) a += ` stroke="${stroke}"`;
     if (sw != null && sw !== PEN.strokeWidth) a += ` stroke-width="${sw}"`;
+    if (dash) a += ` stroke-dasharray="${esc(dash)}"`;
     return `<path${a} d="${it.d}"/>`;
   }).join("\n");
 

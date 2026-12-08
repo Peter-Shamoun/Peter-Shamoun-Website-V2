@@ -28,7 +28,7 @@
   </g>
   <line x1="314" y1="290" x2="314" y2="214" stroke-width="2.4"/>
   <polygon points="338,210 282,210 270,224 282,238 338,238" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
-  <text x="308" y="232" font-size="20" text-anchor="middle">next</text>
+  <text x="308" y="232" font-size="23" text-anchor="middle">next</text>
   <line x1="244" y1="178" x2="244" y2="160" stroke-width="1.6" data-strokes="1"/>
   <rect x="234" y="154" width="20" height="9" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
 </svg>

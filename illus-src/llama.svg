@@ -11,13 +11,13 @@
   <polygon points="278,85 284,64 290,86" fill="#ffd8a8" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
   <circle cx="296" cy="96" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
   <path d="M308 110 C 312 112, 316 110, 318 107" stroke-width="1.4" data-strokes="1"/>
-  <rect x="140" y="174" width="76" height="30" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
-  <text x="178" y="195" font-size="17" text-anchor="middle">65B</text>
-  <rect x="146" y="147" width="64" height="27" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
-  <text x="178" y="166" font-size="17" text-anchor="middle">33B</text>
-  <rect x="151" y="122" width="54" height="25" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
-  <text x="178" y="140" font-size="17" text-anchor="middle">13B</text>
-  <rect x="156" y="99" width="44" height="23" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
-  <text x="178" y="116" font-size="17" text-anchor="middle">7B</text>
+  <rect x="138" y="173" width="80" height="31" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="196" font-size="19" text-anchor="middle">65B</text>
+  <rect x="143" y="144" width="70" height="29" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="166" font-size="19" text-anchor="middle">33B</text>
+  <rect x="148" y="117" width="60" height="27" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="138" font-size="19" text-anchor="middle">13B</text>
+  <rect x="153" y="91" width="50" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="111" font-size="19" text-anchor="middle">7B</text>
   <path d="M140 204 C 150 230, 206 230, 216 204" stroke-width="1.6" data-strokes="1"/>
 </svg>

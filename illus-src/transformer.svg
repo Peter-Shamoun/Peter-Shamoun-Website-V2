@@ -81,8 +81,8 @@
   <line x1="280" y1="96" x2="280" y2="66" stroke="#1971c2"/>
   <polyline points="274,74 280,64 286,74" stroke="#1971c2" data-strokes="1"/>
   <rect x="270" y="34" width="20" height="20" fill="#b2f2bb" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
-  <text x="42" y="226" font-size="20" text-anchor="middle">N×</text>
-  <text x="358" y="200" font-size="20" text-anchor="middle">N×</text>
+  <text x="42" y="226" font-size="24" text-anchor="middle">N×</text>
+  <text x="358" y="200" font-size="24" text-anchor="middle">N×</text>
   <text x="120" y="362" font-size="20" text-anchor="middle">encoder</text>
   <text x="280" y="362" font-size="20" text-anchor="middle">decoder</text>
 </svg>

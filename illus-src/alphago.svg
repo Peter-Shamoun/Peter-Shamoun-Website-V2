@@ -1,41 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>AlphaGo vs Lee Sedol: a Go board with black move 37, the shoulder hit nobody expected, circled in red</title>
-  <rect x="58" y="58" width="284" height="284" fill="#ffd8a8" data-gap="7"/>
-  <line x1="80" y1="80" x2="320" y2="80" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="80" x2="80" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="110" x2="320" y2="110" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="110" y1="80" x2="110" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="140" x2="320" y2="140" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="140" y1="80" x2="140" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="170" x2="320" y2="170" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="170" y1="80" x2="170" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="200" x2="320" y2="200" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="200" y1="80" x2="200" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="230" x2="320" y2="230" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="230" y1="80" x2="230" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="260" x2="320" y2="260" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="260" y1="80" x2="260" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="290" x2="320" y2="290" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="290" y1="80" x2="290" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="80" y1="320" x2="320" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <line x1="320" y1="80" x2="320" y2="320" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
-  <circle cx="140" cy="140" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
-  <circle cx="260" cy="140" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
-  <circle cx="140" cy="260" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
-  <circle cx="260" cy="260" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
-  <circle cx="200" cy="200" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
-  <circle cx="230" cy="170" r="13" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="260" cy="260" r="13" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="140" cy="140" r="13" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="110" cy="230" r="13" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="290" cy="290" r="13" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="230" cy="290" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="140" cy="260" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="170" cy="110" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="290" cy="200" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="170" cy="200" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <circle cx="200" cy="140" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
-  <text x="200" y="146" font-size="16" text-anchor="middle" fill="#ffffff">37</text>
-  <circle cx="200" cy="140" r="22" stroke="#e03131" stroke-width="2.4"/>
-  <text x="220" y="124" font-size="30" fill="#e03131">?!</text>
+  <rect x="56" y="56" width="288" height="288" fill="#ffd8a8" data-gap="7"/>
+  <line x1="84" y1="84" x2="304" y2="84" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="84" y1="84" x2="84" y2="304" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="84" y1="128" x2="304" y2="128" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="128" y1="84" x2="128" y2="304" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="84" y1="172" x2="304" y2="172" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="172" y1="84" x2="172" y2="304" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="84" y1="216" x2="304" y2="216" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="216" y1="84" x2="216" y2="304" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="84" y1="260" x2="304" y2="260" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="260" y1="84" x2="260" y2="304" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="84" y1="304" x2="304" y2="304" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="304" y1="84" x2="304" y2="304" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="128" cy="260" r="4" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <circle cx="260" cy="260" r="4" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <circle cx="216" cy="172" r="19" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="260" cy="216" r="19" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="128" cy="128" r="19" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="84" cy="216" r="19" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="216" cy="260" r="19" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="128" cy="216" r="19" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="84" cy="304" r="19" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="260" cy="304" r="19" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="304" cy="128" r="19" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <circle cx="172" cy="128" r="19" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.6" data-strokes="1"/>
+  <text x="172" y="137" font-size="24" text-anchor="middle" fill="#ffffff">37</text>
+  <circle cx="172" cy="128" r="29" stroke="#e03131" stroke-width="2.6"/>
+  <text x="198" y="106" font-size="34" fill="#e03131">?!</text>
 </svg>

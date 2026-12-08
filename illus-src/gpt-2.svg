@@ -4,7 +4,7 @@
   <polygon points="68,66 332,66 332,322 322,316 311,328 299,328 285,319 272,319 262,319 250,325 234,319 219,319 202,319 188,316 178,328 161,328 145,325 127,322 109,322 96,322 86,322 71,322 68,319 68,330" fill="#ffec99" data-fill="solid" data-rough="1"/>
   <line x1="86" y1="84" x2="314" y2="84" stroke-width="2.6" data-strokes="1"/>
   <line x1="86" y1="90" x2="314" y2="90" stroke-width="1.2" data-strokes="1"/>
-  <text x="314" y="80" font-size="15" text-anchor="end" fill="#868e96">Feb 2019</text>
+  <text x="314" y="79" font-size="18" text-anchor="end" fill="#868e96">Feb 2019</text>
   <text x="200" y="126" font-size="32" text-anchor="middle">too dangerous</text>
   <text x="200" y="162" font-size="32" text-anchor="middle">to release?</text>
   <line x1="86" y1="178" x2="314" y2="178" stroke-width="1.4" data-strokes="1"/>

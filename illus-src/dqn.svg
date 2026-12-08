@@ -72,7 +72,7 @@
   <polyline points="234,107 236,113" stroke="#1971c2" stroke-width="1.8" data-strokes="1" data-rough="0.6"/>
   <rect x="236" y="120" width="12" height="12" fill="#1e1e1e" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
   <rect x="208" y="284" width="58" height="10" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6"/>
-  <text x="340" y="84" font-size="18" text-anchor="end">score 428</text>
+  <text x="340" y="86" font-size="22" text-anchor="end">score 428</text>
   <text x="150" y="248" font-size="20">dig a tunnel!</text>
   <path d="M144 238 C 120 236, 100 226, 92 206" stroke-width="1.6"/>
   <polyline points="86,215 91,204 100,212" stroke-width="1.6"/>

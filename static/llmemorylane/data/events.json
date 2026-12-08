@@ -1,7 +1,7 @@
 [
   {
     "id": "mcculloch-pitts",
-    "date": "1943",
+    "date": "1943-12",
     "title": "A logical calculus of nervous activity",
     "kicker": "Warren McCulloch & Walter Pitts · Chicago",
     "blurb": "A neurologist in his forties and a runaway with no high-school diploma wrote this. Walter Pitts had worked through Russell's Principia Mathematica in a library at 12, and at 18 he moved in with McCulloch's family in Hinsdale, Illinois. Their paper models a neuron as an on/off switch with a threshold and shows that networks of them can compute logic. Nothing in it learns; every connection is set by hand.",
@@ -309,7 +309,7 @@
     "title": "LeNet reads zip codes",
     "kicker": "Yann LeCun and colleagues · AT&T Bell Labs, Holmdel NJ",
     "blurb": "The US Postal Service gave Bell Labs 9,298 digits cut from handwritten zip codes on mail that passed through Buffalo, New York. Yann LeCun's team trained a convolutional network on them. Its trick is weight sharing: one small feature detector slides across the whole image, so the net needs far fewer parameters. This one had 9,760. Allowed to skip the messiest 9% of digits, it got 1% wrong.",
-    "more": "The paper is \"Backpropagation Applied to Handwritten Zip Code Recognition\", in Neural Computation, 1989. Postal contractors did the hard part of finding and cutting out the digits, so the network saw tidy 16-by-16 pixel images. It trained for 23 passes over 7,291 examples. Epoch AI puts the total training compute at about 1.5 trillion operations, roughly what a modern phone does in a second. Follow the line from here and you get the check readers of the 1990s, and after that every convolutional net.",
+    "more": "The paper is \"Backpropagation Applied to Handwritten Zip Code Recognition\", in Neural Computation, 1989. Postal contractors did the hard part of finding and cutting out the digits, so the network saw tidy 16-by-16 pixel images. It trained for 23 passes over 7,291 examples. Epoch AI puts the total training compute at about 1.5 trillion operations, roughly what a modern phone does in a second. Follow the line from here and you get the cheque readers of the 1990s, and after that every convolutional net.",
     "era": "winter-2",
     "kind": "paper",
     "compute_flop": 1496338054440.0,
@@ -412,7 +412,7 @@
     "date": "1998-11",
     "title": "MNIST / LeNet-5",
     "kicker": "Yann LeCun, Léon Bottou, Yoshua Bengio & Patrick Haffner · AT&T Labs",
-    "blurb": "MNIST is 70,000 small handwritten digits, mixed from two NIST sets: one written by Census Bureau employees, the other by high-school students. It came with LeNet-5, a convolutional net with 60,000 trainable parameters, in a very long 1998 paper. The check-reading system built on this work was handling over 10% of all checks in the US by the late '90s. MNIST is still the hello world of machine learning.",
+    "blurb": "MNIST is 70,000 small handwritten digits, mixed from two NIST sets: one written by Census Bureau employees, the other by high-school students. It came with LeNet-5, a convolutional net with 60,000 trainable parameters, in a very long 1998 paper. The cheque-reading system built on this work was handling over 10% of all cheques written in the US by the late '90s. MNIST is still the hello world of machine learning.",
     "more": "Each image is 28 by 28 pixels, centred, with 60,000 for training and 10,000 for testing. LeNet-5 got the test error under 1%. The paper's bigger idea was training a whole document reader end to end with gradients instead of gluing hand-built stages together. MNIST has since become almost too easy, with good models scoring above 99.7%, so researchers moved on to harder sets. It is still usually the first dataset anyone trains a network on, and the reason so many tutorials start with a blurry 7.",
     "era": "statistical",
     "kind": "dataset",
@@ -662,7 +662,7 @@
     "date": "2016-03",
     "title": "AlphaGo vs Lee Sedol",
     "kicker": "DeepMind · Four Seasons Hotel, Seoul",
-    "blurb": "AlphaGo played Lee Sedol, one of the best Go players of his generation, in Seoul in March 2016 and won 4–1. People remember move 37 in game two, a fifth-line shoulder hit that commentators first took for a mistake. AlphaGo's policy network put the odds of a human playing it at about 1 in 10,000. Lee won game four with move 78, which grandmaster Gu Li called \"God's touch\".",
+    "blurb": "AlphaGo played Lee Sedol, one of the best Go players of his generation, in Seoul in March 2016 and won 4–1. People remember move 37 in game two, a fifth-line shoulder hit that commentators first took for a mistake. AlphaGo reckoned a human would play it about once in 10,000 tries. Lee won game four with a move of his own, number 78, which fans nicknamed \"God's touch\".",
     "more": "AlphaGo combined deep networks trained on human games, reinforcement learning through self-play and Monte Carlo tree search. Epoch AI's rough estimate for the version that beat Lee is about 2×10^21 FLOP of training, several thousand times what AlexNet used four years earlier. DeepMind gave the $1 million prize to charity. In 2019 Lee retired from professional Go, saying that even if he became number one, there was \"an entity that cannot be defeated\".",
     "era": "deep-learning",
     "kind": "system",
@@ -987,16 +987,16 @@
         "url": "https://api-docs.deepseek.com/news/news250120"
       },
       {
-        "label": "DeepSeek-AI, \"DeepSeek-R1\" (2025)",
-        "url": "https://arxiv.org/abs/2501.12948"
+        "label": "DeepSeek-AI, \"DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning\", Nature (2025)",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z"
+      },
+      {
+        "label": "DeepSeek-AI, \"DeepSeek-V3 Technical Report\" (2024), for the $5.6M training-run figure",
+        "url": "https://arxiv.org/abs/2412.19437"
       },
       {
         "label": "Bloomberg, \"Nvidia's $589 Billion DeepSeek Rout Is Largest in Market History\"",
         "url": "https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks"
-      },
-      {
-        "label": "The Register, \"Sorry, but DeepSeek didn't really train its flagship model for $294,000\" (2025)",
-        "url": "https://www.theregister.com/2025/09/19/deepseek_cost_train/"
       }
     ]
   },
@@ -1005,8 +1005,8 @@
     "date": "2026-12",
     "title": "Where we are now",
     "kicker": "December 2026",
-    "blurb": "By the end of 2026, the most capable models are being rationed. Anthropic never released Claude Mythos Preview to the public. From April it went to about 50 partners hunting software bugs, who say they found over ten thousand serious ones by May. OpenAI's GPT-6 Astra arrived in September, rated \"Critical\" for cyber risk under OpenAI's own framework, and went to a few organisations before everyone else.",
-    "more": "Some numbers, with error bars. Epoch AI estimates GPT-6 Astra took around 10^27 FLOP to train, on 100,000 or more Nvidia GB200s in Abilene, Texas, with a plausible range of 5×10^26 to 2×10^27. OpenAI hasn't confirmed it. Even the low end is about a billion times AlexNet. In September Anthropic said Claude agents spent eleven days writing a 13-million-line, computer-checked proof of Fermat's Last Theorem, which Kevin Buzzard reviewed. Whether this adds up to the \"AGI era\" OpenAI announced is an argument nobody has won. The gauge keeps climbing either way.",
+    "blurb": "By the end of 2026, the most capable models are being rationed. Anthropic never released Claude Mythos Preview publicly. From April it went to about 50 partners hunting software bugs, who say they found over ten thousand serious ones by May. OpenAI's GPT-6 Astra arrived in September rated \"Critical\" for cyber risk under OpenAI's own framework, and went to a small set of organisations before everyone else.",
+    "more": "Some numbers, with error bars. Epoch AI estimates GPT-6 Astra took around 10^27 FLOP to train, on 100,000 or more Nvidia GB200s in Abilene, Texas, with a plausible range of 5×10^26 to 2×10^27. OpenAI hasn't confirmed it. Even the low end is about a billion times AlexNet. And 71 years after a grant proposal named the field, a September executive order told US federal agencies to stop saying \"Artificial Intelligence\" and write \"Super Intelligence\" instead. Whether the models have earned the new name is an argument nobody has won. The gauge keeps climbing either way.",
     "era": "scale",
     "kind": "event",
     "compute_flop": 9.4e+26,
@@ -1022,12 +1022,12 @@
         "url": "https://www.anthropic.com/research/glasswing-initial-update"
       },
       {
-        "label": "Anthropic, \"Formalizing Fermat's Last Theorem\" (2026)",
-        "url": "https://www.anthropic.com/news/formalizing-fermats-last-theorem"
-      },
-      {
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "Executive Order 14434, \"Inaugurating the Era of Super Intelligence\", Federal Register (2026)",
+        "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20321/inaugurating-the-era-of-super-intelligence"
       }
     ]
   }

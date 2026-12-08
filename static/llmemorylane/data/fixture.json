@@ -1,0 +1,98 @@
+[
+  {
+    "id": "mcculloch-pitts",
+    "date": "1943",
+    "title": "A logical calculus of nervous activity",
+    "kicker": "Warren McCulloch & Walter Pitts · Bulletin of Mathematical Biophysics",
+    "blurb": "A neurophysiologist and a self-taught teenage logician write down a neuron as a switch: inputs add up, and if they pass a threshold, it fires. Wire enough of them together and you can compute any logical statement. Nothing learns yet. The weights are set by hand.",
+    "more": "Pitts had run away from home and was sleeping rough around the University of Chicago when he met McCulloch. The paper is heavy on notation and light on biology, and real neurons turned out to be much messier. The abstraction stuck anyway: almost every artificial neuron since is a weighted sum followed by a squash.",
+    "era": "cybernetics",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "illus": "mcculloch-pitts",
+    "sources": [
+      { "label": "The 1943 paper (Springer)", "url": "https://doi.org/10.1007/BF02478259" }
+    ]
+  },
+  {
+    "id": "perceptron",
+    "date": "1958",
+    "title": "The perceptron",
+    "kicker": "Frank Rosenblatt · Cornell Aeronautical Laboratory",
+    "blurb": "Rosenblatt's neuron learns its own weights. Show it a picture, tell it when it's wrong, and it nudges the weights toward the right answer. The Mark I version had a 20 by 20 grid of photocells and motors that turned real knobs. The New York Times reported the Navy expected it to walk, talk and be conscious.",
+    "era": "golden-age",
+    "kind": "model",
+    "compute_flop": 6.95e5,
+    "params": null,
+    "illus": "perceptron",
+    "sources": [
+      { "label": "Psychological Review, 1958", "url": "https://doi.org/10.1037/h0042519" },
+      { "label": "Epoch AI compute estimate", "url": "https://epoch.ai/data/notable-ai-models" }
+    ]
+  },
+  {
+    "id": "lighthill",
+    "date": "1973",
+    "title": "The Lighthill report",
+    "kicker": "Sir James Lighthill · UK Science Research Council",
+    "blurb": "Asked to review British AI research, the applied mathematician James Lighthill concludes that it has not delivered and blames the combinatorial explosion: methods that work on toy problems drown on real ones. Funding for AI in the UK is cut back hard, and the first winter sets in.",
+    "era": "winter-1",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "illus": "lighthill",
+    "sources": [
+      { "label": "The report, full text", "url": "http://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm" }
+    ]
+  },
+  {
+    "id": "lisp-crash",
+    "date": "1987",
+    "title": "The Lisp machine market collapses",
+    "kicker": "Symbolics, Lisp Machines Inc., Texas Instruments",
+    "blurb": "Companies built whole computers just to run Lisp, the language expert systems were written in. Then ordinary workstations from Sun and others got fast enough to run Lisp too, for much less money. In about a year the specialist market fell apart, and the expert systems boom went with it.",
+    "era": "winter-2",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "illus": "lisp-crash",
+    "sources": [
+      { "label": "Lisp machine (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lisp_machine" },
+      { "label": "AI winter (Wikipedia)", "url": "https://en.wikipedia.org/wiki/AI_winter" }
+    ]
+  },
+  {
+    "id": "alexnet",
+    "date": "2012-09-30",
+    "title": "AlexNet",
+    "kicker": "Alex Krizhevsky, Ilya Sutskever & Geoffrey Hinton · University of Toronto",
+    "blurb": "A convolutional network trained on two gaming GPUs in a bedroom wins the ImageNet challenge with a top-5 error of 15.3%. The runner-up got 26.2%. That gap is why everyone you know who does computer vision switched to neural networks within about two years.",
+    "era": "deep-learning",
+    "kind": "model",
+    "compute_flop": 4.7e17,
+    "params": 6.0e7,
+    "illus": "alexnet",
+    "sources": [
+      { "label": "NeurIPS 2012 paper", "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" },
+      { "label": "ILSVRC 2012 results", "url": "https://image-net.org/challenges/LSVRC/2012/results.html" },
+      { "label": "Epoch AI compute estimate", "url": "https://epoch.ai/data/notable-ai-models" }
+    ]
+  },
+  {
+    "id": "gpt-4",
+    "date": "2023-03-14",
+    "title": "GPT-4",
+    "kicker": "OpenAI",
+    "blurb": "OpenAI's next model passes a simulated bar exam around the top 10% of test takers and reads images as well as text. The technical report runs to 100 pages and gives no parameter count, no dataset and no compute figure. Outside estimates put training at about 2 × 10²⁵ FLOP.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": 2.1e25,
+    "params": null,
+    "illus": "gpt-4",
+    "sources": [
+      { "label": "GPT-4 technical report", "url": "https://arxiv.org/abs/2303.08774" },
+      { "label": "Epoch AI compute estimate", "url": "https://epoch.ai/data/notable-ai-models" }
+    ]
+  }
+]

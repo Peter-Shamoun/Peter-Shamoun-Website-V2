@@ -1,0 +1,105 @@
+// Wheel, trackpad, keyboard and swipe, all reduced to "go one stop", "go to stop i" or a live drag.
+
+const THRESHOLD = 46; // px of accumulated scroll that counts as one stop
+
+// Can this element (or a parent inside the stage) still scroll vertically in direction dy?
+function scrollsY(node, dy, stop) {
+  for (let n = node; n && n !== stop; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 1) {
+      const oy = getComputedStyle(n).overflowY;
+      if (oy === "auto" || oy === "scroll") {
+        if (dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true;
+        if (dy < 0 && n.scrollTop > 0) return true;
+      }
+    }
+  }
+  return false;
+}
+
+export function bindInput({ stage, step, go, count, drag }) {
+  // ---- wheel and trackpad ----
+  // One gesture moves one stop. Trackpads keep sending a long inertial tail after the
+  // fingers lift, so after a step we lock until the stream goes quiet or a fresh flick starts.
+  let acc = 0, lastT = 0, locked = false, lockT = 0, lastMag = 0;
+  addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return; // pinch zoom
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    const dx = e.deltaX * k, dy = e.deltaY * k;
+    const horiz = Math.abs(dx) > Math.abs(dy);
+    if (!horiz && scrollsY(e.target, dy, stage.parentElement)) return;
+    e.preventDefault();
+    const d = horiz ? dx : dy, mag = Math.abs(d), now = e.timeStamp;
+    const gap = now - lastT;
+    lastT = now;
+    // a notched mouse wheel: big discrete deltas with real gaps between them
+    const notch = e.deltaMode !== 0 || (gap > 32 && mag >= 50 && Number.isInteger(d) && e.deltaX === 0);
+    if (gap > 220) { locked = false; acc = 0; }
+    if (locked) {
+      const fresh = (notch && now - lockT > 170) || (now - lockT > 280 && mag > lastMag * 1.7 && mag > 14);
+      lastMag = mag;
+      if (!fresh) return;
+      locked = false;
+      acc = 0;
+    }
+    lastMag = mag;
+    if (Math.sign(d) !== Math.sign(acc)) acc = 0;
+    acc += d;
+    if (Math.abs(acc) >= THRESHOLD || notch) {
+      step(Math.sign(acc));
+      acc = 0;
+      locked = true;
+      lockT = now;
+    }
+  }, { passive: false });
+
+  // ---- keyboard ----
+  addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    const t = e.target;
+    const tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    let dir = 0;
+    switch (e.key) {
+      case "ArrowRight": case "ArrowDown": case "PageDown": dir = 1; break;
+      case "ArrowLeft": case "ArrowUp": case "PageUp": dir = -1; break;
+      case " ":
+        if (tag === "BUTTON" || tag === "SUMMARY" || tag === "A") return; // let Space press the button
+        dir = e.shiftKey ? -1 : 1; break;
+      case "Home": e.preventDefault(); go(0); return;
+      case "End": e.preventDefault(); go(count() - 1); return;
+      default: return;
+    }
+    // let arrows scroll a long text on small screens
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && scrollsY(t, dir, stage.parentElement)) return;
+    e.preventDefault();
+    step(dir);
+  });
+
+  // ---- swipe (touch and pen) ----
+  let p = null;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    p = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, mode: null, vx: 0, lx: e.clientX, lt: e.timeStamp };
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!p || e.pointerId !== p.id) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (!p.mode) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      p.mode = Math.abs(dx) > Math.abs(dy) * 1.1 ? "x" : "y";
+      if (p.mode === "x") { stage.setPointerCapture(e.pointerId); drag.start(); }
+    }
+    if (p.mode !== "x") return;
+    const dt = e.timeStamp - p.lt;
+    if (dt > 0) p.vx = 0.7 * ((e.clientX - p.lx) / dt) + 0.3 * p.vx;
+    p.lx = e.clientX; p.lt = e.timeStamp;
+    drag.move(dx);
+  });
+  const end = (e) => {
+    if (!p || e.pointerId !== p.id) return;
+    if (p.mode === "x") drag.end(e.clientX - p.x, e.type === "pointercancel" ? 0 : p.vx);
+    p = null;
+  };
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+}

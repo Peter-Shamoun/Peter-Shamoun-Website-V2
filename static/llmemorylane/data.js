@@ -1,0 +1,100 @@
+// Loads the milestones and turns them into stops: intro, one per milestone, outro.
+
+export const ERAS = {
+  "cybernetics":    { name: "cybernetics",          from: 1943 },
+  "golden-age":     { name: "the golden age",       from: 1956 },
+  "winter-1":       { name: "the first AI winter",  from: 1974, cold: true },
+  "expert-systems": { name: "expert systems",       from: 1980 },
+  "winter-2":       { name: "the second AI winter", from: 1987, cold: true },
+  "statistical":    { name: "statistical learning", from: 1994 },
+  "deep-learning":  { name: "deep learning",        from: 2012 },
+  "attention":      { name: "attention",            from: 2017 },
+  "scale":          { name: "scale",                from: 2022 },
+};
+const ERA_IDS = Object.keys(ERAS);
+
+// Log10 of training compute that maps to the smallest and the largest drawing.
+export const FLOP_MIN = 3, FLOP_MAX = 27;
+const SCALE_LO = 5, SCALE_HI = 26, K_MIN = 0.5, K_MAX = 1;
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+export async function loadEvents() {
+  for (const url of ["data/events.json", "data/fixture.json"]) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const json = await res.json();
+      const list = Array.isArray(json) ? json : json && json.events;
+      if (Array.isArray(list) && list.length) return { events: list, from: url };
+    } catch (e) { /* try the next one */ }
+  }
+  return { events: [], from: null };
+}
+
+function eraFor(year) {
+  let id = ERA_IDS[0];
+  for (const e of ERA_IDS) if (year >= ERAS[e].from) id = e;
+  return id;
+}
+
+const num = (v) => (typeof v === "number" && isFinite(v) && v > 0 ? v : null);
+
+export function scaleFor(log) {
+  if (log == null) return K_MIN;
+  const t = Math.min(1, Math.max(0, (log - SCALE_LO) / (SCALE_HI - SCALE_LO)));
+  return K_MIN + (K_MAX - K_MIN) * Math.pow(t, 1.15);
+}
+
+export function buildStops(events) {
+  const seen = new Set();
+  const stops = [{ type: "intro", id: "", era: "intro" }];
+  let known = null, knownTitle = null;
+  for (const e of events) {
+    if (!e || typeof e.id !== "string" || !e.title || seen.has(e.id)) continue;
+    seen.add(e.id);
+    const date = String(e.date || "");
+    const year = parseInt(date.slice(0, 4), 10) || null;
+    const month = parseInt(date.slice(5, 7), 10);
+    const flop = num(e.compute_flop);
+    const log = flop ? Math.log10(flop) : null;
+    const s = {
+      type: "event",
+      id: e.id,
+      raw: e,
+      year,
+      dateLabel: year ? (month >= 1 && month <= 12 ? `${MONTHS[month - 1]} ${year}` : String(year)) : "",
+      era: ERAS[e.era] ? e.era : year ? eraFor(year) : "cybernetics",
+      log,
+      params: num(e.params),
+      // the gauge holds the last known value through stops without a training run
+      gaugeLog: log != null ? log : known,
+      estimated: log == null,
+      jump: null,
+    };
+    if (log != null && known != null && log - known >= 2) s.jump = { factor: Math.pow(10, log - known), than: knownTitle };
+    s.k = scaleFor(s.gaugeLog);
+    if (log != null) { known = log; knownTitle = e.title; }
+    stops.push(s);
+  }
+  stops.push({ type: "outro", id: "end", era: "outro", gaugeLog: known, estimated: false });
+  const first = stops[1];
+  stops[0].year = first ? first.year : null;
+  stops[0].gaugeLog = null;
+  stops[stops.length - 1].year = stops.length > 2 ? stops[stops.length - 2].year : null;
+  return stops;
+}
+
+export function sourceSummary(events) {
+  const hosts = new Map();
+  let total = 0;
+  for (const e of events) for (const s of (e && e.sources) || []) {
+    try {
+      const h = new URL(s.url).hostname.replace(/^www\./, "");
+      hosts.set(h, (hosts.get(h) || 0) + 1);
+      total++;
+    } catch (err) { /* skip malformed url */ }
+  }
+  const top = [...hosts.entries()].sort((a, b) => b[1] - a[1]);
+  return { total, sites: hosts.size, top };
+}

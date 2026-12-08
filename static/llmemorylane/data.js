@@ -92,6 +92,7 @@ export function buildStops(events, eras = []) {
       gaugeLog: log != null ? log : known,
       estimated: log == null,
       claimed: e.status === "claimed",
+      estimate: typeof e.estimate === "string" ? e.estimate : null,
       jump: null,
     };
     if (log != null && known != null && log - known >= 2) s.jump = { factor: Math.pow(10, log - known), than: knownTitle };

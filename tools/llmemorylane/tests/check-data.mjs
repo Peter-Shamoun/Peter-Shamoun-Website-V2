@@ -13,6 +13,7 @@ const DATA = join(SITE, "data");
 
 export const ERA_IDS = ["cybernetics", "golden-age", "winter-1", "expert-systems", "winter-2", "statistical", "deep-learning", "attention", "scale"];
 export const KINDS = ["model", "paper", "event", "system", "dataset", "book", "hardware"];
+export const ESTIMATES = ["epoch-likely", "epoch-speculative", "leaked"]; // forum data-schema, lead-writer 2026-12-08
 const REQUIRED = ["id", "date", "title", "kicker", "blurb", "era", "kind", "illus", "sources"];
 const NULLABLE_NUM = ["compute_flop", "params"];
 const KNOWN = new Set([...REQUIRED, ...NULLABLE_NUM, "more", "alt", "status", "estimate"]);
@@ -73,6 +74,7 @@ export function checkEvents(events, { illusDir = join(SITE, "illus"), eras = nul
     }
     if (e.era != null && !ERA_IDS.includes(e.era)) E(id, `unknown era "${e.era}"`);
     if (e.kind != null && !KINDS.includes(e.kind)) E(id, `unknown kind "${e.kind}"`);
+    if (e.estimate != null && !ESTIMATES.includes(e.estimate)) E(id, `estimate must be null or one of ${ESTIMATES.join(", ")}, got ${JSON.stringify(e.estimate)}`);
     if (e.status != null && e.status !== "claimed") W(id, `status "${e.status}" is not one the engine knows (only "claimed")`);
 
     const d = parseDate(e.date);

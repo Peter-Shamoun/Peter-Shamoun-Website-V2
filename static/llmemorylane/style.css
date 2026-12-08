@@ -53,9 +53,9 @@ button { font: inherit; color: inherit; }
 .readout { display: grid; grid-template-columns: auto minmax(0, 44rem); justify-content: start; column-gap: clamp(24px, 4vw, 56px); align-items: end; }
 .when { margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; min-width: 10.5rem; }
 .when .era { grid-column: 1 / -1; }
-.speed { width: 52px; height: 32px; margin-left: 6px; opacity: 0; overflow: visible; color: var(--ink-soft); }
+.speed { grid-row: 1; grid-column: 2; width: 52px; height: 32px; margin-left: 6px; opacity: 0; overflow: visible; color: var(--ink-soft); }
 .whoosh .speed { animation: speed .62s ease-out; }
-.whoosh.back .speed { animation-name: speed-back; }
+.whoosh.rev .speed { animation-name: speed-back; }
 .whoosh .year { animation: lean .62s ease-out; }
 @keyframes speed { 0% { opacity: 0; transform: translateX(-14px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateX(10px); } }
 @keyframes speed-back { 0% { opacity: 0; transform: scaleX(-1) translateX(-14px); } 30% { opacity: .9; } 100% { opacity: 0; transform: scaleX(-1) translateX(10px); } }
@@ -72,6 +72,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .g-head { margin: 0 0 6px; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
 .g-label { font: .95rem var(--hand); color: var(--ink-soft); }
 .flop { font: 1.35rem var(--hand); transition: color .6s; }
+.est { font: .8em var(--hand); color: var(--ink-soft); }
 .gauge-art { height: 46px; color: var(--ink); }
 .gauge-svg { display: block; overflow: visible; }
 .gauge-svg .fill { stroke: var(--heat); transition: stroke .8s; }
@@ -79,6 +80,9 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .gauge-svg .ticks { stroke: var(--pencil); }
 .gauge-svg .tick-label { font: 12px var(--hand); fill: var(--ink-soft); }
 .gauge-svg .tick-exp { font-size: 9px; }
+.gauge-svg .tick-label { transition: opacity .3s; }
+.gauge-svg .tick-label.off { opacity: 0; }
+.gauge-svg .ticks line { stroke: var(--pencil); transition: opacity .3s; }
 .gauge-svg .frost-art { opacity: 0; transition: opacity 1.4s ease; }
 .gauge-svg .rime { stroke: #a5d8ff; }
 .gauge-svg .icicles { stroke: var(--ice); fill: #e7f5ff; }
@@ -140,7 +144,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 
 /* claimed results get a rubber stamp */
 .kind.claim { color: #c92a2a; border-color: #ffa8a8; }
-.frame .stamp { position: absolute; top: 1%; right: -5%; width: 58%; max-width: 260px; min-width: 150px; overflow: visible; color: #e03131; transform: rotate(-9deg); opacity: .9; pointer-events: none; }
+.frame .stamp { position: absolute; top: 2%; right: -9%; width: 40%; max-width: 220px; min-width: 120px; overflow: visible; color: #e03131; transform: rotate(-9deg); opacity: .9; pointer-events: none; }
 .stamp path { stroke: currentColor; }
 .stamp-big { font: 38px var(--hand); letter-spacing: 4px; fill: #e03131; }
 .stamp-small { font: 18px var(--hand); fill: #e03131; }
@@ -183,7 +187,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .sign .board { fill: var(--bg); stroke: none; transition: fill 1.6s ease; }
 .sign-text { font: 40px var(--hand); fill: var(--ink); }
 .sign-text.small { font-size: 26px; }
-.intro .title { font-size: clamp(2.6rem, 5.5cqw, 5.4rem); line-height: 1; margin-bottom: .35em; white-space: nowrap; }
+.intro .title { font-size: clamp(2.6rem, 4.8cqw, 5rem); line-height: 1; margin-bottom: .35em; white-space: nowrap; }
 .lede { margin: 0 0 1.4em; font-size: 1.3rem; line-height: 1.55; max-width: 24em; text-wrap: pretty; }
 .hint { display: inline-flex; align-items: center; gap: .4em; min-height: 48px; padding: 6px 20px; font: 1.6rem var(--hand); background: none; cursor: pointer; border: 1.6px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
 .hint [aria-hidden] { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }

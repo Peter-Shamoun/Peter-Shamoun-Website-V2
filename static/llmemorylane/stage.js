@@ -86,7 +86,7 @@ export class Stage {
       img.dataset.src = `illus/${e.illus}.svg`;
     } else frame.classList.add("missing");
     if (s.claimed) frame.appendChild(stamp(i));
-    if (s.reveal) this.revealParts(fig, s.reveal);
+    if (s.reveal) this.revealParts(frame, s.reveal);
 
     const text = h("div", "text", null, a);
     const date = h("p", "date", s.dateLabel, text);
@@ -99,8 +99,11 @@ export class Stage {
     if (e.blurb) h("p", "blurb", e.blurb, text);
 
     const facts = [];
-    if (s.log != null) facts.push(`${flopHTML(s.log)} to train`);
-    if (s.params) facts.push(paramsText(s.params));
+    // estimate: null | epoch-likely | epoch-speculative | leaked (the weakest of the two numbers)
+    const est = s.estimate, approx = est ? "≈ " : "";
+    if (s.log != null) facts.push(`${approx}${flopHTML(s.log)} to train`);
+    if (s.params) facts.push(est === "leaked" ? `${paramsText(s.params)} (leaked, never confirmed)` : approx + paramsText(s.params));
+    if (est && est !== "leaked" && (s.log != null || s.params)) facts.push(`<span class="est">${est === "epoch-speculative" ? "rough estimate" : "estimate"}</span>`);
     if (facts.length) h("p", "facts", null, text).innerHTML = facts.join(" <span aria-hidden=\"true\">·</span> ");
     if (s.jump) {
       const j = h("p", "jump", null, text);

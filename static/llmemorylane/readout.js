@@ -108,10 +108,10 @@ export class Readout {
   whoosh(dir) {
     if (still.matches) return;
     this.tw = { y0: this.cur.year, l0: this.cur.log, r0: this.cur.max, t0: performance.now() };
-    this.whenEl.classList.remove("whoosh", "back");
+    this.whenEl.classList.remove("whoosh", "rev");
     void this.whenEl.offsetWidth;
     this.whenEl.classList.add("whoosh");
-    this.whenEl.classList.toggle("back", dir < 0);
+    this.whenEl.classList.toggle("rev", dir < 0);
   }
 
   busy() { return !!(this.tw || this.hold); }
@@ -162,7 +162,8 @@ export class Readout {
     this.root.classList.toggle("over", beyond && !!H);
     this.root.classList.toggle("empty", log <= FLOP_MIN + 0.01);
 
-    const ft = N.type === "intro" || (N.gaugeLog == null && log <= FLOP_MIN + 0.01) ? "no training yet" : flopHTML(log);
+    const approx = N.type === "event" && N.log != null && N.estimate ? "≈ " : "";
+    const ft = N.type === "intro" || (N.gaugeLog == null && log <= FLOP_MIN + 0.01) ? "no training yet" : approx + flopHTML(log) + (approx ? ' <span class="est">est.</span>' : "");
     if (ft !== this.last.flop) { this.flopEl.innerHTML = ft; this.last.flop = ft; }
 
     if (near !== this.last.near) {

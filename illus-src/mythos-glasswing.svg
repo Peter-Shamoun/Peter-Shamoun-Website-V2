@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>Claude Mythos Preview and Project Glasswing: a glasswing butterfly lying on a page of code, its clear wings showing the bugs circled in red underneath, for defenders only</title>
+<g transform="rotate(-3 190 190)">
+<rect x="52" y="40" width="276" height="290" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<polyline points="70,66 82,61 94,66 106,61 118,66 130,61 142,66 154,61 166,66 178,61 190,66 202,61 214,66 226,61 238,66" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="88,86 100,81 112,86 124,81 136,86 148,81 160,86 172,81 184,86 196,81 208,86 220,81 232,86 244,81 256,86" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="88,106 100,101 112,106 124,101 136,106 148,101 160,106 172,101 184,106 196,101 208,106 220,101 232,106 244,101 256,106 268,101 280,106" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="106,126 118,121 130,126 142,121 154,126 166,121 178,126 190,121 202,126 214,121 226,126 238,121 250,126 262,121 274,126 286,121 298,126" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="88,146 100,141 112,146 124,141 136,146 148,141 160,146 172,141 184,146 196,141 208,146 220,141 232,146 244,141 256,146" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="70,166 82,161 94,166 106,161 118,166 130,161 142,166 154,161 166,166 178,161 190,166 202,161 214,166 226,161 238,166 250,161 262,166 274,161" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="88,186 100,181 112,186 124,181 136,186 148,181 160,186 172,181 184,186 196,181 208,186 220,181 232,186 244,181 256,186 268,181 280,186" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="106,206 118,201 130,206 142,201 154,206 166,201 178,206 190,201 202,206 214,201 226,206 238,201 250,206 262,201 274,206 286,201 298,206" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="106,226 118,221 130,226 142,221 154,226 166,221 178,226 190,221 202,226 214,221 226,226 238,221 250,226 262,221" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="88,246 100,241 112,246 124,241 136,246 148,241 160,246 172,241 184,246 196,241 208,246 220,241 232,246 244,241 256,246 268,241 280,246" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="70,266 82,261 94,266 106,261 118,266 130,261 142,266 154,261 166,266 178,261 190,266 202,261 214,266 226,261 238,266 250,261 262,266 274,261 286,266 298,261" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="88,286 100,281 112,286 124,281 136,286 148,281 160,286 172,281 184,286 196,281 208,286 220,281 232,286 244,281 256,286" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+<polyline points="70,306 82,301 94,306 106,301 118,306 130,301 142,306 154,301 166,306 178,301 190,306 202,301 214,306 226,301 238,306 250,301 262,306" stroke="#868e96" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+</g>
+<path d="M97 84 L92 80 M97 88 L91 88 M97 92 L92 96 M111 84 L116 80 M111 88 L117 88 M111 92 L116 96" stroke-width="1.4" data-strokes="1"/>
+<ellipse cx="104" cy="88" rx="7" ry="9" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<circle cx="104" cy="88" r="17" stroke="#e03131" stroke-width="2" data-strokes="1"/>
+<path d="M243 120 L238 116 M243 124 L237 124 M243 128 L238 132 M257 120 L262 116 M257 124 L263 124 M257 128 L262 132" stroke-width="1.4" data-strokes="1"/>
+<ellipse cx="250" cy="124" rx="7" ry="9" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<circle cx="250" cy="124" r="17" stroke="#e03131" stroke-width="2" data-strokes="1"/>
+<path d="M143 178 L138 174 M143 182 L137 182 M143 186 L138 190 M157 178 L162 174 M157 182 L163 182 M157 186 L162 190" stroke-width="1.4" data-strokes="1"/>
+<ellipse cx="150" cy="182" rx="7" ry="9" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<circle cx="150" cy="182" r="17" stroke="#e03131" stroke-width="2" data-strokes="1"/>
+<path d="M275 232 L270 228 M275 236 L269 236 M275 240 L270 244 M289 232 L294 228 M289 236 L295 236 M289 240 L294 244" stroke-width="1.4" data-strokes="1"/>
+<ellipse cx="282" cy="236" rx="7" ry="9" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<circle cx="282" cy="236" r="17" stroke="#e03131" stroke-width="2" data-strokes="1"/>
+<path d="M89 258 L84 254 M89 262 L83 262 M89 266 L84 270 M103 258 L108 254 M103 262 L109 262 M103 266 L108 270" stroke-width="1.4" data-strokes="1"/>
+<ellipse cx="96" cy="262" rx="7" ry="9" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<circle cx="96" cy="262" r="17" stroke="#e03131" stroke-width="2" data-strokes="1"/>
+<path d="M207 296 L202 292 M207 300 L201 300 M207 304 L202 308 M221 296 L226 292 M221 300 L227 300 M221 304 L226 308" stroke-width="1.4" data-strokes="1"/>
+<ellipse cx="214" cy="300" rx="7" ry="9" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<circle cx="214" cy="300" r="17" stroke="#e03131" stroke-width="2" data-strokes="1"/>
+<path d="M196 180 C 170 120, 110 70, 70 96 C 46 116, 70 170, 120 184 C 150 192, 180 190, 196 186 Z" stroke-width="3"/>
+<path d="M204 180 C 230 120, 290 70, 330 96 C 354 116, 330 170, 280 184 C 250 192, 220 190, 204 186 Z" stroke-width="3"/>
+<path d="M196 192 C 170 196, 120 210, 118 246 C 118 270, 160 266, 180 240 C 190 226, 196 210, 198 196 Z" stroke-width="3"/>
+<path d="M204 192 C 230 196, 280 210, 282 246 C 282 270, 240 266, 220 240 C 210 226, 204 210, 202 196 Z" stroke-width="3"/>
+<path d="M196 182 L100 112 M196 184 L84 150 M196 190 L136 232 M204 182 L300 112 M204 184 L316 150 M204 190 L264 232" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<path d="M70 96 C 62 104, 62 118, 72 124 C 80 114, 82 102, 70 96 Z M330 96 C 338 104, 338 118, 328 124 C 320 114, 318 102, 330 96 Z" fill="#ffd8a8" data-fill="solid" stroke-width="1.4"/>
+<ellipse cx="200" cy="200" rx="7" ry="40" fill="#1e1e1e" data-fill="solid" stroke-width="1.4"/>
+<path d="M197 162 C 190 140, 180 132, 172 130 M203 162 C 210 140, 220 132, 228 130" stroke-width="1.6"/>
+<text x="200" y="368" font-size="24" text-anchor="middle">for defenders only</text>
+</svg>

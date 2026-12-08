@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The Netflix Prize: a huge grid of mostly empty star ratings, $1 million, and a team that finally beat the 10% line</title>
+  <rect x="44" y="60" width="240" height="180" fill="#ffffff" data-fill="solid"/>
+  <path d="M74 60 V240 M104 60 V240 M134 60 V240 M164 60 V240 M194 60 V240 M224 60 V240 M254 60 V240 M44 90 H284 M44 120 H284 M44 150 H284 M44 180 H284 M44 210 H284" stroke="#868e96" stroke-width="1" data-strokes="1" data-rough="0.5"/>
+  <polygon points="119.0,156.0 121.4,161.7 127.6,162.2 122.9,166.3 124.3,172.3 119.0,169.1 113.7,172.3 115.1,166.3 110.4,162.2 116.6,161.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="239.0,96.0 241.4,101.7 247.6,102.2 242.9,106.3 244.3,112.3 239.0,109.0 233.7,112.3 235.1,106.3 230.4,102.2 236.6,101.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="209.0,186.0 211.4,191.7 217.6,192.2 212.9,196.3 214.3,202.3 209.0,199.1 203.7,202.3 205.1,196.3 200.4,192.2 206.6,191.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="89.0,126.0 91.4,131.7 97.6,132.2 92.9,136.3 94.3,142.3 89.0,139.1 83.7,142.3 85.1,136.3 80.4,132.2 86.6,131.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="149.0,216.0 151.4,221.7 157.6,222.2 152.9,226.3 154.3,232.3 149.0,229.1 143.7,232.3 145.1,226.3 140.4,222.2 146.6,221.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="239.0,126.0 241.4,131.7 247.6,132.2 242.9,136.3 244.3,142.3 239.0,139.1 233.7,142.3 235.1,136.3 230.4,132.2 236.6,131.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="209.0,66.0 211.4,71.7 217.6,72.2 212.9,76.3 214.3,82.3 209.0,79.0 203.7,82.3 205.1,76.3 200.4,72.2 206.6,71.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="239.0,186.0 241.4,191.7 247.6,192.2 242.9,196.3 244.3,202.3 239.0,199.1 233.7,202.3 235.1,196.3 230.4,192.2 236.6,191.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="269.0,186.0 271.4,191.7 277.6,192.2 272.9,196.3 274.3,202.3 269.0,199.1 263.7,202.3 265.1,196.3 260.4,192.2 266.6,191.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="59.0,186.0 61.4,191.7 67.6,192.2 62.9,196.3 64.3,202.3 59.0,199.1 53.7,202.3 55.1,196.3 50.4,192.2 56.6,191.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <polygon points="59.0,66.0 61.4,71.7 67.6,72.2 62.9,76.3 64.3,82.3 59.0,79.0 53.7,82.3 55.1,76.3 50.4,72.2 56.6,71.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <text x="119.0" y="112.0" text-anchor="middle" font-size="20" fill="#1971c2">?</text>
+  <text x="209.0" y="172.0" text-anchor="middle" font-size="20" fill="#1971c2">?</text>
+  <text x="239.0" y="82.0" text-anchor="middle" font-size="20" fill="#1971c2">?</text>
+  <text x="89.0" y="202.0" text-anchor="middle" font-size="20" fill="#1971c2">?</text>
+  <g transform="rotate(6 320 112)">
+  <rect x="270" y="84" width="104" height="56" fill="#b2f2bb" data-fill="solid"/>
+  <text x="322" y="120" text-anchor="middle" font-size="24">$1M</text>
+  <circle cx="278" cy="92" r="4" fill="#e03131" data-fill="solid" stroke="none"/>
+  </g>
+  <rect x="44" y="300" width="312" height="28" fill="#ffffff" data-fill="solid"/>
+  <rect x="47" y="303" width="259" height="22" fill="#a5d8ff" data-fill="solid" stroke="none"/>
+  <line x1="304" y1="288" x2="304" y2="340" stroke="#e03131" stroke-width="2.4"/>
+  <text x="304" y="362" text-anchor="middle" font-size="19" fill="#e03131">10%</text>
+  <text x="44" y="286" font-size="19">better than Netflix</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>NETtalk: a seven-letter window slides along English text into a small backprop net, and its speech goes from babble to words</title>
+  <rect x="48" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="62.0" y="78" text-anchor="middle" font-size="22">t</text>
+  <rect x="76" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="90.0" y="78" text-anchor="middle" font-size="22">h</text>
+  <rect x="104" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="118.0" y="78" text-anchor="middle" font-size="22">e</text>
+  <rect x="132" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="160" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="174.0" y="78" text-anchor="middle" font-size="22">c</text>
+  <rect x="188" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="202.0" y="78" text-anchor="middle" font-size="22">a</text>
+  <rect x="216" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="230.0" y="78" text-anchor="middle" font-size="22">t</text>
+  <rect x="244" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="272" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="286.0" y="78" text-anchor="middle" font-size="22">s</text>
+  <rect x="300" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="314.0" y="78" text-anchor="middle" font-size="22">a</text>
+  <rect x="328" y="52" width="28" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <text x="342.0" y="78" text-anchor="middle" font-size="22">t</text>
+  <rect x="100" y="46" width="204" height="48" rx="8" stroke="#e03131" stroke-width="2.6"/>
+  <path d="M202.0 100 V132 M194.0 124 L202.0 133 L210.0 124" stroke="#e03131" stroke-width="2"/>
+  <path d="M142.0 160 L162.0 212 M142.0 160 L182.0 212 M142.0 160 L202.0 212 M142.0 160 L222.0 212 M142.0 160 L242.0 212 M162.0 160 L162.0 212 M162.0 160 L182.0 212 M162.0 160 L202.0 212 M162.0 160 L222.0 212 M162.0 160 L242.0 212 M182.0 160 L162.0 212 M182.0 160 L182.0 212 M182.0 160 L202.0 212 M182.0 160 L222.0 212 M182.0 160 L242.0 212 M202.0 160 L162.0 212 M202.0 160 L182.0 212 M202.0 160 L202.0 212 M202.0 160 L222.0 212 M202.0 160 L242.0 212 M222.0 160 L162.0 212 M222.0 160 L182.0 212 M222.0 160 L202.0 212 M222.0 160 L222.0 212 M222.0 160 L242.0 212 M242.0 160 L162.0 212 M242.0 160 L182.0 212 M242.0 160 L202.0 212 M242.0 160 L222.0 212 M242.0 160 L242.0 212 M262.0 160 L162.0 212 M262.0 160 L182.0 212 M262.0 160 L202.0 212 M262.0 160 L222.0 212 M262.0 160 L242.0 212 M162.0 212 L182.0 262 M162.0 212 L202.0 262 M162.0 212 L222.0 262 M182.0 212 L182.0 262 M182.0 212 L202.0 262 M182.0 212 L222.0 262 M202.0 212 L182.0 262 M202.0 212 L202.0 262 M202.0 212 L222.0 262 M222.0 212 L182.0 262 M222.0 212 L202.0 262 M222.0 212 L222.0 262 M242.0 212 L182.0 262 M242.0 212 L202.0 262 M242.0 212 L222.0 262" stroke="#868e96" stroke-width="1" data-strokes="1"/>
+  <circle cx="142.0" cy="160" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="162.0" cy="160" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="182.0" cy="160" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="202.0" cy="160" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="222.0" cy="160" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="242.0" cy="160" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="262.0" cy="160" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="162.0" cy="212" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="182.0" cy="212" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="202.0" cy="212" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="222.0" cy="212" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="242.0" cy="212" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="182.0" cy="262" r="7" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="202.0" cy="262" r="7" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="222.0" cy="262" r="7" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <path d="M188.0 302 H200.0 L216.0 288 V336 L200.0 322 H188.0 Z" fill="#e9ecef" data-fill="solid"/>
+  <path d="M52 300 H134 C142 300, 146 304, 146 312 V330 C146 338, 142 342, 134 342 H72 L60 356 L62 342 H52 C44 342, 40 338, 40 330 V312 C40 304, 44 300, 52 300 Z" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M52 322 c6 -10 10 10 16 0 c6 -10 10 10 16 0 c6 -10 10 10 16 0 c6 -10 10 10 16 0" stroke-width="2" data-strokes="1"/>
+  <path d="M268 300 H350 C358 300, 362 304, 362 312 V330 C362 338, 358 342, 350 342 H340 L344 356 L330 342 H268 C260 342, 256 338, 256 330 V312 C256 304, 260 300, 268 300 Z" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <text x="309" y="329" text-anchor="middle" font-size="21">the cat</text>
+  <path d="M222.0 300 c6 4 6 20 0 24 M230.0 294 c10 8 10 28 0 36" stroke-width="1.8"/>
+</svg>

@@ -51,6 +51,32 @@ for (const view of ["laptop", "phone"]) {
   }
 }
 
+// Era tints change the background, so a colour that passes on white can fail in a winter.
+// Sweep the contrast rule over every stop (reduced motion, so each stop is at rest at once).
+await T.test("axe color-contrast on every stop, every era tint (laptop)", async ({ note }) => {
+  const o = await open(browser, BASE, { reducedMotion: "reduce" });
+  try {
+    await o.page.addScriptTag({ content: AXE });
+    const fails = new Map();
+    let n = 0;
+    for (let k = 0; k < 600; k++) {
+      await o.page.evaluate(() => document.querySelectorAll(".stop.current details").forEach((d) => (d.open = true)));
+      await o.page.waitForTimeout(500); // era tint transition
+      const r = await o.page.evaluate(async () => {
+        const res = await window.axe.run(document.querySelector(".stop.current"), { runOnly: { type: "rule", values: ["color-contrast"] }, resultTypes: ["violations"] });
+        return { era: document.body.dataset.era, id: location.hash, v: res.violations.flatMap((v) => v.nodes.map((x) => (x.failureSummary || "").match(/contrast of [\d.]+ \(foreground color: #\w+, background color: #\w+/)?.[0] + " :: " + x.target.join(" ").replace(/#stop-[\w-]+/, "")) ) };
+      });
+      n++;
+      for (const v of r.v) { const key = `${r.era}: ${v}`; if (!fails.has(key)) fails.set(key, []); fails.get(key).push(r.id || "#intro"); }
+      const w = await where(o.page);
+      if (w.i === w.valuemax) break;
+      await o.page.keyboard.press("ArrowRight");
+    }
+    note(`${n} stops checked`);
+    if (fails.size) throw new Error([...fails].map(([k, ids]) => `${k}  (${ids.length} stops, e.g. ${ids.slice(0, 3).join(" ")})`).join("\n"));
+  } finally { await o.close(); }
+});
+
 await browser.close();
 await srv.close();
 process.exit(T.finish({ violations: all }) ? 1 : 0);

@@ -59,7 +59,7 @@ export class Stage {
     sign.setAttribute("aria-hidden", "true");
     const frame = fig.appendChild(h("div", "frame drawn"));
     frame.appendChild(sign);
-    altArt(frame, `illus/era-${s.era}.svg`);
+    altArt(frame, `illus/era-${s.era}.svg`, 400, 240);
     const cold = !!ERAS[s.era].cold;
     drawSign(sign, { main: s.info.sign, sub: s.info.years.replace(/^(\d{4})–(\d{2})(\d{2})$/, "$1–$3"), seed: 40 + i, snow: cold, forward: true });
     const text = h("div", "text", null, a);
@@ -280,9 +280,9 @@ export class Stage {
   }
 }
 
-function altArt(frame, src) {
+function altArt(frame, src, w = 400, ht = 400) {
   const img = h("img", "alt-art", null, frame);
-  img.width = 400; img.height = 400; img.alt = "";
+  img.width = w; img.height = ht; img.alt = "";
   img.dataset.src = src;
 }
 

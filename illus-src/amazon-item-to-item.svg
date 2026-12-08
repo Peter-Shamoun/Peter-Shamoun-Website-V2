@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Amazon's item-to-item recommendations: things bought together point to what to suggest next to your basket</title>
+  <rect x="60" y="70" width="70" height="60" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
+  <path d="M60 70 L70 60 H140 L130 70 M140 60 V120 L130 130" stroke-width="1.8"/>
+  <path d="M81.0 88.0 H109.0 V114.0 H81.0 Z M87.0 88.0 V114.0" stroke-width="1.6" data-strokes="1"/>
+  <rect x="250" y="70" width="70" height="60" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
+  <path d="M250 70 L260 60 H330 L320 70 M330 60 V120 L320 130" stroke-width="1.8"/>
+  <circle cx="285.0" cy="96.0" r="10" stroke-width="1.6" data-strokes="1"/>
+  <path d="M280.0 108.0 H290.0 M281.0 113.0 H289.0" stroke-width="1.6" data-strokes="1"/>
+  <path d="M130 100 C170 80, 210 120, 250 100" stroke="#e03131" stroke-width="2.2"/>
+  <text x="192" y="62" text-anchor="middle" font-size="19">bought together</text>
+  <path d="M190 104 C190 150, 110 150, 90 186 M190 104 V186 M190 104 C190 150, 270 150, 290 186" stroke="#1971c2" stroke-width="1.8" stroke-dasharray="5 5" data-strokes="1"/>
+  <rect x="60" y="196" width="60" height="52" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M60 196 L70 186 H130 L120 196 M130 186 V238 L120 248" stroke-width="1.8"/>
+  <path d="M80.0 212.0 V232.0 H98.0 V212.0 M98.0 218.0 C106.0 218.0, 106.0 228.0, 98.0 228.0" stroke-width="1.6" data-strokes="1"/>
+  <rect x="160" y="196" width="60" height="52" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M160 196 L170 186 H230 L220 196 M230 186 V238 L220 248" stroke-width="1.8"/>
+  <path d="M176.0 215.0 H202.0 V229.0 H176.0 Z M202.0 219.0 H206.0 V225.0 H202.0" stroke-width="1.6" data-strokes="1"/>
+  <rect x="260" y="196" width="60" height="52" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M260 196 L270 186 H330 L320 196 M330 186 V238 L320 248" stroke-width="1.8"/>
+  <path d="M284.0 230.0 V210.0 L300.0 206.0 V226.0" stroke-width="1.8" data-strokes="1"/>
+  <circle cx="280.0" cy="230.0" r="4" fill="#1e1e1e" data-fill="solid" stroke="none"/>
+  <path d="M120 290 H290 L274 350 H136 Z" fill="#ffec99" data-fill="hachure" data-gap="6"/>
+  <path d="M150 290 C150 262, 260 262, 260 290" stroke-width="2.4"/>
+  <path d="M150 320 H260" stroke-width="1.4" data-strokes="1"/>
+  <path d="M190 256 V280 M182 272 L190 281 L198 272" stroke-width="2"/>
+  <text x="300" y="336" font-size="19">you</text>
+</svg>

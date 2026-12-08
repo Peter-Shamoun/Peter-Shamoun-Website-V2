@@ -88,5 +88,6 @@
 <line x1="322" y1="288" x2="322" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
 <line x1="334" y1="288" x2="334" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
 <line x1="346" y1="288" x2="346" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
-<text x="300" y="260" font-size="22" text-anchor="middle">GPU</text>
+<rect x="268" y="238" width="64" height="30" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="300" y="261" font-size="22" text-anchor="middle">GPU</text>
 </svg>

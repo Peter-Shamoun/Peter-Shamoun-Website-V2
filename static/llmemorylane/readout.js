@@ -6,7 +6,7 @@
 // needle "whoosh" from where they were to where they land.
 
 import { ERAS, FLOP_MIN } from "./data.js";
-import { flopHTML, compare, power, bigNumber } from "./format.js";
+import { flopHTML, flopWords, compare, power, bigNumber } from "./format.js";
 import { line, rect, hachure, path, el, svg, rng } from "./sketch.js";
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -29,23 +29,39 @@ export class Readout {
     this.cur = { year: stops[0].year || 0, log: FLOP_MIN, max: stops[0].range || 15 };
     this.hold = null;
     this.tw = null;
-    const off = document.createElement("span");
-    off.className = "offscale";
-    off.setAttribute("aria-hidden", "true");
-    off.textContent = "off the scale!";
-    root.querySelector(".gauge").appendChild(off);
-    this.speed = svg(64, 40, "speed", this.whenEl);
-    path(line(4, 10, 54, 9, 3, { rough: 0.6, once: true }) + line(14, 20, 60, 20, 4, { rough: 0.6, once: true }) + line(2, 30, 50, 31, 5, { rough: 0.6, once: true }), { "stroke-width": 1.8 }, this.speed);
+    // the constructor may run twice (a stub readout paints before the data arrives)
+    if (!root.querySelector(".offscale")) {
+      const off = document.createElement("span");
+      off.className = "offscale";
+      off.setAttribute("aria-hidden", "true");
+      off.textContent = "off the scale!";
+      root.querySelector(".gauge").appendChild(off);
+      const sp = svg(64, 40, "speed", this.whenEl);
+      path(line(4, 10, 54, 9, 3, { rough: 0.6, once: true }) + line(14, 20, 60, 20, 4, { rough: 0.6, once: true }) + line(2, 30, 50, 31, 5, { rough: 0.6, once: true }), { "stroke-width": 1.8 }, sp);
+    }
+    this.box.setAttribute("role", "meter");
+    this.box.setAttribute("aria-label", "Training compute");
+    this.box.setAttribute("aria-valuemin", String(FLOP_MIN));
     this.draw();
+    if (Readout.ro) Readout.ro.disconnect();
+    let lastW = this.box.clientWidth;
+    Readout.ro = new ResizeObserver(() => {
+      const w = this.box.clientWidth;
+      if (Math.abs(w - lastW) < 1) return;
+      lastW = w;
+      this.draw();
+      if (this.args) this.render(...this.args);
+    });
+    Readout.ro.observe(this.box);
   }
 
   draw() {
     const w = Math.max(160, Math.round(this.box.clientWidth));
     const narrow = w < 420;
-    const h = narrow ? 40 : 46;
+    const h = narrow ? 52 : 58;
     this.box.textContent = "";
     const s = svg(w, h, "gauge-svg", this.box);
-    const bx = 2, by = 4, bw = w - 4, bh = narrow ? 16 : 20;
+    const bx = 2, by = 15, bw = w - 4, bh = narrow ? 16 : 20;
     this.geo = { bx, by, bw, bh, h };
     // frost texture and icicles, faded in by CSS in the winters
     const frost = el("g", { class: "frost-art" }, s);
@@ -75,6 +91,10 @@ export class Readout {
     const first = (this.firstLab = el("text", { x: bx, y: h - 2, "text-anchor": "start", class: "tick-label" }, s));
     first.textContent = "10";
     el("tspan", { dy: -5, class: "tick-exp" }, first).textContent = String(FLOP_MIN);
+    // the record so far: a pencil mark, labelled when the current stop is below it
+    this.recG = el("g", { class: "record" }, s);
+    path(line(0, by - 4, 0, by + bh + 2, 9, { rough: 0.4, once: true }), { "stroke-width": 1.4, "stroke-dasharray": "3 3" }, this.recG);
+    this.recLab = el("text", { x: -4, y: by - 4, "text-anchor": "end", class: "rec-label" }, this.recG);
     // the needle
     this.needle = el("g", { class: "needle" }, s);
     path(line(0, by - 3, 0, by + bh + 3, 5, { rough: 0.5 }), { "stroke-width": 2.2 }, this.needle);
@@ -85,8 +105,11 @@ export class Readout {
   layout(max) {
     const { bx, bw } = this.geo;
     const span = max - FLOP_MIN;
-    const every = (bw / span) * 3 >= 44 ? 3 : 6;
-    this.firstLab.classList.toggle("off", (bw / span) * (6 - FLOP_MIN) < 34);
+    // label step from the real width: keep labels at least ~30 px apart
+    const px = bw / span;
+    const every = [3, 6, 9, 12].find((k) => px * k >= 30) || 12;
+    const firstE = every === 3 ? 6 : every;
+    this.firstLab.classList.toggle("off", px * (firstE - FLOP_MIN) < 30);
     for (const { e, t, lab } of this.ticks) {
       const x = bx + ((e - FLOP_MIN) / span) * bw;
       const inside = e < max - 0.05;
@@ -119,6 +142,7 @@ export class Readout {
 
   // pos is a fractional stop index; the year and the gauge glide between neighbours.
   render(pos, target, settled) {
+    this.args = [pos, target, settled];
     const now = performance.now();
     const st = this.stops, n = st.length;
     const a = Math.max(0, Math.min(n - 1, Math.floor(pos))), b = Math.min(n - 1, a + 1), t = Math.max(0, Math.min(1, pos - a));
@@ -128,6 +152,8 @@ export class Readout {
     let year = lerp(A.year || 0, B.year == null ? A.year || 0 : B.year, t);
     let log = lerp(A.gaugeLog == null ? FLOP_MIN : A.gaugeLog, B.gaugeLog == null ? FLOP_MIN : B.gaugeLog, t);
     let max = lerp(A.range, B.range, t);
+    const ra = A.recLog == null ? null : A.recLog, rb = B.recLog == null ? ra : B.recLog;
+    const rec = ra == null ? rb : lerp(ra, rb, t);
 
     if (this.tw) {
       const k = Math.min(1, (now - this.tw.t0) / WHOOSH), e = ease(k);
@@ -160,17 +186,28 @@ export class Readout {
     if (beyond) x = bx + bw + Math.min(18, 7 + (x - bx - bw) * 0.04) + (over ? Math.sin(now / 45) * 1.5 : 0);
     this.clipRect.setAttribute("width", Math.max(0, Math.min(bw, x - bx)).toFixed(1));
     this.needle.setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    if (rec != null && N.type !== "intro") {
+      const rx = Math.min(bx + bw, bx + ((rec - FLOP_MIN) / (max - FLOP_MIN)) * bw);
+      this.recG.setAttribute("transform", `translate(${rx.toFixed(1)} 0)`);
+      this.recG.style.opacity = rec - log > 0.15 ? 1 : 0;
+    } else this.recG.style.opacity = 0;
     this.root.classList.toggle("over", beyond && !!H);
     this.root.classList.toggle("empty", log <= FLOP_MIN + 0.01);
 
     const approx = N.type === "event" && N.log != null && N.estimate ? "≈ " : "";
-    const ft = N.type === "intro" || (N.gaugeLog == null && log <= FLOP_MIN + 0.01) ? "no training yet" : approx + flopHTML(log) + (approx ? ' <span class="est">est.</span>' : "");
+    const none = N.type === "intro" || (N.gaugeLog == null && log <= FLOP_MIN + 0.01);
+    const ft = none ? "no training yet" : `<span aria-hidden="true">${approx}${flopHTML(log)}${approx ? ' <span class="est">est.</span>' : ""}</span><span class="sr-only">${approx ? "about " : ""}${flopWords(log)}</span>`;
     if (ft !== this.last.flop) { this.flopEl.innerHTML = ft; this.last.flop = ft; }
 
     if (near !== this.last.near) {
       this.last.near = near;
       this.eraEl.textContent = N.type === "intro" ? "the walk starts here" : N.type === "outro" ? "the walk so far" : ERAS[N.era].name;
-      this.root.classList.toggle("grey", N.type === "event" && N.estimated);
+      this.root.classList.toggle("grey", (N.type === "event" && N.estimated) || N.type === "era");
+      this.recLab.textContent = N.recName ? `record: ${N.recName}` : "";
+      const v = N.gaugeLog == null ? FLOP_MIN : N.gaugeLog;
+      this.box.setAttribute("aria-valuemax", String(N.range || 27));
+      this.box.setAttribute("aria-valuenow", v.toFixed(1));
+      this.box.setAttribute("aria-valuetext", N.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${N.type === "event" && N.estimated ? ", held from the last model" : ""}`);
       this.root.classList.toggle("frost", !!(ERAS[N.era] && ERAS[N.era].cold));
       this.cmpEl.textContent = this.comparison(N);
     }

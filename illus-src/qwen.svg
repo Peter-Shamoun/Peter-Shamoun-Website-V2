@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Qwen: an open crate marked 7B with download arrows flying out of it, and bigger crates waiting behind</title>
+  <line x1="30" y1="300" x2="370" y2="300" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="220" y="150" width="130" height="150" fill="#e9ecef" data-fill="solid"/>
+  <line x1="223" y1="200" x2="347" y2="200" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="223" y1="250" x2="347" y2="250" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <rect x="260" y="90" width="90" height="60" fill="#e9ecef" data-fill="solid"/>
+  <line x1="263" y1="110" x2="347" y2="110" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="263" y1="130" x2="347" y2="130" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <rect x="60" y="200" width="130" height="100" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="63" y1="233.3" x2="187" y2="233.3" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="63" y1="266.7" x2="187" y2="266.7" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <g transform="rotate(-28 60 200)">
+  <rect x="60" y="190" width="130" height="10" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  </g>
+  <rect x="94" y="232" width="62" height="34" stroke-width="1.8" fill="#ffffff" data-fill="solid"/>
+  <text x="125" y="257" font-size="24" text-anchor="middle">7B</text>
+  <path d="M125 190 C 107 150, 77 110, 65 80" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="71.3,84.9 65,80 63.9,87.9" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <path d="M125 190 C 119 150, 109 110, 105 80" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="109.9,86.3 105,80 102,87.4" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <path d="M125 190 C 131 150, 141 110, 145 80" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="148,87.4 145,80 140.1,86.3" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <path d="M125 190 C 143 150, 173 110, 185 80" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="186.1,87.9 185,80 178.7,84.9" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <text x="125" y="60" font-size="22" text-anchor="middle">downloads</text>
+  <text x="200" y="350" font-size="22" text-anchor="middle">open weights</text>
+</svg>

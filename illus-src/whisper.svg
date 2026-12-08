@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Whisper: a sound wave curling into an ear drawn from lines of text in several scripts</title>
+  <path d="M240 70 C 330 60, 360 150, 330 210 C 310 250, 280 250, 276 290 C 272 330, 230 350, 206 320" stroke-width="3"/>
+  <path d="M260 120 C 300 116, 316 160, 296 190 C 286 204, 266 200, 270 180" stroke-width="2.2"/>
+  <polyline points="238,110 244,112.8 250,112 256,109.2 262,108.8 268,111.5 274,113.3 280,111.3 286,108.1 292,107.9 298,110.5" stroke="#1e1e1e" stroke-width="1.4" data-rough="0.8" data-strokes="1"/>
+  <polyline points="250,143 256,142.6 262,139.3 268,137.6 274,139.5 280,141.7 286,140.6 292,137.4 298,136.7 304,139.5 310,141.9 316,140.8" stroke="#1e1e1e" stroke-width="1.4" data-rough="0.8" data-strokes="1"/>
+  <polyline points="240,171.5 246,168.7 252,166.5 258,168.1 264,171.3 270,171.6 276,169 282,167.8 288,170.2 294,173.1 300,172.6 306,169.6" stroke="#1e1e1e" stroke-width="1.4" data-rough="0.8" data-strokes="1"/>
+  <polyline points="236,200.1 242,197.8 248,198.9 254,202.2 260,203.3 266,200.8 272,198.5 278,199.6 284,202.3 290,202.2" stroke="#1e1e1e" stroke-width="1.4" data-rough="0.8" data-strokes="1"/>
+  <polyline points="246,229.1 252,228.8 258,231.4 264,232.8 270,230.5 276,227.4 282,227.6" stroke="#1e1e1e" stroke-width="1.4" data-rough="0.8" data-strokes="1"/>
+  <polyline points="40,200 45.9,215 51.7,214.1 57.6,197.2 63.4,182.3 69.3,186.6 75.2,206 81,219.2 86.9,211.5 92.8,191 98.6,180.5 104.5,191.3 110.3,211.3 116.2,218.5 122.1,205.5 127.9,187.4 133.8,183.8 139.7,197.6 145.5,212.6 151.4,212.9 157.2,199.9 163.1,188.9 169,191 174.8,201.6 180.7,208.1 186.6,204.9 192.4,198.3 198.3,196.4 204.1,198.9 210,200" stroke="#1971c2" stroke-width="2.2" data-rough="0.6"/>
+  <text x="110" y="300" font-size="26" text-anchor="middle">680,000</text>
+  <text x="110" y="326" font-size="20" text-anchor="middle">hours of audio</text>
+</svg>

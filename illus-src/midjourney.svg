@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Midjourney: a prompt typed into a chat, four image thumbnails coming back in a grid, and a first-prize rosette</title>
+  <rect x="36" y="40" width="328" height="300" fill="#ffffff" data-fill="solid"/>
+  <rect x="36" y="40" width="328" height="22" stroke-width="1.8" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <circle cx="48" cy="51" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="62" cy="51" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="76" cy="51" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <text x="52" y="94" font-size="20" text-anchor="start">/imagine a fox in fog</text>
+  <rect x="60" y="114" width="100" height="92" stroke-width="1.8" fill="#a5d8ff" data-fill="hachure" data-gap="7"/>
+  <path d="M80 184 L100 154 L110 164 L120 144 L140 184 Z" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="172" y="114" width="100" height="92" stroke-width="1.8" fill="#ffec99" data-fill="hachure" data-gap="7"/>
+  <path d="M192 184 L212 154 L222 164 L232 144 L252 184 Z" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="60" y="218" width="100" height="92" stroke-width="1.8" fill="#b2f2bb" data-fill="hachure" data-gap="7"/>
+  <path d="M80 288 L100 258 L110 268 L120 248 L140 288 Z" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="172" y="218" width="100" height="92" stroke-width="1.8" fill="#ffd8a8" data-fill="hachure" data-gap="7"/>
+  <path d="M192 288 L212 258 L222 268 L232 248 L252 288 Z" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polygon points="312,250 300,300 316,290 326,304 330,252" stroke-width="1.8" fill="#a5d8ff" data-fill="solid"/>
+  <polygon points="350,232 342.2,241.2 341.2,253.2 329.2,254.2 320,262 310.8,254.2 298.8,253.2 297.8,241.2 290,232 297.8,222.8 298.8,210.8 310.8,209.8 320,202 329.2,209.8 341.2,210.8 342.2,222.8" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <text x="320" y="240" font-size="20" text-anchor="middle">1st</text>
+</svg>

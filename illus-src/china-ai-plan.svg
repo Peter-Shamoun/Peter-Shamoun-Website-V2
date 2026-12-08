@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>China's AI development plan: a roadmap scroll with milestones in 2020, 2025 and 2030, and a corner of a Go board with one stone on it</title>
+  <rect x="40" y="120" width="320" height="120" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="40" cy="180" rx="12" ry="62" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <ellipse cx="360" cy="180" rx="12" ry="62" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <path d="M70 200 C 140 160, 200 220, 330 160" stroke="#1971c2" stroke-width="2.6"/>
+  <circle cx="110" cy="186" r="8" stroke-width="2" fill="#ffffff" data-fill="solid"/>
+  <text x="110" y="170" font-size="22" text-anchor="middle">2020</text>
+  <circle cx="206" cy="196" r="8" stroke-width="2" fill="#ffffff" data-fill="solid"/>
+  <text x="206" y="180" font-size="22" text-anchor="middle">2025</text>
+  <circle cx="300" cy="172" r="8" stroke-width="2" fill="#ffc9c9" data-fill="solid"/>
+  <text x="300" y="206" font-size="22" text-anchor="middle">2030</text>
+  <rect x="220" y="264" width="140" height="100" fill="#ffd8a8" data-fill="hachure" data-gap="7"/>
+  <line x1="236" y1="264" x2="236" y2="364" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="220" y1="280" x2="360" y2="280" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="266" y1="264" x2="266" y2="364" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="220" y1="306" x2="360" y2="306" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="296" y1="264" x2="296" y2="364" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="220" y1="332" x2="360" y2="332" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="326" y1="264" x2="326" y2="364" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="220" y1="358" x2="360" y2="358" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="266" cy="306" r="12" stroke-width="1.6" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <text x="110" y="320" font-size="22" text-anchor="middle">lead by</text>
+  <text x="110" y="346" font-size="26" text-anchor="middle">2030</text>
+</svg>

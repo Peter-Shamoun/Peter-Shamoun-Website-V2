@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>TensorFlow: a dataflow graph with tensors travelling along its edges, next to an open padlock</title>
+  <line x1="70" y1="278" x2="115" y2="232" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="113,239.7 115,232 107.3,234.2" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="84.5" y="247" width="16" height="16" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="84.5,247 89.5,242 105.5,242 100.5,247" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="160" y1="278" x2="115" y2="232" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="122.7,234.2 115,232 117,239.7" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="129.5" y="247" width="16" height="16" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="129.5,247 134.5,242 150.5,242 145.5,247" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="115" y1="188" x2="200" y2="152" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="195.2,158.4 200,152 192.1,151" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="149.5" y="162" width="16" height="16" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="149.5,162 154.5,157 170.5,157 165.5,162" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="250" y1="238" x2="200" y2="152" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="206.9,156 200,152 200,160" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="217" y="187" width="16" height="16" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="217,187 222,182 238,182 233,187" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="200" y1="108" x2="200" y2="72" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="204,78.9 200,72 196,78.9" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="192" y="82" width="16" height="16" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="192,82 197,77 213,77 208,82" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="280" width="60" height="40" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <rect x="130" y="280" width="60" height="40" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <rect x="85" y="190" width="60" height="40" stroke-width="2" fill="#ffffff" data-fill="solid"/>
+  <rect x="220" y="240" width="60" height="40" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <rect x="170" y="110" width="60" height="40" stroke-width="2" fill="#ffffff" data-fill="solid"/>
+  <rect x="170" y="30" width="60" height="40" stroke-width="2" fill="#ffffff" data-fill="solid"/>
+  <text x="70" y="309" font-size="24" text-anchor="middle">x</text>
+  <text x="160" y="309" font-size="24" text-anchor="middle">W</text>
+  <text x="250" y="269" font-size="24" text-anchor="middle">b</text>
+  <text x="115" y="219" font-size="24" text-anchor="middle">×</text>
+  <text x="200" y="139" font-size="24" text-anchor="middle">+</text>
+  <text x="200" y="59" font-size="24" text-anchor="middle">out</text>
+  <path d="M300 140 L300 116 C 300 92, 336 92, 336 116 L336 122" stroke-width="3"/>
+  <rect x="286" y="140" width="64" height="52" stroke-width="2.4" fill="#b2f2bb" data-fill="solid"/>
+  <circle cx="318" cy="160" r="5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <line x1="318" y1="164" x2="318" y2="178" stroke-width="3" data-strokes="1"/>
+  <text x="318" y="222" font-size="22" text-anchor="middle">open</text>
+  <text x="318" y="246" font-size="22" text-anchor="middle">source</text>
+</svg>

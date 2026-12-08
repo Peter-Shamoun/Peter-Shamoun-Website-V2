@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GraphCast: a globe covered in a triangle mesh with wind arrows, a stopwatch under a minute and a ten-day calendar</title>
+  <circle cx="150" cy="190" r="110" stroke-width="2.4" fill="#a5d8ff" data-fill="hachure"/>
+  <line x1="133" y1="101.3" x2="167" y2="101.3" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="101.3" x2="150" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="101.3" x2="116" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="101.3" x2="184" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="101.3" x2="150" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="82" y1="130.8" x2="116" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="82" y1="130.8" x2="99" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="82" y1="130.8" x2="65" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="130.8" x2="150" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="130.8" x2="133" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="130.8" x2="99" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="130.8" x2="184" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="130.8" x2="167" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="130.8" x2="133" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="130.8" x2="218" y2="130.8" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="130.8" x2="201" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="130.8" x2="167" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="218" y1="130.8" x2="235" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="218" y1="130.8" x2="201" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="65" y1="160.4" x2="99" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="65" y1="160.4" x2="82" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="99" y1="160.4" x2="133" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="99" y1="160.4" x2="116" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="99" y1="160.4" x2="82" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="160.4" x2="167" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="160.4" x2="150" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="160.4" x2="116" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="160.4" x2="201" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="160.4" x2="184" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="160.4" x2="150" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="201" y1="160.4" x2="235" y2="160.4" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="201" y1="160.4" x2="218" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="201" y1="160.4" x2="184" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="235" y1="160.4" x2="218" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="82" y1="190" x2="116" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="82" y1="190" x2="99" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="82" y1="190" x2="65" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="190" x2="150" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="190" x2="133" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="190" x2="99" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="190" x2="184" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="190" x2="167" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="190" x2="133" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="190" x2="218" y2="190" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="190" x2="201" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="190" x2="167" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="218" y1="190" x2="235" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="218" y1="190" x2="201" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="65" y1="219.6" x2="99" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="65" y1="219.6" x2="82" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="99" y1="219.6" x2="133" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="99" y1="219.6" x2="116" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="99" y1="219.6" x2="82" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="219.6" x2="167" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="219.6" x2="150" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="219.6" x2="116" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="219.6" x2="201" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="219.6" x2="184" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="167" y1="219.6" x2="150" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="201" y1="219.6" x2="235" y2="219.6" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="201" y1="219.6" x2="218" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="201" y1="219.6" x2="184" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="235" y1="219.6" x2="218" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="82" y1="249.2" x2="116" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="249.2" x2="150" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="116" y1="249.2" x2="133" y2="278.7" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="249.2" x2="184" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="249.2" x2="167" y2="278.7" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="249.2" x2="133" y2="278.7" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="249.2" x2="218" y2="249.2" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="184" y1="249.2" x2="167" y2="278.7" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="133" y1="278.7" x2="167" y2="278.7" stroke="#1e1e1e" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="110" y1="150" x2="138.2" y2="160.3" stroke="#e03131" stroke-width="2.2"/>
+  <polyline points="130.3,161.6 138.2,160.3 133,154.1" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
+  <line x1="190" y1="140" x2="216" y2="125" stroke="#e03131" stroke-width="2.2"/>
+  <polyline points="212,131.9 216,125 208,125" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
+  <line x1="150" y1="230" x2="165" y2="256" stroke="#e03131" stroke-width="2.2"/>
+  <polyline points="158.1,252 165,256 165,248" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
+  <line x1="90" y1="220" x2="119.5" y2="214.8" stroke="#e03131" stroke-width="2.2"/>
+  <polyline points="113.4,219.9 119.5,214.8 112,212.1" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
+  <circle cx="310" cy="110" r="38" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <rect x="302" y="62" width="16" height="10" stroke-width="1.2" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <line x1="310" y1="110" x2="326" y2="86" stroke="#e03131" stroke-width="2.6"/>
+  <text x="316" y="172" font-size="22" text-anchor="middle">< 1 min</text>
+  <rect x="270" y="236" width="90" height="90" fill="#ffffff" data-fill="solid"/>
+  <rect x="270" y="236" width="90" height="22" stroke-width="2" fill="#ffc9c9" data-fill="solid"/>
+  <text x="315" y="302" font-size="40" text-anchor="middle">10</text>
+  <text x="315" y="350" font-size="20" text-anchor="middle">days ahead</text>
+</svg>

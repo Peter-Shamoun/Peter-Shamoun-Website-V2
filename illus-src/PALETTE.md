@@ -81,6 +81,19 @@ Set `fill="#hex"` and choose a style with `data-fill`:
 - No logos, no faces of real people (silhouettes and generic stick figures are fine), no emoji,
   no brains, no robots, no sparkles.
 
+## House conventions (art direction)
+
+- **People:** solid-ink head-and-shoulders silhouettes, seen from behind or the side. No faces, no clothes or hats.
+  Plain stick figures (circle head, no face) only as a scale marker next to something big.
+- **Robots and machines** are drawn as the real hardware (cameras, boxes, wheels). Never two eyes and a mouth.
+- **Grey text** (`#868e96`) only for secondary or "old" values. A label that carries the idea is ink.
+  Grey at 18 px is about 10 px on screen at a 220 px display, which is faint.
+- **Claims** (`status: "claimed"` in the data): keep the top-right corner (x > 290, y < 110) empty. The engine
+  stamps "claimed" there.
+- **Fullness:** the subject group spans roughly 260–320 of the 400 box. Scale a group up if it sits small in
+  the middle. Check every drawing on a 220 px contact sheet next to its neighbours in date order.
+- **Labels:** at most about 25 characters per drawing (each character costs ~0.5 KB). Prefer one strong word.
+
 ## Allowed SVG elements
 
 `svg` (root), `title`, `desc`, `g` (with optional `transform`, `opacity`),

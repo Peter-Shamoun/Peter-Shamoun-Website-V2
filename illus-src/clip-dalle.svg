@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>DALL-E: an armchair in the shape of an avocado, drawn from the prompt above it, with the pit as the seat cushion</title>
+  <line x1="110" y1="282" x2="104" y2="330" stroke-width="3"/>
+  <line x1="290" y1="282" x2="296" y2="330" stroke-width="3"/>
+  <line x1="168" y1="318" x2="162" y2="354" stroke-width="3"/>
+  <line x1="232" y1="318" x2="238" y2="354" stroke-width="3"/>
+  <rect x="88" y="214" width="46" height="70" rx="20" fill="#b2f2bb" data-gap="5"/>
+  <rect x="266" y="214" width="46" height="70" rx="20" fill="#b2f2bb" data-gap="5"/>
+  <path d="M200 92 C 153.6 92, 142 132, 142 176 C 102 206, 102 326, 200 326 C 298 326, 298 206, 258 176 C 258 132, 246.4 92, 200 92 Z" fill="#b2f2bb" data-fill="cross-hatch" data-gap="7"/>
+  <path d="M200 108 C 163.2 108, 154 148, 154 180 C 116 210, 116 310, 200 310 C 284 310, 284 210, 246 180 C 246 148, 236.8 108, 200 108 Z" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <ellipse cx="200" cy="250" rx="46" ry="40" fill="#ffd8a8" data-gap="5"/>
+  <path d="M176 236 C 182 226, 192 222, 202 222" stroke-width="1.6" data-strokes="1"/>
+  <rect x="92" y="28" width="216" height="40" rx="6" stroke-width="1.8"/>
+  <text x="200" y="56" font-size="22" text-anchor="middle">"avocado armchair"</text>
+</svg>

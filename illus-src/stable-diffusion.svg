@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Stable Diffusion: four frames going from pure noise to a clean picture of a sailboat, one denoising step at a time</title>
+  <rect x="48" y="44" width="132" height="132" stroke-width="2"/>
+  <rect x="51" y="47" width="126" height="126" fill="#868e96" data-fill="cross-hatch" data-gap="5" data-weight="1.2" stroke="none" data-rough="3"/>
+  <rect x="220" y="44" width="132" height="132" stroke-width="2"/>
+  <rect x="223" y="47" width="126" height="126" fill="#868e96" data-fill="cross-hatch" data-gap="8" data-weight="1.2" stroke="none" data-rough="3"/>
+  <line x1="285" y1="71" x2="285" y2="139" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="285,73 285,133 251,133" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="245,141 327,141 315,155 257,155" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="48" y="224" width="132" height="132" stroke-width="2"/>
+  <rect x="51" y="227" width="126" height="126" fill="#868e96" data-fill="cross-hatch" data-gap="18" data-weight="1.2" stroke="none" data-rough="3"/>
+  <circle cx="151" cy="259" r="12" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <line x1="113" y1="251" x2="113" y2="319" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <polygon points="113,253 113,313 79,313" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <polygon points="117,263 117,313 143,313" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <polygon points="73,321 155,321 143,335 85,335" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <path d="M61 345 C 81 339, 91 351, 111 345 C 131 339, 141 351, 171 345" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+  <rect x="220" y="224" width="132" height="132" stroke-width="2"/>
+  <circle cx="323" cy="259" r="12" stroke="#1e1e1e" stroke-width="2" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <line x1="285" y1="251" x2="285" y2="319" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <polygon points="285,253 285,313 251,313" stroke="#1e1e1e" stroke-width="2" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <polygon points="289,263 289,313 315,313" stroke="#1e1e1e" stroke-width="2" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <polygon points="245,321 327,321 315,335 257,335" stroke="#1e1e1e" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <path d="M233 345 C 253 339, 263 351, 283 345 C 303 339, 313 351, 343 345" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+  <line x1="186" y1="110" x2="212" y2="110" stroke="#1971c2"/>
+  <polyline points="203,103 213,110 203,117" stroke="#1971c2" data-strokes="1"/>
+  <path d="M286 182 C 270 210, 140 196, 118 216" stroke="#1971c2"/>
+  <polyline points="120,204 116,218 130,219" stroke="#1971c2" data-strokes="1"/>
+  <line x1="186" y1="290" x2="212" y2="290" stroke="#1971c2"/>
+  <polyline points="203,283 213,290 203,297" stroke="#1971c2" data-strokes="1"/>
+</svg>

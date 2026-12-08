@@ -235,7 +235,7 @@ export class Stage {
           img.addEventListener("load", () => frame.classList.add("art"), { once: true });
           img.addEventListener("error", () => img.remove(), { once: true });
         } else if (frame.classList.contains("frame")) {
-          img.addEventListener("load", () => frame.classList.add("drawn"), { once: true });
+          img.addEventListener("load", () => { frame.classList.add("drawn"); if (img.dataset.alt === "title") altFromTitle(img); }, { once: true });
           img.addEventListener("error", () => { img.remove(); frame.classList.add("missing"); placeholder(frame, j); }, { once: true });
         }
         img.src = img.dataset.src;
@@ -333,6 +333,21 @@ function fraction(f) {
   if (f >= 0.22) return "a quarter";
   if (f >= 0.18) return "a fifth";
   return `1/${roughFactor(1 / f)}`;
+}
+
+// The illustrators give every drawing a <title>; an <img> hides it, so copy it into alt.
+// The file is already in the HTTP cache, so this costs no extra download.
+function altFromTitle(img) {
+  fetch(img.currentSrc || img.src)
+    .then((r) => (r.ok ? r.text() : ""))
+    .then((t) => {
+      const m = /<title[^>]*>([\s\S]*?)<\/title>/.exec(t);
+      if (!m) return;
+      const tmp = document.createElement("textarea");
+      tmp.innerHTML = m[1].trim();
+      img.alt = tmp.value;
+    })
+    .catch(() => {});
 }
 
 function altArt(frame, src, w = 400, ht = 400) {

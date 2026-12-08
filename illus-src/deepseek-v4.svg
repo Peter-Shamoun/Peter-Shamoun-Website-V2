@@ -21,7 +21,7 @@
   <ellipse cx="115" cy="230" rx="40" ry="18" stroke="#e03131" stroke-width="2.4"/>
   <text x="115" y="239" font-size="24" text-anchor="middle" fill="#e03131">MIT</text>
   </g>
-  <rect x="30" y="300" width="380" height="36" fill="#ffec99" data-fill="solid"/>
+  <rect x="40" y="300" width="372" height="36" fill="#ffec99" data-fill="solid"/>
   <line x1="40" y1="300" x2="40" y2="314" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
   <line x1="58" y1="300" x2="58" y2="308" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
   <line x1="76" y1="300" x2="76" y2="308" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>

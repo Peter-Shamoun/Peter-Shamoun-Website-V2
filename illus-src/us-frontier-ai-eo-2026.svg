@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>Executive Order 14409: a model crate waits at a checkpoint barrier, at a booth signed cyber test with a calendar showing 30 days</title>
+<g transform="translate(-14 -26) scale(1.06)">
+<line x1="40" y1="334" x2="360" y2="334" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<rect x="236" y="150" width="104" height="184" fill="#e9ecef" data-fill="solid"/>
+<rect x="226" y="132" width="124" height="20" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<rect x="252" y="166" width="72" height="50" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+<rect x="226" y="72" width="124" height="44" fill="#ffec99" data-fill="solid" stroke-width="2"/>
+<line x1="250" y1="116" x2="250" y2="132" stroke-width="1.6"/><line x1="326" y1="116" x2="326" y2="132" stroke-width="1.6"/>
+<text x="288" y="102" font-size="22" text-anchor="middle">cyber test</text>
+<rect x="256" y="234" width="64" height="70" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<rect x="256" y="234" width="64" height="14" fill="#ffc9c9" data-fill="solid" stroke-width="1.4"/>
+<text x="288" y="282" font-size="30" text-anchor="middle">30</text>
+<text x="288" y="300" font-size="18" text-anchor="middle">days</text>
+<rect x="226" y="242" width="12" height="92" fill="#1e1e1e" data-fill="solid" stroke-width="1.4"/>
+<rect x="102" y="234" width="31" height="14" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6"/>
+<rect x="133" y="234" width="31" height="14" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.6"/>
+<rect x="164" y="234" width="31" height="14" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6"/>
+<rect x="195" y="234" width="31" height="14" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.6"/>
+<rect x="50" y="252" width="92" height="82" fill="#ffd8a8" data-gap="7"/>
+<line x1="50" y1="300" x2="142" y2="300" stroke-width="1.4" data-strokes="1"/>
+<text x="96" y="286" font-size="22" text-anchor="middle">model</text>
+</g>
+</svg>

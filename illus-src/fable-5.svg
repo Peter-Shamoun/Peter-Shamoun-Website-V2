@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>Claude Fable 5 and Mythos 5: one model with two doors, a public door that sends some questions to an older model, and a padlocked door for partners</title>
+<line x1="40" y1="334" x2="360" y2="334" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<rect x="128" y="100" width="228" height="234" fill="#a5d8ff" data-gap="8"/>
+<rect x="160" y="116" width="164" height="40" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<text x="242" y="144" font-size="24" text-anchor="middle">one model</text>
+<rect x="152" y="212" width="70" height="122" fill="#b2f2bb" data-fill="solid" stroke-width="2.2"/>
+<circle cx="210" cy="276" r="4" fill="#1e1e1e" data-fill="solid" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+<rect x="146" y="176" width="82" height="28" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="187" y="197" font-size="21" text-anchor="middle">public</text>
+<rect x="262" y="212" width="70" height="122" fill="#ffd8a8" data-fill="solid" stroke-width="2.2"/>
+<rect x="252" y="176" width="90" height="28" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="297" y="197" font-size="21" text-anchor="middle">partners</text>
+<path d="M286 258 L286 246 C 286 232, 308 232, 308 246 L308 258" stroke-width="2.6" data-strokes="1"/>
+<rect x="280" y="256" width="34" height="28" rx="3" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+<circle cx="297" cy="268" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+<rect x="42" y="262" width="62" height="72" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+<text x="73" y="304" font-size="20" text-anchor="middle">older</text>
+<path d="M150 252 C 128 232, 100 228, 84 252" stroke="#1971c2" stroke-width="2.4"/>
+<polyline points="80,240 84,254 96,246" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+<path d="M86 196 L120 196 C 124 196, 126 198, 126 202 L126 222 C 126 226, 124 228, 120 228 L106 228 L100 238 L98 228 L86 228 C 82 228, 80 226, 80 222 L80 202 C 80 198, 82 196, 86 196 Z" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="103" y="221" font-size="22" text-anchor="middle">?</text>
+</svg>

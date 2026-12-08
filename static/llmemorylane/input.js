@@ -18,9 +18,10 @@ function scrollsY(node, dy, stop) {
 
 export function bindInput({ stage, step, go, count, drag }) {
   // ---- wheel and trackpad ----
-  // One gesture moves one stop. Trackpads keep sending a long inertial tail after the
-  // fingers lift, so after a step we lock until the stream goes quiet or a fresh flick starts.
-  let acc = 0, lastT = 0, locked = false, lockT = 0, lastMag = 0;
+  // A notched mouse wheel steps once per notch, never swallowed. A trackpad flick steps once:
+  // after a step we lock while the inertial tail decays, but keep listening, so a fresh flick
+  // or a steady push (fingers still moving) steps again. That steady push is how you coast.
+  let acc = 0, lastT = -1e9, lastMag = 0, locked = false, lockT = 0, push = 0;
   addEventListener("wheel", (e) => {
     if (e.ctrlKey) return; // pinch zoom
     const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
@@ -28,25 +29,33 @@ export function bindInput({ stage, step, go, count, drag }) {
     const horiz = Math.abs(dx) > Math.abs(dy);
     if (!horiz && scrollsY(e.target, dy, stage.parentElement)) return;
     e.preventDefault();
-    const d = horiz ? dx : dy, mag = Math.abs(d), now = e.timeStamp;
+    const d = horiz ? dx : dy, mag = Math.abs(d), now = e.timeStamp, dir = Math.sign(d);
+    if (!mag) return;
     const gap = now - lastT;
+    const prevMag = lastMag;
     lastT = now;
-    // a notched mouse wheel: big discrete deltas with real gaps between them
-    const notch = e.deltaMode !== 0 || (gap > 32 && mag >= 50 && Number.isInteger(d) && e.deltaX === 0);
-    if (gap > 220) { locked = false; acc = 0; }
-    if (locked) {
-      const fresh = (notch && now - lockT > 170) || (now - lockT > 280 && mag > lastMag * 1.7 && mag > 14);
-      lastMag = mag;
-      if (!fresh) return;
-      locked = false;
-      acc = 0;
-    }
     lastMag = mag;
-    if (Math.sign(d) !== Math.sign(acc)) acc = 0;
+    // notches: line/page mode, or big discrete pixel deltas with a real pause before them
+    if (e.deltaMode !== 0 || (mag >= 50 && gap > 40)) {
+      step(dir);
+      locked = true; lockT = now; acc = 0; push = 0;
+      return;
+    }
+    if (gap > 220) { locked = false; acc = 0; push = 0; }
+    if (locked) {
+      if (now - lockT > 260 && mag > prevMag * 1.7 && mag > 14) { locked = false; acc = 0; push = 0; } // a new flick
+      else {
+        // decaying = inertia; steady or rising = the user is still pushing
+        if (mag >= 3 && mag >= prevMag * 0.98) push += mag; else push = 0;
+        if (push >= THRESHOLD * 3) { step(dir); lockT = now; push = 0; }
+        return;
+      }
+    }
+    if (Math.sign(acc) !== dir) acc = 0;
     acc += d;
-    if (Math.abs(acc) >= THRESHOLD || notch) {
-      step(Math.sign(acc));
-      acc = 0;
+    if (Math.abs(acc) >= THRESHOLD) {
+      step(dir);
+      acc = 0; push = 0;
       locked = true;
       lockT = now;
     }

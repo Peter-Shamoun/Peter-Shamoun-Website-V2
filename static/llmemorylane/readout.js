@@ -115,7 +115,7 @@ export class Readout {
       const inside = e < max - 0.05;
       t.setAttribute("x1", x.toFixed(1));
       t.setAttribute("x2", x.toFixed(1));
-      t.style.opacity = inside ? 1 : 0;
+      t.style.display = inside ? "" : "none";
       lab.setAttribute("x", x.toFixed(1));
       lab.setAttribute("text-anchor", Math.abs(e - max) < 0.05 ? "end" : "middle");
       lab.classList.toggle("off", e % every !== 0 || e > max + 0.05);

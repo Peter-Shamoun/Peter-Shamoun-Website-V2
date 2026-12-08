@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Scaling laws: three log-log plots of loss against compute, data and parameters, each a straight line going down</title>
+  <text x="30" y="200" font-size="22" text-anchor="middle" transform="rotate(-90 30 200)">loss</text>
+  <polyline points="56,90 56,290 148,290" stroke-width="2"/>
+  <line x1="64" y1="112" x2="142" y2="262" stroke="#1971c2" stroke-width="2.6"/>
+  <circle cx="75.7" cy="137.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="91.3" cy="167.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="106.9" cy="197.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="122.5" cy="227.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="135.8" cy="253" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <text x="102" y="322" font-size="20" text-anchor="middle">compute</text>
+  <polyline points="160,90 160,290 252,290" stroke-width="2"/>
+  <line x1="168" y1="112" x2="246" y2="262" stroke="#1971c2" stroke-width="2.6"/>
+  <circle cx="179.7" cy="137.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="195.3" cy="167.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="210.9" cy="197.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="226.5" cy="227.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="239.8" cy="253" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <text x="206" y="322" font-size="20" text-anchor="middle">data</text>
+  <polyline points="264,90 264,290 356,290" stroke-width="2"/>
+  <line x1="272" y1="112" x2="350" y2="262" stroke="#1971c2" stroke-width="2.6"/>
+  <circle cx="283.7" cy="137.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="299.3" cy="167.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="314.9" cy="197.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="330.5" cy="227.5" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="343.8" cy="253" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <text x="310" y="322" font-size="20" text-anchor="middle">params</text>
+</svg>

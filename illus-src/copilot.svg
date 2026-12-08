@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Codex and Copilot: you type the first line of a function and the rest appears as grey ghost text, one Tab away</title>
+  <rect x="40" y="70" width="320" height="250" fill="#ffffff" data-fill="solid"/>
+  <rect x="40" y="70" width="320" height="22" stroke-width="1.8" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <circle cx="52" cy="81" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="66" cy="81" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="80" cy="81" r="4" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <text x="58" y="126" font-size="24" text-anchor="start">def fib(n):</text>
+  <line x1="196" y1="106" x2="196" y2="132" stroke="#1971c2" stroke-width="2.4"/>
+  <text x="82" y="170" font-size="22" text-anchor="start" fill="#868e96">if n &lt; 2:</text>
+  <text x="106" y="206" font-size="22" text-anchor="start" fill="#868e96">return n</text>
+  <text x="82" y="242" font-size="22" text-anchor="start" fill="#868e96">return fib(n-1)+…</text>
+  <rect x="268" y="280" width="70" height="30" stroke-width="1.8" fill="#ffec99" data-fill="solid"/>
+  <text x="303" y="302" font-size="20" text-anchor="middle">Tab</text>
+</svg>

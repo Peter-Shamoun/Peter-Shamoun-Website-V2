@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GPT: a stack of books goes into one transformer block, which fills in the next word of "the cat sat on the ___"</title>
+  <g transform="translate(0,50)">
+  <rect x="42" y="222" width="84" height="18" stroke-width="1.8" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <rect x="46" y="202" width="76" height="18" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="40" y="182" width="88" height="18" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="44" y="162" width="80" height="18" stroke-width="1.8" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <path d="M130 190 C 150 180, 160 180, 178 180" stroke="#1971c2" stroke-width="2.4"/>
+  <polyline points="168.5,185.5 178,180 168.5,174.5" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  <rect x="184" y="124" width="120" height="120" fill="#a5d8ff" data-fill="hachure"/>
+  <line x1="208" y1="226" x2="208" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="208" y1="226" x2="232" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="208" y1="226" x2="256" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="208" y1="226" x2="280" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="232" y1="226" x2="208" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="232" y1="226" x2="232" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="232" y1="226" x2="256" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="232" y1="226" x2="280" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="256" y1="226" x2="208" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="256" y1="226" x2="232" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="256" y1="226" x2="256" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="256" y1="226" x2="280" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="280" y1="226" x2="208" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="280" y1="226" x2="232" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="280" y1="226" x2="256" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="280" y1="226" x2="280" y2="142" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <text x="40" y="292" font-size="22" text-anchor="start">the cat sat on the</text>
+  <rect x="262" y="268" width="66" height="32" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <line x1="270" y1="294" x2="320" y2="294" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <path d="M280 244 C 286 252, 292 256, 294 264" stroke="#1971c2" stroke-width="2.4"/>
+  <polyline points="286.4,256.1 294,264 297,253.4" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  </g>
+</svg>

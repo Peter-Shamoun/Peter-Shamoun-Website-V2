@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>InstructGPT: a huge 175B box next to a small 1.3B box, and the human preference star goes on the small one</title>
+  <line x1="40" y1="320" x2="360" y2="320" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="48" y="120" width="170" height="200" fill="#e9ecef" data-fill="hachure"/>
+  <text x="133" y="230" font-size="36" text-anchor="middle">175B</text>
+  <text x="133" y="262" font-size="20" text-anchor="middle" fill="#868e96">GPT-3</text>
+  <rect x="262" y="262" width="72" height="58" fill="#b2f2bb" data-fill="solid"/>
+  <text x="298" y="298" font-size="22" text-anchor="middle">1.3B</text>
+  <polygon points="298,162 306.2,184.7 330.3,185.5 311.3,200.3 318,223.5 298,210 278,223.5 284.7,200.3 265.7,185.5 289.8,184.7" stroke-width="2.2" fill="#ffec99" data-fill="solid"/>
+  <text x="298" y="140" font-size="20" text-anchor="middle">preferred</text>
+</svg>

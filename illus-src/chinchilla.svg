@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Chinchilla: Gopher's seesaw tips under 280B parameters and few tokens; Chinchilla balances 70B parameters against 1.4T tokens</title>
+  <text x="110" y="120" font-size="24" text-anchor="middle">Gopher</text>
+  <text x="290" y="120" font-size="24" text-anchor="middle">Chinchilla</text>
+  <polygon points="110,236 94,282 126,282" fill="#e9ecef" data-fill="solid"/>
+  <g transform="rotate(-20 110 236)">
+  <line x1="36" y1="236" x2="184" y2="236" stroke-width="3"/>
+  <rect x="40" y="162" width="70" height="72" fill="#a5d8ff" data-fill="hachure"/>
+  <text x="75" y="206" font-size="20" text-anchor="middle">280B</text>
+  <rect x="154" y="214" width="26" height="20" stroke-width="1.8" fill="#ffec99" data-fill="solid"/>
+  </g>
+  <polygon points="290,250 274,282 306,282" fill="#e9ecef" data-fill="solid"/>
+  <line x1="222" y1="248" x2="358" y2="248" stroke-width="3"/>
+  <rect x="226" y="212" width="40" height="36" fill="#a5d8ff" data-fill="solid"/>
+  <text x="246" y="236" font-size="18" text-anchor="middle">70B</text>
+  <rect x="312" y="212" width="42" height="36" fill="#ffec99" data-fill="solid"/>
+  <text x="333" y="236" font-size="18" text-anchor="middle">1.4T</text>
+  <line x1="40" y1="282" x2="360" y2="282" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+</svg>

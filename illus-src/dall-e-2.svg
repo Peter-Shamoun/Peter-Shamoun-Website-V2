@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>DALL-E 2: a prompt becomes a CLIP embedding, then a picture of a balloon on the moon comes out of the noise, half done</title>
+  <rect x="70" y="30" width="260" height="44" fill="#ffec99" data-fill="solid"/>
+  <text x="200" y="60" font-size="22" text-anchor="middle">a balloon on the moon</text>
+  <line x1="200" y1="76" x2="200" y2="100" stroke="#1971c2" stroke-width="2.2"/>
+  <polyline points="194.5,90.5 200,100 205.5,90.5" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
+  <rect x="128" y="104" width="14" height="14" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="146" y="104" width="14" height="14" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="164" y="104" width="14" height="14" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="182" y="104" width="14" height="14" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="200" y="104" width="14" height="14" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="218" y="104" width="14" height="14" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="236" y="104" width="14" height="14" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="254" y="104" width="14" height="14" stroke-width="1.4" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="200" y1="122" x2="200" y2="146" stroke="#1971c2" stroke-width="2.2"/>
+  <polyline points="194.5,136.5 200,146 205.5,136.5" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
+  <rect x="70" y="150" width="260" height="200" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <path d="M72 312 C 140 284, 260 284, 328 312" stroke-width="2"/>
+  <ellipse cx="96" cy="330" rx="10" ry="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <ellipse cx="150" cy="318" rx="10" ry="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <ellipse cx="270" cy="326" rx="10" ry="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <ellipse cx="300" cy="336" rx="10" ry="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <path d="M252 296 C 246 270, 262 252, 254 230" stroke-width="1.4" data-strokes="1"/>
+  <ellipse cx="254" cy="206" rx="22" ry="26" stroke-width="2.2" fill="#ffc9c9" data-fill="solid"/>
+  <circle cx="108" cy="180" r="3" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="310" cy="170" r="3" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="73" y="153" width="118" height="194" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="7" data-weight="1.2"/>
+</svg>

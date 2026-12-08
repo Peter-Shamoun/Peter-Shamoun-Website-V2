@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Waymo goes driverless: a car with a roof sensor at the kerb, the driver seat empty, a passenger in the back waving</title>
+  <line x1="36" y1="300" x2="364" y2="300" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <line x1="36" y1="312" x2="364" y2="312" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M48 272 C 48 248, 60 238, 90 234 L120 186 C 128 176, 140 172, 160 172 L262 172 C 280 172, 292 180, 304 196 L326 232 C 346 236, 356 246, 356 266 L356 280 L48 280 Z" fill="#a5d8ff" data-fill="hachure"/>
+  <rect x="186" y="148" width="40" height="22" stroke-width="2" fill="#e9ecef" data-fill="solid"/>
+  <rect x="198" y="138" width="16" height="10" stroke-width="1.6" fill="#868e96" data-fill="solid" data-strokes="1"/>
+  <polygon points="128,230 146,192 200,192 200,230" stroke-width="2" fill="#ffffff" data-fill="solid"/>
+  <polygon points="212,230 212,192 274,192 300,230" stroke-width="2" fill="#ffffff" data-fill="solid"/>
+  <path d="M246 228 L244 206 C 244 200, 252 198, 254 204 L256 228" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <circle cx="286" cy="214" r="9" stroke-width="2"/>
+  <line x1="286" y1="214" x2="270" y2="222" stroke-width="1.6" data-strokes="1"/>
+  <path d="M164.3 230 C 164.3 208.4, 169 203, 176 203 C 183 203, 187.7 208.4, 187.7 230 Z" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="176" cy="193.1" r="8.1" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="186" y1="206" x2="196" y2="186" stroke-width="3"/>
+  <line x1="196" y1="186" x2="200" y2="192" stroke-width="2" data-strokes="1"/>
+  <circle cx="110" cy="282" r="24" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="110" cy="282" r="9" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <circle cx="290" cy="282" r="24" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="290" cy="282" r="9" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+</svg>

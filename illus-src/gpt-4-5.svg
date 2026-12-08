@@ -1,14 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>GPT-4.5: a very tall, very expensive model block towering over a benchmark bar that has only crept up a little</title>
-  <line x1="40" y1="340" x2="360" y2="340" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
-  <rect x="60" y="44" width="140" height="296" fill="#e9ecef" data-fill="hachure"/>
-  <text x="130" y="200" font-size="30" text-anchor="middle">huge</text>
-  <rect x="176" y="60" width="60" height="30" stroke-width="1.8" fill="#ffec99" data-fill="solid"/>
-  <text x="206" y="82" font-size="20" text-anchor="middle">$$$</text>
-  <rect x="250" y="300" width="40" height="40" stroke="#868e96" stroke-width="1.6" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
-  <rect x="300" y="294" width="40" height="46" fill="#b2f2bb" data-fill="solid"/>
-  <line x1="320" y1="284" x2="320" y2="264" stroke="#1971c2" stroke-width="2"/>
-  <polyline points="323.5,270.1 320,264 316.5,270.1" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
-  <text x="296" y="248" font-size="20" text-anchor="middle" fill="#868e96">a bit</text>
-  <text x="294" y="370" font-size="18" text-anchor="middle" fill="#868e96">benchmarks</text>
+  <title>GPT-4.5: an enormous model block with a tiny person beside it, and a magnifying glass needed to see that its bar beats the old one</title>
+  <line x1="40" y1="340" x2="360" y2="340" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="56" y="44" width="130" height="296" fill="#a5d8ff" data-gap="8"/>
+  <line x1="56" y1="104" x2="186" y2="104" stroke-width="1.4" data-strokes="1"/>
+  <line x1="56" y1="164" x2="186" y2="164" stroke-width="1.4" data-strokes="1"/>
+  <line x1="56" y1="224" x2="186" y2="224" stroke-width="1.4" data-strokes="1"/>
+  <line x1="56" y1="284" x2="186" y2="284" stroke-width="1.4" data-strokes="1"/>
+  <rect x="84" y="62" width="74" height="40" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <text x="121" y="92" font-size="28" text-anchor="middle">4.5</text>
+  <circle cx="206" cy="306" r="6" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <path d="M206 312 L206 326 M206 326 L200 340 M206 326 L212 340 M198 318 L214 318" stroke-width="1.6" data-strokes="1"/>
+  <rect x="244" y="250" width="40" height="90" fill="#e9ecef" data-fill="solid"/>
+  <rect x="300" y="246" width="40" height="94" fill="#b2f2bb" data-fill="solid"/>
+  <text x="264" y="370" font-size="22" text-anchor="middle">old</text>
+  <text x="320" y="370" font-size="22" text-anchor="middle">4.5</text>
+  <circle cx="292" cy="248" r="14" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="282" y1="238" x2="262" y2="174" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <line x1="304" y1="240" x2="338" y2="178" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="298" cy="132" r="54" fill="#ffffff" data-fill="solid" stroke-width="2.2"/>
+  <rect x="250" y="144" width="46" height="36" fill="#e9ecef" data-fill="solid" stroke="none"/>
+  <rect x="300" y="128" width="46" height="52" fill="#b2f2bb" data-fill="solid" stroke="none"/>
+  <polyline points="250,144 296,144 296,182" stroke-width="2.2" data-strokes="1"/>
+  <polyline points="300,182 300,128 346,128" stroke-width="2.2" data-strokes="1"/>
+  <text x="298" y="66" font-size="24" text-anchor="middle" fill="#e03131">barely</text>
 </svg>

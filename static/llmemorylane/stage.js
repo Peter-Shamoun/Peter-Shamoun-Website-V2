@@ -57,7 +57,9 @@ export class Stage {
     sign.setAttribute("class", "sign");
     sign.setAttribute("viewBox", "0 0 400 400");
     sign.setAttribute("aria-hidden", "true");
-    fig.appendChild(h("div", "frame drawn")).appendChild(sign);
+    const frame = fig.appendChild(h("div", "frame drawn"));
+    frame.appendChild(sign);
+    altArt(frame, `illus/era-${s.era}.svg`);
     const cold = !!ERAS[s.era].cold;
     drawSign(sign, { main: s.info.sign, sub: s.info.years.replace(/^(\d{4})–(\d{2})(\d{2})$/, "$1–$3"), seed: 40 + i, snow: cold, forward: true });
     const text = h("div", "text", null, a);
@@ -147,7 +149,9 @@ export class Stage {
     sign.setAttribute("class", "sign");
     sign.setAttribute("viewBox", "0 0 400 400");
     sign.setAttribute("aria-hidden", "true");
-    fig.appendChild(h("div", "frame drawn")).appendChild(sign);
+    const frame = fig.appendChild(h("div", "frame drawn"));
+    frame.appendChild(sign);
+    altArt(frame, "illus/outro.svg");
     drawSign(sign, { main: "you are here", sub: "1943", seed: 9, flat: true });
 
     const text = h("div", "text", null, a);
@@ -206,7 +210,11 @@ export class Stage {
       const a = this.get(j);
       for (const img of a.querySelectorAll("img[data-src]")) {
         const frame = img.parentNode;
-        if (frame.classList.contains("frame")) {
+        if (img.classList.contains("alt-art")) {
+          // an illustrator's drawing replaces the built-in signpost once it loads
+          img.addEventListener("load", () => frame.classList.add("art"), { once: true });
+          img.addEventListener("error", () => img.remove(), { once: true });
+        } else if (frame.classList.contains("frame")) {
           img.addEventListener("load", () => frame.classList.add("drawn"), { once: true });
           img.addEventListener("error", () => { img.remove(); frame.classList.add("missing"); placeholder(frame, j); }, { once: true });
         }
@@ -270,6 +278,12 @@ export class Stage {
     fig.appendChild(ring);
     h("span", "speck", null, fig).setAttribute("aria-hidden", "true");
   }
+}
+
+function altArt(frame, src) {
+  const img = h("img", "alt-art", null, frame);
+  img.width = 400; img.height = 400; img.alt = "";
+  img.dataset.src = src;
 }
 
 function arrowUp(seed) {

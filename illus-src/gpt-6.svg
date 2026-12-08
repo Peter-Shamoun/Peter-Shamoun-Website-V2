@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GPT-6: a compute dial pinned at critical on a model filling the stage, with a velvet rope in front marked limited</title>
+  <rect x="40" y="40" width="320" height="190" fill="#a5d8ff" data-fill="hachure" data-gap="8"/>
+  <path d="M120 200 C 120 104, 280 104, 280 200 Z" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <path d="M240 130 C 260 144, 272 166, 276 196" stroke="#e03131" stroke-width="5" data-rough="0.6"/>
+  <line x1="200" y1="198" x2="272" y2="186" stroke-width="3.4"/>
+  <circle cx="200" cy="198" r="6" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <text x="200" y="90" font-size="22" text-anchor="middle" fill="#e03131">critical</text>
+  <line x1="30" y1="350" x2="370" y2="350" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <line x1="70" y1="350" x2="70" y2="268" stroke-width="4"/>
+  <circle cx="70" cy="262" r="8" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="70" cy="350" rx="18" ry="5" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <line x1="330" y1="350" x2="330" y2="268" stroke-width="4"/>
+  <circle cx="330" cy="262" r="8" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <ellipse cx="330" cy="350" rx="18" ry="5" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <path d="M74 268 C 130 320, 270 320, 326 268" stroke="#e03131" stroke-width="4" data-rough="0.8"/>
+  <rect x="146" y="316" width="108" height="30" stroke-width="1.8" fill="#ffffff" data-fill="solid"/>
+  <text x="200" y="337" font-size="20" text-anchor="middle">limited</text>
+</svg>

@@ -142,8 +142,8 @@ await T.test("scrubber: dragging the rail lands on the stop under the pointer", 
     await settle(o.page, 700);
     w = await where(o.page);
     eq(w.hash, "#end", "dragging past the right end");
-    // a click (no drag) on the rail near the start
-    await o.page.mouse.click(xAt(0), y);
+    // a click (no drag) on the rail near the start, held for a normal 40 ms
+    await o.page.mouse.click(xAt(0), y, { delay: 40 });
     await settle(o.page, 700);
     eq((await where(o.page)).i, 0, "click at the left end");
     // keyboard on the slider
@@ -153,6 +153,16 @@ await T.test("scrubber: dragging the rail lands on the stop under the pointer", 
     await o.page.keyboard.press("End"); await settle(o.page, 700);
     eq((await where(o.page)).hash, "#end", "End on the focused slider");
     assert(!o.log.errors.length, o.log.errors.join("\n"));
+  } finally { await o.close(); }
+});
+
+await T.test("scrubber: a quick click (down and up in the same frame) lands where clicked", async () => {
+  const o = await open(browser, BASE, { hash: "#end" });
+  try {
+    const rail = await o.page.locator(".scrub .rail").boundingBox();
+    await o.page.mouse.click(rail.x + 14, rail.y + rail.height * 0.62, { delay: 0 });
+    await settle(o.page, 900);
+    eq((await where(o.page)).i, 0, "stop after a fast click at the left end of the rail, starting from the outro");
   } finally { await o.close(); }
 });
 
@@ -180,10 +190,11 @@ await T.test("deep link to an unknown id falls back to the intro without errors"
 await T.test("back button: moving between stops adds no history; one Back leaves the page", async () => {
   const o = await open(browser, BASE, { before: (p) => p.goto(srv.base.replace(/llmemorylane\/$/, "robots.txt")) });
   try {
+    const len0 = await o.page.evaluate(() => history.length);
     for (let k = 0; k < 4; k++) { await o.page.keyboard.press("ArrowRight"); await settle(o.page, 120); }
     await settle(o.page);
     const len = await o.page.evaluate(() => history.length);
-    eq(len, 2, "history.length after walking 4 stops (start page + this page)");
+    eq(len - len0, 0, "history entries added by walking 4 stops");
     await o.page.goBack();
     await o.page.waitForTimeout(300);
     assert(/robots\.txt$/.test(o.page.url()), `Back went to ${o.page.url()}, wanted the previous page`);

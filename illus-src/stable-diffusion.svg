@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>Stable Diffusion: four frames going from pure noise to a clean picture of a sailboat, one denoising step at a time</title>
   <rect x="48" y="44" width="132" height="132" stroke-width="2"/>
-  <rect x="51" y="47" width="126" height="126" fill="#868e96" data-fill="cross-hatch" data-gap="5" data-weight="1.2" stroke="none" data-rough="3"/>
+  <rect x="51" y="47" width="126" height="126" fill="#868e96" data-fill="cross-hatch" data-gap="7" data-weight="1.2" stroke="none" data-rough="3"/>
   <rect x="220" y="44" width="132" height="132" stroke-width="2"/>
-  <rect x="223" y="47" width="126" height="126" fill="#868e96" data-fill="cross-hatch" data-gap="8" data-weight="1.2" stroke="none" data-rough="3"/>
+  <rect x="223" y="47" width="126" height="126" fill="#868e96" data-fill="cross-hatch" data-gap="10" data-weight="1.2" stroke="none" data-rough="3"/>
   <line x1="285" y1="71" x2="285" y2="139" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
   <polygon points="285,73 285,133 251,133" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
   <polygon points="245,141 327,141 315,155 257,155" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>

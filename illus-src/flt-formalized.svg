@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Fermat's Last Theorem formalized: the equation from the margin, a 13-million-line stack of printout, and a green Lean check</title>
+  <text x="40" y="86" font-size="36" text-anchor="start">x</text>
+  <text x="62" y="66" font-size="22" text-anchor="start">n</text>
+  <text x="84" y="86" font-size="36" text-anchor="start">+ y</text>
+  <text x="132" y="66" font-size="22" text-anchor="start">n</text>
+  <text x="154" y="86" font-size="36" text-anchor="start">= z</text>
+  <text x="202" y="66" font-size="22" text-anchor="start">n</text>
+  <path d="M38 100 C 90 96, 160 104, 220 98" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="247" y="324" width="96" height="16" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="253" y="306" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="247" y="288" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="253" y="270" width="96" height="16" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="247" y="252" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="253" y="234" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="247" y="216" width="96" height="16" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="253" y="198" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="247" y="180" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="253" y="162" width="96" height="16" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="247" y="144" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="253" y="126" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="247" y="108" width="96" height="16" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="253" y="90" width="96" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <text x="298" y="72" font-size="22" text-anchor="middle">13M lines</text>
+  <circle cx="150" cy="250" r="52" stroke-width="2.6" fill="#b2f2bb" data-fill="solid"/>
+  <polyline points="129.2,252 144.8,270.2 176,228.6" stroke="#1e1e1e" stroke-width="4" data-rough="0.6"/>
+  <text x="150" y="334" font-size="20" text-anchor="middle">checked in Lean</text>
+  <text x="150" y="362" font-size="22" text-anchor="middle">11 days</text>
+  <line x1="30" y1="342" x2="370" y2="342" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+</svg>

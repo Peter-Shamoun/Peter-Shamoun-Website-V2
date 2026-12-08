@@ -9,7 +9,7 @@
   <line x1="118" y1="284" x2="134" y2="284" stroke="#e03131" stroke-width="2"/>
   <polyline points="127.9,287.5 134,284 127.9,280.5" stroke="#e03131" stroke-width="2" data-strokes="1"/>
   <line x1="40" y1="284" x2="132" y2="284" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <text x="86" y="330" font-size="20" text-anchor="middle" fill="#868e96">out</text>
+  <text x="86" y="332" font-size="22" text-anchor="middle">out</text>
   <rect x="148" y="60" width="104" height="240" stroke="#1e1e1e" stroke-width="2"/>
   <text x="200" y="92" font-size="22" text-anchor="middle">Mon</text>
   <rect x="166" y="120" width="62" height="86" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-strokes="1"/>
@@ -22,7 +22,7 @@
   <polyline points="178,186.1 184,183.8 190,184.9 196,188.2 202,189.3 208,186.8 214,184.5 220,185.6 226,188.3" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
   <polyline points="178,197.1 184,196.8 190,199.4 196,200.8 202,198.5 208,195.4 214,195.6 220,198.4 226,199.4" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
   <line x1="154" y1="290" x2="246" y2="290" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <text x="200" y="330" font-size="20" text-anchor="middle" fill="#868e96">700+ sign</text>
+  <text x="200" y="332" font-size="22" text-anchor="middle">700+ sign</text>
   <rect x="262" y="60" width="104" height="240" stroke="#1e1e1e" stroke-width="2"/>
   <text x="314" y="92" font-size="22" text-anchor="middle">Wed</text>
   <rect x="292" y="130" width="44" height="96" stroke-width="2" fill="#ffd8a8" data-fill="hachure"/>
@@ -32,5 +32,5 @@
   <line x1="334" y1="284" x2="318" y2="284" stroke="#1971c2" stroke-width="2"/>
   <polyline points="324.1,280.5 318,284 324.1,287.5" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
   <line x1="268" y1="284" x2="360" y2="284" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <text x="314" y="330" font-size="20" text-anchor="middle" fill="#868e96">back in</text>
+  <text x="314" y="332" font-size="22" text-anchor="middle">back in</text>
 </svg>

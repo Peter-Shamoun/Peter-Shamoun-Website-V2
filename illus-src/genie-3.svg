@@ -1,24 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>Genie 3: a text prompt unfolds into a small walkable world, with footprints leading into it</title>
-  <rect x="40" y="50" width="140" height="60" fill="#ffec99" data-fill="solid"/>
-  <text x="110" y="88" font-size="18" text-anchor="middle">a misty forest</text>
-  <path d="M110 112 C 110 150, 140 170, 170 180" stroke="#1971c2" stroke-width="2.2"/>
-  <polyline points="159.2,182.2 170,180 162.7,171.8" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
-  <polygon points="130,230 240,294 240,324 130,260" fill="#ffd8a8" data-fill="hachure"/>
-  <polygon points="350,230 240,294 240,324 350,260" fill="#ffd8a8" data-fill="solid"/>
-  <polygon points="130,230 240,166 350,230 240,294" fill="#b2f2bb" data-fill="hachure"/>
-  <line x1="214" y1="196" x2="214" y2="214" stroke-width="2.4"/>
-  <polygon points="200,200 214,170 228,200" stroke-width="1.8" fill="#b2f2bb" data-fill="solid"/>
-  <line x1="262" y1="210" x2="262" y2="228" stroke-width="2.4"/>
-  <polygon points="248,214 262,184 276,214" stroke-width="1.8" fill="#b2f2bb" data-fill="solid"/>
-  <line x1="290" y1="232" x2="290" y2="250" stroke-width="2.4"/>
-  <polygon points="276,236 290,206 304,236" stroke-width="1.8" fill="#b2f2bb" data-fill="solid"/>
-  <ellipse cx="150" cy="236" rx="5" ry="3.5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <ellipse cx="168" cy="237" rx="5" ry="3.5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <ellipse cx="186" cy="222" rx="5" ry="3.5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <ellipse cx="204" cy="223" rx="5" ry="3.5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <ellipse cx="222" cy="208" rx="5" ry="3.5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <path d="M236.2 214 C 236.2 199.6, 239.3 196, 244 196 C 248.7 196, 251.8 199.6, 251.8 214 Z" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
-  <circle cx="244" cy="189.4" r="5.4" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
-  <text x="300" y="354" font-size="22" text-anchor="middle" fill="#868e96">24 fps</text>
+<title>Genie 3: a one-line prompt pops up out of an open book as a small forest world, with a tiny walker on the path and arrow keys to steer</title>
+<polygon points="44,266 200,290 200,322 36,296" fill="#ffffff" data-fill="solid" stroke-width="2.2"/>
+<polygon points="200,290 356,266 364,296 200,322" fill="#ffffff" data-fill="solid" stroke-width="2.2"/>
+<path d="M40 300 L200 328 L360 300" stroke-width="1.6"/>
+<line x1="200" y1="290" x2="200" y2="322" stroke-width="1.6"/>
+<path d="M84 282 C 110 180, 160 150, 210 150 C 260 150, 300 190, 318 278 Z" fill="#b2f2bb" data-gap="7"/>
+<path d="M100 276 L94 288 M306 274 L312 286" stroke-width="1.4" data-strokes="1"/>
+<path d="M176 286 C 160 260, 230 246, 214 222 C 200 202, 236 190, 220 166 L232 166 C 246 190, 222 204, 236 222 C 258 248, 206 266, 218 286 Z" fill="#ffffff" data-fill="solid" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
+
+
+<line x1="122" y1="236" x2="122" y2="226.0" stroke-width="1.8" data-strokes="1"/>
+<polygon points="109.0,226.0 122,192.0 135.0,226.0" fill="#1e1e1e" data-fill="hachure" data-gap="4" stroke-width="1.6"/>
+<line x1="146" y1="210" x2="146" y2="201.0" stroke-width="1.8" data-strokes="1"/>
+<polygon points="134.3,201.0 146,170.4 157.7,201.0" fill="#1e1e1e" data-fill="hachure" data-gap="4" stroke-width="1.6"/>
+<line x1="272" y1="224" x2="272" y2="214.0" stroke-width="1.8" data-strokes="1"/>
+<polygon points="259.0,214.0 272,180.0 285.0,214.0" fill="#1e1e1e" data-fill="hachure" data-gap="4" stroke-width="1.6"/>
+<line x1="292" y1="256" x2="292" y2="247.0" stroke-width="1.8" data-strokes="1"/>
+<polygon points="280.3,247.0 292,216.4 303.7,247.0" fill="#1e1e1e" data-fill="hachure" data-gap="4" stroke-width="1.6"/>
+<line x1="258" y1="186" x2="258" y2="178.0" stroke-width="1.8" data-strokes="1"/>
+<polygon points="247.6,178.0 258,150.8 268.4,178.0" fill="#1e1e1e" data-fill="hachure" data-gap="4" stroke-width="1.6"/>
+<line x1="168" y1="180" x2="168" y2="172.0" stroke-width="1.8" data-strokes="1"/>
+<polygon points="157.6,172.0 168,144.8 178.4,172.0" fill="#1e1e1e" data-fill="hachure" data-gap="4" stroke-width="1.6"/>
+<line x1="110" y1="272" x2="110" y2="264.0" stroke-width="1.8" data-strokes="1"/>
+<polygon points="99.6,264.0 110,236.8 120.4,264.0" fill="#1e1e1e" data-fill="hachure" data-gap="4" stroke-width="1.6"/>
+<circle cx="205" cy="232" r="5" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<path d="M205 237 L205 250 M205 250 L200 260 M205 250 L211 259 M199 242 L211 242" stroke-width="1.8" data-strokes="1"/>
+<path d="M196 276 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+<path d="M204 268 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+<path d="M192 262 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+<g transform="rotate(-4 130 76)"><rect x="46" y="54" width="170" height="44" fill="#ffec99" data-fill="solid" stroke-width="2"/>
+<text x="131" y="84" font-size="22" text-anchor="middle">a forest path</text></g>
+<path d="M150 104 C 160 130, 180 140, 192 150" stroke="#1971c2" stroke-width="2"/>
+<polyline points="180,150 193,151 189,139" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+<rect x="298" y="52" width="28" height="28" rx="4" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<polyline points="306,69 312,61 318,69" stroke-width="2" data-rough="0.4" data-strokes="1"/>
+<rect x="266" y="84" width="28" height="28" rx="4" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<polyline points="283,92 275,98 283,104" stroke-width="2" data-rough="0.4" data-strokes="1"/>
+<rect x="298" y="84" width="28" height="28" rx="4" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<polyline points="306,95 312,103 318,95" stroke-width="2" data-rough="0.4" data-strokes="1"/>
+<rect x="330" y="84" width="28" height="28" rx="4" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<polyline points="341,92 349,98 341,104" stroke-width="2" data-rough="0.4" data-strokes="1"/>
 </svg>

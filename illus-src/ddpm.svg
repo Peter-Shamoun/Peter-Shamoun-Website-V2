@@ -8,14 +8,14 @@
   <polygon points="139,190 157,172 175,190" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
   <rect x="143" y="190" width="28" height="22" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
   <rect x="153" y="198" width="8" height="14" stroke="#1e1e1e" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <rect x="123" y="153" width="68" height="68" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="14" data-weight="1.2"/>
+  <rect x="123" y="153" width="68" height="68" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="18" data-weight="1.2"/>
   <rect x="206" y="150" width="74" height="74" stroke-width="2" fill="#ffffff" data-fill="solid"/>
   <polygon points="225,190 243,172 261,190" stroke="#868e96" stroke-width="1.8" data-strokes="1"/>
   <rect x="229" y="190" width="28" height="22" stroke="#868e96" stroke-width="1.8" data-strokes="1"/>
   <rect x="239" y="198" width="8" height="14" stroke="#868e96" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <rect x="209" y="153" width="68" height="68" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="7" data-weight="1.2"/>
+  <rect x="209" y="153" width="68" height="68" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="11" data-weight="1.2"/>
   <rect x="292" y="150" width="74" height="74" stroke-width="2" fill="#ffffff" data-fill="solid"/>
-  <rect x="295" y="153" width="68" height="68" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="4" data-weight="1.2"/>
+  <rect x="295" y="153" width="68" height="68" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="7" data-weight="1.2"/>
   <path d="M60 136 C 120 96, 250 96, 320 136" stroke="#868e96" stroke-width="2"/>
   <polyline points="309,136 320,136 314.5,126.5" stroke="#868e96" stroke-width="2" data-strokes="1"/>
   <text x="190" y="88" font-size="22" text-anchor="middle" fill="#868e96">add noise</text>

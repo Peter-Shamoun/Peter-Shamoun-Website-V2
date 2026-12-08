@@ -24,5 +24,5 @@
   <ellipse cx="254" cy="206" rx="22" ry="26" stroke-width="2.2" fill="#ffc9c9" data-fill="solid"/>
   <circle cx="108" cy="180" r="3" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <circle cx="310" cy="170" r="3" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <rect x="73" y="153" width="118" height="194" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="7" data-weight="1.2"/>
+  <rect x="73" y="153" width="118" height="194" stroke="none" fill="#868e96" data-fill="cross-hatch" data-rough="3" data-gap="11" data-weight="1.2"/>
 </svg>

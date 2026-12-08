@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Sequence to sequence: one LSTM chain reads English into a single thought vector, a second chain unrolls it into French</title>
+  <rect x="50" y="184" width="28" height="32" fill="#ffec99" data-fill="solid"/>
+  <rect x="86" y="184" width="28" height="32" fill="#ffec99" data-fill="solid"/>
+  <rect x="122" y="184" width="28" height="32" fill="#ffec99" data-fill="solid"/>
+  <rect x="158" y="184" width="28" height="32" fill="#ffec99" data-fill="solid"/>
+  <rect x="238" y="184" width="28" height="32" fill="#a5d8ff" data-fill="solid"/>
+  <rect x="274" y="184" width="28" height="32" fill="#a5d8ff" data-fill="solid"/>
+  <rect x="310" y="184" width="28" height="32" fill="#a5d8ff" data-fill="solid"/>
+  <rect x="346" y="184" width="28" height="32" fill="#a5d8ff" data-fill="solid"/>
+  <line x1="78" y1="200" x2="85" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="78.9,203.5 85,200 78.9,196.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <line x1="114" y1="200" x2="121" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="114.9,203.5 121,200 114.9,196.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <line x1="150" y1="200" x2="157" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="150.9,203.5 157,200 150.9,196.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <line x1="266" y1="200" x2="273" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="266.9,203.5 273,200 266.9,196.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <line x1="302" y1="200" x2="309" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="302.9,203.5 309,200 302.9,196.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <line x1="338" y1="200" x2="345" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="338.9,203.5 345,200 338.9,196.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <line x1="186" y1="200" x2="182" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="188.1,196.5 182,200 188.1,203.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <circle cx="200" cy="200" r="17" stroke-width="2.6" fill="#ffec99" data-fill="cross-hatch"/>
+  <line x1="218" y1="200" x2="237" y2="200" stroke="#1e1e1e" stroke-width="1.8"/>
+  <polyline points="230.9,203.5 237,200 230.9,196.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <rect x="56" y="262" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="64" y1="260" x2="64" y2="218" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="67.5,224.1 64,218 60.5,224.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <rect x="92" y="262" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="100" y1="260" x2="100" y2="218" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="103.5,224.1 100,218 96.5,224.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <rect x="128" y="262" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="136" y1="260" x2="136" y2="218" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="139.5,224.1 136,218 132.5,224.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <rect x="164" y="262" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="172" y1="260" x2="172" y2="218" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="175.5,224.1 172,218 168.5,224.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <line x1="252" y1="182" x2="252" y2="140" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="255.5,146.1 252,140 248.5,146.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <rect x="244" y="122" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="288" y1="182" x2="288" y2="140" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="291.5,146.1 288,140 284.5,146.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <rect x="280" y="122" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="324" y1="182" x2="324" y2="140" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="327.5,146.1 324,140 320.5,146.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <rect x="316" y="122" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="360" y1="182" x2="360" y2="140" stroke="#1971c2" stroke-width="1.8"/>
+  <polyline points="363.5,146.1 360,140 356.5,146.1" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <rect x="352" y="122" width="16" height="16" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="118" y="312" font-size="24" text-anchor="middle">English</text>
+  <text x="294" y="108" font-size="24" text-anchor="middle">French</text>
+</svg>

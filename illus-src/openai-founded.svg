@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>OpenAI is founded: a blank lab notebook dated December 2015, open on a desk next to a pile of pledge cheques</title>
+  <line x1="40" y1="330" x2="360" y2="330" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="52,300 196,312 196,96 60,86" fill="#ffffff" data-fill="solid"/>
+  <polygon points="340,300 196,312 196,96 332,86" fill="#ffffff" data-fill="solid"/>
+  <circle cx="196" cy="112" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="196" cy="136" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="196" cy="160" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="196" cy="184" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="196" cy="208" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="196" cy="232" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="196" cy="256" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="196" cy="280" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <text x="126" y="130" font-size="22" text-anchor="middle">Dec 2015</text>
+  <line x1="76" y1="162" x2="182" y2="164" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="212" y1="164" x2="318" y2="162" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="76" y1="184.4" x2="182" y2="186.4" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="212" y1="186" x2="318" y2="184" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="76" y1="206.8" x2="182" y2="208.8" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="212" y1="208" x2="318" y2="206" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="76" y1="229.2" x2="182" y2="231.2" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="212" y1="230" x2="318" y2="228" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="76" y1="251.6" x2="182" y2="253.6" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="212" y1="252" x2="318" y2="250" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="76" y1="274" x2="182" y2="276" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="212" y1="274" x2="318" y2="272" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <text x="264" y="236" font-size="40" text-anchor="middle" fill="#868e96">?</text>
+  <g transform="rotate(-4 300 326)">
+  <rect x="256" y="316" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  </g>
+  <g transform="rotate(3 300 316)">
+  <rect x="256" y="306" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  </g>
+  <g transform="rotate(-2 300 306)">
+  <rect x="256" y="296" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  </g>
+  <g transform="rotate(5 300 296)">
+  <rect x="256" y="286" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  </g>
+  <text x="296" y="304" font-size="22" text-anchor="middle">$</text>
+</svg>

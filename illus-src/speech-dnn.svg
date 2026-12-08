@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Deep nets take over speech: a sound wave goes through a deep stack and comes out as words, the old bell-curve mixture model crossed out</title>
+  <polyline points="40,150 43,152.1 46,155.1 49,153.3 52,145.5 55,137.9 58,138.8 61,150.3 64,164.3 67,168.8 70,158.5 73,140.2 76,128.6 79,133.2 82,150.7 85,167.2 88,170 91,157.8 94,141.4 97,133.6 100,138.8 103,150.6 106,158.6 109,157.9" stroke="#1971c2" stroke-width="2.2"/>
+  <line x1="116" y1="150" x2="138" y2="150" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="128.5,155.5 138,150 128.5,144.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="150" y="92" width="14" height="116" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="174" y="92" width="14" height="116" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="198" y="92" width="14" height="116" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="222" y="92" width="14" height="116" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="246" y="92" width="14" height="116" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <line x1="164" y1="110" x2="174" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="110" x2="174" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="110" x2="174" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="150" x2="174" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="150" x2="174" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="150" x2="174" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="190" x2="174" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="190" x2="174" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="164" y1="190" x2="174" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="110" x2="198" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="110" x2="198" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="110" x2="198" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="150" x2="198" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="150" x2="198" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="150" x2="198" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="190" x2="198" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="190" x2="198" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="190" x2="198" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="110" x2="222" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="110" x2="222" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="110" x2="222" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="150" x2="222" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="150" x2="222" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="150" x2="222" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="190" x2="222" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="190" x2="222" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="212" y1="190" x2="222" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="110" x2="246" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="110" x2="246" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="110" x2="246" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="150" x2="246" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="150" x2="246" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="150" x2="246" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="190" x2="246" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="190" x2="246" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="236" y1="190" x2="246" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+  <line x1="272" y1="150" x2="294" y2="150" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="284.5,155.5 294,150 284.5,144.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="298" y="124" width="62" height="52" fill="#ffffff" data-fill="solid"/>
+  <text x="329" y="147" font-size="20" text-anchor="middle">call</text>
+  <text x="329" y="168" font-size="20" text-anchor="middle">mom</text>
+  <path d="M70 330 C 90 330, 96 262, 112 262 C 128 262, 134 330, 154 330" stroke="#868e96" stroke-width="2"/>
+  <path d="M120 330 C 140 330, 146 280, 162 280 C 178 280, 184 330, 204 330" stroke="#868e96" stroke-width="2"/>
+  <path d="M160 330 C 180 330, 186 296, 202 296 C 218 296, 224 330, 244 330" stroke="#868e96" stroke-width="2"/>
+  <line x1="60" y1="332" x2="256" y2="332" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <line x1="118" y1="258" x2="198" y2="338" stroke="#e03131" stroke-width="3" data-strokes="1"/>
+  <line x1="118" y1="338" x2="198" y2="258" stroke="#e03131" stroke-width="3" data-strokes="1"/>
+  <text x="310" y="300" font-size="24" text-anchor="middle" fill="#868e96">GMM</text>
+</svg>

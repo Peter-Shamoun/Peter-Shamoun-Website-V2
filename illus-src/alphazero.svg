@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>AlphaZero: a self-play loop circling a blank rulebook, with Go stones, a chess pawn and a shogi piece around it</title>
+  <path d="M200 58 C 300 58, 342 150, 330 210" stroke="#1971c2" stroke-width="2.6"/>
+  <polyline points="325.8,197.7 330,210 338.6,200.2" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+  <path d="M320 262 C 280 350, 120 350, 82 276" stroke="#1971c2" stroke-width="2.6"/>
+  <polyline points="92.9,283 82,276 81.4,289" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+  <path d="M70 214 C 56 140, 110 64, 180 58" stroke="#1971c2" stroke-width="2.6"/>
+  <polyline points="169.3,65.4 180,58 168.2,52.5" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+  <text x="200" y="40" font-size="22" text-anchor="middle">self-play</text>
+  <polygon points="140,160 200,170 200,250 140,240" fill="#ffffff" data-fill="solid"/>
+  <polygon points="260,160 200,170 200,250 260,240" fill="#ffffff" data-fill="solid"/>
+  <text x="170" y="198" font-size="18" text-anchor="middle">rules</text>
+  <line x1="150" y1="214" x2="190" y2="220" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <line x1="210" y1="220" x2="250" y2="214" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <line x1="300" y1="96" x2="300" y2="124" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="300" y1="96" x2="328" y2="96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="314" y1="96" x2="314" y2="124" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="300" y1="110" x2="328" y2="110" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="328" y1="96" x2="328" y2="124" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="300" y1="124" x2="328" y2="124" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <circle cx="300" cy="110" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <circle cx="314" cy="96" r="7" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <circle cx="328" cy="124" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="260" y="312" width="36" height="10" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <polygon points="270,290 286,290 292,312 264,312" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <circle cx="278" cy="282" r="10" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <polygon points="76,152 66,166 64,192 88,192 86,166" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+</svg>

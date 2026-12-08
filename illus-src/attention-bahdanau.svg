@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Attention: each French word looks back at the English words, hardest at the one it translates, so black and cat cross over</title>
+  <line x1="90" y1="118" x2="200" y2="282" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <line x1="200" y1="118" x2="90" y2="282" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <line x1="310" y1="118" x2="90" y2="282" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <line x1="90" y1="118" x2="310" y2="282" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <line x1="200" y1="118" x2="200" y2="282" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+  <line x1="310" y1="118" x2="310" y2="282" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+  <line x1="90" y1="118" x2="90" y2="282" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <line x1="200" y1="118" x2="310" y2="282" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <line x1="310" y1="118" x2="200" y2="282" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <rect x="44" y="74" width="92" height="44" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="90" y="104" font-size="24" text-anchor="middle">the</text>
+  <rect x="154" y="74" width="92" height="44" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="200" y="104" font-size="24" text-anchor="middle">black</text>
+  <rect x="264" y="74" width="92" height="44" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="310" y="104" font-size="24" text-anchor="middle">cat</text>
+  <rect x="44" y="282" width="92" height="44" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <text x="90" y="312" font-size="24" text-anchor="middle">le</text>
+  <rect x="154" y="282" width="92" height="44" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <text x="200" y="312" font-size="24" text-anchor="middle">chat</text>
+  <rect x="264" y="282" width="92" height="44" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <text x="310" y="312" font-size="24" text-anchor="middle">noir</text>
+</svg>

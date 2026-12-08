@@ -1,38 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>Hugging Face Transformers: shelves of model boxes, each with a download arrow, and one line of code pulling a model down</title>
-  <line x1="30" y1="150" x2="370" y2="150" stroke-width="3"/>
-  <rect x="40" y="86" width="52" height="64" stroke-width="1.8" fill="#ffec99" data-fill="solid"/>
-  <line x1="66" y1="96" x2="66" y2="138" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="63,132.8 66,138 69,132.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="106" y="98" width="52" height="52" stroke-width="1.8" fill="#a5d8ff" data-fill="solid"/>
-  <line x1="132" y1="108" x2="132" y2="138" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="129,132.8 132,138 135,132.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="172" y="80" width="52" height="70" stroke-width="1.8" fill="#ffd8a8" data-fill="solid"/>
-  <line x1="198" y1="90" x2="198" y2="138" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="195,132.8 198,138 201,132.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="238" y="92" width="52" height="58" stroke-width="1.8" fill="#b2f2bb" data-fill="solid"/>
-  <line x1="264" y1="102" x2="264" y2="138" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="261,132.8 264,138 267,132.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="304" y="104" width="52" height="46" stroke-width="1.8" fill="#e9ecef" data-fill="solid"/>
-  <line x1="330" y1="114" x2="330" y2="138" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="327,132.8 330,138 333,132.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <line x1="30" y1="250" x2="370" y2="250" stroke-width="3"/>
-  <rect x="40" y="198" width="52" height="52" stroke-width="1.8" fill="#ffd8a8" data-fill="solid"/>
-  <line x1="66" y1="208" x2="66" y2="238" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="63,232.8 66,238 69,232.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="106" y="180" width="52" height="70" stroke-width="1.8" fill="#b2f2bb" data-fill="solid"/>
-  <line x1="132" y1="190" x2="132" y2="238" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="129,232.8 132,238 135,232.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="172" y="192" width="52" height="58" stroke-width="1.8" fill="#e9ecef" data-fill="solid"/>
-  <line x1="198" y1="202" x2="198" y2="238" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="195,232.8 198,238 201,232.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="238" y="204" width="52" height="46" stroke-width="1.8" fill="#ffec99" data-fill="solid"/>
-  <line x1="264" y1="214" x2="264" y2="238" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="261,232.8 264,238 267,232.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <rect x="304" y="186" width="52" height="64" stroke-width="1.8" fill="#a5d8ff" data-fill="solid"/>
-  <line x1="330" y1="196" x2="330" y2="238" stroke="#1e1e1e" stroke-width="1.6"/>
-  <polyline points="327,232.8 330,238 333,232.8" stroke="#1e1e1e" stroke-width="1.6" data-strokes="1"/>
-  <text x="200" y="330" font-size="24" text-anchor="middle">from_pretrained()</text>
-  <path d="M150 310 C 120 290, 110 270, 110 256" stroke="#1971c2" stroke-width="2.2"/>
-  <polyline points="115.5,265.5 110,256 104.5,265.5" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
+  <title>Hugging Face Transformers: a pantry shelf of labelled model jars, GPT-2 and T5, with BERT being lifted down by a single line of code</title>
+  <line x1="26" y1="178" x2="374" y2="178" stroke-width="3"/>
+  <line x1="26" y1="330" x2="374" y2="330" stroke-width="3"/>
+  <rect x="36" y="92" width="92" height="86" rx="10" stroke-width="2.2" fill="#ffec99" data-fill="solid"/>
+  <rect x="32" y="82" width="100" height="14" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <rect x="42" y="124" width="80" height="26" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="82" y="144" font-size="20" text-anchor="middle">GPT-2</text>
+  <rect x="150" y="106" width="72" height="72" rx="10" stroke-width="2.2" fill="#b2f2bb" data-fill="solid"/>
+  <rect x="146" y="96" width="80" height="14" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <rect x="156" y="131" width="60" height="26" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="186" y="151" font-size="22" text-anchor="middle">T5</text>
+  <rect x="250" y="86" width="96" height="92" rx="10" stroke-width="2.2" fill="#e9ecef" data-fill="solid"/>
+  <rect x="246" y="76" width="104" height="14" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <rect x="256" y="121" width="84" height="26" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="298" y="141" font-size="22" text-anchor="middle"></text>
+  <rect x="60" y="264" width="56" height="66" rx="10" stroke-width="2.2" fill="#ffc9c9" data-fill="solid"/>
+  <rect x="56" y="254" width="64" height="14" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <rect x="66" y="286" width="44" height="26" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="88" y="306" font-size="22" text-anchor="middle"></text>
+  <line x1="300" y1="178" x2="300" y2="206" stroke-width="1.4" data-strokes="1"/>
+  <g transform="rotate(-8 300 250)">
+  <rect x="260" y="224" width="80" height="80" rx="10" stroke-width="2.2" fill="#a5d8ff" data-fill="solid"/>
+  <rect x="256" y="214" width="88" height="14" stroke-width="2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <rect x="266" y="253" width="68" height="26" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="300" y="273" font-size="22" text-anchor="middle">BERT</text>
+  </g>
+  <text x="200" y="372" font-size="26" text-anchor="middle">from_pretrained()</text>
+  <path d="M226 350 C 240 330, 262 320, 272 308" stroke="#1971c2" stroke-width="2.2"/>
+  <polyline points="270.1,318.8 272,308 261.7,311.8" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
 </svg>

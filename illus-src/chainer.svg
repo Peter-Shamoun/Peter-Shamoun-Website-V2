@@ -1,25 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>Chainer: a few lines of code with a loop, and beside them the network graph drawing itself, loop and branch included, as the code runs</title>
-  <rect x="30" y="60" width="150" height="140" fill="#ffffff" data-fill="solid"/>
-  <text x="42" y="96" font-size="20" text-anchor="start">for x in xs:</text>
-  <text x="58" y="136" font-size="20" text-anchor="start">h = f(h, x)</text>
-  <text x="58" y="176" font-size="20" text-anchor="start">if h > 0:</text>
-  <line x1="250" y1="94" x2="250" y2="135" stroke="#1e1e1e" stroke-width="1.8"/>
-  <polyline points="246.5,128.9 250,135 253.5,128.9" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
-  <line x1="250" y1="164" x2="250" y2="206" stroke="#1e1e1e" stroke-width="1.8"/>
-  <polyline points="246.5,199.9 250,206 253.5,199.9" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
-  <line x1="266" y1="150" x2="304" y2="150" stroke="#1e1e1e" stroke-width="1.8"/>
-  <polyline points="297.9,153.5 304,150 297.9,146.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
-  <path d="M318 164 C 318 200, 290 220, 266 220" stroke="#1e1e1e" stroke-width="1.8"/>
-  <polyline points="272.1,216.5 266,220 272.1,223.5" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
-  <line x1="250" y1="234" x2="250" y2="275" stroke="#1e1e1e" stroke-width="1.8"/>
-  <polyline points="246.5,268.9 250,275 253.5,268.9" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
-  <path d="M236 290 C 190 300, 186 90, 236 80" stroke="#1971c2" stroke-width="2.4"/>
-  <polyline points="227.7,87.3 236,80 225.6,76.5" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
-  <circle cx="250" cy="80" r="14" stroke-width="2" fill="#b2f2bb" data-fill="solid"/>
-  <circle cx="250" cy="150" r="14" stroke-width="2" fill="#b2f2bb" data-fill="solid"/>
-  <circle cx="318" cy="150" r="14" stroke-width="2" fill="#b2f2bb" data-fill="solid"/>
-  <circle cx="250" cy="220" r="14" stroke-width="2" fill="#b2f2bb" data-fill="solid"/>
-  <circle cx="250" cy="290" r="14" stroke-width="2" stroke-dasharray="4 5"/>
-  <text x="200" y="360" font-size="22" text-anchor="middle">built as it runs</text>
+  <title>Chainer: three lines of code with a loop, and the network graph being drawn by a pencil as the code runs</title>
+  <rect x="24" y="44" width="168" height="118" stroke-width="2.2" fill="#ffffff" data-fill="solid"/>
+  <text x="36" y="80" font-size="22" text-anchor="start">for x in xs:</text>
+  <text x="52" y="112" font-size="22" text-anchor="start">h = f(h, x)</text>
+  <text x="52" y="144" font-size="22" text-anchor="start">if h > 0:</text>
+  <path d="M196 90 C 220 90, 236 100, 246 120" stroke="#868e96" stroke-width="1.6"/>
+  <polyline points="239.3,115.6 246,120 246.5,112" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <line x1="270" y1="136" x2="270" y2="172" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="264.5,162.5 270,172 275.5,162.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <line x1="286" y1="190" x2="322" y2="190" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="312.5,195.5 322,190 312.5,184.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <path d="M340 206 C 340 240, 310 260, 288 260" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="297.5,254.5 288,260 297.5,265.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <line x1="270" y1="206" x2="270" y2="242" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="264.5,232.5 270,242 275.5,232.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <path d="M254 260 C 214 250, 214 130, 252 120" stroke="#1971c2" stroke-width="2.6"/>
+  <polyline points="243.5,128.4 252,120 240.4,116.8" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+  <circle cx="270" cy="120" r="16" stroke-width="2.2" fill="#b2f2bb" data-fill="solid"/>
+  <circle cx="270" cy="190" r="16" stroke-width="2.2" fill="#b2f2bb" data-fill="solid"/>
+  <circle cx="340" cy="190" r="16" stroke-width="2.2" fill="#b2f2bb" data-fill="solid"/>
+  <circle cx="270" cy="260" r="16" stroke-width="2.2" fill="#b2f2bb" data-fill="solid"/>
+  <line x1="270" y1="276" x2="270" y2="306" stroke-width="2" data-strokes="1" stroke-dasharray="5 6"/>
+  <circle cx="270" cy="322" r="16" stroke-width="2" data-strokes="1" stroke-dasharray="5 6"/>
+  <polygon points="286,330 297.1,351 308.6,337.2" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <polygon points="297.1,351 364.5,407.6 376,393.8 308.6,337.2" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <polygon points="286,330 290.2,337.4 294.1,332.8" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <text x="110" y="250" font-size="26" text-anchor="middle">define</text>
+  <text x="110" y="282" font-size="26" text-anchor="middle">by run</text>
 </svg>

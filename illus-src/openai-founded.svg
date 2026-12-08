@@ -1,41 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>OpenAI is founded: a blank lab notebook dated December 2015, open on a desk next to a pile of pledge cheques</title>
-  <line x1="40" y1="330" x2="360" y2="330" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
-  <polygon points="52,300 196,312 196,96 60,86" fill="#ffffff" data-fill="solid"/>
-  <polygon points="340,300 196,312 196,96 332,86" fill="#ffffff" data-fill="solid"/>
-  <circle cx="196" cy="112" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <circle cx="196" cy="136" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <circle cx="196" cy="160" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <circle cx="196" cy="184" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <circle cx="196" cy="208" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <circle cx="196" cy="232" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <circle cx="196" cy="256" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <circle cx="196" cy="280" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
-  <text x="126" y="130" font-size="22" text-anchor="middle">Dec 2015</text>
-  <line x1="76" y1="162" x2="182" y2="164" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="212" y1="164" x2="318" y2="162" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="76" y1="184.4" x2="182" y2="186.4" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="212" y1="186" x2="318" y2="184" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="76" y1="206.8" x2="182" y2="208.8" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="212" y1="208" x2="318" y2="206" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="76" y1="229.2" x2="182" y2="231.2" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="212" y1="230" x2="318" y2="228" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="76" y1="251.6" x2="182" y2="253.6" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="212" y1="252" x2="318" y2="250" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="76" y1="274" x2="182" y2="276" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <line x1="212" y1="274" x2="318" y2="272" stroke="#a5d8ff" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
-  <text x="264" y="236" font-size="40" text-anchor="middle" fill="#868e96">?</text>
-  <g transform="rotate(-4 300 326)">
-  <rect x="256" y="316" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <title>OpenAI is founded: a fresh lab notebook dated December 2015 with a two-line plan, and a pledge note pinned on the facing page</title>
+  <line x1="24" y1="340" x2="376" y2="340" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="30,318 200,332 200,70 40,58" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <polygon points="370,318 200,332 200,70 360,58" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <circle cx="200" cy="84" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="108" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="132" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="156" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="180" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="204" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="228" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="252" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="276" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="200" cy="300" r="4.5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <text x="116" y="104" font-size="30" text-anchor="middle">Dec 2015</text>
+  <line x1="58" y1="136" x2="186" y2="138" stroke="#a5d8ff" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="58" y1="160.6" x2="186" y2="162.6" stroke="#a5d8ff" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="58" y1="185.2" x2="186" y2="187.2" stroke="#a5d8ff" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="58" y1="209.8" x2="186" y2="211.8" stroke="#a5d8ff" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="58" y1="234.4" x2="186" y2="236.4" stroke="#a5d8ff" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="58" y1="259" x2="186" y2="261" stroke="#a5d8ff" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="58" y1="283.6" x2="186" y2="285.6" stroke="#a5d8ff" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="60,157.6 66,157.1 72,153.1 78,151.1 84,153.4 90,156 96,154.7 102,150.9 108,150.1 114,153.4 120,156.3 126,154.9 132,151.9 138,152.2 144,156 150,158.1 156,155.8 162,152.4 168,152.8" stroke="#1e1e1e" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  <polyline points="60,179.8 66,176.4 72,173.8 78,175.8 84,179.5 90,179.9 96,176.8 102,175.4 108,178.3 114,181.8 120,181.1 126,177.5 132,176.2 138,178.8" stroke="#1e1e1e" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  <g transform="rotate(5 286 170)">
+  <rect x="226" y="104" width="124" height="120" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <text x="288" y="152" font-size="22" text-anchor="middle">pledged</text>
+  <text x="288" y="196" font-size="44" text-anchor="middle">$</text>
   </g>
-  <g transform="rotate(3 300 316)">
-  <rect x="256" y="306" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
-  </g>
-  <g transform="rotate(-2 300 306)">
-  <rect x="256" y="296" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
-  </g>
-  <g transform="rotate(5 300 296)">
-  <rect x="256" y="286" width="92" height="22" stroke-width="1.8" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
-  </g>
-  <text x="296" y="304" font-size="22" text-anchor="middle">$</text>
+  <circle cx="284" cy="104" r="6" stroke-width="1.4" fill="#ffc9c9" data-fill="solid" data-strokes="1"/>
+  <polygon points="232,300 255.8,300.9 249.6,284" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <polygon points="255.8,300.9 347.8,267.4 341.7,250.5 249.6,284" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <polygon points="232,300 240.5,300.1 238.5,294.4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
 </svg>

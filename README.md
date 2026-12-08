@@ -41,6 +41,5 @@ the links inside `<section class="viewer">` in `static/index.html`.
 ## Notes
 
 - `static/sw.js` unregisters the service worker that the old Gatsby site installed. Keep it.
-- `static/friendsgiving-5d7e892b4607/` is a private page; `vercel.json` marks it noindex.
 - Photo and font credits are in `CREDITS.md`. The Gatsby site is in the git history before
   November 2026.

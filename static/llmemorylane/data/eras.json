@@ -4,62 +4,62 @@
     "title": "Cybernetics",
     "years": "1943–1955",
     "sign": "Cybernetics",
-    "caption": "Before anyone said \"artificial intelligence\", people drew neurons as switches on paper and built machines that steered themselves. Hardly anything here learns yet."
+    "caption": "Neurons become on/off switches on paper, and the first learning machine gets built out of bomber parts."
   },
   {
     "id": "golden-age",
     "title": "The golden age",
     "years": "1956–1973",
     "sign": "Golden age",
-    "caption": "A summer workshop at Dartmouth gives the field its name. Programs play checkers and prove theorems, and the people writing them promise a thinking machine within a generation."
+    "caption": "A summer workshop names the field, and its founders reckon a thinking machine is about a generation away."
   },
   {
     "id": "winter-1",
     "title": "The first AI winter",
     "years": "1974–1980",
     "sign": "AI winter",
-    "caption": "The promises come due. Britain and the US stop paying for open-ended AI research, and \"AI\" turns into a word you leave off a grant proposal."
+    "caption": "The bills for those promises arrive, and Britain and the US stop paying for open-ended AI research."
   },
   {
     "id": "expert-systems",
     "title": "Expert systems",
     "years": "1980–1986",
     "sign": "Experts",
-    "caption": "AI gets a day job. Companies buy programs stuffed with thousands of hand-written if-then rules from human experts, and a few of them save real money."
+    "caption": "AI gets a day job: thousands of hand-typed if-then rules, a few of which actually save money."
   },
   {
     "id": "winter-2",
     "title": "The second AI winter",
     "years": "1987–1993",
     "sign": "AI winter",
-    "caption": "The rule boom goes bust. Expert systems turn out brittle and expensive to keep up to date, the special hardware stops selling, and neural nets keep improving quietly in a few labs."
+    "caption": "The rule boom goes bust and the special hardware stops selling, while neural nets keep improving quietly in a few labs."
   },
   {
     "id": "statistical",
     "title": "Statistical learning",
     "years": "1994–2011",
     "sign": "Statistics",
-    "caption": "Fewer grand claims, more data and more careful maths. Spam filters, search ranking and cheque readers work well enough that nobody bothers calling them AI."
+    "caption": "Fewer grand claims, more data, and software that works well enough that nobody bothers calling it AI."
   },
   {
     "id": "deep-learning",
     "title": "Deep learning",
     "years": "2012–2016",
     "sign": "Deep learning",
-    "caption": "Neural networks, gaming GPUs and big labelled datasets finally meet. Error rates on old benchmarks drop fast, and the compute meter starts to run."
+    "caption": "Gaming GPUs meet big labelled datasets, old benchmarks fall over, and the compute meter starts to move."
   },
   {
     "id": "attention",
     "title": "Attention",
     "years": "2017–2021",
     "sign": "Attention",
-    "caption": "One architecture, the transformer, turns out to work for almost everything. Make it bigger, feed it more text, and it keeps getting better. Nobody is quite sure when that stops."
+    "caption": "One architecture turns out to be good at almost everything, provided you keep making it bigger."
   },
   {
     "id": "scale",
     "title": "Scale",
     "years": "2022–now",
     "sign": "Scale",
-    "caption": "Chatbots reach hundreds of millions of people, training runs cost hundreds of millions of dollars, and the meter keeps running out of room."
+    "caption": "Chatbots for hundreds of millions of people, training bills with nine or ten digits, and a meter running out of room."
   }
 ]

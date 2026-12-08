@@ -10,6 +10,7 @@
     "kind": "paper",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "mcculloch-pitts",
     "sources": [
       {
@@ -33,6 +34,7 @@
     "kind": "paper",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "turing-test",
     "sources": [
       {
@@ -52,6 +54,7 @@
     "kind": "hardware",
     "compute_flop": null,
     "params": 40,
+    "estimate": "epoch-speculative",
     "illus": "snarc",
     "sources": [
       {
@@ -79,6 +82,7 @@
     "kind": "event",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "dartmouth",
     "sources": [
       {
@@ -106,6 +110,7 @@
     "kind": "system",
     "compute_flop": 694894.9377361819,
     "params": 1000,
+    "estimate": "epoch-likely",
     "illus": "perceptron",
     "sources": [
       {
@@ -133,6 +138,7 @@
     "kind": "system",
     "compute_flop": 428400000.0,
     "params": 16,
+    "estimate": "epoch-likely",
     "illus": "samuel-checkers",
     "sources": [
       {
@@ -160,6 +166,7 @@
     "kind": "system",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "eliza",
     "sources": [
       {
@@ -187,6 +194,7 @@
     "kind": "book",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "perceptrons-book",
     "sources": [
       {
@@ -210,6 +218,7 @@
     "kind": "event",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "lighthill",
     "sources": [
       {
@@ -237,6 +246,7 @@
     "kind": "system",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "xcon",
     "sources": [
       {
@@ -264,6 +274,7 @@
     "kind": "paper",
     "compute_flop": 673920000.0,
     "params": 720,
+    "estimate": null,
     "illus": "backprop",
     "sources": [
       {
@@ -287,6 +298,7 @@
     "kind": "event",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "lisp-crash",
     "sources": [
       {
@@ -314,6 +326,7 @@
     "kind": "paper",
     "compute_flop": 1496338054440.0,
     "params": 9760,
+    "estimate": null,
     "illus": "lenet",
     "sources": [
       {
@@ -341,6 +354,7 @@
     "kind": "model",
     "compute_flop": 18232157622832.703,
     "params": 25000,
+    "estimate": "epoch-speculative",
     "illus": "td-gammon",
     "sources": [
       {
@@ -368,6 +382,7 @@
     "kind": "system",
     "compute_flop": null,
     "params": 8000,
+    "estimate": "epoch-speculative",
     "illus": "deep-blue",
     "sources": [
       {
@@ -395,6 +410,7 @@
     "kind": "paper",
     "compute_flop": 31512000000000.0,
     "params": 10504,
+    "estimate": null,
     "illus": "lstm",
     "sources": [
       {
@@ -418,6 +434,7 @@
     "kind": "dataset",
     "compute_flop": 2810937600000.0,
     "params": 60000,
+    "estimate": null,
     "illus": "mnist",
     "sources": [
       {
@@ -441,6 +458,7 @@
     "kind": "paper",
     "compute_flop": null,
     "params": 1600000,
+    "estimate": "epoch-speculative",
     "illus": "deep-belief-nets",
     "sources": [
       {
@@ -464,6 +482,7 @@
     "kind": "hardware",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "cuda-gpus",
     "sources": [
       {
@@ -491,6 +510,7 @@
     "kind": "dataset",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "imagenet",
     "sources": [
       {
@@ -518,6 +538,7 @@
     "kind": "model",
     "compute_flop": 4.7e+17,
     "params": 60000000.0,
+    "estimate": null,
     "illus": "alexnet",
     "sources": [
       {
@@ -545,6 +566,7 @@
     "kind": "paper",
     "compute_flop": 3.888e+16,
     "params": 692000000.0,
+    "estimate": "epoch-likely",
     "illus": "word2vec",
     "sources": [
       {
@@ -572,6 +594,7 @@
     "kind": "model",
     "compute_flop": 2846883840000000.0,
     "params": 836096,
+    "estimate": null,
     "illus": "dqn",
     "sources": [
       {
@@ -599,6 +622,7 @@
     "kind": "paper",
     "compute_flop": 5.184e+17,
     "params": null,
+    "estimate": "epoch-speculative",
     "illus": "gans",
     "sources": [
       {
@@ -622,6 +646,7 @@
     "kind": "paper",
     "compute_flop": 1.5552e+18,
     "params": null,
+    "estimate": null,
     "illus": "attention-bahdanau",
     "sources": [
       {
@@ -645,6 +670,7 @@
     "kind": "paper",
     "compute_flop": 1.041408e+19,
     "params": 60200000.0,
+    "estimate": null,
     "illus": "resnet",
     "sources": [
       {
@@ -668,6 +694,7 @@
     "kind": "system",
     "compute_flop": 1.9e+21,
     "params": null,
+    "estimate": "epoch-speculative",
     "illus": "alphago",
     "sources": [
       {
@@ -695,6 +722,7 @@
     "kind": "paper",
     "compute_flop": 7.4245248e+18,
     "params": 213000000.0,
+    "estimate": null,
     "illus": "transformer",
     "sources": [
       {
@@ -718,6 +746,7 @@
     "kind": "model",
     "compute_flop": 2.85e+20,
     "params": 340000000.0,
+    "estimate": null,
     "illus": "bert",
     "sources": [
       {
@@ -741,6 +770,7 @@
     "kind": "model",
     "compute_flop": 1.920000000001e+21,
     "params": 1500000000.0,
+    "estimate": "epoch-speculative",
     "illus": "gpt-2",
     "sources": [
       {
@@ -768,6 +798,7 @@
     "kind": "model",
     "compute_flop": 3.14e+23,
     "params": 174600000000.0,
+    "estimate": null,
     "illus": "gpt-3",
     "sources": [
       {
@@ -795,6 +826,7 @@
     "kind": "model",
     "compute_flop": 2.99e+21,
     "params": 93000000.0,
+    "estimate": "epoch-likely",
     "illus": "alphafold2",
     "sources": [
       {
@@ -822,6 +854,7 @@
     "kind": "model",
     "compute_flop": 4.7e+22,
     "params": 12000000000.0,
+    "estimate": "epoch-likely",
     "illus": "clip-dalle",
     "sources": [
       {
@@ -849,6 +882,7 @@
     "kind": "model",
     "compute_flop": 5e+22,
     "params": 860000000.0,
+    "estimate": null,
     "illus": "stable-diffusion",
     "sources": [
       {
@@ -876,6 +910,7 @@
     "kind": "system",
     "compute_flop": 2.578e+24,
     "params": null,
+    "estimate": "epoch-speculative",
     "illus": "chatgpt",
     "sources": [
       {
@@ -903,6 +938,7 @@
     "kind": "model",
     "compute_flop": 5.5e+23,
     "params": 65200000000.0,
+    "estimate": null,
     "illus": "llama",
     "sources": [
       {
@@ -930,6 +966,7 @@
     "kind": "model",
     "compute_flop": 2.1e+25,
     "params": 1800000000000.0,
+    "estimate": "leaked",
     "illus": "gpt-4",
     "sources": [
       {
@@ -957,6 +994,7 @@
     "kind": "model",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "o1",
     "sources": [
       {
@@ -980,6 +1018,7 @@
     "kind": "model",
     "compute_flop": 3.3e+24,
     "params": 671000000000.0,
+    "estimate": null,
     "illus": "deepseek-r1",
     "sources": [
       {
@@ -1011,6 +1050,7 @@
     "kind": "paper",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "zeta-zeros-two-thirds",
     "sources": [
       {
@@ -1038,6 +1078,7 @@
     "kind": "paper",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "ns-forced-blowup",
     "sources": [
       {
@@ -1069,6 +1110,7 @@
     "kind": "paper",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "quasi-riemann",
     "sources": [
       {
@@ -1086,17 +1128,22 @@
     "date": "2026-11-20",
     "title": "A claimed proof of the Riemann hypothesis",
     "kicker": "Levent Alpöge, working with Claude · Anthropic",
-    "blurb": "On November 20 Levent Alpöge, a number theorist at Anthropic on leave from Harvard, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean code, about 175,000 files, covering the generalised version for Dirichlet L-functions too. Within a day independent checkers confirmed it compiles and rests only on Lean's standard axioms. There is no human-readable proof yet.",
-    "more": "Alpöge explained the Lean-only release himself: posting \"some massive unreadable travesty\" of a write-up would have been inappropriate, and he intends \"to write it properly\". A much shorter Lean version from Luke Sernau and colleagues, about 76,000 lines, also passed independent checks on November 26. James Maynard told Nature: \"I suspect that the proof will turn out to be correct.\" Andrew Granville said Alpöge should have prepared a clearer write-up first. And hours after the announcement, Stanford's Ravi Vakil posted a rival, \"all human\" proof by Alessandro Masullo, rushed out early. There's no peer review and no Clay decision for either.",
+    "blurb": "On November 20 Levent Alpöge, a number theorist at Anthropic on leave from Harvard, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean: about 17 million lines in 175,000 files. The next day the Lean FRO and the Mathlib Initiative certified that the statement and proof both check. There is no human-readable proof yet.",
+    "more": "Alpöge explained the Lean-only release himself: posting \"some massive unreadable travesty\" of a write-up would have been inappropriate, and he intends \"to write it properly\". His note also claims the generalised version for Dirichlet L-functions, which the certification doesn't cover. A much shorter Lean version from Luke Sernau and colleagues, about 76,000 lines, also passed independent checks on November 26. James Maynard told Nature: \"I suspect that the proof will turn out to be correct.\" Andrew Granville said Alpöge should have prepared a clearer write-up first. And hours after the announcement, Stanford's Ravi Vakil posted a rival, \"all human\" proof by Alessandro Masullo, rushed out early. There's no peer review and no Clay decision for either.",
     "era": "scale",
     "kind": "event",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "riemann-alpoge",
     "sources": [
       {
         "label": "Levent Alpöge, announcement note (2026)",
         "url": "https://alpo.ge/remark.pdf"
+      },
+      {
+        "label": "Lean FRO & Mathlib Initiative, \"Lean verification of the Riemann Hypothesis\" (21 Nov 2026)",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
       },
       {
         "label": "Michael Rubinstein, verification log for the Alpöge/Claude proof (University of Waterloo)",
@@ -1119,6 +1166,7 @@
     "kind": "paper",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "ns-unforced-claim",
     "sources": [
       {
@@ -1142,6 +1190,7 @@
     "kind": "event",
     "compute_flop": null,
     "params": null,
+    "estimate": null,
     "illus": "clay-statement",
     "sources": [
       {
@@ -1165,6 +1214,7 @@
     "kind": "event",
     "compute_flop": 9.4e+26,
     "params": null,
+    "estimate": "epoch-likely",
     "illus": "now",
     "sources": [
       {

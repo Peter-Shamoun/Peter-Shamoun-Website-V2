@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The imitation game: a judge types to two closed rooms and has to guess which one is the machine</title>
+  <!-- door A -->
+  <rect x="60" y="50" width="96" height="160" fill="#ffd8a8"/>
+  <rect x="72" y="64" width="72" height="56" stroke-width="1.4"/>
+  <circle cx="142" cy="140" r="5" fill="#1e1e1e" data-fill="solid" data-rough="0.5"/>
+  <text x="108" y="102" text-anchor="middle" font-size="30">A</text>
+  <!-- door B -->
+  <rect x="244" y="50" width="96" height="160" fill="#ffd8a8"/>
+  <rect x="256" y="64" width="72" height="56" stroke-width="1.4"/>
+  <circle cx="258" cy="140" r="5" fill="#1e1e1e" data-fill="solid" data-rough="0.5"/>
+  <text x="292" y="102" text-anchor="middle" font-size="30">B</text>
+  <line x1="40" y1="210" x2="360" y2="210" stroke="#868e96" stroke-width="1.4"/>
+  <!-- wires from under each door to the judge's terminal -->
+  <path d="M108 210 C110 250, 140 262, 168 262" stroke="#1971c2" stroke-dasharray="7 6" data-strokes="1"/>
+  <path d="M292 210 C290 250, 260 262, 232 262" stroke="#1971c2" stroke-dasharray="7 6" data-strokes="1"/>
+  <!-- the question -->
+  <text x="200" y="160" text-anchor="middle" font-size="56">?</text>
+  <!-- terminal -->
+  <rect x="166" y="232" width="68" height="50" fill="#a5d8ff" data-fill="solid"/>
+  <line x1="176" y1="248" x2="210" y2="248" stroke-width="1.4"/>
+  <line x1="176" y1="260" x2="200" y2="260" stroke-width="1.4"/>
+  <!-- the judge, seen from behind -->
+  <circle cx="200" cy="300" r="20" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M150 362 C150 330, 170 320, 200 320 C230 320, 250 330, 250 362 Z" fill="#1e1e1e" data-fill="solid"/>
+</svg>

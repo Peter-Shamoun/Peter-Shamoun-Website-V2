@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>ELIZA: a teletype printout where the program turns your sentence back into a question</title>
+  <!-- paper coming out of the teletype, curling at the top -->
+  <path d="M104 262 V84 C104 60, 122 48, 144 52 L296 52 C312 54, 314 74, 296 76 L296 262 Z" fill="#ffffff" data-fill="solid"/>
+  <path d="M144 52 C126 58, 124 78, 142 80 L296 76" stroke-width="1.4"/>
+  <line x1="112" y1="90" x2="112" y2="252" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 9" data-strokes="1"/>
+  <line x1="288" y1="90" x2="288" y2="252" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 9" data-strokes="1"/>
+  <!-- dialogue -->
+  <text x="126" y="120" font-size="19">i feel sad</text>
+  <text x="126" y="162" font-size="17">WHY DO YOU</text>
+  <text x="126" y="186" font-size="17">FEEL SAD?</text>
+  <rect x="126" y="214" width="12" height="18" fill="#1e1e1e" data-fill="solid" data-rough="0.4"/>
+  <!-- the machine -->
+  <rect x="60" y="258" width="280" height="20" fill="#868e96" data-fill="solid"/>
+  <path d="M50 278 H350 L362 352 H38 Z" fill="#e9ecef"/>
+  <!-- keys -->
+  <path d="M84 298 h12 M106 298 h12 M128 298 h12 M150 298 h12 M172 298 h12 M194 298 h12 M216 298 h12 M238 298 h12 M260 298 h12 M282 298 h12 M304 298 h12 M76 316 h12 M98 316 h12 M120 316 h12 M142 316 h12 M164 316 h12 M186 316 h12 M208 316 h12 M230 316 h12 M252 316 h12 M274 316 h12 M296 316 h12 M318 316 h12 M110 334 H290" stroke-width="5" data-rough="0.5" data-strokes="1"/>
+</svg>

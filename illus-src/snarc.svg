@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>SNARC: a rack of vacuum tubes that learned to steer a simulated rat through a maze</title>
+  <!-- rack -->
+  <rect x="44" y="80" width="130" height="250" fill="#e9ecef"/>
+  <line x1="44" y1="163" x2="174" y2="163"/>
+  <line x1="44" y1="246" x2="174" y2="246"/>
+  <line x1="50" y1="330" x2="46" y2="348"/>
+  <line x1="168" y1="330" x2="172" y2="348"/>
+  <!-- tubes: lit ones are yellow -->
+  <rect x="60" y="96" width="22" height="50" rx="11" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="57" y="142" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="98" y="96" width="22" height="50" rx="11" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="95" y="142" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="96" width="22" height="50" rx="11" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="133" y="142" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="60" y="179" width="22" height="50" rx="11" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="57" y="225" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="98" y="179" width="22" height="50" rx="11" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="95" y="225" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="179" width="22" height="50" rx="11" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="133" y="225" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="60" y="262" width="22" height="50" rx="11" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="57" y="308" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="98" y="262" width="22" height="50" rx="11" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="95" y="308" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="262" width="22" height="50" rx="11" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <rect x="133" y="308" width="28" height="9" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <!-- filaments: a short wire with a glowing dot -->
+  <path d="M71 140 V122 M147 140 V122 M109 223 V205 M147 223 V205 M71 306 V288 M109 306 V288" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <path d="M109 140 V122 M71 223 V205 M147 306 V288" stroke="#868e96" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="71" cy="118" r="3" fill="#1e1e1e" data-fill="solid" data-rough="0.3"/>
+  <circle cx="147" cy="118" r="3" fill="#1e1e1e" data-fill="solid" data-rough="0.3"/>
+  <circle cx="109" cy="201" r="3" fill="#1e1e1e" data-fill="solid" data-rough="0.3"/>
+  <circle cx="147" cy="201" r="3" fill="#1e1e1e" data-fill="solid" data-rough="0.3"/>
+  <circle cx="71" cy="284" r="3" fill="#1e1e1e" data-fill="solid" data-rough="0.3"/>
+  <circle cx="109" cy="284" r="3" fill="#1e1e1e" data-fill="solid" data-rough="0.3"/>
+  <!-- cable from the rack to the maze -->
+  <path d="M174 205 C200 205, 196 300, 240 300 C270 300, 290 290, 291 270" stroke="#868e96"/>
+  <!-- maze, 3x3: entrance bottom-left, cheese top-right -->
+  <path d="M222 222 V130 H360 V268 H222" stroke-width="2.6"/>
+  <path d="M268 176 V268 M314 130 V222" stroke-width="2.6"/>
+  <!-- the route it learned -->
+  <path d="M245 238 V160 C245 150, 250 153, 258 153 H280 C288 153, 291 158, 291 166 V236 C291 244, 296 245, 304 245 H326 C334 245, 337 240, 337 232 V170" stroke="#1971c2" stroke-dasharray="5 7" data-strokes="1" stroke-width="1.8"/>
+  <path d="M330 180 L337 168 L344 180" stroke="#1971c2" stroke-width="1.8"/>
+  <!-- rat, entering -->
+  <path d="M206 254 C214 250, 218 258, 226 254" stroke-width="1.4"/>
+  <ellipse cx="240" cy="252" rx="15" ry="10" fill="#868e96" data-fill="solid"/>
+  <circle cx="252" cy="243" r="5" fill="#ffc9c9" data-fill="solid" data-rough="0.4"/>
+  <circle cx="256" cy="254" r="1.8" fill="#1e1e1e" data-fill="solid" data-rough="0.2"/>
+  <!-- cheese -->
+  <polygon points="324,158 352,148 352,166 324,166" fill="#ffec99" data-fill="solid"/>
+  <text x="291" y="112" text-anchor="middle" font-size="20">maze</text>
+</svg>

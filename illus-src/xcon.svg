@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>XCON: thousands of if-then rule cards that worked out how to configure a VAX computer order</title>
+  <rect x="214" y="56" width="140" height="296" fill="#e9ecef"/>
+  <rect x="228" y="72" width="112" height="40" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="242" cy="92" r="5" fill="#b2f2bb" data-fill="solid" data-rough="0.4" data-strokes="1" stroke-width="1.4"/>
+  <circle cx="259" cy="92" r="5" fill="#e03131" data-fill="solid" data-rough="0.4" data-strokes="1" stroke-width="1.4"/>
+  <circle cx="276" cy="92" r="5" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1" stroke-width="1.4"/>
+  <circle cx="293" cy="92" r="5" fill="#b2f2bb" data-fill="solid" data-rough="0.4" data-strokes="1" stroke-width="1.4"/>
+  <circle cx="310" cy="92" r="5" fill="#e03131" data-fill="solid" data-rough="0.4" data-strokes="1" stroke-width="1.4"/>
+  <circle cx="327" cy="92" r="5" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1" stroke-width="1.4"/>
+  <rect x="228" y="128" width="112" height="176" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="284" cy="172" r="28" stroke-width="1.8"/>
+  <circle cx="284" cy="172" r="7" fill="#1e1e1e" data-fill="solid" data-rough="0.4"/>
+  <circle cx="284" cy="258" r="28" stroke-width="1.8"/>
+  <circle cx="284" cy="258" r="7" fill="#1e1e1e" data-fill="solid" data-rough="0.4"/>
+  <path d="M256 172 C246 200, 246 230, 256 258" stroke="#868e96" stroke-width="1.6"/>
+  <path d="M228 322 H340 M228 338 H340" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="34" y="160" width="148" height="96" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(-12 114 200)"/>
+  <rect x="40" y="154" width="148" height="96" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(-5 114 200)"/>
+  <g transform="rotate(3 114 200)">
+  <rect x="40" y="150" width="148" height="96" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <line x1="40" y1="170" x2="188" y2="170" stroke="#e03131" stroke-width="1.2" data-strokes="1"/>
+  <text x="52" y="198" font-size="17">IF</text>
+  <path d="M78 192 H170" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <text x="52" y="230" font-size="17">THEN</text>
+  <path d="M104 224 H170" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  </g>
+  <path d="M150 268 C170 300, 190 300, 208 290 M194 284 L209 290 L200 302" stroke="#1971c2"/>
+  <text x="112" y="128" text-anchor="middle" font-size="18">rules</text>
+</svg>

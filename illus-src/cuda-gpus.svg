@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>A CPU has a few big cores; a GPU has thousands of small ones, and CUDA let researchers program them</title>
+  <path d="M78 48 V58 M78 154 V164 M54 72 H64 M160 72 H170 M95 48 V58 M95 154 V164 M54 89 H64 M160 89 H170 M112 48 V58 M112 154 V164 M54 106 H64 M160 106 H170 M129 48 V58 M129 154 V164 M54 123 H64 M160 123 H170 M146 48 V58 M146 154 V164 M54 140 H64 M160 140 H170" stroke-width="1.6" data-strokes="1"/>
+  <rect x="64" y="58" width="96" height="96" fill="#e9ecef" data-fill="solid"/>
+  <rect x="76" y="70" width="34" height="34" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="76" y="108" width="34" height="34" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="114" y="70" width="34" height="34" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="114" y="108" width="34" height="34" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <text x="188" y="114" font-size="24">CPU</text>
+  <rect x="40" y="196" width="320" height="128" fill="#b2f2bb"/>
+  <rect x="134" y="324" width="190" height="14" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
+  <path d="M140 324 V336 M148 324 V336 M156 324 V336 M164 324 V336 M172 324 V336 M180 324 V336 M188 324 V336 M196 324 V336 M204 324 V336 M212 324 V336 M220 324 V336 M228 324 V336 M236 324 V336 M244 324 V336 M252 324 V336 M260 324 V336 M268 324 V336 M276 324 V336 M284 324 V336 M292 324 V336 M300 324 V336 M308 324 V336 M316 324 V336" stroke-width="1.2" data-strokes="1" data-rough="0.3"/>
+  <path d="M40 188 V354" stroke="#868e96" stroke-width="4"/>
+  <circle cx="112" cy="260.0" r="46" fill="#ffffff" data-fill="solid"/>
+  <path d="M120.0 260.0 Q141.9 257.0 145.0 282.6 M116.0 266.9 Q129.5 284.4 108.9 299.9 M108.0 266.9 Q99.7 287.3 75.9 277.3 M104.0 260.0 Q82.1 263.0 79.0 237.4 M108.0 253.1 Q94.5 235.6 115.1 220.1 M116.0 253.1 Q124.3 232.7 148.1 242.7" stroke-width="1.6"/>
+  <circle cx="112" cy="260.0" r="8" fill="#1e1e1e" data-fill="solid" data-rough="0.5"/>
+  <rect x="192" y="210" width="148" height="100" fill="#a5d8ff" data-fill="solid"/>
+  <path d="M202.6 214 V306 M213.1 214 V306 M223.7 214 V306 M234.3 214 V306 M244.9 214 V306 M255.4 214 V306 M266.0 214 V306 M276.6 214 V306 M287.1 214 V306 M297.7 214 V306 M308.3 214 V306 M318.9 214 V306 M329.4 214 V306 M196 221.1 H336 M196 232.2 H336 M196 243.3 H336 M196 254.4 H336 M196 265.6 H336 M196 276.7 H336 M196 287.8 H336 M196 298.9 H336" stroke-width="1" data-strokes="1" data-rough="0.4"/>
+  <text x="266.0" y="180" text-anchor="middle" font-size="24">GPU</text>
+</svg>

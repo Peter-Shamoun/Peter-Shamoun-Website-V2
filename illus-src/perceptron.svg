@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The Mark I perceptron: a grid of photocells wired through adjustable weights to one output</title>
+  <rect x="32" y="116" width="136" height="136" fill="#e9ecef" data-fill="solid"/>
+  <rect x="40" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="112" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="148" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="112" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="172" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="112" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="196" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="112" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="220" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="112" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <text x="100.0" y="102" text-anchor="middle" font-size="18">eye</text>
+  <path d="M168 136 C190 136, 176 112, 198 112" stroke="#1971c2" stroke-width="1.8"/>
+  <path d="M168 160 C190 160, 176 160, 198 160" stroke="#1971c2" stroke-width="1.8"/>
+  <path d="M168 208 C190 208, 176 208, 198 208" stroke="#1971c2" stroke-width="1.8"/>
+  <path d="M168 232 C190 232, 176 256, 198 256" stroke="#1971c2" stroke-width="1.8"/>
+  <path d="M226 112 C252 112, 252 162, 262 170" stroke="#1971c2" stroke-width="1.8"/>
+  <path d="M226 160 C252 160, 252 177, 262 179" stroke="#1971c2" stroke-width="1.8"/>
+  <path d="M226 208 C252 208, 252 191, 262 189" stroke="#1971c2" stroke-width="1.8"/>
+  <path d="M226 256 C252 256, 252 206, 262 198" stroke="#1971c2" stroke-width="1.8"/>
+  <circle cx="212" cy="112" r="14" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="212" y1="112" x2="203.6" y2="104.9" stroke-width="2.4" data-rough="0.3"/>
+  <circle cx="212" cy="160" r="14" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="212" y1="160" x2="217.5" y2="150.5" stroke-width="2.4" data-rough="0.3"/>
+  <circle cx="212" cy="208" r="14" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="212" y1="208" x2="210.1" y2="197.2" stroke-width="2.4" data-rough="0.3"/>
+  <circle cx="212" cy="256" r="14" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="212" y1="256" x2="222.3" y2="252.2" stroke-width="2.4" data-rough="0.3"/>
+  <text x="212" y="84" text-anchor="middle" font-size="18">weights</text>
+  <circle cx="292" cy="184" r="30" fill="#ffec99"/>
+  <text x="292" y="194" text-anchor="middle" font-size="30">Σ</text>
+  <path d="M292 214 V254 M284 242 L292 254 L300 242"/>
+  <circle cx="292" cy="284" r="20" fill="#ffec99" data-fill="solid"/>
+  <rect x="282" y="302" width="20" height="14" fill="#868e96" data-fill="solid" data-rough="0.5"/>
+  <line x1="265.7" y1="274.4" x2="254.4" y2="270.3" stroke-width="1.6"/>
+  <line x1="278.0" y1="259.8" x2="272.0" y2="249.4" stroke-width="1.6"/>
+  <line x1="306.0" y1="259.8" x2="312.0" y2="249.4" stroke-width="1.6"/>
+  <line x1="318.3" y1="274.4" x2="329.6" y2="270.3" stroke-width="1.6"/>
+  <text x="342" y="292" font-size="22">yes</text>
+</svg>

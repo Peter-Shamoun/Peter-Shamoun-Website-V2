@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The Dartmouth proposal on a blackboard: summer 1956, two months, ten men</title>
+  <!-- easel legs -->
+  <line x1="96" y1="280" x2="72" y2="360"/>
+  <line x1="304" y1="280" x2="328" y2="360"/>
+  <!-- frame and board -->
+  <rect x="40" y="64" width="320" height="222" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="52" y="76" width="296" height="198" fill="#1e1e1e" data-fill="solid"/>
+  <!-- chalk -->
+  <text x="200" y="128" text-anchor="middle" font-size="32" fill="#ffffff">summer 1956</text>
+  <path d="M100 142 C160 136, 240 146, 304 138" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="200" y="182" text-anchor="middle" font-size="20" fill="#ffffff">2 months, 10 men</text>
+  <!-- chalk doodles: a little net, a question -->
+  <circle cx="90" cy="230" r="8" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="90" cy="256" r="8" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="134" cy="243" r="8" stroke="#ffffff" stroke-width="1.6"/>
+  <path d="M98 232 L126 241 M98 254 L126 245" stroke="#ffffff" stroke-width="1.4"/>
+  <path d="M168 243 H200 M192 236 L201 243 L192 250" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="236" y="256" text-anchor="middle" font-size="34" fill="#ffffff">?</text>
+  <!-- tray and chalk -->
+  <rect x="70" y="286" width="260" height="10" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="250" y="280" width="22" height="6" fill="#ffffff" data-fill="solid" data-rough="0.4"/>
+  <rect x="280" y="281" width="14" height="5" fill="#ffffff" data-fill="solid" data-rough="0.4"/>
+</svg>

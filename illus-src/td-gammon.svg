@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>TD-Gammon: a neural network that learned backgammon by playing against itself</title>
+  <rect x="40" y="120" width="320" height="200" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="52" y="132" width="136.0" height="176" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <rect x="212.0" y="132" width="136.0" height="176" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <polygon points="52.0,132 74.7,132 63.3,212" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="52.0,308 74.7,308 63.3,228" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="74.7,132 97.3,132 86.0,212" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="74.7,308 97.3,308 86.0,228" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="97.3,132 120.0,132 108.7,212" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="97.3,308 120.0,308 108.7,228" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="120.0,132 142.7,132 131.3,212" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="120.0,308 142.7,308 131.3,228" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="142.7,132 165.3,132 154.0,212" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="142.7,308 165.3,308 154.0,228" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="165.3,132 188.0,132 176.7,212" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="165.3,308 188.0,308 176.7,228" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="212.0,132 234.7,132 223.3,212" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="212.0,308 234.7,308 223.3,228" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="234.7,132 257.3,132 246.0,212" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="234.7,308 257.3,308 246.0,228" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="257.3,132 280.0,132 268.7,212" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="257.3,308 280.0,308 268.7,228" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="280.0,132 302.7,132 291.3,212" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="280.0,308 302.7,308 291.3,228" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="302.7,132 325.3,132 314.0,212" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="302.7,308 325.3,308 314.0,228" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="325.3,132 348.0,132 336.7,212" fill="none" stroke-width="1.4" data-strokes="1"/>
+  <polygon points="325.3,308 348.0,308 336.7,228" fill="#ffc9c9" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="63.3" cy="141.8" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="63.3" cy="161.5" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="154.0" cy="141.8" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="154.0" cy="161.5" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="154.0" cy="181.2" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="154.0" cy="200.8" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="246.0" cy="141.8" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="246.0" cy="161.5" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="246.0" cy="181.2" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="336.7" cy="141.8" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="336.7" cy="161.5" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="336.7" cy="181.2" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="336.7" cy="200.8" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="63.3" cy="298.2" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="63.3" cy="278.5" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="63.3" cy="258.8" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="176.7" cy="298.2" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="176.7" cy="278.5" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="176.7" cy="258.8" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="176.7" cy="239.2" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="246.0" cy="298.2" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="246.0" cy="278.5" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="246.0" cy="258.8" r="9.8" fill="#1e1e1e" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="336.7" cy="298.2" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <circle cx="336.7" cy="278.5" r="9.8" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <g transform="rotate(-10 281 219)">
+  <rect x="268" y="206" width="26" height="26" rx="4" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M274 212 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  <path d="M288 212 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  <path d="M281 219 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  <path d="M274 226 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  <path d="M288 226 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  </g>
+  <g transform="rotate(12 317 227)">
+  <rect x="304" y="214" width="26" height="26" rx="4" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M310 220 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  <path d="M317 227 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  <path d="M324 234 l0.1 0" stroke-width="4.6" data-rough="0" data-strokes="1"/>
+  </g>
+  <path d="M144 104 C156 70, 244 70, 256 104" stroke="#1971c2" stroke-width="2"/>
+  <path d="M246 96 L256 106 L262 92" stroke="#1971c2" stroke-width="2"/>
+  <text x="200" y="66" text-anchor="middle" font-size="18">vs itself</text>
+</svg>

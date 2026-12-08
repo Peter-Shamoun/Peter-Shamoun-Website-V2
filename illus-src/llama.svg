@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>LLaMA: a llama walking along with crates of model weights roped to its back, 7B on top and 65B at the bottom</title>
+  <g transform="translate(201,206) scale(1.15) translate(-201,-206)">
   <line x1="56" y1="348" x2="344" y2="348" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
   <rect x="123" y="258" width="10" height="88" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
   <rect x="145" y="258" width="10" height="88" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
@@ -20,4 +21,5 @@
   <rect x="153" y="91" width="50" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
   <text x="178" y="111" font-size="19" text-anchor="middle">7B</text>
   <path d="M140 204 C 150 230, 206 230, 216 204" stroke-width="1.6" data-strokes="1"/>
+  </g>
 </svg>

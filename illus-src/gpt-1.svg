@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>GPT: a stack of books goes into one transformer block, which fills in the next word of "the cat sat on the ___"</title>
-  <g transform="translate(0,50)">
+  <g transform="translate(200,210) scale(1.12) translate(-184,-212)">
   <rect x="42" y="222" width="84" height="18" stroke-width="1.8" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
   <rect x="46" y="202" width="76" height="18" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
   <rect x="40" y="182" width="88" height="18" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>

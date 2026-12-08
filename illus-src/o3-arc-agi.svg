@@ -49,7 +49,7 @@
   <ellipse cx="310" cy="262" rx="40" ry="12" stroke-width="2" fill="#ffec99" data-fill="solid"/>
   <ellipse cx="266" cy="334" rx="30" ry="10" stroke-width="2" fill="#ffec99" data-fill="solid"/>
   <ellipse cx="262" cy="318" rx="30" ry="10" stroke-width="2" fill="#ffec99" data-fill="solid"/>
-  <text x="296" y="80" font-size="20" text-anchor="middle" fill="#868e96">$ per task</text>
+  <text x="296" y="80" font-size="22" text-anchor="middle">$ per task</text>
   <path d="M296 90 C 300 120, 306 170, 310 200" stroke="#868e96" stroke-width="1.6"/>
   <polyline points="303.3,191.3 310,200 314.2,189.8" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
 </svg>

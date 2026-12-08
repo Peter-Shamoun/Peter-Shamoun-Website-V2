@@ -34,11 +34,22 @@ export function bigNumber(x) {
   }
 }
 
+// Three significant figures, trailing zeros trimmed: 175 billion, 692 million, 836,000.
 export function params(n) {
-  if (n >= 1e12) return `${+(n / 1e12).toPrecision(2)} trillion parameters`;
-  if (n >= 1e9) return `${+(n / 1e9).toPrecision(2)} billion parameters`;
-  if (n >= 1e6) return `${+(n / 1e6).toPrecision(2)} million parameters`;
-  return `${Math.round(n).toLocaleString("en-US")} parameters`;
+  const p3 = (x) => +x.toPrecision(3);
+  if (n >= 1e12) return `${p3(n / 1e12)} trillion parameters`;
+  if (n >= 1e9) return `${p3(n / 1e9)} billion parameters`;
+  if (n >= 1e6) return `${p3(n / 1e6)} million parameters`;
+  return `${p3(n).toLocaleString("en-US")} parameters`;
+}
+
+// For screen readers: "4.7 times 10 to the 17 FLOP".
+export function flopWords(log) {
+  let e = Math.floor(log + 1e-9);
+  let m = Math.pow(10, log - e);
+  m = m >= 9.95 ? (e++, 1) : m;
+  const ms = m < 1.05 ? "" : (m < 9.95 ? m.toFixed(1).replace(/\.0$/, "") : Math.round(m)) + " times ";
+  return `${ms}10 to the ${e} FLOP`;
 }
 
 const UNITS = [[31557600, "year"], [2629800, "month"], [86400, "day"], [3600, "hour"], [60, "minute"], [1, "second"]];

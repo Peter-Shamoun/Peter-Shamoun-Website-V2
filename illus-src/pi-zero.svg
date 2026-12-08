@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>pi-zero: a robot arm on a table folding a green T-shirt in half, after a spoken instruction, fold the shirt</title>
+<rect x="40" y="276" width="320" height="16" fill="#ffd8a8" data-fill="solid" stroke-width="2.2"/>
+<line x1="60" y1="292" x2="60" y2="352" stroke-width="2.2"/><line x1="340" y1="292" x2="340" y2="352" stroke-width="2.2"/>
+<path d="M120 274 L120 222 L100 232 L90 210 L124 192 L146 200 C 152 210, 170 210, 176 200 L198 192 L210 204 L210 274 Z" fill="#b2f2bb" data-gap="6" stroke-width="2.2"/>
+<polygon points="210,204 210,274 256,274 248,212" fill="#b2f2bb" data-fill="solid" stroke-width="2"/>
+<path d="M210 204 C 222 198, 236 200, 248 212" stroke-width="1.6"/>
+<rect x="300" y="250" width="46" height="26" fill="#e9ecef" data-fill="solid" stroke-width="2.2"/>
+<line x1="322" y1="250" x2="320" y2="128" stroke-width="10" data-strokes="1"/>
+<circle cx="320" cy="128" r="12" fill="#e9ecef" data-fill="solid" stroke-width="2.2"/>
+<line x1="314" y1="134" x2="262" y2="186" stroke-width="10" data-strokes="1"/>
+<circle cx="320" cy="252" r="12" fill="#e9ecef" data-fill="solid" stroke-width="2.2"/>
+<circle cx="260" cy="188" r="9" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+<path d="M256 196 L246 210 M264 196 L258 214" stroke-width="3.2" data-strokes="1"/>
+<path d="M266 168 C 252 156, 232 160, 222 176" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 5" data-strokes="1"/>
+<polyline points="220,164 221,178 233,174" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+<path d="M52 56 L244 56 C 252 56, 256 60, 256 68 L256 104 C 256 112, 252 116, 244 116 L120 116 L104 140 L102 116 L52 116 C 44 116, 40 112, 40 104 L40 68 C 40 60, 44 56, 52 56 Z" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<text x="148" y="94" font-size="26" text-anchor="middle">fold the shirt</text>
+</svg>

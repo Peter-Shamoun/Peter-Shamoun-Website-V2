@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>The Mark I perceptron: a grid of photocells wired through adjustable weights to one output</title>
   <rect x="32" y="116" width="136" height="136" fill="#e9ecef" data-fill="solid"/>
-  <rect x="40" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="64" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="88" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="112" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="136" y="124" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="40" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="64" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="88" y="148" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="124" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="124" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="124" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="112" y="124" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="136" y="124" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="148" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="148" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="112" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="136" y="148" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="40" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="64" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="88" y="172" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="172" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="172" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="112" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="136" y="172" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="40" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="64" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="88" y="196" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="40" y="196" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="64" y="196" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="112" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="136" y="196" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="40" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="64" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <rect x="88" y="220" width="24" height="24" fill="#a5d8ff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <rect x="88" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="112" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
   <rect x="136" y="220" width="24" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
-  <text x="100.0" y="102" text-anchor="middle" font-size="22">eye</text>
+  <text x="100.0" y="102" text-anchor="middle" font-size="22">card</text>
   <path d="M168 136 C190 136, 176 112, 198 112" stroke="#1971c2" stroke-width="1.8"/>
   <path d="M168 160 C190 160, 176 160, 198 160" stroke="#1971c2" stroke-width="1.8"/>
   <path d="M168 208 C190 208, 176 208, 198 208" stroke="#1971c2" stroke-width="1.8"/>
@@ -53,5 +53,5 @@
   <line x1="278.0" y1="259.8" x2="272.0" y2="249.4" stroke-width="1.6"/>
   <line x1="306.0" y1="259.8" x2="312.0" y2="249.4" stroke-width="1.6"/>
   <line x1="318.3" y1="274.4" x2="329.6" y2="270.3" stroke-width="1.6"/>
-  <text x="342" y="292" font-size="24">yes</text>
+  <text x="342" y="292" font-size="24">left</text>
 </svg>

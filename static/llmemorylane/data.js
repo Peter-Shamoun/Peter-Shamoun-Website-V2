@@ -104,7 +104,7 @@ export function buildStops(events, eras = []) {
       if (log - rec.log >= 1) s.jump = { factor: Math.pow(10, log - rec.log), than: rec.name };
       else if (log < rec.log - 0.3) s.below = { fraction: Math.pow(10, log - rec.log), of: rec.name };
     }
-    const me = log != null && e.illus ? { name, title: e.title, illus: e.illus, log, year } : null;
+    const me = log != null && e.illus ? { name, title: e.title, illus: e.illus, log, year, k: scaleFor(log) } : null;
     if (log != null) {
       let crossed = false;
       while (rung < RUNGS.length && log >= RUNGS[rung] && (!rec || rec.log < RUNGS[rung])) { rung++; crossed = true; }
@@ -115,7 +115,8 @@ export function buildStops(events, eras = []) {
     }
     s.recLog = rec ? rec.log : null;
     s.recName = rec ? rec.name : null;
-    s.k = scaleFor(log != null ? log : s.gaugeLog);
+    // no training run: size has no meaning, so keep these modest
+    s.k = log != null ? scaleFor(log) : Math.min(0.55, scaleFor(s.gaugeLog));
     if (log != null) known = log;
     stops.push(s);
   }

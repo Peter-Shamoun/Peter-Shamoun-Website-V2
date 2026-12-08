@@ -3,7 +3,7 @@
 // about as much DOM as ten.
 
 import { path, rect, line, ellipse, hachure, poly, el, NS } from "./sketch.js";
-import { flopHTML, params as paramsText, bigNumberHTML } from "./format.js";
+import { flopHTML, flopWords, params as paramsText, bigNumber, power } from "./format.js";
 import { sourceSummary, ERAS } from "./data.js";
 
 const KEEP = 4; // articles kept built on each side of the current stop
@@ -73,10 +73,11 @@ export class Stage {
 
   article(s, i) {
     const e = s.raw;
-    const a = h("article", "stop event");
+    const small = e.size === "small" || !e.blurb;
+    const a = h("article", "stop event" + (small ? " small" : ""));
     a.id = "stop-" + s.id;
     a.setAttribute("aria-labelledby", "t-" + s.id);
-    a.style.setProperty("--k", s.k.toFixed(3));
+    a.style.setProperty("--k", (small ? s.k * 0.85 : s.k).toFixed(3));
 
     const fig = h("div", "fig", null, a);
     const frame = h("div", "frame", null, fig);
@@ -84,57 +85,75 @@ export class Stage {
       const img = h("img", null, null, frame);
       img.width = 400; img.height = 400;
       img.alt = typeof e.alt === "string" ? e.alt : "";
+      if (typeof e.alt !== "string") img.dataset.alt = "title"; // filled from the SVG's <title> once loaded
       img.decoding = "async";
       img.dataset.src = `illus/${e.illus}.svg`;
     } else frame.classList.add("missing");
     if (s.claimed) frame.appendChild(stamp(i));
-    if (s.reveal) this.revealParts(frame, s.reveal);
+    if (s.rung) this.rungParts(fig, s);
 
     const text = h("div", "text", null, a);
-    const date = h("p", "date", s.dateLabel, text);
-    if (e.kind) h("span", "kind", e.kind, date);
-    if (s.claimed) h("span", "kind claim", "claimed, not yet verified", date);
-    const t = h("h2", "title", e.title, text);
+    const date = h("p", "date", null, text);
+    // year-only dates are already shown big in the readout; keep them for screen readers
+    h("span", s.dateLabel && !/\s/.test(s.dateLabel) ? "sr-only" : "when-txt", s.dateLabel, date);
+    if (e.kind) { h("span", "sr-only", ", ", date); h("span", "kind", e.kind, date); }
+    if (s.claimed) { h("span", "sr-only", ", ", date); h("span", "kind claim", "claimed, not yet verified", date); }
+    const t = h("h2", "title", nobreak(e.title), text);
     t.id = "t-" + s.id;
     t.tabIndex = -1;
-    if (e.kicker) h("p", "kicker", e.kicker, text);
+    if (e.kicker && !small) h("p", "kicker", e.kicker, text);
     if (e.blurb) h("p", "blurb", e.blurb, text);
 
-    const facts = [];
-    // estimate: null | epoch-likely | epoch-speculative | leaked (the weakest of the two numbers)
-    const est = s.estimate, approx = est ? "≈ " : "";
-    if (s.log != null) facts.push(`${approx}${flopHTML(s.log)} to train`);
-    if (s.params) facts.push(est === "leaked" ? `${paramsText(s.params)} (leaked, never confirmed)` : approx + paramsText(s.params));
-    if (est && est !== "leaked" && (s.log != null || s.params)) facts.push(`<span class="est">${est === "epoch-speculative" ? "rough estimate" : "estimate"}</span>`);
-    if (facts.length) h("p", "facts", null, text).innerHTML = facts.join(" <span aria-hidden=\"true\">·</span> ");
+    // the numbers: estimate is null | epoch-likely | epoch-speculative | leaked (the weaker of the two)
+    const est = s.estimate;
+    const facts = [], said = [];
+    if (s.log != null) {
+      const who = e.compute_of && e.compute_of !== e.title ? `${e.compute_of}, ` : "";
+      const q = est === "epoch-speculative" ? " (rough guess)" : "";
+      facts.push(`${who}${est ? "est. " : ""}${flopHTML(s.log)} to train${q}`);
+      said.push(`${who}${est ? "estimated " : ""}${flopWords(s.log)} to train${q}`);
+    }
+    if (s.params) {
+      const p = paramsText(s.params);
+      const t2 = est === "leaked" ? `${p} (leaked, unconfirmed)` : est ? `≈ ${p}` : p;
+      facts.push(t2);
+      said.push(t2.replace("≈", "about"));
+    }
+    if (facts.length) {
+      const f = h("p", "facts" + (est ? " est-num" : ""), null, text);
+      h("span", null, null, f).innerHTML = facts.join(' <span aria-hidden="true">·</span> ');
+      f.firstChild.setAttribute("aria-hidden", "true");
+      h("span", "sr-only", said.join(", "), f);
+    }
     if (s.jump) {
       const j = h("p", "jump", null, text);
       j.append(arrowUp(i));
-      const sp = h("span", null, null, j);
-      sp.innerHTML = `${bigNumberHTML(s.jump.factor)} times the compute of `;
-      sp.append(s.jump.than);
+      h("span", null, `about ${roughFactor(s.jump.factor)} times the previous record (${s.jump.than})`, j);
+    } else if (s.below) {
+      h("p", "below", `about ${fraction(s.below.fraction)} of the record so far (${s.below.of})`, text);
     }
-    if (s.reveal) {
-      const r = s.reveal;
-      const tiny = 620 * Math.sqrt(r.ratio) < 1;
-      h("p", "reveal-note", `That speck in the corner is ${r.title}, drawn to the same scale, with area standing in for compute.${tiny ? " At true size it would be smaller than a pixel, so we cheated a little." : ""}`, text);
+    if (s.rung) {
+      const r = s.rung;
+      h("p", "rung-note", `Bottom left, to scale: ${r.name} (${r.year}), with area standing for training compute.`, text);
     }
-    if (e.more) {
+    const srcs = (Array.isArray(e.sources) ? e.sources : []).filter((x) => x && x.url);
+    if (e.more || srcs.length || (small && e.kicker)) {
       const d = h("details", "more", null, text);
-      h("summary", null, "read more", d);
-      h("p", null, e.more, d);
-    }
-    if (Array.isArray(e.sources) && e.sources.length) {
-      const src = h("div", "sources", null, text);
-      h("span", "label", "sources", src);
-      const ul = h("ul", null, null, src);
-      for (const so of e.sources) {
-        if (!so || !so.url) continue;
-        const li = h("li", null, null, ul);
-        const ln = h("a", null, so.label || new URL(so.url, location.href).hostname, li);
-        ln.href = so.url;
-        ln.rel = "noopener";
-        ln.target = "_blank";
+      const sum = h("summary", null, null, d);
+      const bits = [];
+      if (e.more || (small && e.kicker)) bits.push("read more");
+      if (srcs.length) bits.push(`${srcs.length} source${srcs.length > 1 ? "s" : ""}`);
+      sum.textContent = bits.join(" · ");
+      if (small && e.kicker) h("p", "kicker", e.kicker, d);
+      if (e.more) h("p", null, e.more, d);
+      if (srcs.length) {
+        const ul = h("ul", "sources", null, d);
+        for (const so of srcs) {
+          const ln = h("a", null, so.label || new URL(so.url, location.href).hostname, h("li", null, null, ul));
+          ln.href = so.url;
+          ln.rel = "noopener";
+          ln.target = "_blank";
+        }
       }
     }
     return a;
@@ -161,7 +180,8 @@ export class Stage {
     t.tabIndex = -1;
     if (n.length) {
       const first = n[0], last = n[n.length - 1];
-      h("p", "blurb", `${n.length} stops, from ${first.raw.title} in ${first.year} to ${last.raw.title} in ${last.year}. More are on the way, and this page grows as they land.`, text);
+      const end = last.id === "now" ? "this month" : `${last.name} in ${last.year}`;
+      h("p", "blurb", `${n.length} stops, from ${first.name} in ${first.year} to ${end}. More are on the way, and this page grows as they land.`, text);
     }
     const sum = sourceSummary(this.events);
     if (sum.total) {
@@ -240,44 +260,79 @@ export class Stage {
     });
   }
 
-  // The stop has come to rest: play its scale reveal, if it has one.
+  // The stop has come to rest: play its zoom-out rung, if it has one.
   settle(i, still) {
     const a = this.els[i];
     if (!a || a.classList.contains("play")) return;
-    const card = a.querySelector(".reveal");
-    if (card) {
-      const img = card.querySelector("img[data-src]");
-      if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
-      const cur = a.querySelector(".frame").offsetWidth, w = card.offsetWidth || 1;
-      const r = this.stops[i].reveal;
-      card.style.setProperty("--rs", Math.max(0.002, (cur * Math.sqrt(r.ratio)) / w).toFixed(5));
-      a.classList.toggle("still", !!still);
-    }
     a.classList.add("play");
+    const s = this.stops[i];
+    const box = a.querySelector(".rung");
+    if (!box) return;
+    const img = box.querySelector("img[data-src]");
+    if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+    const frame = a.querySelector(".frame");
+    const W = frame.offsetWidth || 1;
+    // area stands for compute, so width goes with the square root
+    const r0 = Math.min(0.95, s.rung.k / s.k), r1 = Math.sqrt(s.rung.ratio);
+    const dot = r1 * W < 7;
+    const end = dot ? 7 / W : r1;
+    const ref = box.querySelector(".rung-ref"), label = box.querySelector(".rung-label");
+    label.textContent = dot ? `${s.rung.name} (${s.rung.year}) would be smaller than this dot` : `${s.rung.name}, ${s.rung.year}, to scale`;
+    box.classList.toggle("dot", dot);
+    box.style.setProperty("--end", end.toFixed(5));
+    label.style.left = (end * W + 14).toFixed(0) + "px";
+    a.classList.remove("rung-done");
+    if (still || !ref.animate) { a.classList.add("rung-done"); return; }
+    // the camera pulls back: the old record shrinks (in log space) while the new drawing settles from close up
+    const N = 16, ease = (t) => 1 - Math.pow(1 - t, 3), shrink = [], zoom = [];
+    const z0 = Math.min(2.4, 1 + Math.log10(r0 / end) / 3);
+    for (let k = 0; k <= N; k++) {
+      const t = ease(k / N);
+      shrink.push({ transform: `scale(${Math.exp(Math.log(r0) + (Math.log(end) - Math.log(r0)) * t)})` });
+      zoom.push({ transform: `scale(${Math.exp(Math.log(z0) * (1 - t))})` });
+    }
+    const opts = { duration: 2600, delay: 350, easing: "linear", fill: "backwards" };
+    a.classList.add("rung-play");
+    ref.animate(shrink, opts);
+    frame.animate(zoom, opts).finished.then(() => { a.classList.remove("rung-play"); a.classList.add("rung-done"); }, () => {});
   }
 
-  revealParts(fig, r) {
-    const card = h("div", "reveal", null, fig);
-    card.setAttribute("aria-hidden", "true");
-    const img = h("img", null, null, card);
+  rungParts(fig, s) {
+    const r = s.rung;
+    const box = h("div", "rung", null, fig);
+    box.setAttribute("aria-hidden", "true");
+    const ref = h("div", "rung-ref", null, box);
+    const img = h("img", null, null, ref);
     img.width = 400; img.height = 400; img.alt = "";
     img.dataset.src = `illus/${r.illus}.svg`;
-    const s = document.createElementNS(NS, "svg");
-    s.setAttribute("viewBox", "0 0 400 400");
-    s.setAttribute("class", "card-frame");
-    path(rect(8, 8, 384, 384, 77, { rough: 1.1 }), { "stroke-width": 3, "stroke-dasharray": "16 10" }, s);
-    card.appendChild(s);
-    const lab = h("span", "card-label", r.title, card);
-    lab.setAttribute("aria-hidden", "true");
-    const ring = document.createElementNS(NS, "svg");
-    ring.setAttribute("viewBox", "0 0 60 60");
-    ring.setAttribute("class", "speck-ring");
-    ring.setAttribute("aria-hidden", "true");
-    path(ellipse(30, 30, 40, 36, 5, { rough: 1.2 }), { "stroke-width": 2 }, ring);
-    path(line(52, 8, 38, 20, 6, { rough: 0.6 }) + poly([[40, 13], [37, 21], [45, 21]], 7, { once: true, rough: 0.4 }), { "stroke-width": 1.8 }, ring);
-    fig.appendChild(ring);
-    h("span", "speck", null, fig).setAttribute("aria-hidden", "true");
+    h("span", "rung-dot", null, box);
+    h("span", "rung-label", null, box);
+    const g = document.createElementNS(NS, "svg");
+    g.setAttribute("class", "rung-ground");
+    g.setAttribute("viewBox", "0 0 400 10");
+    g.setAttribute("preserveAspectRatio", "none");
+    path(line(0, 5, 400, 5, 31, { rough: 0.7, once: true }), { "stroke-width": 1.4, "vector-effect": "non-scaling-stroke" }, g);
+    box.appendChild(g);
   }
+}
+
+function nobreak(t) {
+  // keep "GPT-4" and "Navier–Stokes" on one line
+  return String(t).replace(/(\S)([-–])(?=\S)/g, "$1⁠$2⁠");
+}
+
+function roughFactor(x) {
+  if (x >= 1e15) return power(Math.log10(x));
+  const r = +x.toPrecision(2);
+  return r >= 1e6 ? bigNumber(r) : r.toLocaleString("en-US");
+}
+
+function fraction(f) {
+  if (f >= 0.4) return "half";
+  if (f >= 0.28) return "a third";
+  if (f >= 0.22) return "a quarter";
+  if (f >= 0.18) return "a fifth";
+  return `1/${roughFactor(1 / f)}`;
 }
 
 function altArt(frame, src, w = 400, ht = 400) {

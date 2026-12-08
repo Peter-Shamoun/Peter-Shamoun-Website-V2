@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>Stanley, a driverless SUV covered in sensors, finishes 132 miles of Mojave desert in 2005</title>
+  <title>Stanley, a driverless VW Touareg with five lasers on its roof, finishes 132 miles of Mojave desert in 2005</title>
   <line x1="40" y1="150" x2="360" y2="150" stroke="#868e96" stroke-width="1.4"/>
   <path d="M52 150 L64 118 H112 L124 150" fill="#ffd8a8" data-fill="hachure" stroke-width="1.8"/>
   <path d="M132 150 L140 130 H168 L176 150" fill="#ffd8a8" data-fill="hachure" stroke-width="1.8"/>
@@ -14,10 +14,12 @@
   <circle cx="182" cy="298" r="5" fill="#e9ecef" data-fill="solid" stroke="none"/>
   <circle cx="260" cy="298" r="5" fill="#e9ecef" data-fill="solid" stroke="none"/>
   <path d="M194 236 V226 H278 V244" stroke-width="2"/>
-  <rect x="202" y="212" width="16" height="14" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
-  <rect x="224" y="212" width="16" height="14" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
-  <rect x="246" y="212" width="16" height="14" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
-  <circle cx="272" cy="218" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <rect x="196" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="212" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="228" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="244" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="260" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="280" cy="218" r="6" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
   <path d="M279 218 L320 206 M279 218 L322 228" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 4" data-strokes="1"/>
   <circle cx="128" cy="300" r="12" stroke="#868e96" stroke-width="1.4"/>
   <circle cx="108" cy="292" r="9" stroke="#868e96" stroke-width="1.4"/>

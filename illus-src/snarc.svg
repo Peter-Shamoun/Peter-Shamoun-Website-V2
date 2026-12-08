@@ -49,5 +49,5 @@
   <circle cx="256" cy="254" r="1.8" fill="#1e1e1e" data-fill="solid" data-rough="0.2"/>
   <!-- cheese -->
   <polygon points="324,158 352,148 352,166 324,166" fill="#ffec99" data-fill="solid"/>
-  <text x="291" y="112" text-anchor="middle" font-size="20">maze</text>
+  <text x="291" y="112" text-anchor="middle" font-size="23">maze</text>
 </svg>

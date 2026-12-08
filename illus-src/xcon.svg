@@ -20,11 +20,11 @@
   <g transform="rotate(3 114 200)">
   <rect x="40" y="150" width="148" height="96" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
   <line x1="40" y1="170" x2="188" y2="170" stroke="#e03131" stroke-width="1.2" data-strokes="1"/>
-  <text x="52" y="198" font-size="17">IF</text>
-  <path d="M78 192 H170" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
-  <text x="52" y="230" font-size="17">THEN</text>
-  <path d="M104 224 H170" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <text x="52" y="198" font-size="20">IF</text>
+  <path d="M80 192 H172" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <text x="52" y="230" font-size="20">THEN</text>
+  <path d="M112 224 H172" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
   </g>
   <path d="M150 268 C170 300, 190 300, 208 290 M194 284 L209 290 L200 302" stroke="#1971c2"/>
-  <text x="112" y="128" text-anchor="middle" font-size="18">rules</text>
+  <text x="112" y="128" text-anchor="middle" font-size="22">rules</text>
 </svg>

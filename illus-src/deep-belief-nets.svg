@@ -24,13 +24,13 @@
   <circle cx="246" cy="60" r="14" fill="#ffec99" data-fill="solid"/>
   <circle cx="300" cy="60" r="14" fill="#ffec99" data-fill="solid"/>
   <path d="M330 246 C340 246, 338 277.0, 346 285.0 C338 293.0, 340 324, 330 324" stroke-width="1.6"/>
-  <circle cx="366" cy="285.0" r="13" fill="#b2f2bb" data-fill="solid" stroke-width="1.6"/>
-  <text x="366" y="291.0" text-anchor="middle" font-size="17">1</text>
+  <circle cx="366" cy="285.0" r="15" fill="#b2f2bb" data-fill="solid" stroke-width="1.6"/>
+  <text x="366" y="291.0" text-anchor="middle" font-size="21">1</text>
   <path d="M330 156 C340 156, 338 187.0, 346 195.0 C338 203.0, 340 234, 330 234" stroke-width="1.6"/>
-  <circle cx="366" cy="195.0" r="13" fill="#b2f2bb" data-fill="solid" stroke-width="1.6"/>
-  <text x="366" y="201.0" text-anchor="middle" font-size="17">2</text>
+  <circle cx="366" cy="195.0" r="15" fill="#b2f2bb" data-fill="solid" stroke-width="1.6"/>
+  <text x="366" y="201.0" text-anchor="middle" font-size="21">2</text>
   <path d="M330 66 C340 66, 338 97.0, 346 105.0 C338 113.0, 340 144, 330 144" stroke-width="1.6"/>
-  <circle cx="366" cy="105.0" r="13" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
-  <text x="366" y="111.0" text-anchor="middle" font-size="17">3</text>
-  <text x="56" y="370" font-size="16" fill="#868e96">pixels</text>
+  <circle cx="366" cy="105.0" r="15" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <text x="366" y="111.0" text-anchor="middle" font-size="21">3</text>
+  <text x="56" y="370" font-size="21">pixels</text>
 </svg>

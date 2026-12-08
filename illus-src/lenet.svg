@@ -34,7 +34,7 @@
   <circle cx="338" cy="283.5" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-rough="0.3"/>
   <circle cx="338" cy="296.0" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-rough="0.3"/>
   <circle cx="338" cy="308.5" r="4" fill="#ffffff" data-fill="solid" stroke-width="1.4" data-rough="0.3"/>
-  <text x="350" y="240" font-size="18">3</text>
+  <text x="350" y="240" font-size="22">3</text>
   <path d="M232 244 H244 M300 240 H322" stroke-width="1.6"/>
-  <text x="200" y="350" text-anchor="middle" font-size="18" fill="#868e96">smaller, deeper</text>
+  <text x="200" y="350" text-anchor="middle" font-size="20">smaller, deeper</text>
 </svg>

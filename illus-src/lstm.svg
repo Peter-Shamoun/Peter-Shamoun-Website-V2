@@ -17,10 +17,10 @@
   <polygon points="278,256 296,240 314,256" fill="#ffffff" data-fill="solid"/>
   <line x1="296" y1="240" x2="262" y2="240"/>
   <ellipse cx="258" cy="240" rx="6" ry="18" fill="#ffec99" data-fill="solid"/>
-  <text x="112" y="92" text-anchor="middle" font-size="18">forget</text>
-  <text x="150" y="282" text-anchor="middle" font-size="18">in</text>
-  <text x="246" y="282" text-anchor="middle" font-size="18">out</text>
+  <text x="112" y="92" text-anchor="middle" font-size="22">forget</text>
+  <text x="150" y="282" text-anchor="middle" font-size="22">in</text>
+  <text x="246" y="282" text-anchor="middle" font-size="22">out</text>
   <path d="M200 372 V346 M192 356 L200 345 L208 356" stroke="#1971c2" stroke-width="2"/>
   <path d="M296 346 V372 M288 362 L296 373 L304 362" stroke="#1971c2" stroke-width="2"/>
-  <text x="330" y="130" text-anchor="end" font-size="16" fill="#868e96">memory</text>
+  <text x="330" y="130" text-anchor="end" font-size="21">memory</text>
 </svg>

@@ -68,5 +68,5 @@
   </g>
   <path d="M144 104 C156 70, 244 70, 256 104" stroke="#1971c2" stroke-width="2"/>
   <path d="M246 96 L256 106 L262 92" stroke="#1971c2" stroke-width="2"/>
-  <text x="200" y="66" text-anchor="middle" font-size="18">vs itself</text>
+  <text x="200" y="66" text-anchor="middle" font-size="22">vs itself</text>
 </svg>

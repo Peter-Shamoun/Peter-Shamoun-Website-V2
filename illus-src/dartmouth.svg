@@ -9,7 +9,7 @@
   <!-- chalk -->
   <text x="200" y="128" text-anchor="middle" font-size="32" fill="#ffffff">summer 1956</text>
   <path d="M100 142 C160 136, 240 146, 304 138" stroke="#ffffff" stroke-width="1.6"/>
-  <text x="200" y="182" text-anchor="middle" font-size="20" fill="#ffffff">2 months, 10 men</text>
+  <text x="200" y="182" text-anchor="middle" font-size="22" fill="#ffffff">2 months, 10 men</text>
   <!-- chalk doodles: a little net, a question -->
   <circle cx="90" cy="230" r="8" stroke="#ffffff" stroke-width="1.6"/>
   <circle cx="90" cy="256" r="8" stroke="#ffffff" stroke-width="1.6"/>

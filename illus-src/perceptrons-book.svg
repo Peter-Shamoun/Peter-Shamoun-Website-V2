@@ -2,10 +2,10 @@
   <title>XOR: two classes at opposite corners, and no single straight line can separate them</title>
   <!-- axes -->
   <path d="M84 52 V312 H352" stroke="#868e96" stroke-width="1.6"/>
-  <text x="140" y="340" text-anchor="middle" font-size="18" fill="#868e96">0</text>
-  <text x="280" y="340" text-anchor="middle" font-size="18" fill="#868e96">1</text>
-  <text x="64" y="248" text-anchor="middle" font-size="18" fill="#868e96">0</text>
-  <text x="64" y="118" text-anchor="middle" font-size="18" fill="#868e96">1</text>
+  <text x="140" y="340" text-anchor="middle" font-size="22" fill="#868e96">0</text>
+  <text x="280" y="340" text-anchor="middle" font-size="22" fill="#868e96">1</text>
+  <text x="64" y="248" text-anchor="middle" font-size="22" fill="#868e96">0</text>
+  <text x="64" y="118" text-anchor="middle" font-size="22" fill="#868e96">1</text>
   <!-- failed attempts -->
   <line x1="60" y1="60" x2="360" y2="300" stroke="#1e1e1e" stroke-width="1.6" stroke-dasharray="9 8" data-strokes="1"/>
   <line x1="210" y1="40" x2="210" y2="310" stroke="#1e1e1e" stroke-width="1.6" stroke-dasharray="9 8" data-strokes="1"/>

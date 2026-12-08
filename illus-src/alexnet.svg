@@ -50,7 +50,7 @@
   <rect x="348" y="166.0" width="9" height="60" fill="#b2f2bb" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
   <path d="M329 134 L348 180.0 M329 258 L348 212.0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
   <path d="M353 230 V292" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 4" data-strokes="1"/>
-  <text x="352" y="314" text-anchor="middle" font-size="16">1000</text>
-  <text x="226" y="62" text-anchor="middle" font-size="20">GPU 1</text>
-  <text x="226" y="334" text-anchor="middle" font-size="20">GPU 2</text>
+  <text x="344" y="314" text-anchor="middle" font-size="22">1000</text>
+  <text x="226" y="62" text-anchor="middle" font-size="24">GPU 1</text>
+  <text x="226" y="334" text-anchor="middle" font-size="24">GPU 2</text>
 </svg>

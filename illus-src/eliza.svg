@@ -6,9 +6,9 @@
   <line x1="112" y1="90" x2="112" y2="252" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 9" data-strokes="1"/>
   <line x1="288" y1="90" x2="288" y2="252" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 9" data-strokes="1"/>
   <!-- dialogue -->
-  <text x="126" y="120" font-size="19">i feel sad</text>
-  <text x="126" y="162" font-size="17">WHY DO YOU</text>
-  <text x="126" y="186" font-size="17">FEEL SAD?</text>
+  <text x="126" y="120" font-size="21">i feel sad</text>
+  <text x="126" y="162" font-size="19">WHY DO YOU</text>
+  <text x="126" y="186" font-size="19">FEEL SAD?</text>
   <rect x="126" y="214" width="12" height="18" fill="#1e1e1e" data-fill="solid" data-rough="0.4"/>
   <!-- the machine -->
   <rect x="60" y="258" width="280" height="20" fill="#868e96" data-fill="solid"/>

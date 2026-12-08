@@ -33,7 +33,7 @@
   <g transform="rotate(3 300 114)">
   <path d="M248 58 V150 H356" stroke-width="1.8"/>
   <path d="M252 144 C278 142, 288 110, 308 90 C323 74, 338 68, 352 66" stroke="#1971c2" stroke-width="2.6"/>
-  <text x="302" y="172" text-anchor="middle" font-size="16">games</text>
-  <text x="236" y="104" text-anchor="middle" font-size="16" transform="rotate(-90 236 104)">skill</text>
+  <text x="302" y="172" text-anchor="middle" font-size="21">games</text>
+  <text x="236" y="104" text-anchor="middle" font-size="21" transform="rotate(-90 236 104)">skill</text>
   </g>
 </svg>

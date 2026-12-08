@@ -20,7 +20,7 @@
   <text x="200" y="256" text-anchor="middle" font-size="32">=</text>
   <!-- AND gate -->
   <path d="M175 280 H205 C245 280, 245 345, 205 345 H175 Z" fill="#a5d8ff"/>
-  <text x="205" y="320" text-anchor="middle" font-size="18">AND</text>
+  <text x="205" y="320" text-anchor="middle" font-size="20">AND</text>
   <line x1="130" y1="296" x2="175" y2="296"/>
   <line x1="130" y1="329" x2="175" y2="329"/>
   <line x1="235" y1="312" x2="280" y2="312"/>

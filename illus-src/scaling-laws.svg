@@ -1,28 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>Scaling laws: three log-log plots of loss against compute, data and parameters, each a straight line going down</title>
-  <text x="34" y="186" font-size="24" text-anchor="middle" transform="rotate(-90 34 186)">loss</text>
-  <polyline points="52,62 52,310 148,310" stroke-width="2.2"/>
-  <line x1="60" y1="86" x2="142" y2="282" stroke="#1971c2" stroke-width="2.8"/>
-  <circle cx="72.3" cy="118.4" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="88.7" cy="157.6" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="105.1" cy="196.8" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="121.5" cy="236" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="135.4" cy="269.3" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <text x="100" y="344" font-size="22" text-anchor="middle">compute</text>
-  <polyline points="158,62 158,310 254,310" stroke-width="2.2"/>
-  <line x1="166" y1="86" x2="248" y2="282" stroke="#1971c2" stroke-width="2.8"/>
-  <circle cx="178.3" cy="118.4" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="194.7" cy="157.6" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="211.1" cy="196.8" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="227.5" cy="236" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="241.4" cy="269.3" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <text x="206" y="344" font-size="22" text-anchor="middle">data</text>
-  <polyline points="264,62 264,310 360,310" stroke-width="2.2"/>
-  <line x1="272" y1="86" x2="354" y2="282" stroke="#1971c2" stroke-width="2.8"/>
-  <circle cx="284.3" cy="118.4" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="300.7" cy="157.6" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="317.1" cy="196.8" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="333.5" cy="236" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="347.4" cy="269.3" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <text x="312" y="344" font-size="22" text-anchor="middle">params</text>
+  <title>Scaling laws: loss against compute on log-log axes, the dots lying so straight you could lay a ruler along them</title>
+  <polyline points="56,36 56,326 366,326" stroke-width="2.6"/>
+  <polyline points="62,40.4 56,30 50,40.4" stroke-width="2.6" data-strokes="1"/>
+  <polyline points="361.6,332 372,326 361.6,320" stroke-width="2.6" data-strokes="1"/>
+  <line x1="108" y1="320" x2="108" y2="332" stroke-width="1.6" data-strokes="1"/>
+  <line x1="50" y1="276" x2="62" y2="276" stroke-width="1.6" data-strokes="1"/>
+  <line x1="160" y1="320" x2="160" y2="332" stroke-width="1.6" data-strokes="1"/>
+  <line x1="50" y1="226" x2="62" y2="226" stroke-width="1.6" data-strokes="1"/>
+  <line x1="212" y1="320" x2="212" y2="332" stroke-width="1.6" data-strokes="1"/>
+  <line x1="50" y1="176" x2="62" y2="176" stroke-width="1.6" data-strokes="1"/>
+  <line x1="264" y1="320" x2="264" y2="332" stroke-width="1.6" data-strokes="1"/>
+  <line x1="50" y1="126" x2="62" y2="126" stroke-width="1.6" data-strokes="1"/>
+  <line x1="316" y1="320" x2="316" y2="332" stroke-width="1.6" data-strokes="1"/>
+  <line x1="50" y1="76" x2="62" y2="76" stroke-width="1.6" data-strokes="1"/>
+  <g transform="rotate(39.5 210 186)">
+  <rect x="40" y="190" width="340" height="30" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <line x1="48" y1="190" x2="48" y2="202" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="64" y1="190" x2="64" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="80" y1="190" x2="80" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="96" y1="190" x2="96" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="112" y1="190" x2="112" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="128" y1="190" x2="128" y2="202" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="144" y1="190" x2="144" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="160" y1="190" x2="160" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="176" y1="190" x2="176" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="192" y1="190" x2="192" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="208" y1="190" x2="208" y2="202" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="224" y1="190" x2="224" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="240" y1="190" x2="240" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="256" y1="190" x2="256" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="272" y1="190" x2="272" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="288" y1="190" x2="288" y2="202" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="304" y1="190" x2="304" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="320" y1="190" x2="320" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="336" y1="190" x2="336" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="352" y1="190" x2="352" y2="197" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="368" y1="190" x2="368" y2="202" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  </g>
+  <circle cx="90" cy="76" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="122.9" cy="111.1" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="155.7" cy="130.3" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="188.6" cy="165.4" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="221.4" cy="184.6" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="254.3" cy="219.7" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="287.1" cy="238.9" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="320" cy="274" r="6" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <text x="30" y="180" font-size="26" text-anchor="middle" transform="rotate(-90 30 180)">loss</text>
+  <text x="212" y="362" font-size="22" text-anchor="middle">compute, data, params</text>
 </svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GANs: a forger and a detective pass the same painting back and forth until the detective can't tell</title>
+  <line x1="200" y1="240" x2="172" y2="330" data-strokes="1"/>
+  <line x1="200" y1="240" x2="228" y2="330" data-strokes="1"/>
+  <line x1="200" y1="240" x2="200" y2="320" data-strokes="1"/>
+  <rect x="146" y="166" width="108" height="84" fill="#ffd8a8" data-fill="solid" stroke-width="3"/>
+  <rect x="157" y="177" width="86" height="62" fill="#ffffff" data-fill="solid" stroke-width="1.4"/>
+  <circle cx="221" cy="195" r="9" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <path d="M158 236 C 176 208, 190 210, 204 226 C 214 216, 228 214, 242 228" stroke-width="1.8" data-strokes="1"/>
+  <line x1="68" y1="286" x2="64" y2="348" data-strokes="1"/>
+  <line x1="94" y1="286" x2="98" y2="348" data-strokes="1"/>
+  <polygon points="62,178 100,178 114,290 48,290" fill="#a5d8ff"/>
+  <circle cx="81" cy="150" r="24" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <ellipse cx="78" cy="129" rx="27" ry="9" fill="#1e1e1e" data-fill="cross-hatch" data-gap="4" data-weight="1.2" stroke-width="1.8"/>
+  <line x1="78" y1="120" x2="81" y2="111" data-strokes="1"/>
+  <circle cx="88" cy="150" r="2" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <circle cx="99" cy="150" r="2" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <path d="M88 162 C 92 166, 97 165, 100 161" stroke-width="1.6" data-strokes="1"/>
+  <line x1="100" y1="200" x2="134" y2="214" data-strokes="1"/>
+  <line x1="132" y1="218" x2="150" y2="190" stroke-width="2.4" data-strokes="1"/>
+  <polygon points="146,192 152,180 156,194" fill="#1e1e1e" data-fill="solid" stroke-width="1.4" data-rough="0.6"/>
+  <line x1="306" y1="286" x2="302" y2="348" data-strokes="1"/>
+  <line x1="332" y1="286" x2="336" y2="348" data-strokes="1"/>
+  <polygon points="300,178 338,178 354,290 284,290" fill="#ffec99"/>
+  <line x1="319" y1="182" x2="319" y2="288" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="319" cy="150" r="24" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polygon points="292,140 298,122 319,114 340,122 346,140" fill="#ffd8a8" stroke-width="1.8" data-gap="4"/>
+  <line x1="292" y1="140" x2="282" y2="146" data-strokes="1"/>
+  <line x1="346" y1="140" x2="356" y2="146" data-strokes="1"/>
+  <circle cx="302" cy="152" r="2" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <circle cx="313" cy="152" r="2" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="300" y1="165" x2="311" y2="164" stroke-width="1.6" data-strokes="1"/>
+  <line x1="300" y1="200" x2="262" y2="210" data-strokes="1"/>
+  <line x1="264" y1="210" x2="236" y2="204" stroke-width="3" data-strokes="1"/>
+  <circle cx="220" cy="198" r="17" fill="#a5d8ff" data-gap="4" stroke-width="2.4"/>
+  <path d="M210 192 C 212 186, 216 184, 221 184" stroke-width="1.4" data-strokes="1"/>
+  <path d="M104 100 C 150 50, 250 50, 296 100" stroke="#1971c2" data-strokes="1"/>
+  <polyline points="282,96 296,100 292,86" stroke="#1971c2" data-strokes="1"/>
+  <text x="200" y="54" font-size="26" text-anchor="middle" fill="#1971c2">real!</text>
+  <path d="M292 366 C 250 392, 150 392, 108 366" stroke="#e03131" data-strokes="1"/>
+  <polyline points="120,376 108,366 122,362" stroke="#e03131" data-strokes="1"/>
+  <text x="200" y="354" font-size="26" text-anchor="middle" fill="#e03131">fake.</text>
+</svg>

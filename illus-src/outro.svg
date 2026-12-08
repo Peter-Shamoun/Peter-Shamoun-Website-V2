@@ -19,8 +19,9 @@
   <ellipse cx="151.9" cy="343.3" rx="4.9" ry="6.4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <ellipse cx="168.3" cy="368.5" rx="5.4" ry="7.1" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <line x1="320" y1="392" x2="320" y2="150" stroke-width="3.4"/>
-  <rect x="222" y="96" width="150" height="56" stroke-width="2.6" fill="#ffec99" data-fill="solid"/>
-  <text x="297" y="132" font-size="22" text-anchor="middle">you are here</text>
+  <rect x="208" y="96" width="170" height="58" stroke-width="2.6" fill="#b2f2bb" data-fill="solid"/>
+  <rect x="216" y="104" width="154" height="42" stroke="#1e1e1e" stroke-width="1.4" data-strokes="1"/>
+  <text x="293" y="134" font-size="24" text-anchor="middle">you are here</text>
   <circle cx="320" cy="90" r="7" stroke-width="1.8" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
   <path d="M167 190 L167 176 C 167 168, 185 168, 185 176 L185 190 Z" stroke-width="1.6" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
   <text x="176" y="156" font-size="20" text-anchor="middle">1943</text>

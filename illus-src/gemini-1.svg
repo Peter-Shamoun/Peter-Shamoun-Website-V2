@@ -11,7 +11,7 @@
   <line x1="94" y1="104" x2="100" y2="176" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
   <line x1="94" y1="192" x2="100" y2="198" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
   <line x1="94" y1="288" x2="100" y2="222" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
-  <rect x="286" y="140" width="74" height="120" fill="#ffec99" data-fill="hachure"/>
-  <text x="323" y="206" font-size="22" text-anchor="middle">one</text>
-  <text x="323" y="228" font-size="22" text-anchor="middle">model</text>
+  <rect x="276" y="130" width="88" height="140" fill="#ffec99" data-fill="hachure"/>
+  <text x="320" y="196" font-size="26" text-anchor="middle">one</text>
+  <text x="320" y="226" font-size="26" text-anchor="middle">model</text>
 </svg>

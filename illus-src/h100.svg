@@ -6,7 +6,7 @@
   <rect x="304" y="74" width="22" height="22" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-rough="0.5" data-strokes="1"/>
   <rect x="322" y="80" width="22" height="22" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-rough="0.5" data-strokes="1"/>
   <rect x="340" y="86" width="22" height="22" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-rough="0.5" data-strokes="1"/>
-  <text x="316" y="46" font-size="18" text-anchor="middle" fill="#868e96">jobs</text>
+  <text x="214" y="70" font-size="20" text-anchor="end" fill="#868e96">jobs</text>
   <rect x="44" y="110" width="300" height="190" fill="#b2f2bb" data-fill="hachure" data-gap="8"/>
   <rect x="62" y="300" width="12" height="14" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
   <rect x="82" y="300" width="12" height="14" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
@@ -35,5 +35,5 @@
   <line x1="303" y1="200.3" x2="300.3" y2="207.8" stroke-width="1.4" data-strokes="1"/>
   <line x1="319.1" y1="211.6" x2="313" y2="216.7" stroke-width="1.4" data-strokes="1"/>
   <line x1="290" y1="234" x2="322" y2="206" stroke="#e03131" stroke-width="3"/>
-  <text x="286" y="272" font-size="18" text-anchor="middle">989 TFLOP/s</text>
+  <text x="200" y="350" font-size="24" text-anchor="middle">989 TFLOP/s</text>
 </svg>

@@ -44,11 +44,11 @@
   <line x1="236" y1="190" x2="246" y2="110" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
   <line x1="236" y1="190" x2="246" y2="150" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
   <line x1="236" y1="190" x2="246" y2="190" stroke="#868e96" stroke-width="1" data-rough="0.3" data-strokes="1"/>
-  <line x1="272" y1="150" x2="294" y2="150" stroke="#1e1e1e" stroke-width="2"/>
-  <polyline points="284.5,155.5 294,150 284.5,144.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
-  <rect x="298" y="124" width="62" height="52" fill="#ffffff" data-fill="solid"/>
-  <text x="329" y="147" font-size="20" text-anchor="middle">call</text>
-  <text x="329" y="168" font-size="20" text-anchor="middle">mom</text>
+  <line x1="272" y1="150" x2="292" y2="150" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="282.5,155.5 292,150 282.5,144.5" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="298" y="112" width="66" height="76" fill="#ffffff" data-fill="solid"/>
+  <text x="331" y="144" font-size="26" text-anchor="middle">call</text>
+  <text x="331" y="174" font-size="26" text-anchor="middle">mom</text>
   <path d="M70 330 C 90 330, 96 262, 112 262 C 128 262, 134 330, 154 330" stroke="#868e96" stroke-width="2"/>
   <path d="M120 330 C 140 330, 146 280, 162 280 C 178 280, 184 330, 204 330" stroke="#868e96" stroke-width="2"/>
   <path d="M160 330 C 180 330, 186 296, 202 296 C 218 296, 224 330, 244 330" stroke="#868e96" stroke-width="2"/>

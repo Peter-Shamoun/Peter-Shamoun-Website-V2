@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>WABOT-1, 1973: a boxy humanoid that walked, gripped a block, saw through two cameras and spoke a little Japanese</title>
+  <line x1="40" y1="352" x2="360" y2="352" stroke="#868e96" stroke-width="1.4"/>
+  <path d="M148 236 L140 296 L136 344" stroke-width="10" data-strokes="1"/>
+  <path d="M192 236 L210 290 L230 336" stroke-width="10" data-strokes="1"/>
+  <rect x="120" y="338" width="34" height="12" fill="#868e96" data-fill="solid"/>
+  <rect x="214" y="330" width="34" height="12" fill="#868e96" data-fill="solid" transform="rotate(-12 231 336)"/>
+  <circle cx="140" cy="296" r="8" fill="#e9ecef" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="210" cy="290" r="8" fill="#e9ecef" data-fill="solid" stroke-width="1.6"/>
+  <rect x="126" y="150" width="88" height="90" fill="#e9ecef" data-fill="solid"/>
+  <path d="M140 168 H200 M140 182 H186" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="140" y="200" width="60" height="26" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
+  <rect x="140" y="96" width="60" height="46" fill="#e9ecef" data-fill="solid"/>
+  <rect x="198" y="102" width="22" height="14" fill="#1e1e1e" data-fill="solid" stroke-width="1.6"/>
+  <rect x="198" y="122" width="22" height="14" fill="#1e1e1e" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="222" cy="109" r="4" fill="#a5d8ff" data-fill="solid" stroke="none"/>
+  <circle cx="222" cy="129" r="4" fill="#a5d8ff" data-fill="solid" stroke="none"/>
+  <path d="M150 104 H170 M150 112 H164" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <line x1="170" y1="142" x2="170" y2="150" stroke-width="6"/>
+  <path d="M126 164 L104 214 L110 252" stroke-width="7" data-strokes="1"/>
+  <path d="M104 254 l-8 12 M116 254 l8 12" stroke-width="3"/>
+  <path d="M214 164 L258 190 L296 186" stroke-width="7" data-strokes="1"/>
+  <rect x="296" y="166" width="38" height="38" fill="#ffc9c9" data-fill="solid"/>
+  <path d="M294 172 l10 0 M294 200 l10 0" stroke-width="3"/>
+  <path d="M220 40 H330 C340 40, 344 46, 344 56 V80 C344 90, 340 96, 330 96 H244 L220 116 L226 96 H220 C210 96, 206 90, 206 80 V56 C206 46, 210 40, 220 40 Z" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M224 62 c6 -8 12 8 18 0 M252 58 v14 M248 64 h10 M270 60 c4 10 12 10 14 0 M294 58 l8 8 l-8 8 M314 62 c6 -8 12 8 18 0 M232 82 h20 M262 80 c4 -6 10 6 14 0" stroke-width="2.2" data-strokes="1"/>
+</svg>

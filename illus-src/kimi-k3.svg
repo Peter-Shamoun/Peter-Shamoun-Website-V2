@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-<title>Kimi K3: a huge wooden crate labelled 2.8T, its lid up and its padlock hanging open, next to a tiny person for scale</title>
+<title>Kimi K3: a huge wooden crate labelled 2.8T, its lid flung open, next to a tiny person for scale</title>
 <line x1="40" y1="334" x2="360" y2="334" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
 <polygon points="70,132 330,132 350,104 90,104" fill="#1e1e1e" data-fill="cross-hatch" data-gap="5" stroke-width="2"/>
 <polygon points="90,104 350,104 362,40 102,40" fill="#ffd8a8" data-fill="solid" stroke-width="2.2"/>
@@ -12,11 +12,7 @@
 <line x1="70" y1="132" x2="330" y2="334" stroke-width="1.6"/>
 <rect x="124" y="196" width="152" height="70" fill="#ffffff" data-fill="solid" stroke-width="2.2"/>
 <text x="200" y="248" font-size="46" text-anchor="middle">2.8T</text>
-<rect x="190" y="132" width="20" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.6" data-rough="0.5"/>
-<g transform="rotate(18 200 150)"><path d="M190 168 L190 150 C 190 132, 214 132, 214 150 L214 154" stroke-width="3" data-strokes="1"/>
-<rect x="182" y="166" width="40" height="34" rx="4" fill="#ffec99" data-fill="solid" stroke-width="2"/>
-<circle cx="202" cy="180" r="4" fill="#1e1e1e" data-fill="solid" stroke-width="1" data-rough="0.3" data-strokes="1"/>
-<line x1="202" y1="182" x2="202" y2="192" stroke-width="2" data-strokes="1"/></g>
+
 <circle cx="348" cy="300" r="5" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
 <path d="M348 305 L348 318 M348 318 L343 334 M348 318 L353 334 M342 310 L354 310" stroke-width="1.4" data-strokes="1"/>
 </svg>

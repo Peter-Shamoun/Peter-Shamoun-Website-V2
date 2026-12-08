@@ -44,5 +44,6 @@
 <path d="M278 136 L292 152 L316 118" stroke-width="3" data-strokes="1"/>
 <path d="M176 84 C 200 70, 220 80, 238 100" stroke="#1971c2" stroke-width="2.2" stroke-dasharray="7 6" data-strokes="1"/>
 <polyline points="226,98 240,104 238,90" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
-<text x="296" y="240" font-size="24" text-anchor="middle">first</text>
+<text x="296" y="234" font-size="24" text-anchor="middle">defenders</text>
+<text x="296" y="262" font-size="24" text-anchor="middle">first</text>
 </svg>

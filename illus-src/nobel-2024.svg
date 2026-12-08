@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-<title>Nobel Prizes 2024: two medals on one nail, physics engraved with a Hopfield energy landscape and a marble settling in a valley, chemistry with a folded protein, a coiled helix and a sheet arrow</title>
-<circle cx="200" cy="44" r="5" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
-<polygon points="196,48 204,48 136,176 104,176" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
-<polygon points="196,48 204,48 296,176 264,176" fill="#ffc9c9" data-fill="solid" stroke-width="1.8"/>
+<title>Nobel Prizes 2024: two medals on short ribbons, physics engraved with a Hopfield energy landscape and a marble settling in a valley, chemistry with a folded protein, a coiled helix and a sheet arrow</title>
+<polygon points="88,60 152,60 152,170 120,150 88,170" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+<polygon points="248,60 312,60 312,170 280,150 248,170" fill="#ffc9c9" data-fill="solid" stroke-width="2"/>
 <circle cx="120" cy="246" r="76" fill="#ffec99" data-fill="solid" stroke-width="2.6"/>
 <circle cx="120" cy="246" r="60" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
 <circle cx="280" cy="246" r="76" fill="#ffec99" data-fill="solid" stroke-width="2.6"/>

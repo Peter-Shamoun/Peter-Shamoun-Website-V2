@@ -8,7 +8,7 @@
   <polyline points="190,166 212,150 232,156 254,126 274,114 290,94 302,86" stroke-width="2.6"/>
   <polyline points="302,86 316,166 344,172" stroke="#e03131" stroke-width="3"/>
   <polyline points="334,164 345,172 334,180" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
-  <text x="356" y="60" font-size="24" text-anchor="end" fill="#e03131">−17%</text>
+  <text x="356" y="60" font-size="24" text-anchor="end" fill="#e03131">−$589B</text>
   <polygon points="84,296 62,270 40,258 48,276 38,296 62,294" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
   <path d="M78 300 C 84 264, 130 244, 180 248 C 222 252, 244 278, 238 304 C 232 326, 200 334, 158 334 C 120 334, 90 324, 78 300 Z" fill="#a5d8ff" data-gap="6"/>
   <circle cx="210" cy="282" r="3.5" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>

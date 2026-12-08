@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cybernetics",
+    "title": "Cybernetics",
+    "years": "1943–1955",
+    "sign": "Cybernetics",
+    "caption": "Before anyone said \"artificial intelligence\", people drew neurons as switches on paper and built machines that steered themselves. Hardly anything here learns yet."
+  },
+  {
+    "id": "golden-age",
+    "title": "The golden age",
+    "years": "1956–1973",
+    "sign": "Golden age",
+    "caption": "A summer workshop at Dartmouth gives the field its name. Programs play checkers and prove theorems, and the people writing them promise a thinking machine within a generation."
+  },
+  {
+    "id": "winter-1",
+    "title": "The first AI winter",
+    "years": "1974–1980",
+    "sign": "AI winter",
+    "caption": "The promises come due. Britain and the US stop paying for open-ended AI research, and \"AI\" turns into a word you leave off a grant proposal."
+  },
+  {
+    "id": "expert-systems",
+    "title": "Expert systems",
+    "years": "1980–1986",
+    "sign": "Experts",
+    "caption": "AI gets a day job. Companies buy programs stuffed with thousands of hand-written if-then rules from human experts, and a few of them save real money."
+  },
+  {
+    "id": "winter-2",
+    "title": "The second AI winter",
+    "years": "1987–1993",
+    "sign": "AI winter",
+    "caption": "The rule boom goes bust. Expert systems turn out brittle and expensive to keep up to date, the special hardware stops selling, and neural nets keep improving quietly in a few labs."
+  },
+  {
+    "id": "statistical",
+    "title": "Statistical learning",
+    "years": "1994–2011",
+    "sign": "Statistics",
+    "caption": "Fewer grand claims, more data and more careful maths. Spam filters, search ranking and cheque readers work well enough that nobody bothers calling them AI."
+  },
+  {
+    "id": "deep-learning",
+    "title": "Deep learning",
+    "years": "2012–2016",
+    "sign": "Deep learning",
+    "caption": "Neural networks, gaming GPUs and big labelled datasets finally meet. Error rates on old benchmarks drop fast, and the compute meter starts to run."
+  },
+  {
+    "id": "attention",
+    "title": "Attention",
+    "years": "2017–2021",
+    "sign": "Attention",
+    "caption": "One architecture, the transformer, turns out to work for almost everything. Make it bigger, feed it more text, and it keeps getting better. Nobody is quite sure when that stops."
+  },
+  {
+    "id": "scale",
+    "title": "Scale",
+    "years": "2022–now",
+    "sign": "Scale",
+    "caption": "Chatbots reach hundreds of millions of people, training runs cost hundreds of millions of dollars, and the meter keeps running out of room."
+  }
+]

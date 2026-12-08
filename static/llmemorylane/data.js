@@ -19,17 +19,18 @@ const SCALE_LO = 5, SCALE_HI = 26, K_MIN = 0.5, K_MAX = 1;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
+async function getJSON(url) {
+  try {
+    const res = await fetch(url);
+    return res.ok ? await res.json() : null;
+  } catch (e) { return null; }
+}
+
 export async function loadEvents() {
-  for (const url of ["data/events.json", "data/fixture.json"]) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const json = await res.json();
-      const list = Array.isArray(json) ? json : json && json.events;
-      if (Array.isArray(list) && list.length) return { events: list, from: url };
-    } catch (e) { /* try the next one */ }
-  }
-  return { events: [], from: null };
+  const [ev, eras] = await Promise.all([getJSON("data/events.json"), getJSON("data/eras.json")]);
+  let events = Array.isArray(ev) ? ev : ev && ev.events, from = "data/events.json";
+  if (!Array.isArray(events) || !events.length) { events = (await getJSON("data/fixture.json")) || []; from = "data/fixture.json"; }
+  return { events, from, eras: Array.isArray(eras) ? eras : [] };
 }
 
 function eraFor(year) {
@@ -46,10 +47,19 @@ export function scaleFor(log) {
   return K_MIN + (K_MAX - K_MIN) * Math.pow(t, 1.15);
 }
 
-export function buildStops(events) {
-  const seen = new Set();
+// Gauge ranges: the meter starts zoomed in (10^3..10^15) and zooms out when a stop runs off the end.
+const LEVELS = [15, 21, 27];
+const rangeFor = (log) => {
+  for (const L of LEVELS) if (log == null || log <= L - 0.2) return L;
+  return Math.ceil((log + 0.2) / 3) * 3;
+};
+const REVEAL_AT = 24, REVEAL_REF = 17;
+
+export function buildStops(events, eras = []) {
+  const eraInfo = new Map(eras.filter((x) => x && ERAS[x.id]).map((x) => [x.id, x]));
+  const seen = new Set(), seenEra = new Set();
   const stops = [{ type: "intro", id: "", era: "intro" }];
-  let known = null, knownTitle = null;
+  let known = null, knownTitle = null, ref = null, revealed = false;
   for (const e of events) {
     if (!e || typeof e.id !== "string" || !e.title || seen.has(e.id)) continue;
     seen.add(e.id);
@@ -58,30 +68,54 @@ export function buildStops(events) {
     const month = parseInt(date.slice(5, 7), 10);
     const flop = num(e.compute_flop);
     const log = flop ? Math.log10(flop) : null;
+    const era = ERAS[e.era] ? e.era : year ? eraFor(year) : "cybernetics";
+    // an era title card before the first stop of each era
+    if (!seenEra.has(era)) {
+      seenEra.add(era);
+      const info = eraInfo.get(era) || {};
+      stops.push({
+        type: "era", id: "era-" + era, era, year,
+        info: { title: info.title || ERAS[era].name[0].toUpperCase() + ERAS[era].name.slice(1), years: info.years || "", caption: info.caption || "", sign: info.sign || ERAS[era].name.replace(/^the /, "") },
+        gaugeLog: known, estimated: false,
+      });
+    }
     const s = {
       type: "event",
       id: e.id,
       raw: e,
       year,
       dateLabel: year ? (month >= 1 && month <= 12 ? `${MONTHS[month - 1]} ${year}` : String(year)) : "",
-      era: ERAS[e.era] ? e.era : year ? eraFor(year) : "cybernetics",
+      era,
       log,
       params: num(e.params),
       // the gauge holds the last known value through stops without a training run
       gaugeLog: log != null ? log : known,
       estimated: log == null,
+      claimed: e.status === "claimed",
       jump: null,
     };
     if (log != null && known != null && log - known >= 2) s.jump = { factor: Math.pow(10, log - known), than: knownTitle };
     s.k = scaleFor(s.gaugeLog);
+    if (log != null && log >= REVEAL_REF && !ref && e.illus) ref = { title: e.title, illus: e.illus, log, k: s.k };
+    if (log != null && log >= REVEAL_AT && !revealed && ref) {
+      revealed = true;
+      s.reveal = { ...ref, ratio: Math.pow(10, ref.log - log) };
+    }
     if (log != null) { known = log; knownTitle = e.title; }
     stops.push(s);
   }
   stops.push({ type: "outro", id: "end", era: "outro", gaugeLog: known, estimated: false });
-  const first = stops[1];
-  stops[0].year = first ? first.year : null;
-  stops[0].gaugeLog = null;
-  stops[stops.length - 1].year = stops.length > 2 ? stops[stops.length - 2].year : null;
+  for (let i = 0; i < stops.length; i++) {
+    const s = stops[i];
+    if (s.year == null) s.year = i === 0 ? (stops[1] && stops[1].year) : stops[i - 1].year;
+  }
+  // the meter's range at each stop, and where it has to zoom out
+  let max = null;
+  stops.forEach((s, i) => {
+    if (s.gaugeLog != null) max = max == null ? s.gaugeLog : Math.max(max, s.gaugeLog);
+    s.range = rangeFor(max);
+    s.rezoom = i > 0 && s.range > stops[i - 1].range;
+  });
   return stops;
 }
 

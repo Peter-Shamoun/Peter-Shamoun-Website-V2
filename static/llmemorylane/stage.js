@@ -1,8 +1,12 @@
-// The stage: one <article> per stop, laid side by side and slid into place by a fractional index.
+// The stage: one <article> per stop, slid into place by a fractional index.
+// Articles are built on demand and dropped again when far away, so 160+ stops cost
+// about as much DOM as ten.
 
 import { path, rect, line, ellipse, hachure, poly, el, NS } from "./sketch.js";
 import { flopHTML, params as paramsText, bigNumberHTML } from "./format.js";
-import { sourceSummary } from "./data.js";
+import { sourceSummary, ERAS } from "./data.js";
+
+const KEEP = 4; // articles kept built on each side of the current stop
 
 const h = (tag, cls, text, parent) => {
   const e = document.createElement(tag);
@@ -17,17 +21,52 @@ export class Stage {
     this.root = root;
     this.stops = stops;
     this.events = events;
-    this.els = [];
+    this.els = new Array(stops.length).fill(null);
     this.shown = new Set();
+    this.cur = -1;
     const intro = root.querySelector(".stop.intro");
     drawSign(intro.querySelector(".sign"), { main: "Memory Ln", sub: "est. 1943", seed: 3 });
-    stops.forEach((s, i) => {
-      const a = s.type === "intro" ? intro : s.type === "outro" ? this.outro(s) : this.article(s, i);
-      a.dataset.i = i;
-      a.style.visibility = "hidden";
-      if (a !== intro) root.appendChild(a);
-      this.els.push(a);
-    });
+    intro.dataset.i = 0;
+    intro.style.visibility = "hidden";
+    this.els[0] = intro;
+  }
+
+  // The article for stop i, built if needed.
+  get(i) {
+    if (i < 0 || i >= this.els.length) return null;
+    let a = this.els[i];
+    if (a) return a;
+    const s = this.stops[i];
+    a = s.type === "outro" ? this.outro(s) : s.type === "era" ? this.eraCard(s, i) : this.article(s, i);
+    a.dataset.i = i;
+    a.style.visibility = "hidden";
+    a.inert = true;
+    a.setAttribute("aria-hidden", "true");
+    this.root.appendChild(a);
+    this.els[i] = a;
+    if (this.onBuild) this.onBuild(a, s);
+    return a;
+  }
+
+  eraCard(s, i) {
+    const a = h("article", "stop era-card");
+    a.id = "stop-" + s.id;
+    a.setAttribute("aria-labelledby", "t-" + s.id);
+    const fig = h("div", "fig", null, a);
+    const sign = document.createElementNS(NS, "svg");
+    sign.setAttribute("class", "sign");
+    sign.setAttribute("viewBox", "0 0 400 400");
+    sign.setAttribute("aria-hidden", "true");
+    fig.appendChild(h("div", "frame drawn")).appendChild(sign);
+    const cold = !!ERAS[s.era].cold;
+    drawSign(sign, { main: s.info.sign, sub: s.info.years.replace(/^(\d{4})–(\d{2})(\d{2})$/, "$1–$3"), seed: 40 + i, snow: cold, forward: true });
+    const text = h("div", "text", null, a);
+    if (s.info.years) h("p", "date", s.info.years, text);
+    const t = h("h2", "title", s.info.title, text);
+    t.id = "t-" + s.id;
+    t.tabIndex = -1;
+    if (s.info.caption) h("p", "lede", s.info.caption, text);
+    return a;
   }
 
   article(s, i) {
@@ -46,10 +85,13 @@ export class Stage {
       img.decoding = "async";
       img.dataset.src = `illus/${e.illus}.svg`;
     } else frame.classList.add("missing");
+    if (s.claimed) frame.appendChild(stamp(i));
+    if (s.reveal) this.revealParts(fig, s.reveal);
 
     const text = h("div", "text", null, a);
     const date = h("p", "date", s.dateLabel, text);
     if (e.kind) h("span", "kind", e.kind, date);
+    if (s.claimed) h("span", "kind claim", "claimed, not yet verified", date);
     const t = h("h2", "title", e.title, text);
     t.id = "t-" + s.id;
     t.tabIndex = -1;
@@ -66,6 +108,11 @@ export class Stage {
       const sp = h("span", null, null, j);
       sp.innerHTML = `${bigNumberHTML(s.jump.factor)} times the compute of `;
       sp.append(s.jump.than);
+    }
+    if (s.reveal) {
+      const r = s.reveal;
+      const tiny = 620 * Math.sqrt(r.ratio) < 1;
+      h("p", "reveal-note", `That speck in the corner is ${r.title}, drawn to the same scale, with area standing in for compute.${tiny ? " At true size it would be smaller than a pixel, so we cheated a little." : ""}`, text);
     }
     if (e.more) {
       const d = h("details", "more", null, text);
@@ -133,42 +180,92 @@ export class Stage {
   // Place every stop near pos. d = how many screens away the stop is.
   frame(pos) {
     const lo = Math.floor(pos - 1.2), hi = Math.ceil(pos + 1.2);
-    for (const i of this.shown) if (i < lo || i > hi) { this.els[i].style.visibility = "hidden"; this.shown.delete(i); }
+    for (const i of this.shown) if (i < lo || i > hi) this.hide(i);
     for (let i = Math.max(0, lo); i <= Math.min(this.els.length - 1, hi); i++) {
       const d = i - pos;
-      const a = this.els[i];
-      if (Math.abs(d) >= 1.15) {
-        if (this.shown.has(i)) { a.style.visibility = "hidden"; this.shown.delete(i); }
-        continue;
-      }
+      if (Math.abs(d) >= 1.15) { this.hide(i); continue; }
+      const a = this.get(i);
       if (!this.shown.has(i)) { a.style.visibility = ""; this.shown.add(i); }
       a.style.setProperty("--d", d.toFixed(4));
       a.style.setProperty("--o", Math.max(0, 1 - Math.abs(d) * 1.25).toFixed(3));
     }
   }
 
+  hide(i) {
+    if (!this.shown.has(i)) return;
+    if (this.els[i]) this.els[i].style.visibility = "hidden";
+    this.shown.delete(i);
+  }
+
   // Load illustrations for stops around i (lazy: only the neighbours ever get a src).
   load(i, span = 2) {
     for (let j = Math.max(0, i - span); j <= Math.min(this.els.length - 1, i + span); j++) {
-      const img = this.els[j].querySelector("img[data-src]");
-      if (!img) continue;
-      const frame = img.parentNode;
-      img.addEventListener("load", () => frame.classList.add("drawn"), { once: true });
-      img.addEventListener("error", () => { img.remove(); frame.classList.add("missing"); placeholder(frame, j); }, { once: true });
-      img.src = img.dataset.src;
-      img.removeAttribute("data-src");
+      const a = this.get(j);
+      for (const img of a.querySelectorAll("img[data-src]")) {
+        const frame = img.parentNode;
+        if (frame.classList.contains("frame")) {
+          img.addEventListener("load", () => frame.classList.add("drawn"), { once: true });
+          img.addEventListener("error", () => { img.remove(); frame.classList.add("missing"); placeholder(frame, j); }, { once: true });
+        }
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+      }
+      const f = a.querySelector(".frame.missing:not(.ph-done)");
+      if (f) placeholder(f, j);
     }
-    const f = this.els[i] && this.els[i].querySelector(".frame.missing:not(.ph-done)");
-    if (f) placeholder(f, i);
   }
 
   current(i) {
+    this.cur = i;
     this.els.forEach((a, j) => {
+      if (!a) return;
+      if (j !== 0 && Math.abs(j - i) > KEEP && !this.shown.has(j)) { a.remove(); this.els[j] = null; return; }
       const on = j === i;
       a.inert = !on;
       if (on) a.removeAttribute("aria-hidden"); else a.setAttribute("aria-hidden", "true");
       a.classList.toggle("current", on);
+      if (!on) a.classList.remove("play");
     });
+    this.get(i);
+  }
+
+  // The stop has come to rest: play its scale reveal, if it has one.
+  settle(i, still) {
+    const a = this.els[i];
+    if (!a || a.classList.contains("play")) return;
+    const card = a.querySelector(".reveal");
+    if (card) {
+      const img = card.querySelector("img[data-src]");
+      if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+      const cur = a.querySelector(".frame").offsetWidth, w = card.offsetWidth || 1;
+      const r = this.stops[i].reveal;
+      card.style.setProperty("--rs", Math.max(0.002, (cur * Math.sqrt(r.ratio)) / w).toFixed(5));
+      a.classList.toggle("still", !!still);
+    }
+    a.classList.add("play");
+  }
+
+  revealParts(fig, r) {
+    const card = h("div", "reveal", null, fig);
+    card.setAttribute("aria-hidden", "true");
+    const img = h("img", null, null, card);
+    img.width = 400; img.height = 400; img.alt = "";
+    img.dataset.src = `illus/${r.illus}.svg`;
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 400 400");
+    s.setAttribute("class", "card-frame");
+    path(rect(8, 8, 384, 384, 77, { rough: 1.1 }), { "stroke-width": 3, "stroke-dasharray": "16 10" }, s);
+    card.appendChild(s);
+    const lab = h("span", "card-label", r.title, card);
+    lab.setAttribute("aria-hidden", "true");
+    const ring = document.createElementNS(NS, "svg");
+    ring.setAttribute("viewBox", "0 0 60 60");
+    ring.setAttribute("class", "speck-ring");
+    ring.setAttribute("aria-hidden", "true");
+    path(ellipse(30, 30, 40, 36, 5, { rough: 1.2 }), { "stroke-width": 2 }, ring);
+    path(line(52, 8, 38, 20, 6, { rough: 0.6 }) + poly([[40, 13], [37, 21], [45, 21]], 7, { once: true, rough: 0.4 }), { "stroke-width": 1.8 }, ring);
+    fig.appendChild(ring);
+    h("span", "speck", null, fig).setAttribute("aria-hidden", "true");
   }
 }
 
@@ -177,6 +274,19 @@ function arrowUp(seed) {
   s.setAttribute("viewBox", "0 0 20 24");
   s.setAttribute("aria-hidden", "true");
   path(line(10, 22, 10, 3, seed, { rough: 0.6 }) + poly([[4, 9], [10, 2], [16, 9]], seed + 1, { rough: 0.5, once: true }), { "stroke-width": 1.6 }, s);
+  return s;
+}
+
+// A red rubber stamp for results that are claimed but not yet checked by anyone else.
+function stamp(seed) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "0 0 240 96");
+  s.setAttribute("class", "stamp");
+  s.setAttribute("aria-hidden", "true");
+  path(rect(6, 6, 228, 84, seed + 3, { rough: 1.4 }), { "stroke-width": 3.2 }, s);
+  path(rect(14, 14, 212, 68, seed + 4, { rough: 1, once: true }), { "stroke-width": 1.6 }, s);
+  el("text", { x: 120, y: 52, "text-anchor": "middle", class: "stamp-big" }, s).textContent = "CLAIMED";
+  el("text", { x: 120, y: 74, "text-anchor": "middle", class: "stamp-small" }, s).textContent = "not yet verified";
   return s;
 }
 
@@ -194,7 +304,7 @@ function placeholder(frame, seed) {
 }
 
 // A street sign on a post: the intro and outro drawings.
-function drawSign(s, { main, sub, seed, flat }) {
+function drawSign(s, { main, sub, seed, flat, snow, forward }) {
   const g = el("g", {}, s);
   const P = (d, cls, w) => path(d, { class: cls, "stroke-width": w || 2.2 }, g);
   P(line(150, 372, 300, 370, seed, { rough: 1 }), "pencil", 1.6);
@@ -203,15 +313,22 @@ function drawSign(s, { main, sub, seed, flat }) {
   const board = flat ? [[64, 92], [336, 92], [336, 168], [64, 168], [64, 92]] : [[64, 92], [300, 92], [344, 130], [300, 168], [64, 168], [64, 92]];
   const solid = (pts) => path("M" + pts.map((p) => p.join(" ")).join("L") + "Z", { class: "board" }, g);
   solid(board);
-  solid([[110, 206], [252, 206], [252, 252], [110, 252], [84, 229]]);
+  solid(forward ? [[148, 206], [290, 206], [316, 229], [290, 252], [148, 252]] : [[110, 206], [252, 206], [252, 252], [110, 252], [84, 229]]);
   P(hachure(70, 98, flat ? 262 : 234, 66, seed + 3, { gap: 7 }), "hl", 2);
   P(poly(board, seed + 4, { rough: 0.9 }), "ink");
   const t1 = el("text", { x: flat ? 200 : 186, y: 142, "text-anchor": "middle", class: "sign-text" }, g);
   t1.textContent = main;
-  // small board pointing back
-  P(poly([[110, 206], [252, 206], [252, 252], [110, 252], [84, 229], [110, 206]], seed + 5, { rough: 0.8 }), "ink", 1.8);
-  const t2 = el("text", { x: 176, y: 238, "text-anchor": "middle", class: "sign-text small" }, g);
+  t1.style.fontSize = Math.min(40, (flat ? 250 : 222) / (main.length * 0.5)).toFixed(1) + "px";
+  // small board pointing back (or onward, on the era cards)
+  P(poly(forward ? [[148, 206], [290, 206], [316, 229], [290, 252], [148, 252], [148, 206]] : [[110, 206], [252, 206], [252, 252], [110, 252], [84, 229], [110, 206]], seed + 5, { rough: 0.8 }), "ink", 1.8);
+  const t2 = el("text", { x: forward ? 224 : 176, y: 238, "text-anchor": "middle", class: "sign-text small" }, g);
   t2.textContent = sub;
+  t2.style.fontSize = Math.min(26, 128 / (Math.max(1, sub.length) * 0.5)).toFixed(1) + "px";
+  if (snow) {
+    // snow settled on the board and at the foot of the post
+    path("M58 97C66 80 84 84 96 89C108 78 128 80 140 88C156 76 178 80 192 87C210 77 232 81 246 88C262 78 284 80 300 89C318 80 336 84 342 97Z", { class: "snowcap", "stroke-width": 1.6 }, g);
+    path("M150 371C170 356 196 352 214 360C232 352 262 358 282 371Z", { class: "snowcap", "stroke-width": 1.4 }, g);
+  }
   P(ellipse(200, 86, 14, 10, seed + 6, { rough: 0.6 }), "ink", 1.6);
   // a tuft of grass
   P(poly([[166, 371], [160, 356]], seed + 8, { once: true }) + poly([[172, 371], [174, 352]], seed + 9, { once: true }) + poly([[238, 370], [244, 358]], seed + 10, { once: true }), "pencil", 1.4);

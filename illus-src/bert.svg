@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>BERT: a sentence with a word hidden behind [MASK]; the model reads both sides to guess dog, not cat</title>
+  <g transform="translate(0,-14)">
+  <rect x="44" y="150" width="64" height="50"/>
+  <text x="76" y="183" font-size="24" text-anchor="middle">the</text>
+  <rect x="124" y="150" width="134" height="50" fill="#e9ecef" data-gap="5"/>
+  <text x="191" y="183" font-size="26" text-anchor="middle">[MASK]</text>
+  <rect x="274" y="150" width="84" height="50"/>
+  <text x="316" y="183" font-size="24" text-anchor="middle">barked</text>
+  <path d="M76 146 C 90 92, 150 86, 176 140" stroke="#1971c2"/>
+  <polyline points="164,134 177,143 180,127" stroke="#1971c2" data-strokes="1"/>
+  <path d="M316 146 C 302 92, 242 86, 210 140" stroke="#1971c2"/>
+  <polyline points="206,126 209,143 222,133" stroke="#1971c2" data-strokes="1"/>
+  <line x1="191" y1="206" x2="191" y2="246" stroke="#868e96" stroke-width="1.8"/>
+  <polyline points="184,238 191,248 198,238" stroke="#868e96" stroke-width="1.8" data-strokes="1"/>
+  <rect x="112" y="260" width="72" height="44" fill="#b2f2bb" data-fill="solid"/>
+  <text x="148" y="290" font-size="24" text-anchor="middle">dog</text>
+  <rect x="206" y="260" width="72" height="44" stroke="#868e96" stroke-width="1.6"/>
+  <text x="242" y="290" font-size="24" text-anchor="middle" fill="#868e96">cat</text>
+  <line x1="212" y1="294" x2="274" y2="268" stroke="#e03131" stroke-width="2.4"/>
+  <polyline points="128,324 140,336 166,314" stroke-width="2.6" data-rough="0.7"/>
+  </g>
+</svg>

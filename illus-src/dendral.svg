@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>DENDRAL: a mass spectrum, a chemist's rule of thumb, and the molecule it points to</title>
+  <path d="M40 60 V170 H190" stroke-width="2"/>
+  <line x1="56" y1="170" x2="56" y2="140" stroke="#1971c2" stroke-width="4" data-strokes="1"/>
+  <line x1="72" y1="170" x2="72" y2="106" stroke="#1971c2" stroke-width="4" data-strokes="1"/>
+  <line x1="92" y1="170" x2="92" y2="148" stroke="#1971c2" stroke-width="4" data-strokes="1"/>
+  <line x1="108" y1="170" x2="108" y2="74" stroke="#1971c2" stroke-width="4" data-strokes="1"/>
+  <line x1="128" y1="170" x2="128" y2="130" stroke="#1971c2" stroke-width="4" data-strokes="1"/>
+  <line x1="146" y1="170" x2="146" y2="96" stroke="#1971c2" stroke-width="4" data-strokes="1"/>
+  <line x1="168" y1="170" x2="168" y2="152" stroke="#1971c2" stroke-width="4" data-strokes="1"/>
+  <text x="116" y="198" text-anchor="middle" font-size="19">spectrum</text>
+  <g transform="rotate(3 290 110)">
+  <rect x="222" y="60" width="140" height="92" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <text x="236" y="92" font-size="20">IF peak</text>
+  <text x="236" y="128" font-size="20">THEN</text>
+  <path d="M292 122 H346" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  </g>
+  <path d="M196 120 H216 M206 112 L217 120 L206 128" stroke-width="2"/>
+  <path d="M290 162 C290 190, 260 210, 240 226 M246 212 L238 228 L254 228" stroke-width="2"/>
+  <line x1="150" y1="270" x2="200" y2="240" stroke-width="4"/>
+  <line x1="200" y1="240" x2="250" y2="270" stroke-width="4"/>
+  <line x1="250" y1="270" x2="300" y2="240" stroke-width="4"/>
+  <line x1="256" y1="280" x2="306" y2="250" stroke-width="4"/>
+  <circle cx="150" cy="270" r="20" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+  <text x="150" y="278" text-anchor="middle" font-size="22">C</text>
+  <circle cx="200" cy="240" r="20" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+  <text x="200" y="248" text-anchor="middle" font-size="22">C</text>
+  <circle cx="250" cy="270" r="20" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+  <text x="250" y="278" text-anchor="middle" font-size="22">C</text>
+  <circle cx="300" cy="240" r="20" fill="#ffc9c9" data-fill="solid" stroke-width="2"/>
+  <text x="300" y="248" text-anchor="middle" font-size="22">O</text>
+  <line x1="150" y1="290" x2="150" y2="316" stroke-width="2"/>
+  <circle cx="150" cy="324" r="8" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <line x1="250" y1="290" x2="250" y2="316" stroke-width="2"/>
+  <circle cx="250" cy="324" r="8" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <line x1="200" y1="220" x2="200" y2="196" stroke-width="2"/>
+  <circle cx="200" cy="188" r="8" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <line x1="130" y1="270" x2="104" y2="270" stroke-width="2"/>
+  <circle cx="96" cy="270" r="8" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+</svg>

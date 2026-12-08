@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>A Hopfield network stores memories as valleys in an energy landscape; a noisy pattern rolls downhill into the nearest one</title>
+  <path d="M44 150 C70 150 80 250 105 250 C130 250 140 172 160 172 C185 172 190 282 215 282 C240 282 250 192 272 192 C292 192 300 262 322 262 C342 262 350 176 360 166 L360 300 L44 300 Z" fill="#e9ecef" data-fill="hachure" data-gap="7" stroke="none"/>
+  <path d="M44 150 C70 150 80 250 105 250 C130 250 140 172 160 172 C185 172 190 282 215 282 C240 282 250 192 272 192 C292 192 300 262 322 262 C342 262 350 176 360 166" stroke-width="2.8"/>
+  <rect x="83" y="306" width="45" height="45" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="84" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="114" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="84" y="307" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="99" y="322" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="114" y="307" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="193" y="306" width="45" height="45" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="194" y="322" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="209" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="224" y="322" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="209" y="307" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="209" y="322" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="300" y="306" width="45" height="45" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="301" y="322" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="301" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="316" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="331" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="301" y="307" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="138" y="78" width="45" height="45" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="139" y="94" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="154" y="109" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="154" y="79" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="154" y="94" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="169" y="79" width="13" height="13" fill="#e03131" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <path d="M160 128 V140" stroke-width="1.6"/>
+  <circle cx="160" cy="158" r="13" fill="#a5d8ff" data-fill="solid"/>
+  <path d="M178 170 C192 186 198 236 206 258 M196 250 L207 261 L212 246" stroke="#1971c2" stroke-width="2.2"/>
+  <text x="40" y="70" font-size="21">energy</text>
+  <path d="M300 64 L346 64 M300 64 L300 110 M300 64 L346 110 M346 64 L300 110 M346 64 L346 110 M300 110 L346 110" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="300" cy="64" r="9" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="346" cy="64" r="9" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="300" cy="110" r="9" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="346" cy="110" r="9" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+</svg>

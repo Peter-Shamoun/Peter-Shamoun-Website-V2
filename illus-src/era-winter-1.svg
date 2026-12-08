@@ -1,28 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
   <title>The first AI winter: the same road under snow, a bare tree, and a funding sign frozen over</title>
-  <g transform="translate(0,-90)">
-  <circle cx="376.8" cy="11.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="289.7" cy="35.3" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="384.8" cy="12.7" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="344.2" cy="119" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="335.8" cy="170" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <circle cx="101.1" cy="64.1" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  </g>
-  <g transform="translate(0,84)">
-  <line x1="0" y1="188" x2="400" y2="188" stroke="#868e96" stroke-width="1.8"/>
-  <line x1="0" y1="224" x2="400" y2="224" stroke="#868e96" stroke-width="1.8"/>
-  <line x1="8" y1="206" x2="28" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="48" y1="206" x2="68" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="88" y1="206" x2="108" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="128" y1="206" x2="148" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="168" y1="206" x2="188" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="208" y1="206" x2="228" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="248" y1="206" x2="268" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="288" y1="206" x2="308" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="328" y1="206" x2="348" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <line x1="368" y1="206" x2="388" y2="206" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
-  <path d="M0 188 C 30 180, 60 182, 90 186 C 130 178, 170 180, 210 186 C 250 179, 300 180, 340 187 C 360 182, 384 182, 400 188" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
-  <path d="M0 224 C 40 232, 90 230, 130 226 C 180 233, 240 232, 280 225 C 320 231, 370 231, 400 224" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="0" y1="206" x2="400" y2="206" stroke="#868e96" stroke-width="1.8"/>
+  <line x1="0" y1="236" x2="400" y2="236" stroke="#868e96" stroke-width="1.8"/>
+  <line x1="8" y1="221" x2="28" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="48" y1="221" x2="68" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="88" y1="221" x2="108" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="128" y1="221" x2="148" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="168" y1="221" x2="188" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="208" y1="221" x2="228" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="248" y1="221" x2="268" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="288" y1="221" x2="308" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="328" y1="221" x2="348" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="368" y1="221" x2="388" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <path d="M0 206 C 30 198, 60 200, 90 204 C 130 196, 170 198, 210 204 C 250 197, 300 198, 340 205 C 360 200, 384 200, 400 206" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <path d="M0 236 C 40 244, 90 242, 130 238 C 180 245, 240 244, 280 237 C 320 243, 370 243, 400 236" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <g transform="translate(12,206) scale(1.000) translate(-12,-188)">
   <circle cx="61.1" cy="145.6" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <circle cx="300.2" cy="50.8" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <circle cx="198.3" cy="81.9" r="2.2" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
@@ -44,22 +36,15 @@
   <g transform="rotate(-8 128 150)">
   <line x1="128" y1="184" x2="128" y2="140" stroke-width="2.6"/>
   <rect x="82" y="108" width="92" height="34" fill="#e9ecef" data-fill="solid"/>
-  <text x="128" y="131" font-size="20" text-anchor="middle" fill="#868e96">funding</text>
+  <text x="128" y="132" font-size="22" text-anchor="middle" fill="#868e96">funding</text>
   <path d="M78 110 C 98 98, 128 100, 178 108 L 178 112 L 78 112 Z" stroke="#868e96" stroke-width="1.2" fill="#ffffff" data-fill="solid"/>
   <polyline points="92,142 95,154 98,142" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
   <polyline points="142,142 145,158 148,142" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
   <polyline points="162,142 164,150 166,142" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
   </g>
-  <line x1="308.2" y1="190" x2="308.2" y2="120" stroke-width="3"/>
-  <polygon points="254.4,96 374,96 392,114 374,132 254.4,132" fill="#ffec99" data-fill="hachure" data-gap="5"/>
-  <text x="316.2" y="121" font-size="20" text-anchor="middle">AI winter</text>
-  <path d="M250.39999999999998 98 C 264.4 86, 284.4 88, 298.4 92 C 324.4 84, 352 86, 378 96 Z" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
   </g>
-  <path d="M88 371 C 94 363, 110 363, 116 371" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <path d="M51 361 C 57 353, 73 353, 79 361" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <path d="M37 345 C 43 337, 59 337, 65 345" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <path d="M366 344 C 372 336, 388 336, 394 344" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <path d="M237 353 C 243 345, 259 345, 265 353" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <path d="M169 354 C 175 346, 191 346, 197 354" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <path d="M75 366 C 81 358, 97 358, 103 366" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="300" y1="208" x2="300" y2="140" stroke-width="3.2"/>
+  <polygon points="226,96 374,96 394,118 374,140 226,140" stroke-width="2.4" fill="#ffec99" data-fill="hachure" data-gap="5"/>
+  <text x="300" y="128" font-size="26" text-anchor="middle">AI winter</text>
+  <path d="M222 98 C 236 86, 256 88, 270 92 C 296 84, 354 86, 380 96 Z" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
 </svg>

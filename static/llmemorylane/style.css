@@ -3,7 +3,7 @@
 
 :root {
   --hand: "Virgil", "Segoe Print", "Bradley Hand", cursive;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Liberation Sans", sans-serif;
   --ink: #1e1e1e;
   --ink-soft: #6b6b73;
   --pencil: #868e96;
@@ -73,7 +73,10 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .g-label { font: .95rem var(--hand); color: var(--ink-soft); }
 .flop { font: 1.35rem var(--hand); transition: color .6s; }
 .est { font: .8em var(--hand); color: var(--ink-soft); }
-.gauge-art { height: 46px; color: var(--ink); }
+.gauge-art { height: 58px; color: var(--ink); }
+.gauge-svg .record path { stroke: var(--ink-soft); }
+.gauge-svg .record { transition: opacity .4s; }
+.gauge-svg .rec-label { font: 11px var(--hand); fill: var(--ink-soft); }
 .gauge-svg { display: block; overflow: visible; }
 .gauge-svg .fill { stroke: var(--heat); transition: stroke .8s; }
 .gauge-svg .outline, .gauge-svg .needle { stroke: var(--ink); transition: stroke .8s; }
@@ -102,7 +105,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .stage { overflow: hidden; container: stage / size; touch-action: pan-y; }
 .stop {
   --fig: min(100cqh - 36px, 44cqw, 620px);
-  --fmin: 240px;
+  --fmin: 150px;
   position: absolute; inset: 0;
   display: grid; grid-template-columns: var(--fig) minmax(0, 31rem);
   justify-content: center; align-items: center; column-gap: clamp(28px, 5cqw, 96px);
@@ -132,14 +135,13 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .jump { margin: .2em 0 .5em; display: flex; align-items: center; gap: .45em; font: 1.05rem var(--hand); color: #d9480f; }
 .jump svg { width: 15px; height: 19px; flex: none; overflow: visible; color: #d9480f; }
 .more { margin: .5em 0 0; }
-.more summary { display: inline-block; list-style: none; cursor: pointer; font: 1.05rem var(--hand); color: var(--blue); padding: 4px 0; }
+.more summary { display: inline-block; list-style: none; cursor: pointer; font: 1.02rem var(--hand); color: var(--blue); padding: 4px 0; }
 .more summary::-webkit-details-marker { display: none; }
 .more summary::before { content: "+ "; }
 .more[open] summary::before { content: "− "; }
 .more p { margin: .3em 0 0; font-size: 1rem; line-height: 1.65; max-width: 34em; }
-.sources { margin-top: 1.1em; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .9em; font-size: .92rem; line-height: 1.5; }
-.sources .label { font: .98rem var(--hand); color: var(--ink-soft); }
-.sources ul { display: flex; flex-wrap: wrap; gap: .15em 1em; margin: 0; padding: 0; list-style: none; }
+.sources { margin: .6em 0 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.45; }
+.sources li { margin: 0 0 .3em; }
 .sources a { display: inline-block; padding: 2px 0; }
 
 /* long jumps cut instead of flying past every stop */
@@ -155,24 +157,25 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .current .stamp { animation: thunk .32s .45s cubic-bezier(.2, 1.5, .4, 1) both; }
 @keyframes thunk { from { opacity: 0; transform: rotate(-9deg) scale(1.35); } to { opacity: .9; transform: rotate(-9deg) scale(1); } }
 
-/* scale reveal: an earlier drawing shrinks to its true size, which is a speck */
-.reveal { position: absolute; left: 10px; bottom: 10px; z-index: 2; width: calc(var(--fig) * .42); aspect-ratio: 1; background: var(--bg); transform-origin: 0 100%; opacity: 0; pointer-events: none; }
-.reveal img { display: block; width: 100%; height: 100%; }
-.reveal .card-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.reveal .card-frame path { stroke: var(--ink-soft); }
-.card-label { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 4px; text-align: center; font: 1.05rem var(--hand); }
-.speck { position: absolute; left: 9px; bottom: 9px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); opacity: 0; }
-.speck-ring { position: absolute; left: -9px; bottom: -9px; width: 40px; height: 40px; overflow: visible; opacity: 0; color: #e03131; pointer-events: none; }
-.speck-ring path { stroke: currentColor; }
-.reveal-note { margin: .2em 0 .5em; font: 1.02rem/1.45 var(--hand); opacity: 0; transition: opacity .6s; }
-.play .reveal { animation: reveal 3.4s ease-in-out forwards; }
-.play .speck { animation: appear .3s 2.8s forwards; }
-.play .speck-ring { animation: appear .5s 3s forwards; }
-.play .reveal-note { opacity: 1; transition-delay: 3.1s; }
-.play.still .reveal { animation: none; }
-.play.still .speck, .play.still .speck-ring { animation: none; opacity: 1; }
-.play.still .reveal-note { transition: none; }
-@keyframes reveal { 0% { opacity: 0; transform: scale(1); } 12%, 42% { opacity: 1; transform: scale(1); } 86% { opacity: 1; transform: scale(var(--rs, .01)); } 100% { opacity: 0; transform: scale(var(--rs, .01)); } }
+/* zoom-out rungs: the last record-holder shrinks to scale beside the new one */
+.rung { position: absolute; inset: 0; pointer-events: none; }
+.rung-ref { position: absolute; left: 6%; bottom: 8%; width: calc(var(--fig) * var(--k)); max-width: 88%; aspect-ratio: 1; transform-origin: 0 100%; transform: scale(var(--end, .05)); }
+.rung-ref img { display: block; width: 100%; height: 100%; }
+.rung-play .rung-ref { background: var(--bg); }
+.rung.dot .rung-ref { opacity: 0; transition: opacity .3s; }
+.rung-play .rung.dot .rung-ref { opacity: 1; }
+.rung-dot { position: absolute; left: calc(6% + 1px); bottom: calc(8% + 1px); width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: 0; }
+.rung.dot .rung-dot { opacity: 1; }
+.rung-play .rung-dot { opacity: 0; }
+.rung-label { position: absolute; left: 0; bottom: calc(8% - 4px); margin-left: 6%; max-width: 60%; font: .95rem/1.25 var(--hand); color: var(--ink); opacity: 0; transition: opacity .5s; }
+.rung-done .rung-label { opacity: 1; }
+.rung-ground { position: absolute; left: 0; right: 0; bottom: 8%; width: 100%; height: 8px; transform: translateY(50%); overflow: visible; color: var(--pencil); opacity: .7; }
+.rung-ground path { stroke: currentColor; }
+.rung-play .text { animation: appear-text .6s 1.4s backwards; }
+@keyframes appear-text { from { opacity: 0; } }
+.rung-note { margin: .2em 0 .5em; font: 1rem/1.45 var(--hand); color: var(--ink-soft); }
+.below { margin: .2em 0 .5em; font: 1rem var(--hand); color: var(--ink-soft); }
+.est-num { color: var(--ink-soft); }
 @keyframes appear { to { opacity: 1; } }
 
 /* era title cards */
@@ -180,6 +183,13 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .era-card .date { font-size: 1.5rem; }
 .era-card .frame { width: calc(var(--fig) * .82); }
 .sign .snowcap { fill: #ffffff; stroke: var(--ink); }
+
+/* small stops: drawing, title and a line or two; the rest is behind "read more" */
+.stop.small { grid-template-columns: minmax(0, 26rem) var(--fig); }
+.stop.small .fig { order: 2; }
+.stop.small .title { font-size: clamp(1.7rem, 3.2cqw, 2.4rem); }
+.stop.small .blurb { font-size: 1.02rem; }
+.when-txt { margin-right: .1em; }
 
 /* intro */
 .intro .frame { width: calc(var(--fig) * .82); }
@@ -191,7 +201,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .sign .board { fill: var(--bg); stroke: none; transition: fill 1.6s ease; }
 .sign-text { font: 40px var(--hand); fill: var(--ink); }
 .sign-text.small { font-size: 26px; }
-.intro .title { font-size: clamp(2.6rem, 4.8cqw, 5rem); line-height: 1; margin-bottom: .35em; white-space: nowrap; }
+.intro .title { font-size: min(4.4rem, 4.6cqw); line-height: 1; margin-bottom: .35em; overflow-wrap: anywhere; }
 .lede { margin: 0 0 1.4em; font-size: 1.3rem; line-height: 1.55; max-width: 24em; text-wrap: pretty; }
 .hint { display: inline-flex; align-items: center; gap: .4em; min-height: 48px; padding: 6px 20px; font: 1.6rem var(--hand); background: none; cursor: pointer; border: 1.6px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
 .hint [aria-hidden] { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
@@ -249,11 +259,23 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 
 .nojs { position: fixed; inset: auto 0 40%; text-align: center; font: 1.2rem var(--hand); }
 
+/* ---------- short stages (1366x768, 1280x720 laptops) ---------- */
+@container stage (max-height: 640px) and (orientation: landscape) {
+  .stop { --fig: min(100cqh - 20px, 40cqw, 620px); }
+  .date { font-size: 1.15rem; }
+  .title { font-size: clamp(1.8rem, 3.4cqw, 2.5rem); margin-bottom: .2em; }
+  .kicker { font-size: .88rem; margin-bottom: .6em; }
+  .blurb { font-size: 1rem; line-height: 1.55; margin-bottom: .6em; }
+  .facts, .jump, .below, .rung-note { font-size: .95rem; }
+}
+.text.overflows { -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); }
+.more-cue { position: absolute; right: 8px; bottom: 2px; font: .9rem var(--hand); color: var(--ink-soft); pointer-events: none; }
+
 /* ---------- narrow stage: stack the drawing over the text ---------- */
 @container stage (orientation: portrait) {
   .stop {
     --fig: min(100cqw - 40px, 42cqh, 460px);
-    --fmin: 170px;
+    --fmin: 120px;
     grid-template-columns: minmax(0, 34rem); grid-template-rows: auto auto;
     align-items: start; align-content: start; row-gap: 14px;
     padding: 6px 22px 36px; overflow-y: auto; overscroll-behavior: contain;
@@ -261,6 +283,8 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
     mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
   }
   .fig { justify-self: center; height: auto; padding-top: 6px; }
+  .stop.small { grid-template-columns: minmax(0, 34rem); }
+  .stop.small .fig { order: 0; }
   .text { max-height: none; overflow: visible; padding: 0; }
   .intro, .outro { align-content: safe center; }
   .outro .frame { width: calc(var(--fig) * .6); }
@@ -272,19 +296,22 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 @media (max-width: 640px) {
   .top { padding: 12px 16px 2px; }
   .home { display: none; }
-  .readout { grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start; }
-  .when { min-width: 0; padding-top: 2px; }
-  .year { font-size: 2.6rem; }
-  .era { font-size: .82rem; max-width: 6.5rem; }
-  .gauge { padding-right: 0; }
-  .g-head { margin-bottom: 3px; gap: 8px; }
-  .g-label { font-size: .8rem; }
-  .g-label .wide { display: none; }
-  .g-head { overflow: hidden; }
+  /* year and value share the top row; the gauge and the comparison get the full width */
+  .readout { position: relative; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "when head" "art art" "cmp cmp"; column-gap: 12px; row-gap: 0; align-items: end; }
+  .gauge { display: contents; }
+  .when { grid-area: when; min-width: 0; padding-top: 2px; }
+  .g-head { grid-area: head; margin: 0 0 4px; display: block; text-align: right; white-space: normal; min-width: 0; }
+  .gauge-art { grid-area: art; min-width: 0; }
+  .compare { grid-area: cmp; }
+  .offscale { top: auto; bottom: 4.6em; }
+  .year { font-size: 2.4rem; }
+  .era { font-size: .82rem; white-space: nowrap; }
+  .g-label { display: block; font-size: .78rem; line-height: 1.1; }
+  .g-label .wide { display: inline; }
   .kind { font-size: .66em; }
   .flop { font-size: .98rem; }
   .flop .est { display: none; }
-  .gauge-art { height: 40px; }
+  .gauge-art { height: 52px; }
   .compare { font-size: .8rem; line-height: 1.3; min-height: 2.6em; }
   .date { font-size: 1.15rem; }
   .title { font-size: 2rem; }

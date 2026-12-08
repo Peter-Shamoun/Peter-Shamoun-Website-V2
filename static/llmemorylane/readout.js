@@ -221,7 +221,7 @@ export class Readout {
       const lo = Math.min(...known.map((x) => x.log)), hi = Math.max(...known.map((x) => x.log));
       return `From ${power(lo)} to ${power(hi)} FLOP: ${bigNumber(Math.pow(10, hi - lo))} times more arithmetic`;
     }
-    if (s.type === "era") return s.gaugeLog == null ? "Nothing has been trained yet, so the meter is empty" : compare(s.gaugeLog);
+    if (s.type === "era") return s.gaugeLog == null ? "Nothing has been trained yet, so the meter is empty" : "Between eras the meter holds the last number";
     if (s.log != null) return compare(s.log);
     if (s.gaugeLog == null) return "Nothing was trained here, so the meter stays empty";
     return "No training run here, so the meter holds the last number";

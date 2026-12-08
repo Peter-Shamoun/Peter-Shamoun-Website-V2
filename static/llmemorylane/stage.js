@@ -25,7 +25,7 @@ export class Stage {
     this.shown = new Set();
     this.cur = -1;
     const intro = root.querySelector(".stop.intro");
-    drawSign(intro.querySelector(".sign"), { main: "Memory Ln", sub: "est. 1943", seed: 3 });
+    paintIntro();
     intro.dataset.i = 0;
     intro.style.visibility = "hidden";
     this.els[0] = intro;
@@ -263,7 +263,15 @@ export class Stage {
   // The stop has come to rest: play its zoom-out rung, if it has one.
   settle(i, still) {
     const a = this.els[i];
-    if (!a || a.classList.contains("play")) return;
+    if (!a) return;
+    // text that doesn't fit gets a soft fade at the bottom until it is scrolled to the end
+    const tx = a.querySelector(".text");
+    if (tx) {
+      const fade = () => tx.classList.toggle("overflows", tx.scrollHeight - tx.clientHeight - tx.scrollTop > 4);
+      fade();
+      if (!tx.dataset.fade) { tx.dataset.fade = 1; tx.addEventListener("scroll", fade, { passive: true }); tx.addEventListener("toggle", fade, true); }
+    }
+    if (a.classList.contains("play")) return;
     a.classList.add("play");
     const s = this.stops[i];
     const box = a.querySelector(".rung");
@@ -337,6 +345,12 @@ function fraction(f) {
 
 // The illustrators give every drawing a <title>; an <img> hides it, so copy it into alt.
 // The file is already in the HTTP cache, so this costs no extra download.
+// The intro's fallback signpost; safe to call twice (it runs before the data arrives).
+export function paintIntro() {
+  const sign = document.querySelector(".stop.intro .sign");
+  if (sign && !sign.firstChild) drawSign(sign, { main: "Memory Ln", sub: "est. 1943", seed: 3 });
+}
+
 function altFromTitle(img) {
   fetch(img.currentSrc || img.src)
     .then((r) => (r.ok ? r.text() : ""))

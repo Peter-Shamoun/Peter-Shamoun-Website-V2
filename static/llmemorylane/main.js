@@ -2,7 +2,7 @@
 // One number drives everything: `pos`, a fractional stop index that springs toward `target`.
 
 import { loadEvents, buildStops } from "./data.js";
-import { Stage } from "./stage.js";
+import { Stage, paintIntro } from "./stage.js";
 import { Readout } from "./readout.js";
 import { Scrubber } from "./scrubber.js";
 import { Weather } from "./weather.js";
@@ -13,6 +13,11 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
+  // First paint needs no data: the intro is in the HTML, the signpost and an empty gauge are drawn
+  // here, and events.json is fetched only after that frame is on screen. Deep links wait for it.
+  paintIntro();
+  new Readout($(".readout"), [{ type: "intro", id: "", era: "intro", year: 1943, gaugeLog: null, recLog: null, range: 15 }]).render(0, 0, true);
+  await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
   const { events, from, eras } = await loadEvents();
   if (from && from.includes("fixture")) console.info("LLMemoryLane: data/events.json not found, showing the fixture");
   const stops = buildStops(events, eras);

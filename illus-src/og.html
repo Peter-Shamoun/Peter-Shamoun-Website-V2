@@ -1,0 +1,24 @@
+<!-- LLMemoryLane share image (1200x630). Render this file with Playwright, with relative ../static/ paths swapped for absolute file:// paths and --allow-file-access-from-files; output goes to static/llmemorylane/og.png. -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Virgil;src:url(../static/assets/fonts/Virgil.woff2) format("woff2")}
+html,body{margin:0;width:1200px;height:630px;background:#fff;overflow:hidden}
+#t{position:absolute;left:0;top:44px;width:1200px;text-align:center;font:92px Virgil;color:#1e1e1e;letter-spacing:1px}
+#s{position:absolute;left:0;top:158px;width:1200px;text-align:center;font:30px Virgil;color:#6b6b73}
+svg#r{position:absolute;left:0;top:0}
+img{position:absolute}
+</style></head><body>
+<svg id="r" width="1200" height="630"></svg>
+<div id="t">LLMemoryLane</div>
+<div id="s">machine learning, 1943 to now</div>
+<script src="../static/assets/rough.js"></script>
+<script>
+const items=[["mcculloch-pitts",168],["eliza",182],["deep-blue",200],["alexnet",222],["transformer",250],["riemann-alpoge",290]];
+const ground=572; let x=14; const gap=(1200-28-items.reduce((s,i)=>s+i[1],0))/(items.length-1);
+for(const [id,s] of items){const im=document.createElement('img');im.src='../static/llmemorylane/illus/'+id+'.svg';im.style.left=x+'px';im.style.top=(ground-s*(id==='transformer'?0.97:0.9))+'px';im.width=s;im.height=s;document.body.appendChild(im);x+=s+gap;}
+const svg=document.getElementById('r'),rc=rough.svg(svg),o={stroke:'#1e1e1e',strokeWidth:2.4,roughness:1.2,bowing:1.2,seed:11};
+svg.appendChild(rc.line(30,ground+8,1170,ground-2,o));
+svg.appendChild(rc.line(30,ground+40,1170,ground+30,Object.assign({},o,{seed:12,stroke:'#868e96',strokeWidth:1.6})));
+for(let i=0;i<14;i++){const xx=60+i*82;svg.appendChild(rc.line(xx,ground+24-i*0.7,xx+36,ground+24-i*0.7,Object.assign({},o,{seed:20+i,stroke:'#ffec99',strokeWidth:4,roughness:0.6})));}
+// title highlighter
+svg.appendChild(rc.rectangle(300,102,600,40,{stroke:'none',fill:'#ffec99',fillStyle:'hachure',hachureGap:5,fillWeight:2.4,hachureAngle:-41,seed:5}));
+</script></body></html>

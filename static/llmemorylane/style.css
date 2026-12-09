@@ -186,9 +186,12 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .era-card .frame { width: calc(var(--fig) * .82); }
 .sign .snowcap { fill: #ffffff; stroke: var(--ink); }
 
-/* small stops: drawing, title and a line or two; the rest is behind "read more" */
-.stop.small { grid-template-columns: minmax(0, 26rem) var(--fig); }
-.stop.small .fig { order: 2; }
+/* small stops: drawing, title and one line; the rest is behind "read more".
+   The drawing stays on the left like every other stop, so runs of small stops don't zig-zag. */
+.stop.small .blurb.line { font-size: 1.12rem; }
+.frame.can-zoom { cursor: zoom-in; }
+.frame.zoomed { cursor: zoom-out; z-index: 5; transform: scale(var(--zoom, 2)); transition: transform .25s ease; background: var(--bg); box-shadow: 0 0 0 8px var(--bg); }
+.frame.can-zoom:not(.zoomed) { transition: transform .25s ease; }
 .stop.small .title { font-size: clamp(1.7rem, 3.2cqw, 2.4rem); }
 .stop.small .blurb { font-size: 1.02rem; }
 .when-txt { margin-right: .1em; }
@@ -288,8 +291,6 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
     mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
   }
   .fig { justify-self: center; height: auto; padding-top: 6px; }
-  .stop.small { grid-template-columns: minmax(0, 34rem); }
-  .stop.small .fig { order: 0; }
   .text { max-height: none; overflow: visible; padding: 0; }
   .intro, .outro { align-content: safe center; }
   .outro .frame { width: calc(var(--fig) * .6); }

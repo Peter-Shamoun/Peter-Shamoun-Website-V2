@@ -92,6 +92,7 @@ export class Stage {
       this.fitInk(img, e.illus);
     } else frame.classList.add("missing");
     if (s.claimed) frame.appendChild(stamp(i));
+    if (e.illus) zoomable(frame, e.title);
     if (s.rung) this.rungParts(fig, s);
 
     const text = h("div", "text", null, a);
@@ -104,7 +105,11 @@ export class Stage {
     t.id = "t-" + s.id;
     t.tabIndex = -1;
     if (e.kicker && !small) h("p", "kicker", e.kicker, text);
-    if (e.blurb) h("p", "blurb", e.blurb, text);
+    // small stops show their one-line `line`; the full blurb waits behind "read more"
+    const shortLine = small && typeof e.line === "string" && e.line ? e.line : null;
+    if (shortLine) h("p", "blurb line", shortLine, text);
+    else if (e.blurb) h("p", "blurb", e.blurb, text);
+    const hidden = shortLine && e.blurb ? e.blurb : null;
 
     // the numbers: estimate is null | epoch-likely | epoch-speculative | leaked (the weaker of the two)
     const est = s.estimate;
@@ -139,14 +144,15 @@ export class Stage {
       h("p", "rung-note", `Bottom left, to scale: ${r.name} (${r.year}), with area standing for training compute.`, text);
     }
     const srcs = (Array.isArray(e.sources) ? e.sources : []).filter((x) => x && x.url);
-    if (e.more || srcs.length || (small && e.kicker)) {
+    if (e.more || hidden || srcs.length || (small && e.kicker)) {
       const d = h("details", "more", null, text);
       const sum = h("summary", null, null, d);
       const bits = [];
-      if (e.more || (small && e.kicker)) bits.push("read more");
+      if (e.more || hidden || (small && e.kicker)) bits.push("read more");
       if (srcs.length) bits.push(`${srcs.length} source${srcs.length > 1 ? "s" : ""}`);
       sum.textContent = bits.join(" · ");
       if (small && e.kicker) h("p", "kicker", e.kicker, d);
+      if (hidden) h("p", null, hidden, d);
       if (e.more) h("p", null, e.more, d);
       if (srcs.length) {
         const ul = h("ul", "sources", null, d);
@@ -258,7 +264,7 @@ export class Stage {
       a.inert = !on;
       if (on) a.removeAttribute("aria-hidden"); else a.setAttribute("aria-hidden", "true");
       a.classList.toggle("current", on);
-      if (!on) a.classList.remove("play");
+      if (!on) { a.classList.remove("play"); const z = a.querySelector(".frame.zoomed"); if (z) toggleZoom(z); }
     });
   }
 
@@ -266,6 +272,8 @@ export class Stage {
   settle(i, still) {
     const a = this.els[i];
     if (!a) return;
+    const fr = a.querySelector(".frame.drawn, .frame:not(.missing)");
+    if (fr && a.classList.contains("event")) armZoom(fr);
     // text that doesn't fit gets a soft fade at the bottom until it is scrolled to the end
     const tx = a.querySelector(".text");
     if (tx) {
@@ -338,6 +346,42 @@ export class Stage {
     path(line(0, 5, 400, 5, 31, { rough: 0.7, once: true }), { "stroke-width": 1.4, "vector-effect": "non-scaling-stroke" }, g);
     box.appendChild(g);
   }
+}
+
+// Small drawings are honest about scale but hard to read; a click or Enter enlarges one in place.
+function zoomable(frame, title) {
+  frame.addEventListener("click", () => toggleZoom(frame));
+  frame.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); toggleZoom(frame); }
+    if (ev.key === "Escape" && frame.classList.contains("zoomed")) { ev.stopPropagation(); toggleZoom(frame); }
+  });
+  frame.dataset.title = title;
+}
+
+// Called once the drawing has a size: only drawings shown under 220 px become zoomable.
+export function armZoom(frame) {
+  const w = frame.offsetWidth;
+  const on = w > 0 && w < 220;
+  frame.classList.toggle("can-zoom", on);
+  if (on) {
+    frame.tabIndex = 0;
+    frame.setAttribute("role", "button");
+    frame.setAttribute("aria-label", `Enlarge the drawing of ${frame.dataset.title}`);
+    frame.setAttribute("aria-pressed", frame.classList.contains("zoomed") ? "true" : "false");
+    frame.style.setProperty("--zoom", Math.min(2.6, 300 / w).toFixed(2));
+  } else {
+    frame.removeAttribute("tabindex");
+    frame.removeAttribute("role");
+    frame.removeAttribute("aria-label");
+    frame.removeAttribute("aria-pressed");
+    frame.classList.remove("zoomed");
+  }
+}
+
+function toggleZoom(frame) {
+  if (!frame.classList.contains("can-zoom")) return;
+  const z = frame.classList.toggle("zoomed");
+  frame.setAttribute("aria-pressed", z ? "true" : "false");
 }
 
 function nobreak(t) {

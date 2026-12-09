@@ -1,0 +1,120 @@
+// Loads milestones, eras, drawings' ink boxes and photo credits, and turns milestones into stops
+// for the readout (year, gauge, record). Derived from v1's data.js, without era/intro/outro cards.
+//
+// Shared files (data/, illus/, photos/) live next to v1 for now, so from v2/ they are one folder up.
+// When v2 moves into place the prefix drops out on its own.
+
+export const ROOT = /\/v2\/(index\.html)?$/.test(location.pathname) ? "../" : "";
+
+export const ERAS = {
+  "cybernetics":    { name: "cybernetics",          from: 1943 },
+  "golden-age":     { name: "the golden age",       from: 1956 },
+  "winter-1":       { name: "the first AI winter",  from: 1974, cold: true },
+  "expert-systems": { name: "expert systems",       from: 1980 },
+  "winter-2":       { name: "the second AI winter", from: 1987, cold: true },
+  "statistical":    { name: "statistical learning", from: 1994 },
+  "deep-learning":  { name: "deep learning",        from: 2012 },
+  "attention":      { name: "attention",            from: 2017 },
+  "scale":          { name: "scale",                from: 2022 },
+};
+export const ERA_IDS = Object.keys(ERAS);
+export const FLOP_MIN = 3;
+
+// Until the lead writer rebuilds events.json for the canon, v1's 148 are cut down to these.
+// canon-ids.json (written by tools/llmemorylane/v2/canon-ids.mjs from research/canon.md) wins when present.
+const PROTO_IDS = [
+  "mcculloch-pitts", "turing-test", "dartmouth", "perceptron", "eliza", "perceptrons-book", "lighthill",
+  "xcon", "backprop", "lisp-crash", "lenet", "td-gammon", "deep-blue", "lstm", "imagenet", "alexnet",
+  "gans", "resnet", "alphago", "transformer", "bert", "gpt-2", "gpt-3", "alphafold2", "chatgpt", "gpt-4",
+  "o1", "deepseek-r1", "gpt-4-5", "now",
+];
+const CANON_MAX = 70;
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+async function getJSON(url) {
+  try {
+    const res = await fetch(url);
+    return res.ok ? await res.json() : null;
+  } catch (e) { return null; }
+}
+const list = (x, key) => (Array.isArray(x) ? x : x && Array.isArray(x[key]) ? x[key] : []);
+
+export async function loadAll() {
+  const [ev, eras, extent, pa, pb, canon] = await Promise.all([
+    getJSON(ROOT + "data/events.json"), getJSON(ROOT + "data/eras.json"), getJSON(ROOT + "illus/extent.json"),
+    getJSON(ROOT + "data/photos-a.json"), getJSON(ROOT + "data/photos-b.json"), getJSON("canon-ids.json"),
+  ]);
+  let events = list(ev, "events").filter((e) => e && typeof e.id === "string" && e.title);
+  if (events.length > CANON_MAX) {
+    const ids = Array.isArray(canon) && canon.length ? canon : PROTO_IDS;
+    const keep = new Set(ids);
+    events = events.filter((e) => keep.has(e.id));
+  }
+  const photos = new Map();
+  for (const p of [...list(pa, "photos"), ...list(pb, "photos")]) {
+    if (p && p.id && p.file && !photos.has(p.id)) photos.set(p.id, p);
+  }
+  return { events, eras: list(eras, "eras"), extent: extent && typeof extent === "object" ? extent : {}, photos };
+}
+
+function eraFor(year) {
+  let id = ERA_IDS[0];
+  for (const e of ERA_IDS) if (year >= ERAS[e].from) id = e;
+  return id;
+}
+const num = (v) => (typeof v === "number" && isFinite(v) && v > 0 ? v : null);
+
+// Gauge ranges: the meter starts zoomed in (10^3..10^15) and zooms out when a stop runs off the end.
+const LEVELS = [15, 21, 27];
+const rangeFor = (log) => {
+  for (const L of LEVELS) if (log == null || log <= L - 0.2) return L;
+  return Math.ceil((log + 0.2) / 3) * 3;
+};
+
+export function buildStops(events) {
+  const stops = [];
+  let known = null, rec = null;
+  for (const e of events) {
+    const date = String(e.date || "");
+    const year = parseInt(date.slice(0, 4), 10) || null;
+    const month = parseInt(date.slice(5, 7), 10);
+    const flop = num(e.compute_flop);
+    const log = flop ? Math.log10(flop) : null;
+    const era = ERAS[e.era] ? e.era : year ? eraFor(year) : "cybernetics";
+    const s = {
+      type: "event", id: e.id, raw: e, year, era, log,
+      dateLabel: year ? (month >= 1 && month <= 12 ? `${MONTHS[month - 1]} ${year}` : String(year)) : "",
+      gaugeLog: log != null ? log : known,
+      estimated: log == null,
+      estimate: typeof e.estimate === "string" ? e.estimate : null,
+      name: e.short || e.title,
+    };
+    const name = e.compute_of || e.short || e.title;
+    if (log != null && rec) {
+      if (log - rec.log >= 1) s.jump = { factor: Math.pow(10, log - rec.log), than: rec.name };
+      else if (log < rec.log - 0.3) s.below = { fraction: Math.pow(10, log - rec.log), of: rec.name };
+    }
+    if (log != null && (!rec || log > rec.log)) rec = { log, name };
+    s.recLog = rec ? rec.log : null;
+    s.recName = rec ? rec.name : null;
+    if (log != null) known = log;
+    stops.push(s);
+  }
+  for (let i = 0; i < stops.length; i++) if (stops[i].year == null) stops[i].year = i ? stops[i - 1].year : 1943;
+  let max = null;
+  stops.forEach((s, i) => {
+    if (s.gaugeLog != null) max = max == null ? s.gaugeLog : Math.max(max, s.gaugeLog);
+    s.range = rangeFor(max);
+    s.rezoom = i > 0 && s.range > stops[i - 1].range;
+  });
+  return stops;
+}
+
+// A milestone's footprint: one unit is a 960 px card. Training compute grows it 15% per decade
+// past 10^6 FLOP, so GPT-4 is about three AlexNets wide and nine in area. No training run: one unit.
+export const UNIT = 960;
+export function footprint(log) {
+  if (log == null) return 1;
+  return Math.pow(1.15, Math.max(0, Math.min(28, log) - 6));
+}

@@ -245,7 +245,8 @@ export class World {
     const F = this.box.pic, a = p.w && p.h ? p.w / p.h : 0.92;
     // room for the caption (Virgil, ~9.5 px a character) and the credit line under the photo
     const capW = Math.max(F * 0.8, Math.min(F, (F - 120) * a));
-    const capH = 34 + Math.ceil(((p.caption || "").length * 9.5) / capW) * 25;
+    const creditLen = [p.author, p.licence, "Photo: , · source"].join("").length;
+    const capH = 22 + Math.ceil(((p.caption || "").length * 10.5) / capW) * 25 + Math.ceil((creditLen * 6.9) / capW) * 17;
     let w = Math.min(F, (F - capH) * a), h = w / a;
     const x = (F - w) / 2, y = Math.max(0, (F - capH - h) / 2);
     fig.classList.add("is-photo");

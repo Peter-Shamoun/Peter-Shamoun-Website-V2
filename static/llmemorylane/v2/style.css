@@ -236,4 +236,4 @@ body.free .resume { display: inline-block; }
 .credits ul { margin: 0; padding-left: 1.1em; font-size: .92rem; }
 .credits li { margin: 0 0 6px; }
 .credits form { margin-top: 14px; text-align: right; }
-@media (max-width: 760px), (max-height: 520px) { .started .credits-b { display: none; } }
+@media (max-width: 760px), (max-height: 520px) { .started .credits-b, body:not(.started) #overview { display: none; } }

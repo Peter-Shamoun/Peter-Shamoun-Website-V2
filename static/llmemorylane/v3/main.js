@@ -1,20 +1,23 @@
-// LLMemoryLane v3: one long horizontal track through time, driven by the page's own scroll.
+// LLMemoryLane v3: one long horizontal track through time.
 //
-// The document is made tall; window.scrollY is the camera's position on the track, so wheel,
-// trackpad, the scrollbar, Space/PageDown and phone momentum all work natively. Sideways input
-// (trackpad swipes, mouse or finger drags, ←/→) is turned into the same vertical scroll.
-// Per frame we write one transform (the track), the year, and a class on the stop nearest
-// the centre. Nothing else moves.
+// window.scrollY is the camera's position on the track. On desktop the page's own scroll drives
+// it (wheel, trackpad, scrollbar, PageDown), and sideways trackpad swipes and mouse drags feed the
+// same scroll. On touch screens, swipes in either direction are handled here and behave alike:
+// a slow drag scrubs, a flick moves exactly one picture. Whenever motion stops near a picture,
+// the track eases gently onto it; ←/→ and Space step picture to picture.
+// Per frame we write one transform (the track), the year, and a class on the centred stop.
 //
-// Which stops appear, and in what order, is include.json: an array of ids from data/events.json.
-// The track sorts them by date whatever order the list is in.
+// Data: v3/data/events.json and v3/data/markers.json (each falls back to ../data/ if missing),
+// photos from ../data/photos-*.json, and an optional include.json list of ids.
 
-import { flopHTML, flopWords, compare, power } from "../format.js";
+import { flopHTML, compare } from "../format.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+const touchFirst = matchMedia("(hover: none) and (pointer: coarse)");
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const START = 1943; // the title says "1943 to now"; the lead-in and the ending count from here
 
 // "1997-11-15" -> 1997.87 (a year as a number, for spacing and the readout)
 function when(d) {
@@ -28,25 +31,20 @@ const dateText = (d) => {
 };
 // One short line: an explicit `line` if the data has one, else the first sentence of `text`.
 const lineOf = (e) => e.line || (e.text.match(/^.+?[.!?](?=\s|$)/) || [e.text])[0];
-
 const illusURL = (e) => { const f = e.illus || e.id; return /[/.]/.test(f) ? f : `../illus/${f}.svg`; };
 const photoURL = (f) => (f.includes("/") ? f : "../photos/" + f);
+const bare = (s) => (s || "").replace(/\s*\(.*\)$/, "");
+
 async function getJSON(f) {
   const r = await fetch(f);
   if (!r.ok) throw new Error(f + " " + r.status);
   return r.json();
 }
-
-// Data lives in v3/data/ (the v3 list, with `line` fields and markers.json). Each file falls
-// back to the shared ../data/ copy only if v3 doesn't have its own. Photos are always shared.
 const fromData = (name) => getJSON("data/" + name).catch(() => getJSON("../data/" + name));
 const [events, markerData, pa, pb, include] = await Promise.all([
   fromData("events.json"),
-  // markers.json: [{date|year, label|title|name}], drawn as flags on the ground line.
-  // Without one, the era starts from eras.json stand in.
-  getJSON("data/markers.json").catch(() => fromData("eras.json").then((eras) =>
-    eras.map((r) => ({ year: String(r.years).slice(0, 4), label: r.title.replace(/^The /, "") })))),
-  // photos are shared with the main build and only live in ../data/ (no probe, no 404)
+  // markers.json: [{date|year, label}], drawn as flags on the ground line
+  getJSON("data/markers.json").catch(() => []),
   getJSON("../data/photos-a.json").catch(() => []),
   getJSON("../data/photos-b.json").catch(() => []),
   // include.json: an optional array of ids to show. Empty or missing means every entry.
@@ -63,19 +61,16 @@ const wanted = Array.isArray(include) && include.length ? include.filter((id) =>
 const stops = wanted.map((id) => byId[id]).map((e) => ({ e, t: when(e.date), photo: photos[e.id] || null }));
 stops.sort((a, b) => a.t - b.t);
 
-// ---------- the compute note beside the year ----------
+// compute lives only in the "more" sheet now
 function flopNote(e) {
   if (e.compute_flop) {
     const l = Math.log10(e.compute_flop);
     const est = e.estimate ? "≈ " : "";
-    return { html: `${est}${flopHTML(l)} <span class="cmp">· ${esc(compare(l).replace(/^About/, "about").replace(/^Your/, "your").replace(/^Every/, "every"))}</span>`, words: `${est ? "about " : ""}${flopWords(l)}` };
+    return `Training compute: ${est}${flopHTML(l)}. ${esc(compare(l))}.`;
   }
-  if (e.compute_note === "undisclosed" || e.kind === "model") return { html: "compute not disclosed", words: "compute not disclosed" };
-  if (e.record && e.record.flop) {
-    const l = Math.log10(e.record.flop);
-    return { html: `no training run · biggest so far ${flopHTML(l)}`, words: `no training run; biggest so far ${flopWords(l)}` };
-  }
-  return { html: "before computers: one person with a pencil, about one sum a second", words: "before computers: one person with a pencil" };
+  if (e.compute_note === "undisclosed" || e.kind === "model") return "Training compute: not disclosed.";
+  if (e.record && e.record.flop) return `No training run here. The biggest run so far: ${flopHTML(Math.log10(e.record.flop))}${e.record.model ? ` (${esc(e.record.model)})` : ""}.`;
+  return "";
 }
 
 // ---------- build the track ----------
@@ -89,20 +84,21 @@ stops.forEach((s, i) => {
   a.dataset.i = i;
   a.style.setProperty("--tilt", `${((i * 37) % 7 - 3) * 0.25}deg`);
   const pic = photo
-    ? `<img alt="" decoding="async" data-src="${esc(photoURL(photo.file))}" data-srcset="${esc(photoURL(photo.file))} ${photo.w || 640}w${photo.file_1280 ? `, ${esc(photoURL(photo.file_1280))} ${photo.w_1280 || 1280}w` : ""}" width="${photo.w || 640}" height="${photo.h || 480}">`
-    : `<img alt="" decoding="async" data-src="${esc(illusURL(e))}" width="400" height="400">`;
-  const credit = photo ? `<p class="credit">Photo: ${esc([photo.author && photo.author.replace(/\s*\(.*\)$/, ""), photo.licence && photo.licence.replace(/\s*\(.*\)$/, "")].filter(Boolean).join(", "))}</p>` : "";
-  a.innerHTML = `<button class="pic" type="button" tabindex="-1" aria-hidden="true">${pic}</button>${credit}
+    ? `<img alt="" draggable="false" decoding="async" data-src="${esc(photoURL(photo.file))}" data-srcset="${esc(photoURL(photo.file))} ${photo.w || 640}w${photo.file_1280 ? `, ${esc(photoURL(photo.file_1280))} ${photo.w_1280 || 1280}w` : ""}" width="${photo.w || 640}" height="${photo.h || 480}">`
+    : `<img alt="" draggable="false" decoding="async" data-src="${esc(illusURL(e))}" width="400" height="400">`;
+  // under a photo: what it actually shows, then who took it, so a stand-in never reads as the event
+  const capText = photo ? photo.caption_short || photo.caption || "" : "";
+  const cap = photo ? `<p class="caption">${esc(capText)}${capText ? " · " : ""}${esc([bare(photo.author), bare(photo.licence)].filter(Boolean).join(", "))}</p>` : `<p class="caption"></p>`;
+  a.innerHTML = `<button class="pic" type="button" tabindex="-1" aria-hidden="true">${pic}</button>${cap}
     <h2 class="name">${esc(e.title)}</h2>
-    <p class="date">${esc(yearOf(e.date))}</p>
     <p class="line">${esc(lineOf(e))} <button class="more" type="button" tabindex="-1">more</button></p>`;
   s.el = a;
   s.img = a.querySelector("img");
-  s.note = flopNote(e);
+  s.ratio = photo ? (photo.w || 640) / (photo.h || 480) : 1;
   frag.appendChild(a);
 
   const li = document.createElement("li");
-  li.innerHTML = `<a href="#${esc(e.id)}">${esc(e.title)}, ${esc(dateText(e.date))}. ${esc(s.note.words)}.</a>`;
+  li.innerHTML = `<a href="#${esc(e.id)}">${esc(e.title)}, ${esc(dateText(e.date))}. ${esc(lineOf(e))}</a>`;
   li.firstChild.dataset.i = i;
   srList.appendChild(li);
 });
@@ -120,78 +116,85 @@ for (const r of markerData) {
   markers.push({ el: m, t: /^\d{4}$/.test(String(d)) ? Number(d) + 0.001 : when(d) });
   frag.appendChild(m);
 }
-// a ruler along the bottom: a tick for every year, a number every decade. Where the ticks
-// bunch up, the track has squeezed a quiet stretch.
-const last = stops[stops.length - 1].t;
-for (let y = Math.ceil(stops[0].t); y <= last; y++) {
-  const m = document.createElement("div");
-  m.className = y % 10 ? "tick" : "tick decade";
-  if (!(y % 10)) m.dataset.y = y;
-  markers.push({ el: m, t: y });
-  frag.appendChild(m);
+
+// the ending: the title's span, and one plain compute line from the first and last known runs
+const lastYear = yearOf(stops[stops.length - 1].e.date);
+const known = stops.filter((s) => s.e.compute_flop);
+let closing = "";
+if (known.length > 1) {
+  const a = known[0].e, b = known[known.length - 1].e;
+  const ratio = Math.log10(b.compute_flop / a.compute_flop), r3 = Math.round(ratio / 3) * 3;
+  const times = { 12: "a trillion", 15: "a thousand trillion", 18: "a million trillion", 21: "a billion trillion", 24: "a trillion trillion" }[r3];
+  const sums = Number(a.compute_flop.toPrecision(1)).toLocaleString("en-US");
+  const name = (a.short || a.title).replace(/^./, (c) => c.toUpperCase());
+  if (times && Math.abs(ratio - r3) < 0.8)
+    closing = `${esc(name)} learned from about ${sums} sums. The biggest known run of ${yearOf(b.date)} used about ${times} times as many.`;
 }
-const rule = document.createElement("div");
-rule.className = "rule";
-frag.appendChild(rule);
 const outro = document.createElement("section");
 outro.className = "outro";
-outro.innerHTML = `<p class="big">That's ${Math.round(last - stops[0].t)} years.</p>
-  <p>Pictures are spaced by date, with long quiet stretches squeezed so you don't scroll through empty paper.</p>
-  <p><button class="again" type="button" tabindex="-1">back to ${yearOf(stops[0].e.date)}</button></p>`;
+outro.innerHTML = `<p class="big">${START} to ${lastYear}. ${lastYear - START} years.</p>
+  ${closing ? `<p>${closing}</p>` : ""}
+  <p><button class="again" type="button" tabindex="-1">back to the start</button></p>`;
 frag.appendChild(outro);
 track.appendChild(frag);
-
-// ---------- layout: x position of every stop, from its date ----------
-let W = 0, H = 0, L = 0, xs = [], introX = 0, boxW = 600;
 const ground = document.createElement("div");
 ground.className = "ground";
 track.prepend(ground);
+
+// ---------- layout: x position of every stop, from its date ----------
+let W = 0, H = 0, L = 0, xs = [], rest = [], boxW = 600, boxH = 440, leadA = 0, leadB = 0;
 function layout() {
   W = innerWidth; H = innerHeight;
   const phone = W < 640;
-  // the picture box: big, one at a time
-  const boxH = Math.round(Math.min(H * (phone ? 0.5 : 0.56), 600));
+  boxH = Math.round(Math.min(H * (phone ? 0.5 : 0.56), 600));
   boxW = Math.round(Math.min(W * (phone ? 0.84 : 0.52), 760));
   document.documentElement.style.setProperty("--box-h", boxH + "px");
   document.documentElement.style.setProperty("--box-w", boxW + "px");
-  const minGap = phone ? W * 1.02 : Math.max(boxW + 180, W * 0.56);
-  const perYear = minGap * 0.6, maxGap = minGap * (phone ? 1.5 : 1.6);
+  // each picture's drawn width (photos carry a 6 px mat each side)
+  for (const s of stops) {
+    s.w = Math.round(s.photo ? Math.min(boxW, (boxH - 12) * s.ratio + 12) : Math.min(boxW, boxH));
+    s.el.style.setProperty("--w", Math.max(s.w, phone ? W * 0.84 : 300) + "px");
+  }
+  // Spacing follows the square root of the time between two pictures: a quarter of a year
+  // crowds them together, twenty quiet years leave a few screens of bare paper. Pictures
+  // never overlap, and a phone always gets about a screen per picture.
+  const base = phone ? W : Math.max(boxW + 180, W * 0.56);
+  const lo = phone ? W * 1.02 : base * 0.55, hi = base * 3;
+  // the lead-in: the title, then the early flags spread by date, then the first picture
+  const early = markers.filter((m) => m.t < stops[0].t).length;
+  let x = early ? (phone ? W * 2.6 : W * 1.3) : (phone ? W * 1.0 : W * 0.85);
   xs = [];
-  // the lead-in from the title to the first picture; longer when markers stand in it
-  const early = markers.some((m) => m.el.classList.contains("era-mark") && m.t < stops[0].t);
-  let x = early ? (phone ? W * 1.6 : W * 1.15) : (phone ? W * 1.0 : W * 0.85);
   stops.forEach((s, i) => {
-    if (i) x += Math.max(minGap, Math.min(maxGap, (s.t - stops[i - 1].t) * perYear));
+    if (i) {
+      const dt = Math.max(0, s.t - stops[i - 1].t);
+      x += Math.max((s.w + stops[i - 1].w) / 2 + 48, Math.min(hi, Math.max(lo, Math.sqrt(dt) * base)));
+    }
     xs.push(x);
     s.x = x;
     s.el.style.transform = `translate3d(${x}px,0,0)`;
   });
-  introX = 0;
-  const outroX = x + (phone ? W : W * 0.75);
+  leadA = phone ? W * 0.6 : W * 0.4;
+  leadB = xs[0] - stops[0].w / 2 - 40;
+  const outroX = x + (phone ? W * 1.05 : W * 0.8);
   outro.style.transform = `translate3d(${outroX}px,0,0)`;
+  L = outroX;
+  rest = [0, ...xs, L];
+
+  // flags: never in a picture, label (right of the pole) ends before the next picture,
+  // kept in date order, and stacked a row up when two labels would touch
   const flags = [];
   for (const m of markers) {
     let mx = xAt(m.t);
-    if (m.el.classList.contains("era-mark")) {
-      // a flag never stands in a picture, and its label (always right of the pole) must end
-      // before the next picture: slide the flag back along the gap until it fits
-      const half = boxW / 2;
-      const k = xs.findIndex((x) => x > mx);
-      const w = m.el.firstChild.getBoundingClientRect().width || m.el.textContent.length * 9;
-      const lo = k > 0 ? xs[k - 1] + half + 16 : -Infinity;
-      const hi = k >= 0 ? xs[k] - half - 16 - w : Infinity;
-      mx = Math.max(lo, Math.min(mx, hi));
-      flags.push({ el: m.el, t: m.t, lo, a: mx, w });
-      continue;
-    }
-    m.el.style.transform = `translate3d(${mx}px,0,0)`;
+    const k = xs.findIndex((x) => x > mx);
+    const w = m.el.firstChild.getBoundingClientRect().width || m.el.textContent.length * 9;
+    const lo = k > 0 ? xs[k - 1] + stops[k - 1].w / 2 + 16 : W * 0.35;
+    const hi = k >= 0 ? xs[k] - stops[k].w / 2 - 16 - w : Infinity;
+    mx = Math.max(lo, Math.min(mx, hi));
+    flags.push({ el: m.el, t: m.t, lo, a: mx, w });
   }
-  // keep the flags in date order: walking back from the last, each stays left of the next
   flags.sort((p, q) => p.t - q.t);
   for (let i = flags.length - 2; i >= 0; i--) flags[i].a = Math.max(flags[i].lo, Math.min(flags[i].a, flags[i + 1].a - 10));
   for (const f of flags) { f.b = f.a + f.w + 12; f.el.style.transform = `translate3d(${f.a}px,0,0)`; }
-  // Labels that would touch stack up a row. Rows are given right to left, so an earlier flag
-  // climbs over a later one and no pole ever crosses another flag's label.
   flags.sort((p, q) => q.a - p.a);
   const rows = [];
   for (const f of flags) {
@@ -200,21 +203,19 @@ function layout() {
     rows[r] = f.a;
     f.el.style.setProperty("--row", r);
   }
-  L = outroX;
-  for (const g of [ground, rule]) { g.style.width = `${Math.ceil(L + W)}px`; g.style.transform = `translate3d(${-W / 2}px,0,0)`; }
+  ground.style.width = `${Math.ceil(L + W)}px`;
+  ground.style.transform = `translate3d(${-W / 2}px,0,0)`;
   document.body.style.height = `${Math.ceil(L + H)}px`;
   frame(true);
 }
-// date -> x and x -> date. While a picture is anywhere near the centre the year holds at that
-// stop's year; time only runs in the paper between pictures. So the year on top always agrees
-// with the picture under it.
-const hold = (i) => Math.min(0.4, (boxW / 2 + 40) / (xs[i] - xs[i - 1] || 1));
+// date -> x and x -> date. While a picture is near the centre the year holds at that stop's
+// year; time runs only in the paper between pictures, so the year always agrees with the picture.
+const hold = (i) => Math.min(0.4, (Math.max(stops[i].w, stops[i - 1].w) / 2 + 40) / (xs[i] - xs[i - 1] || 1));
 function xAt(t) {
   const n = stops.length;
   if (t <= stops[0].t) {
-    // before the first picture: 1943 sits just right of the title, the first stop's date at its picture's edge
-    const a = W * 0.25, b = xs[0] - boxW / 2 - 40, t0 = Math.min(1943, t);
-    return a + ((t - t0) / (stops[0].t - t0 || 1)) * (b - a);
+    const t0 = Math.min(START, t);
+    return leadA + ((t - t0) / (stops[0].t - t0 || 1)) * (leadB - leadA);
   }
   for (let i = 1; i < n; i++) if (t <= stops[i].t) {
     const a = stops[i - 1], b = stops[i], p = hold(i);
@@ -226,8 +227,8 @@ function xAt(t) {
 function tAt(x) {
   const n = stops.length;
   if (x <= xs[0]) {
-    const a = W * 0.25, b = xs[0] - boxW / 2 - 40, t0 = Math.min(1943, stops[0].t);
-    return t0 + Math.max(0, Math.min(1, (x - a) / (b - a))) * (stops[0].t - t0);
+    const t0 = Math.min(START, stops[0].t);
+    return t0 + Math.max(0, Math.min(1, (x - leadA) / (leadB - leadA))) * (stops[0].t - t0);
   }
   for (let i = 1; i < n; i++) if (x <= xs[i]) {
     const p = hold(i), u = (x - xs[i - 1]) / (xs[i] - xs[i - 1] || 1);
@@ -238,7 +239,7 @@ function tAt(x) {
 }
 
 // ---------- per frame ----------
-const yearEl = $(".readout .year"), flopEl = $(".readout .flop"), readout = $(".readout");
+const yearEl = $(".readout .year"), readout = $(".readout");
 let near = -1, shownYear = "", queued = false, era = "";
 function nearest(x) {
   let best = 0, d = Infinity;
@@ -249,110 +250,162 @@ function frame(force) {
   queued = false;
   const x = scrollY;
   track.style.transform = `translate3d(${(W / 2 - x).toFixed(1)}px,0,0)`;
-  const t = tAt(x);
-  const ys = String(Math.floor(t + 0.01));
+  const ys = String(Math.floor(tAt(x) + 0.01));
   if (ys !== shownYear) { yearEl.textContent = ys; shownYear = ys; }
   readout.classList.toggle("quiet", x < W * 0.2);
   const [i, d] = nearest(x);
-  const centred = d < Math.min(W * 0.22, 260) ? i : -1;
+  const centred = d < Math.min(stops[i].w * 0.4, 260) ? i : -1;
   if (centred !== near || force) {
     if (near >= 0 && stops[near]) stops[near].el.classList.remove("on");
     near = centred;
-    if (near >= 0) {
-      stops[near].el.classList.add("on");
-      flopEl.innerHTML = stops[near].note.html;
-    }
-    flopEl.classList.toggle("off", near < 0);
+    if (near >= 0) stops[near].el.classList.add("on");
   }
   const k = stops[i].e.era;
   if (k !== era) { era = k; document.body.dataset.era = k || ""; }
   // load pictures within two screens either side
-  for (let j = Math.max(0, i - 3); j < Math.min(stops.length, i + 4); j++) {
+  for (let j = Math.max(0, i - 4); j < Math.min(stops.length, i + 5); j++) {
     const s = stops[j];
     if (!s.loaded && Math.abs(s.x - x) < W * 2.2) {
       s.loaded = true;
-      if (s.img.dataset.srcset) { s.img.sizes = boxW + "px"; s.img.srcset = s.img.dataset.srcset; }
+      if (s.img.dataset.srcset) { s.img.sizes = s.w + "px"; s.img.srcset = s.img.dataset.srcset; }
       s.img.src = s.img.dataset.src;
     }
   }
 }
 const kick = () => { if (!queued) { queued = true; requestAnimationFrame(() => frame()); } };
 addEventListener("scroll", kick, { passive: true });
-// Phones resize the viewport as the address bar slides in and out while you scroll; re-laying
-// the track then would make it jump, so only a width change or a big height change counts.
+// Phones resize the viewport as the address bar slides; only a width change or a big height change re-lays the track.
 addEventListener("resize", () => {
   if (innerWidth === W && Math.abs(innerHeight - H) < 160) return;
   const f = scrollY / (L || 1); layout(); scrollTo(0, f * L);
 });
 
-// ---------- sideways input -> scroll ----------
-const go = (dy, smooth) => scrollBy({ top: dy, behavior: smooth && !still.matches ? "smooth" : "instant" });
+// ---------- gliding and resting ----------
+// One tween at a time; any new input cancels it. Reduced motion jumps instead of gliding.
+let glideId = 0, gliding = false, glideTo = null;
+const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+function glide(to, ms = 380) {
+  stopGlide();
+  to = Math.max(0, Math.min(L, to));
+  const from = scrollY;
+  if (Math.abs(to - from) < 1) return;
+  if (still.matches) { scrollTo(0, to); return; }
+  const t0 = performance.now();
+  gliding = true;
+  glideTo = to;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms);
+    scrollTo(0, from + (to - from) * easeOut(k));
+    if (k < 1) glideId = requestAnimationFrame(step); else { gliding = false; glideTo = null; }
+  };
+  glideId = requestAnimationFrame(step);
+}
+function stopGlide() { cancelAnimationFrame(glideId); gliding = false; glideTo = null; }
+// the rest point after (dir > 0) or before (dir < 0) position x
+function neighbour(x, dir) {
+  if (dir > 0) return rest.find((r) => r > x + 2) ?? L;
+  for (let i = rest.length - 1; i >= 0; i--) if (rest[i] < x - 2) return rest[i];
+  return 0;
+}
+// Settle: once nothing has moved for a moment, ease onto the nearest picture if it is close
+// (within 35% of the gap on that side). Further out, the paper stays where you left it.
+let settleT = 0, holding = false;
+function settleSoon(ms = 160) {
+  clearTimeout(settleT);
+  settleT = setTimeout(() => {
+    if (holding || gliding || document.body.classList.contains("sheet-open") || still.matches) return;
+    const x = scrollY;
+    let j = 0;
+    for (let i = 1; i < rest.length; i++) if (Math.abs(rest[i] - x) < Math.abs(rest[j] - x)) j = i;
+    const r = rest[j], other = x > r ? rest[j + 1] : rest[j - 1];
+    const gap = other == null ? Infinity : Math.abs(other - r);
+    if (Math.abs(x - r) > 1 && Math.abs(x - r) <= 0.35 * gap) glide(r, 260);
+  }, ms);
+}
+addEventListener("scroll", () => { if (!gliding) settleSoon(); }, { passive: true });
+
+// ---------- input ----------
 addEventListener("wheel", (ev) => {
-  cancelAnimationFrame(coast);
+  stopGlide();
   if (ev.ctrlKey || document.body.classList.contains("sheet-open")) return;
-  if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { ev.preventDefault(); go(ev.deltaX * (ev.deltaMode ? 30 : 1)); }
+  if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { ev.preventDefault(); scrollBy(0, ev.deltaX * (ev.deltaMode ? 30 : 1)); }
 }, { passive: false });
 
 addEventListener("keydown", (ev) => {
-  cancelAnimationFrame(coast);
   if (ev.target.closest && ev.target.closest("dialog, input, textarea")) return;
   if (ev.altKey || ev.metaKey || ev.ctrlKey) return;
-  if (ev.key === "ArrowRight") { ev.preventDefault(); go(W * 0.4, true); }
-  else if (ev.key === "ArrowLeft") { ev.preventDefault(); go(-W * 0.4, true); }
-  else if (ev.key === "Enter" && near >= 0 && ev.target === document.body) open(near);
+  const fwd = ev.key === "ArrowRight" || (ev.key === " " && !ev.shiftKey);
+  const back = ev.key === "ArrowLeft" || (ev.key === " " && ev.shiftKey);
+  if (fwd || back) {
+    if (ev.key === " " && ev.target !== document.body && ev.target.closest("a, button")) return;
+    ev.preventDefault();
+    // step on from wherever a glide is heading, so quick presses walk on without skipping
+    glide(neighbour(glideTo ?? scrollY, fwd ? 1 : -1));
+  } else if (ev.key === "Enter" && near >= 0 && ev.target === document.body) open(near);
+  else stopGlide();
 });
 
-// drag with a mouse or a finger (sideways; vertical finger moves are native scroll)
+// Drags. A mouse drags sideways. On touch, a swipe in either direction moves the track the
+// same way (left or up = forward); a slow drag scrubs freely and settles, a flick moves one picture.
 const stage = $(".stage");
-let drag = null, coast = 0, moved = false;
+stage.classList.toggle("touch", touchFirst.matches);
+let drag = null, moved = false;
+// a dragged picture would start the browser's own image drag and swallow the pointer
+stage.addEventListener("dragstart", (ev) => ev.preventDefault());
 stage.addEventListener("pointerdown", (ev) => {
   if (ev.button) return;
-  cancelAnimationFrame(coast);
-  drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, lx: ev.clientX, lt: ev.timeStamp, v: 0, axis: ev.pointerType === "mouse" ? "x" : null };
+  stopGlide();
+  holding = true;
+  drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, last: 0, axis: ev.pointerType === "mouse" ? "x" : null, touch: ev.pointerType !== "mouse", samples: [] };
   moved = false;
 });
 addEventListener("pointermove", (ev) => {
   if (!drag || ev.pointerId !== drag.id) return;
   const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
   if (!drag.axis) { if (Math.hypot(dx, dy) < 8) return; drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y"; }
-  if (drag.axis !== "x") return;
-  const step = ev.clientX - drag.lx, dt = Math.max(1, ev.timeStamp - drag.lt);
-  if (Math.abs(dx) > 6) { moved = true; stage.classList.add("dragging"); }
-  drag.v = 0.8 * (-step / dt) + 0.2 * drag.v;
-  drag.lx = ev.clientX; drag.lt = ev.timeStamp;
+  if (drag.axis === "y" && !drag.touch) return;
+  const along = drag.axis === "x" ? dx : dy; // finger travel along the chosen axis
+  const step = along - drag.last;
+  drag.last = along;
+  if (Math.abs(along) > 6) { moved = true; stage.classList.add("dragging"); }
+  drag.samples.push([ev.timeStamp, along]);
+  if (drag.samples.length > 8) drag.samples.shift();
   scrollTo(0, scrollY - step);
 });
 const release = (ev) => {
   if (!drag || ev.pointerId !== drag.id) return;
   stage.classList.remove("dragging");
-  let v = drag.axis === "x" ? Math.max(-70, Math.min(70, drag.v * 16)) : 0; // px per frame, capped
+  holding = false;
+  const d = drag;
   drag = null;
-  if (still.matches || Math.abs(v) < 1) return;
-  const step = () => { scrollTo(0, scrollY + v); v *= 0.94; if (Math.abs(v) > 0.5) coast = requestAnimationFrame(step); };
-  coast = requestAnimationFrame(step);
+  // velocity over the last ~100 ms, in px/ms of track (positive = forward)
+  const s = d.samples.filter((p) => p[0] > ev.timeStamp - 100);
+  const v = s.length > 1 ? -(s[s.length - 1][1] - s[0][1]) / Math.max(16, s[s.length - 1][0] - s[0][0]) : 0;
+  if (moved && Math.abs(v) > 0.35) glide(neighbour(scrollY, Math.sign(v)), 340);
+  else settleSoon(60);
 };
 addEventListener("pointerup", release);
 addEventListener("pointercancel", release);
 stage.addEventListener("click", (ev) => {
   if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; return; }
-  if (ev.target.closest(".again")) return goTo(-1);
+  if (ev.target.closest(".again")) return glide(0, 900);
   const a = ev.target.closest(".stop");
   if (!a) return;
   const i = +a.dataset.i;
-  if (i === near) open(i); else goTo(i);
+  if (i === near) open(i); else glide(stops[i].x);
 }, true);
 
 // ---------- moving to a stop, and the details sheet ----------
 function goTo(i, instant) {
-  cancelAnimationFrame(coast);
+  stopGlide();
   const y = i < 0 ? 0 : stops[i].x;
-  scrollTo({ top: y, behavior: instant || still.matches ? "instant" : "smooth" });
+  if (instant) scrollTo(0, y); else glide(y);
 }
-const sheet = $(".sheet"), body = $(".sheet-body"), status = $(".status");
+const sheet = $(".sheet"), body = $(".sheet-body");
 let opener = null;
 function open(i) {
   const { e, photo } = stops[i];
-  const n = stops[i].note;
+  const note = flopNote(e);
   const sources = (e.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join("");
   const credit = photo ? `<p class="small">Photo: ${esc(photo.caption || "")}. ${esc(photo.author || "")}${photo.licence ? `, ${photo.licence_url ? `<a href="${esc(photo.licence_url)}" target="_blank" rel="noopener">${esc(photo.licence)}</a>` : esc(photo.licence)}` : ""}${photo.source_url ? ` · <a href="${esc(photo.source_url)}" target="_blank" rel="noopener">source</a>` : ""}</p>` : "";
   body.innerHTML = `<p class="kdate">${esc(dateText(e.date))}</p>
@@ -360,7 +413,7 @@ function open(i) {
     <p class="kicker">${esc(e.kicker)}</p>
     <p>${esc(e.text)}</p>
     ${e.more ? `<p>${esc(e.more)}</p>` : ""}
-    <p class="small flopline"><span aria-hidden="true">${n.html}</span><span class="sr-only">${esc(n.words)}</span></p>
+    ${note ? `<p class="small flopline">${note}</p>` : ""}
     ${credit}
     ${sources ? `<h3>Sources</h3><ul class="src">${sources}</ul>` : ""}`;
   opener = document.activeElement;
@@ -379,10 +432,8 @@ sheet.addEventListener("click", (ev) => { if (ev.target === sheet) sheet.close()
 srList.addEventListener("focusin", (ev) => {
   const a = ev.target.closest("a"); if (!a) return;
   const i = +a.dataset.i;
-  document.body.classList.add("kbd");
   stops.forEach((s, j) => s.el.classList.toggle("focus", j === i));
   goTo(i, true);
-  status.textContent = "";
 });
 srList.addEventListener("focusout", () => stops.forEach((s) => s.el.classList.remove("focus")));
 srList.addEventListener("click", (ev) => {
@@ -394,14 +445,13 @@ srList.addEventListener("click", (ev) => {
 });
 
 // keep the hash in step when the track comes to rest on a stop
-let restT = 0;
+let hashT = 0;
 addEventListener("scroll", () => {
-  clearTimeout(restT);
-  restT = setTimeout(() => {
+  clearTimeout(hashT);
+  hashT = setTimeout(() => {
     const id = near >= 0 ? stops[near].e.id : "";
-    const want = id ? "#" + id : location.pathname + location.search;
-    if ((location.hash || "") !== (id ? "#" + id : "")) history.replaceState(null, "", want);
-  }, 400);
+    if ((location.hash || "") !== (id ? "#" + id : "")) history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
+  }, 500);
 }, { passive: true });
 
 layout();
@@ -411,4 +461,4 @@ const startId = decodeURIComponent(location.hash.slice(1));
 const si = stops.findIndex((s) => s.e.id === startId);
 if (si >= 0) goTo(si, true); else frame(true);
 document.documentElement.classList.add("ready");
-window.__v3 = { stops, xs: () => xs, L: () => L, goTo };
+window.__v3 = { stops, xs: () => xs, rest: () => rest, L: () => L, goTo, gliding: () => gliding };

@@ -42,21 +42,72 @@ const Y = (p) => p.evaluate(() => scrollY);
   });
   ok(why === 0, "no `why` text rendered");
 
+  const X = (i) => p.evaluate((i) => window.__v3.stops[i].x, i);
+  const at = async (i) => Math.abs((await Y(p)) - (await X(i))) < 2;
+  const park = async (i) => { await p.evaluate((i) => window.__v3.goTo(i, true), i); await p.waitForTimeout(250); };
   await p.mouse.move(720, 450);
-  await p.mouse.wheel(0, 600); await p.waitForTimeout(300);
-  ok((await Y(p)) > 500, "vertical wheel moves the track");
+  await p.mouse.wheel(0, 1400); await p.waitForTimeout(120);
+  ok((await Y(p)) > 1000, "vertical wheel moves the track");
+  await park(5);
   let y0 = await Y(p);
-  await p.mouse.wheel(500, 0); await p.waitForTimeout(300);
-  ok((await Y(p)) > y0 + 400, "sideways wheel/trackpad moves the track");
-  y0 = await Y(p);
+  await p.mouse.wheel(500, 0); await p.waitForTimeout(120);
+  ok((await Y(p)) > y0 + 300, "sideways wheel/trackpad moves the track");
+
+  // #01 resting on pictures
+  await park(5);
+  const gap5 = (await X(6)) - (await X(5));
+  await p.mouse.wheel(0, Math.round(gap5 * 0.2)); await p.waitForTimeout(900);
+  ok(await at(5), "a small wheel nudge eases back onto the picture");
+  await p.mouse.wheel(0, Math.round(gap5 * 0.75)); await p.waitForTimeout(900);
+  ok(await at(6), "stopping near the next picture eases onto it");
+  await p.mouse.wheel(0, Math.round(gap5 * 0.5)); await p.waitForTimeout(900);
+  const mid = await Y(p), x6 = await X(6), x7 = await X(7);
+  ok(Math.abs(mid - x6) > 2 && Math.abs(mid - x7) > 2 || (x7 - x6) * 0.35 >= Math.min(Math.abs(mid - x6), Math.abs(mid - x7)), "halfway between pictures stays put (free scrolling)");
+  await park(10);
   await p.keyboard.press("ArrowRight"); await p.waitForTimeout(700);
-  ok((await Y(p)) > y0 + 300, "→ moves forward");
-  y0 = await Y(p);
+  ok(await at(11), "→ lands exactly on the next picture");
   await p.keyboard.press("ArrowLeft"); await p.waitForTimeout(700);
-  ok((await Y(p)) < y0 - 300, "← moves back");
+  ok(await at(10), "← lands exactly on the previous picture");
+  await p.keyboard.press("Space"); await p.waitForTimeout(700);
+  ok(await at(11), "Space goes to the next picture");
+  await p.keyboard.press("Shift+Space"); await p.waitForTimeout(700);
+  ok(await at(10), "Shift+Space goes back one");
+  for (let k = 0; k < 3; k++) { await p.keyboard.press("ArrowRight"); await p.waitForTimeout(60); }
+  await p.waitForTimeout(800);
+  ok(await at(13), "three quick → presses walk exactly three pictures");
+  await park(12);
+  await p.mouse.move(900, 400); await p.mouse.down();
+  for (let k = 1; k <= 12; k++) { await p.mouse.move(900 - k * 6, 400); await p.waitForTimeout(40); }
+  await p.waitForTimeout(120); await p.mouse.up(); await p.waitForTimeout(900);
+  ok(await at(12), "a slow short mouse drag settles back on the picture");
+  await p.mouse.move(900, 400); await p.mouse.down();
+  for (let k = 1; k <= 8; k++) { await p.mouse.move(900 - k * 25, 400); await p.waitForTimeout(16); }
+  await p.mouse.up(); await p.waitForTimeout(900);
+  ok(await at(13), `a quick mouse flick moves exactly one picture ${await Y(p)} ${await X(12)} ${await X(13)} ${await X(14)}`);
   y0 = await Y(p);
   await p.mouse.move(900, 400); await p.mouse.down(); await p.mouse.move(500, 400, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(600);
-  ok((await Y(p)) > y0 + 350, "mouse drag left moves forward");
+  ok((await Y(p)) > y0 + 300, `mouse drag left moves forward ${y0} ${await Y(p)}`);
+
+  // #02 spacing has range: crowded 2020s, empty decades, never overlapping
+  const sp = await p.evaluate(() => { const st = window.__v3.stops; return st.slice(1).map((s, i) => ({ g: s.x - st[i].x, min: (s.w + st[i].w) / 2, t: s.t, dt: s.t - st[i].t })); });
+  const gs = sp.map((q) => q.g);
+  ok(Math.max(...gs) / Math.min(...gs) >= 3, `gaps range ${Math.round(Math.min(...gs))}–${Math.round(Math.max(...gs))} px (≥ 3×)`);
+  ok(sp.every((q) => q.g >= q.min), "pictures never overlap");
+  const med = (a) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  const late = med(sp.filter((q) => q.t >= 2020).map((q) => q.g)), early = med(sp.filter((q) => q.t < 2000).map((q) => q.g));
+  ok(late < early * 0.6, `2020s crowd in (median gap ${Math.round(late)} vs ${Math.round(early)} before 2000)`);
+  const crowd = await p.evaluate(() => { const st = window.__v3.stops; const i = st.findIndex((s) => s.t >= 2023); const c = st[i].x; return st.filter((s) => Math.abs(s.x - c) - s.w / 2 < innerWidth / 2).length; });
+  ok(crowd >= 2, `${crowd} pictures on screen at once in 2023`);
+  const big = sp.find((q) => q.dt > 15);
+  ok(!big || big.g >= Math.max(...gs) - 1, "a 15+ year silence gets the longest stretch of paper");
+
+  // #03–#07 the page itself
+  const outroText = await p.textContent(".outro");
+  ok(/1943 to 2026\. 83 years\./.test(outroText) && !/spaced|squeezed/.test(outroText), "ending: 1943 to 2026. 83 years., no layout explanation");
+  ok(/back to the start/.test(outroText), "ending button says back to the start");
+  ok(await p.evaluate(() => !document.querySelector(".rule, .tick, .flop, .stop .date")), "no ruler, no compute line, no small year");
+  const caps = await p.evaluate(() => window.__v3.stops.filter((s) => s.photo).every((s) => s.el.querySelector(".caption").textContent.includes((s.photo.caption_short || s.photo.caption).slice(0, 20))));
+  ok(caps, "every photo shows its caption under it");
 
   // the year reads continuously
   const years = [];
@@ -72,9 +123,9 @@ const Y = (p) => p.evaluate(() => scrollY);
   await p.keyboard.press("Tab"); await p.keyboard.press("Tab"); await p.keyboard.press("Tab");
   await p.waitForTimeout(150);
   const foc = await p.evaluate(() => document.activeElement.dataset.i);
-  const at = await p.evaluate((i) => Math.abs(scrollY - window.__v3.stops[i].x) < 2, +foc);
+  const tabAt = await p.evaluate((i) => Math.abs(scrollY - window.__v3.stops[i].x) < 2, +foc);
   const dbg = await p.evaluate((i) => [scrollY, window.__v3.stops[i].x, document.activeElement.outerHTML.slice(0, 80)], +foc);
-  ok(foc != null && at, `Tab reaches stop ${foc} and centres it ${at ? "" : JSON.stringify(dbg)}`);
+  ok(foc != null && tabAt, `Tab reaches stop ${foc} and centres it ${tabAt ? "" : JSON.stringify(dbg)}`);
   await p.keyboard.press("Enter"); await p.waitForTimeout(200);
   ok(await p.evaluate(() => document.querySelector(".sheet").open), "Enter opens the details sheet");
   ok(await p.evaluate(() => document.querySelector(".sheet h2").textContent.length > 0 && document.querySelectorAll(".sheet .src a").length > 0), "sheet has title and sources");
@@ -122,12 +173,29 @@ const Y = (p) => p.evaluate(() => scrollY);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await p.waitForTimeout(900);
   };
+  const X = (i) => p.evaluate((i) => window.__v3.stops[i].x, i);
+  const at = async (i) => Math.abs((await Y(p)) - (await X(i))) < 2;
+  const park = async (i) => { await p.evaluate((i) => window.__v3.goTo(i, true), i); await p.waitForTimeout(250); };
+  ok(/swipe\s*←/.test(await p.textContent(".intro .hint")), "phone hint reads swipe ←");
   let y0 = await Y(p);
   await swipe(320, 400, 60, 405);
   ok((await Y(p)) > y0 + 200, `phone: swipe left moves forward (${y0}→${await Y(p)})`);
-  y0 = await Y(p);
-  await swipe(200, 600, 200, 300);
-  ok((await Y(p)) > y0 + 150, `phone: swipe up moves forward (${y0}→${await Y(p)})`);
+  await park(8);
+  await swipe(330, 400, 70, 404);
+  ok(await at(9), "phone: a sideways flick moves exactly one picture");
+  await swipe(200, 650, 200, 300);
+  ok(await at(10), "phone: an upward flick moves exactly one picture too");
+  await swipe(70, 400, 330, 398);
+  ok(await at(9), "phone: a flick right goes back one");
+  // a slow short drag scrubs and settles back
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 300, y: 400 }] });
+  for (let k = 1; k <= 20; k++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 300 - k * 4, y: 400 }] }); await p.waitForTimeout(40); }
+  await p.waitForTimeout(150);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await p.waitForTimeout(900);
+  ok(await at(9), "phone: a slow short drag settles back on the picture");
+  const minGap = await p.evaluate(() => { const st = window.__v3.stops; return Math.min(...st.slice(1).map((s, i) => s.x - st[i].x)) / innerWidth; });
+  ok(minGap >= 1, `phone: at least a screen per picture (${minGap.toFixed(2)})`);
   const hs = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   ok(hs, "phone: no horizontal page scrollbar");
   await ctx.close();

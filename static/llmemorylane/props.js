@@ -93,7 +93,7 @@ export function createProps(container, opts = {}) {
       img.decoding = "async";
       img.className = "pending";
       img.onload = () => img.classList.remove("pending");
-      const w = Math.round(p.width * k * (p.w / 160) * (160 / p.w) * (p.w === 320 ? 1 : 1));
+      const w = Math.round(p.width * k);
       const h = Math.round(w * (p.h / p.w));
       img.width = w; img.height = h;
       // stand the prop's ground line (anchor_y) on the road's top edge
@@ -114,7 +114,7 @@ export function createProps(container, opts = {}) {
     if (!W) return;
     const span = W * o.ratio;                  // one stop's width of ground
     const shift = pos * span;                  // how far the ground has scrolled
-    road.style.transform = `translate3d(${-(shift % tileW) - tileW}px,0,0)`;
+    road.style.transform = `translate3d(${-(((shift % tileW) + tileW) % tileW) - tileW}px,0,0)`;
     if (still.matches || !manifest) return;
     // stops whose span overlaps the viewport, plus a margin
     const lo = Math.max(0, Math.floor(pos - (W / 2) / span) - 1);

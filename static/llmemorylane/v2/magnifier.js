@@ -38,6 +38,10 @@ export class Magnifier {
     sv.setAttribute("class", "mag-svg");
     const clip = el("clipPath", { id: "mag-lens" }, el("defs", {}, sv));
     el("circle", { cx: LX, cy: LY, r: LR }, clip);
+    // the glass drawing goes underneath: the lens content then covers its glint stroke (#52), and
+    // the rim and handle, outside the clear radius, still show
+    const frame = el("image", { href: ROOT + "illus/scale-magnifier.svg", x: 0, y: 0, width: 400, height: 400, class: "mag-frame" }, sv);
+    frame.setAttribute("pointer-events", "none");
     const lens = el("g", { "clip-path": "url(#mag-lens)" }, sv);
     el("circle", { cx: LX, cy: LY, r: LR, class: "mag-paper" }, lens);
     this.inner = el("g", {}, lens);
@@ -78,8 +82,6 @@ export class Magnifier {
         t.textContent = ERAS[s.era].name.replace(/^the /, "");
       }
     });
-    const frame = el("image", { href: ROOT + "illus/scale-magnifier.svg", x: 0, y: 0, width: 400, height: 400, class: "mag-frame" }, sv);
-    frame.setAttribute("pointer-events", "none");
     this.el.appendChild(sv);
     const note = document.createElement("p");
     note.className = "mag-note";
@@ -105,17 +107,23 @@ export class Magnifier {
     const H = safeBottom;
     const over = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
     let best = null;
-    for (let gy = -3; gy <= 2; gy++) {
-      for (let gx = -2; gx <= 4; gx++) {
+    for (let gy = -4; gy <= 3; gy++) {
+      for (let gx = -3; gx <= 4; gx++) {
         const sx = cx + gx * r * 0.45, sy = cy + gy * r * 0.45;
         const lens = { x0: sx - r, y0: sy - r, x1: sx + r, y1: sy + r };
-        const note = { x0: sx - r * 0.9, y0: sy - r - 40, x1: sx + r * 1.1, y1: sy - r - 6 };
+        // the note as style.css places it: left 30%, its foot at 9% of the glass, wrapping at 48vw
+        const nx = sx - LX * u + 0.3 * 400 * u, ny = sy - LY * u + 0.09 * 400 * u, nw = Math.min(272, 0.48 * W);
+        const note = { x0: nx, y0: ny - (nw < 260 ? 54 : 28), x1: nx + nw, y1: ny };
         const handle = { x0: sx + r * 0.55, y0: sy + r * 0.55, x1: sx + (366 - LX) * u, y1: sy + (366 - LY) * u };
         let cost = Math.hypot(sx - cx, sy - cy) / r * 40;
         // off screen, or into the HUD / walk bar
-        if (lens.x0 < 4 || lens.x1 > W - 4 || lens.y0 < safeTop + 4 || lens.y1 > H + 2 || note.y0 < safeTop) cost += 1e6;
+        if (lens.x0 < 4 || lens.x1 > W - 4 || lens.y0 < safeTop + 4 || lens.y1 > H + 2 || note.y0 < safeTop || note.x1 > W - 4 || handle.x1 > W - 2) cost += 1e6;
         for (const A of avoid) cost += (over(lens, A) * 3 + over(note, A) * 3 + over(handle, A)) / 40;
-        for (const c of later) { const d = Math.hypot(c.x - sx, c.y - sy); if (d < r + c.r) cost += (r + c.r - d) * 4; }
+        for (const c of later) {
+          const d = Math.hypot(c.x - sx, c.y - sy); if (d < r + c.r) cost += (r + c.r - d) * 4;
+          const cr = { x0: c.x - c.r, y0: c.y - c.r, x1: c.x + c.r, y1: c.y + c.r };
+          cost += (over(note, cr) + over(handle, cr) * 0.5) / 20; // the note and handle keep off later cards too
+        }
         if (!best || cost < best.cost) best = { sx, sy, cost };
       }
     }

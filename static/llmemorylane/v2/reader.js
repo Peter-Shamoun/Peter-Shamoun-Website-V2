@@ -17,6 +17,7 @@ export class Reader {
   }
 
   place(r) {
+    this.r = r;
     const s = this.el.style;
     s.left = r.x0.toFixed(0) + "px"; s.top = r.y0.toFixed(0) + "px";
     s.width = (r.x1 - r.x0).toFixed(0) + "px"; s.maxHeight = (r.y1 - r.y0).toFixed(0) + "px";
@@ -47,6 +48,12 @@ export class Reader {
       this.el.scrollTop = 0;
     }
     this.el.hidden = false;
+    // beside the picture the sheet sits level with its middle; below it, it starts at the top
+    const r = this.r;
+    if (r && !r.below) {
+      const h = Math.min(this.el.offsetHeight, r.y1 - r.y0);
+      this.el.style.top = (r.y0 + (r.y1 - r.y0 - h) / 2).toFixed(0) + "px";
+    }
     requestAnimationFrame(() => this.el.classList.add("on"));
   }
 

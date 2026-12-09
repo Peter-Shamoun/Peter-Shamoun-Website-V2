@@ -21,7 +21,7 @@ export class World {
     this.photos = photos;
     this.box = box;
     this.cards = new Map(); // i -> {el, lod}
-    this.here = -1; this.focused = -1; this.animI = -1; this.animIds = null; this.animN = 0;
+    this.here = -1; this.focused = -1; this.readI = -1; this.animI = -1; this.animIds = null; this.animN = 0;
     this.badPhoto = new Set(); // ids whose photo failed to load: show the drawing
     this.chunks = [];
     this.labels = [];
@@ -184,10 +184,20 @@ export class World {
       if (lod !== "far" && !card.filled && (!moving || lod === "near" && e > 0.8)) this.fill(card);
       if (lod === "near") this.sharpen(card, e);
       if (lod === "far") {
-        // titles stay readable from far away: counter-scale them, within the card's width
-        const fs = Math.min(150, 15 / e);
+        // Titles stay readable from far away: counter-scale them, but never so big that a word has
+        // to break (#52). From afar a card shows its short name when it has a shorter one.
+        if (!card.farText) {
+          const r = this.stops[it.i].raw, sh = r.short && r.short.length < r.title.length && !/^[a-z]/.test(r.short) ? r.short : r.title;
+          card.farText = sh;
+          card.longest = Math.max(...sh.split(/\s+/).map((w) => w.length));
+        }
+        if (card.title.textContent !== card.farText) card.title.textContent = card.farText;
+        const fs = Math.min(150, 15 / e, (this.box.portrait ? 430 : 1040) / (card.longest * 0.62));
         if (Math.abs(fs - card.fs) > card.fs * 0.06 || !card.fs) { card.fs = fs; card.title.style.fontSize = fs.toFixed(0) + "px"; }
-      } else if (card.fs) { card.fs = 0; card.title.style.fontSize = ""; }
+      } else if (card.fs) {
+        card.fs = 0; card.title.style.fontSize = "";
+        card.title.textContent = this.stops[it.i].raw.title;
+      }
     }
   }
 
@@ -228,6 +238,8 @@ export class World {
   }
 
   current(i) { this.mark("here", this.here, i); this.here = i; }
+  // the framed card whose words are on the reading sheet: its own copy steps aside
+  reading(i) { this.mark("reading", this.readI, i); this.readI = i; }
 
   // Animated drawings (illus/anim.json lists the ids with an <id>.anim.svg twin): only on the
   // framed stop at rest, only where the drawing is shown (not a photo), never with reduced motion.
@@ -272,6 +284,7 @@ export class World {
     d.dataset.i = it.i;
     if (it.i === this.here) d.classList.add("here");
     if (it.i === this.focused) d.classList.add("kfocus");
+    if (it.i === this.readI) d.classList.add("reading");
     d.style.transform = `translate(${f1(it.x)}px,${f1(it.y)}px) rotate(${it.rot.toFixed(4)}rad) scale(${it.k.toFixed(4)})`;
     d.innerHTML = `<div class="card"><figure class="pic"></figure><div class="txt"><p class="date">${esc(s.dateLabel)}</p><h2 class="t">${esc(e.title)}</h2></div></div>`;
     this.layer.appendChild(d);

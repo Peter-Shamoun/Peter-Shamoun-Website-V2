@@ -14,6 +14,7 @@ import { Weather } from "./weather.js";
 import { Minimap } from "./minimap.js";
 import { buildList } from "./list.js";
 import { Magnifier } from "./magnifier.js";
+import { Reader } from "./reader.js";
 import { line, poly, path, svg } from "./sketch.js";
 import { power, bigNumber } from "./format.js";
 import { esc } from "./world.js";
@@ -39,6 +40,9 @@ async function boot() {
 
   const world = new World(worldEl, map, stops, { extent, photos, box });
   const readout = new Readout($(".readout"), stops);
+  const reader = new Reader($(".reader"), stops, photos, { more: () => openMore(), less: () => closeMore() });
+  function read(i) { reader.place(areas().sheet); reader.show(i); world.reading(i); }
+  function unread() { reader.hide(); world.reading(-1); }
   const weather = new Weather($(".snow"));
   const live = $("#live");
   const label = $("#walk-label");
@@ -58,8 +62,29 @@ async function boot() {
   // How much of the screen a stop's card gets: early, small cards a modest share, the giants
   // nearly all of it, so the walk itself shows things growing (#20). Phones have less to give.
   const kMax = Math.max(...items.map((it) => it.k));
-  const fillFor = (k) => { const t = (Math.max(1, k) - 1) / Math.max(0.01, kMax - 1); return box.portrait ? 0.86 + 0.14 * t : 0.72 + 0.28 * t; };
-  const frame = (i, b = box) => frameFor(items[i], b, safeArea(), fillFor(items[i].k));
+  const fillFor = (k) => { const t = (Math.max(1, k) - 1) / Math.max(0.01, kMax - 1); return box.portrait ? 0.62 + 0.38 * t : 0.5 + 0.5 * t; };
+  // The screen splits into the picture's area and the reading sheet's (#50): the sheet takes a
+  // fixed column on the right (the lower part on phones); the picture is framed in the rest, at
+  // a share that grows with its footprint, so the picture carries the size and the words don't.
+  function areas() {
+    const s = safeArea(), top = H / 2 + s.cy - s.h / 2, left = W / 2 + s.cx - s.w / 2;
+    if (box.portrait) {
+      const ph = Math.round(s.h * 0.4);
+      return { pic: { w: s.w, h: ph, cx: s.cx, cy: top + ph / 2 - H / 2 }, sheet: { x0: 8, y0: top + ph + 6, x1: W - 8, y1: top + s.h + 4, below: true } };
+    }
+    const P = Math.round(Math.max(360, Math.min(500, W * 0.33))), gap = 36;
+    return { pic: { w: s.w - P - gap, h: s.h, cx: s.cx - (P + gap) / 2, cy: s.cy }, sheet: { x0: left + s.w - P, y0: top, x1: left + s.w, y1: top + s.h } };
+  }
+  // the picture's centre on the card, in card px (see .card / .pic in style.css)
+  const picSpot = (i) => {
+    const it = items[i], lx = box.portrait ? 0 : -530 + 250, ly = box.portrait ? -480 + 200 : 0;
+    const c = Math.cos(it.rot), sn = Math.sin(it.rot);
+    return { x: it.x + it.k * (c * lx - sn * ly), y: it.y + it.k * (sn * lx + c * ly), k: it.k, rot: it.rot, R: it.R };
+  };
+  const frame = (i, zoom = 1) => {
+    const f = frameFor(picSpot(i), { w: box.pic, h: box.pic }, areas().pic, fillFor(items[i].k) * zoom);
+    return f;
+  };
   const overview = () => {
     const s = safeArea();
     return overviewFor(map, { ...s, w: s.w * 0.96, h: s.h * 0.96 }, portrait());
@@ -69,7 +94,7 @@ async function boot() {
   let free = false;      // has the reader taken the camera?
   let pending = -1;      // stop the camera is flying to
   let settleTimer = 0;
-  let lastNear = -1, hudRaf = 0, ready = false, refit = false;
+  let lastNear = -1, hudRaf = 0, ready = false;
   let reveal = -1, revealT = 0, ended = false, flightFrom = -1, flightTo = -1;
 
   const camera = new Camera(worldEl, {
@@ -80,7 +105,7 @@ async function boot() {
       let zMax = Math.max(...items.map((it) => frameFor(it, box, safeArea()).z)) * 3;
       if (typeof camera !== "undefined" && camera) {
         const v = camera.v, p = Math.round(walkPos(items, v.x, v.y));
-        zMax = frameFor(items[p], box, safeArea()).z * 2.5;
+        zMax = frame(p).z * 2.5;
       }
       return { x0: map.bbox.x0 - m, y0: map.bbox.y0 - m, x1: map.bbox.x1 + m, y1: map.bbox.y1 + m, zMin: o.z * 0.55, zMax };
     },
@@ -172,12 +197,8 @@ async function boot() {
       if (location.hash !== url) history.replaceState(null, "", url);
       const s = stops[i];
       live.textContent = `${s.dateLabel || s.year}. ${s.raw.title}. Stop ${i + 1} of ${n}.`;
-      if (cur === i && !free) world.animate(i);
-      // a card whose words run past its box: back off a little so all of it shows
-      const need = cur === i && !free && !refit ? world.needH(i) : 0;
-      if (need) { refit = true; const f = frame(i, { ...box, h: need }); if (still.matches) camera.cut(f); else camera.fly(f, { min: 450 }); }
-      else refit = false;
-    }, 120);
+      if (cur === i && !free) { world.animate(i); read(i); }
+    }, 60);
   }
 
   // fly (or cut) to stop i, which becomes the walk's current stop
@@ -185,8 +206,8 @@ async function boot() {
     i = Math.max(0, Math.min(n - 1, i));
     const prev = cur, wasFree = free;
     const fromI = ended ? -1 : prev;
-    if (moreOpen >= 0) { world.showMore(moreOpen, false); moreOpen = -1; }
-    cur = i; free = false; pending = i; refit = false; ended = false; reveal = -1;
+    unread();
+    cur = i; free = false; pending = i; ended = false; reveal = -1;
     clearTimeout(revealT);
     world.animate(-1);
     world.lightRoad(false);
@@ -196,10 +217,10 @@ async function boot() {
     world.current(i);
     controls();
     if (cut || still.matches) { camera.cut(frame(i)); return; }
-    // a step where the card's size jumps by a quarter or more: pull back to show the old card
-    // beside the new one, true to size, then go in (#20)
-    const ratio = prev >= 0 && Math.abs(i - prev) === 1 && !wasFree ? items[i].k / items[prev].k : 1;
-    if (ratio >= 1.2 || ratio <= 1 / 1.2) {
+    // a step onto a card that sets a new size record (1.3x the biggest so far): pull back to show
+    // the old card beside the new one, true to size, then go in (#20, #51). About once an era.
+    const record = Math.max(...items.slice(0, Math.max(1, i)).map((it) => it.k));
+    if (prev >= 0 && i === prev + 1 && !wasFree && items[i].k >= record * 1.3) {
       reveal = i;
       camera.fly(pairFor(items[prev], items[i], safeArea(), frame(i).r), { min: 800 });
     } else camera.fly(frame(i));
@@ -208,6 +229,7 @@ async function boot() {
   // → on the last stop: the whole road again, slowly, with the closing line (#28)
   function finale() {
     world.animate(-1);
+    unread();
     ended = true; free = false; flightTo = -1;
     controls();
     live.textContent = `The whole road, 1943 to now. ${span}.`;
@@ -217,6 +239,7 @@ async function boot() {
   }
   function showOverview() {
     world.animate(-1);
+    unread();
     flightTo = -1;
     free = cur >= 0;
     controls();
@@ -240,6 +263,7 @@ async function boot() {
   function takeOver() {
     camera.stop();
     world.animate(-1);
+    unread();
     pending = -1;
     if (!free) { free = true; controls(); }
   }
@@ -273,31 +297,20 @@ async function boot() {
   nextB.addEventListener("click", () => step(1));
   overB.addEventListener("click", showOverview);
   backB.addEventListener("click", () => go(Math.max(0, cur)));
-  // read more / back to the card
-  let moreOpen = -1;
-  function openMore(i) {
-    if (!stops[i].raw.more || cur !== i) return false;
-    world.animate(-1);
-    world.showMore(i, true);
-    moreOpen = i;
-    const sp = world.moreSpot(i), f = frameFor(sp.it, sp.box, safeArea(), 1);
-    if (still.matches) camera.cut(f); else camera.fly(f, { min: 700 });
+  // read more: the sheet turns to the longer story and the camera leans in on the picture (#21)
+  function openMore(i = cur) {
+    if (i < 0 || !stops[i].raw.more || free || reader.i !== i || reader.mode === "more") return false;
+    reader.show(i, "more");
+    if (still.matches) camera.cut(frame(i, 1.18)); else camera.fly(frame(i, 1.18), { min: 700 });
     live.textContent = `More on ${stops[i].raw.title}.`;
     return true;
   }
   function closeMore() {
-    if (moreOpen < 0) return false;
-    const i = moreOpen;
-    moreOpen = -1;
-    world.showMore(i, false);
-    if (cur === i && !free) { if (still.matches) camera.cut(frame(i)); else camera.fly(frame(i), { min: 700 }); }
+    if (reader.mode !== "more") return false;
+    reader.show(cur, "card");
+    if (cur >= 0 && !free) { if (still.matches) camera.cut(frame(cur)); else camera.fly(frame(cur), { min: 700 }); }
     return true;
   }
-  worldEl.addEventListener("click", (e) => {
-    const m = e.target.closest(".more-b"), l = e.target.closest(".less-b");
-    if (m) { const i = world.cardAt(m); if (i !== cur || free) go(i); else openMore(i); }
-    else if (l) closeMore();
-  });
   const dlg = $("#credits");
   $("#photo-credits").innerHTML = stops.filter((s) => photos.get(s.id)).map((s) => {
     const p = photos.get(s.id);
@@ -322,7 +335,7 @@ async function boot() {
       camera.resize(W, H);
       readout.draw();
       minimap.draw();
-      if (!free && cur >= 0) camera.cut(frame(cur));
+      if (!free && cur >= 0) { camera.cut(frame(cur)); if (reader.i >= 0) reader.place(areas().sheet); }
       else if (cur < 0 && !free) camera.cut(overview());
       else render(camera.view, false);
     }, 80);

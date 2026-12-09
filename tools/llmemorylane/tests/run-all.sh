@@ -29,7 +29,7 @@ step a11y node a11y.mjs
 step perf node perf.mjs
 
 echo
-echo "================ LLMemoryLane QA summary ($(date -u +%Y-%m-%dT%H:%MZ), $(git -C ../../.. rev-parse --short HEAD 2>/dev/null)$(git -C ../../.. diff --quiet -- ../../../static/llmemorylane 2>/dev/null || echo ' + uncommitted changes in static/llmemorylane'))"
+echo "================ LLMemoryLane QA summary ($(date -u +%Y-%m-%dT%H:%MZ), $(git -C ../../.. rev-parse --short HEAD 2>/dev/null)$(git -C ../../.. diff --quiet HEAD -- static/llmemorylane 2>/dev/null || echo ' + uncommitted changes in static/llmemorylane'))"
 fail=0
 for i in "${!NAMES[@]}"; do
   read -r rc dur <<<"${STATUS[$i]}"

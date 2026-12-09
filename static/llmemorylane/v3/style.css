@@ -30,6 +30,8 @@ a { color: var(--blue); text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 sup { font-size: .6em; line-height: 0; vertical-align: .62em; margin-left: .04em; }
+/* fixed, so Tabbing into it never scrolls the page under the track */
+main.sr-only { position: fixed; top: 0; left: 0; }
 /* the sr list is reachable with Tab; its focus shows on the picture it moved to (.stop.focus) */
 .home { position: fixed; top: 14px; left: 18px; z-index: 3; font: 1rem var(--hand); color: var(--ink); text-decoration: none; }
 .home:hover { text-decoration: underline; }
@@ -65,9 +67,9 @@ sup { font-size: .6em; line-height: 0; vertical-align: .62em; margin-left: .04em
 /* era flags on the ground, and a year ruler along the bottom: labels, nothing to read */
 .era-mark, .tick { position: absolute; left: 0; pointer-events: none; white-space: nowrap; }
 .era-mark { top: calc(var(--ground) + 14px); height: 0; }
-.era-mark::before { content: ""; position: absolute; left: 0; top: -30px; width: 1.5px; height: 30px; background: var(--ink); transform: rotate(-2deg); }
-.era-mark span { position: absolute; left: 8px; top: -34px; font: 1rem var(--hand); color: var(--ink); }
-.era-mark.left span { left: auto; right: 8px; }
+.era-mark { --row: 0; }
+.era-mark::before { content: ""; position: absolute; left: 0; top: calc(-30px - var(--row) * 24px); width: 1.5px; height: calc(30px + var(--row) * 24px); background: var(--ink); transform: rotate(-2deg); }
+.era-mark span { position: absolute; left: 8px; top: calc(-34px - var(--row) * 24px); font: 1rem var(--hand); color: var(--ink); }
 .rule { position: absolute; left: 0; bottom: 30px; height: 1.2px; background: var(--pencil); pointer-events: none; }
 .tick { bottom: 24px; width: 1px; height: 6px; background: var(--pencil); }
 .tick.decade { bottom: 19px; height: 11px; width: 1.4px; background: var(--soft); }

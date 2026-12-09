@@ -156,7 +156,9 @@ function layout() {
   const minGap = phone ? W * 1.02 : Math.max(boxW + 180, W * 0.56);
   const perYear = minGap * 0.6, maxGap = minGap * (phone ? 1.5 : 1.6);
   xs = [];
-  let x = phone ? W * 1.0 : W * 0.85;
+  // the lead-in from the title to the first picture; longer when markers stand in it
+  const early = markers.some((m) => m.el.classList.contains("era-mark") && m.t < stops[0].t);
+  let x = early ? (phone ? W * 1.6 : W * 1.15) : (phone ? W * 1.0 : W * 0.85);
   stops.forEach((s, i) => {
     if (i) x += Math.max(minGap, Math.min(maxGap, (s.t - stops[i - 1].t) * perYear));
     xs.push(x);
@@ -166,17 +168,36 @@ function layout() {
   introX = 0;
   const outroX = x + (phone ? W : W * 0.75);
   outro.style.transform = `translate3d(${outroX}px,0,0)`;
+  const flags = [];
   for (const m of markers) {
     let mx = xAt(m.t);
-    if (m.el.className === "era-mark") {
-      // a flag must not stand inside a picture: push it into the nearest clear gap
-      const clear = boxW / 2 + 24;
-      const [j] = nearest(mx);
-      const left = mx < xs[j];
-      if (Math.abs(mx - xs[j]) < clear) mx = xs[j] + (left ? -clear : clear);
-      m.el.classList.toggle("left", left && Math.abs(mx - xs[j]) < clear + 200);
+    if (m.el.classList.contains("era-mark")) {
+      // a flag never stands in a picture, and its label (always right of the pole) must end
+      // before the next picture: slide the flag back along the gap until it fits
+      const half = boxW / 2;
+      const k = xs.findIndex((x) => x > mx);
+      const w = m.el.firstChild.getBoundingClientRect().width || m.el.textContent.length * 9;
+      const lo = k > 0 ? xs[k - 1] + half + 16 : -Infinity;
+      const hi = k >= 0 ? xs[k] - half - 16 - w : Infinity;
+      mx = Math.max(lo, Math.min(mx, hi));
+      flags.push({ el: m.el, t: m.t, lo, a: mx, w });
+      continue;
     }
     m.el.style.transform = `translate3d(${mx}px,0,0)`;
+  }
+  // keep the flags in date order: walking back from the last, each stays left of the next
+  flags.sort((p, q) => p.t - q.t);
+  for (let i = flags.length - 2; i >= 0; i--) flags[i].a = Math.max(flags[i].lo, Math.min(flags[i].a, flags[i + 1].a - 10));
+  for (const f of flags) { f.b = f.a + f.w + 12; f.el.style.transform = `translate3d(${f.a}px,0,0)`; }
+  // Labels that would touch stack up a row. Rows are given right to left, so an earlier flag
+  // climbs over a later one and no pole ever crosses another flag's label.
+  flags.sort((p, q) => q.a - p.a);
+  const rows = [];
+  for (const f of flags) {
+    let r = rows.findIndex((start) => f.b < start);
+    if (r < 0) { r = rows.length; rows.push(Infinity); }
+    rows[r] = f.a;
+    f.el.style.setProperty("--row", r);
   }
   L = outroX;
   for (const g of [ground, rule]) { g.style.width = `${Math.ceil(L + W)}px`; g.style.transform = `translate3d(${-W / 2}px,0,0)`; }
@@ -189,7 +210,11 @@ function layout() {
 const hold = (i) => Math.min(0.4, (boxW / 2 + 40) / (xs[i] - xs[i - 1] || 1));
 function xAt(t) {
   const n = stops.length;
-  if (t <= stops[0].t) return xs[0] - (stops[0].t - t) * 60;
+  if (t <= stops[0].t) {
+    // before the first picture: 1943 sits just right of the title, the first stop's date at its picture's edge
+    const a = W * 0.25, b = xs[0] - boxW / 2 - 40, t0 = Math.min(1943, t);
+    return a + ((t - t0) / (stops[0].t - t0 || 1)) * (b - a);
+  }
   for (let i = 1; i < n; i++) if (t <= stops[i].t) {
     const a = stops[i - 1], b = stops[i], p = hold(i);
     const u = (t - a.t) / (b.t - a.t || 1);
@@ -199,7 +224,10 @@ function xAt(t) {
 }
 function tAt(x) {
   const n = stops.length;
-  if (x <= xs[0]) return stops[0].t;
+  if (x <= xs[0]) {
+    const a = W * 0.25, b = xs[0] - boxW / 2 - 40, t0 = Math.min(1943, stops[0].t);
+    return t0 + Math.max(0, Math.min(1, (x - a) / (b - a))) * (stops[0].t - t0);
+  }
   for (let i = 1; i < n; i++) if (x <= xs[i]) {
     const p = hold(i), u = (x - xs[i - 1]) / (xs[i] - xs[i - 1] || 1);
     const k = Math.max(0, Math.min(1, (u - p) / (1 - 2 * p)));
@@ -221,9 +249,9 @@ function frame(force) {
   const x = scrollY;
   track.style.transform = `translate3d(${(W / 2 - x).toFixed(1)}px,0,0)`;
   const t = tAt(x);
-  const ys = String(Math.floor(t + 1e-6));
+  const ys = String(Math.floor(t + 0.01));
   if (ys !== shownYear) { yearEl.textContent = ys; shownYear = ys; }
-  readout.classList.toggle("quiet", x < xs[0] - W * 0.45);
+  readout.classList.toggle("quiet", x < W * 0.2);
   const [i, d] = nearest(x);
   const centred = d < Math.min(W * 0.22, 260) ? i : -1;
   if (centred !== near || force) {
@@ -259,11 +287,13 @@ addEventListener("resize", () => {
 // ---------- sideways input -> scroll ----------
 const go = (dy, smooth) => scrollBy({ top: dy, behavior: smooth && !still.matches ? "smooth" : "instant" });
 addEventListener("wheel", (ev) => {
+  cancelAnimationFrame(coast);
   if (ev.ctrlKey || document.body.classList.contains("sheet-open")) return;
   if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { ev.preventDefault(); go(ev.deltaX * (ev.deltaMode ? 30 : 1)); }
 }, { passive: false });
 
 addEventListener("keydown", (ev) => {
+  cancelAnimationFrame(coast);
   if (ev.target.closest && ev.target.closest("dialog, input, textarea")) return;
   if (ev.altKey || ev.metaKey || ev.ctrlKey) return;
   if (ev.key === "ArrowRight") { ev.preventDefault(); go(W * 0.4, true); }
@@ -294,7 +324,7 @@ addEventListener("pointermove", (ev) => {
 const release = (ev) => {
   if (!drag || ev.pointerId !== drag.id) return;
   stage.classList.remove("dragging");
-  let v = drag.axis === "x" ? drag.v * 16 : 0; // px per frame
+  let v = drag.axis === "x" ? Math.max(-70, Math.min(70, drag.v * 16)) : 0; // px per frame, capped
   drag = null;
   if (still.matches || Math.abs(v) < 1) return;
   const step = () => { scrollTo(0, scrollY + v); v *= 0.94; if (Math.abs(v) > 0.5) coast = requestAnimationFrame(step); };
@@ -313,6 +343,7 @@ stage.addEventListener("click", (ev) => {
 
 // ---------- moving to a stop, and the details sheet ----------
 function goTo(i, instant) {
+  cancelAnimationFrame(coast);
   const y = i < 0 ? 0 : stops[i].x;
   scrollTo({ top: y, behavior: instant || still.matches ? "instant" : "smooth" });
 }
@@ -373,6 +404,8 @@ addEventListener("scroll", () => {
 }, { passive: true });
 
 layout();
+// flag widths depend on Virgil; lay the flags out again once it has loaded
+document.fonts.ready.then(() => layout());
 const startId = decodeURIComponent(location.hash.slice(1));
 const si = stops.findIndex((s) => s.e.id === startId);
 if (si >= 0) goTo(si, true); else frame(true);

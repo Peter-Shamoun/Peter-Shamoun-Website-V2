@@ -66,11 +66,14 @@ const Y = (p) => p.evaluate(() => scrollY);
   ok(years.every((y, i) => !i || y >= years[i - 1]) && years[0] < years[4], `year climbs ${years.join(" ")}`);
 
   // keyboard: Tab into the hidden list moves the track to that stop; Enter opens details
-  await p.evaluate(() => scrollTo(0, 0));
+  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
+  await p.waitForTimeout(300);
   await p.keyboard.press("Tab"); await p.keyboard.press("Tab"); await p.keyboard.press("Tab");
+  await p.waitForTimeout(150);
   const foc = await p.evaluate(() => document.activeElement.dataset.i);
   const at = await p.evaluate((i) => Math.abs(scrollY - window.__v3.stops[i].x) < 2, +foc);
-  ok(foc != null && at, `Tab reaches stop ${foc} and centres it`);
+  const dbg = await p.evaluate((i) => [scrollY, window.__v3.stops[i].x, document.activeElement.outerHTML.slice(0, 80)], +foc);
+  ok(foc != null && at, `Tab reaches stop ${foc} and centres it ${at ? "" : JSON.stringify(dbg)}`);
   await p.keyboard.press("Enter"); await p.waitForTimeout(200);
   ok(await p.evaluate(() => document.querySelector(".sheet").open), "Enter opens the details sheet");
   ok(await p.evaluate(() => document.querySelector(".sheet h2").textContent.length > 0 && document.querySelectorAll(".sheet .src a").length > 0), "sheet has title and sources");

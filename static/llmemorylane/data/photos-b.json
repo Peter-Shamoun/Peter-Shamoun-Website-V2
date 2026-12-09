@@ -1,5 +1,22 @@
 [
   {
+    "id": "watson-jeopardy",
+    "milestone": "watson-jeopardy",
+    "file": "watson-jeopardy-640.webp",
+    "file_1280": "watson-jeopardy.webp",
+    "w": 640,
+    "h": 356,
+    "w_1280": 1280,
+    "h_1280": 711,
+    "caption": "A museum replica of the Jeopardy! stage showing Watson's winning totals from February 2011; photographed in 2013",
+    "author": "Atomic Taco",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:IBM_Watson_w_Jeopardy.jpg",
+    "retrieved": "2026-12-09",
+    "alt": "Three lit Jeopardy! podiums showing $24,000, $77,147 for Watson and $21,600, with Watson's globe avatar on a screen behind the middle one."
+  },
+  {
     "id": "alexnet",
     "milestone": "alexnet",
     "file": "alexnet-640.webp",

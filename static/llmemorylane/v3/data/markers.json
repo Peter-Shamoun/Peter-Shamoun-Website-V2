@@ -1,0 +1,27 @@
+[
+  {
+    "id": "turing-test",
+    "label": "Turing test",
+    "date": "1950"
+  },
+  {
+    "id": "dartmouth",
+    "label": "Dartmouth workshop",
+    "date": "1956"
+  },
+  {
+    "id": "winter-1",
+    "label": "First AI winter",
+    "date": "1974"
+  },
+  {
+    "id": "expert-systems",
+    "label": "Expert-systems boom",
+    "date": "1980"
+  },
+  {
+    "id": "winter-2",
+    "label": "Second AI winter",
+    "date": "1987"
+  }
+]

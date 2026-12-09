@@ -8,7 +8,8 @@ const resolve = (f) => (/^(https?:)?\/\//.test(f) || f.startsWith("/") ? f : ROO
 
 export function photoFiles(p) {
   const f = p.file;
-  const small = p.file_640 || (/-640\.\w+$/.test(f) ? f : f.replace(/(\.\w+)$/, "-640$1"));
+  // with an explicit big file, `file` is the small one; otherwise "<id>-640.webp" sits beside it
+  const small = p.file_640 || (p.file_1280 || /-640\.\w+$/.test(f) ? f : f.replace(/(\.\w+)$/, "-640$1"));
   const big = p.file_1280 || (/-640\.\w+$/.test(f) ? f.replace(/-640(\.\w+)$/, "$1") : f);
   return { small: resolve(small), big: resolve(big) };
 }

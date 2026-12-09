@@ -41,6 +41,16 @@ async function boot() {
   const world = new World(worldEl, map, stops, { extent, photos, box });
   const readout = new Readout($(".readout"), stops);
   const reader = new Reader($(".reader"), stops, photos, { more: () => openMore(), less: () => closeMore() });
+  {
+    let t0 = null;
+    $(".reader").addEventListener("touchstart", (e) => { const t = e.touches[0]; t0 = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, t: e.timeStamp } : null; }, { passive: true });
+    $(".reader").addEventListener("touchend", (e) => {
+      if (!t0) return;
+      const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
+      if (e.timeStamp - t0.t < 350 && Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      t0 = null;
+    }, { passive: true });
+  }
   function read(i) { reader.place(areas().sheet); reader.show(i); world.reading(i); }
   function unread() { reader.hide(); world.reading(-1); }
   const weather = new Weather($(".snow"));
@@ -324,7 +334,7 @@ async function boot() {
       else if (act === "first") go(0);
       else if (act === "last") go(n - 1);
       else if (act === "overview") showOverview();
-      else if (act === "down" || act === "more") { if (cur >= 0 && !free && moreOpen < 0) return openMore(cur); return false; }
+      else if (act === "down" || act === "more") { return cur >= 0 && !free ? openMore(cur) : false; }
       else if (act === "up" || act === "less") return closeMore();
       else if (act === "resume") { if (cur >= 0) go(cur); else go(0); }
       else if (act === "zoomin" || act === "zoomout") { takeOver(); camera.zoomSmooth(act === "zoomin" ? 1.5 : 1 / 1.5, W / 2, H / 2); }

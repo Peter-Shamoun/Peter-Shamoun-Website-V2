@@ -333,3 +333,4 @@ body.free .resume { display: inline-block; }
 .finale-line { position: absolute; width: 340px; margin: 0; font: 1.45rem/1.25 var(--hand); color: #c2410c; transform: rotate(-3deg); text-align: center; }
 @media (max-width: 760px) { .finale-line { width: 240px; font-size: 1.15rem; } }
 @media (prefers-reduced-motion: reduce) { .finale { transition: none; } }
+.t .w { white-space: nowrap; }

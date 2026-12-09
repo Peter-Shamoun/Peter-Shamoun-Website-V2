@@ -191,12 +191,16 @@ export class World {
           card.farText = sh;
           card.longest = Math.max(...sh.split(/\s+/).map((w) => w.length));
         }
-        if (card.title.textContent !== card.farText) card.title.textContent = card.farText;
+        if (!card.farSet) {
+          // each word in its own unbreakable box: hyphens ("GPT-4", "unit-distance") don't split either
+          card.farSet = true;
+          card.title.innerHTML = card.farText.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
+        }
         const fs = Math.min(150, 15 / e, (this.box.portrait ? 430 : 1040) / (card.longest * 0.62));
         if (Math.abs(fs - card.fs) > card.fs * 0.06 || !card.fs) { card.fs = fs; card.title.style.fontSize = fs.toFixed(0) + "px"; }
       } else if (card.fs) {
         card.fs = 0; card.title.style.fontSize = "";
-        card.title.textContent = this.stops[it.i].raw.title;
+        if (card.farSet) { card.farSet = false; card.title.textContent = this.stops[it.i].raw.title; }
       }
     }
   }

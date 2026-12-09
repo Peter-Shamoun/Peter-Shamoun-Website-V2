@@ -86,14 +86,14 @@ console.log("\ndesktop 1440x900");
   s = await L(page);
   expect(s.i === 1 && !s.free, "R goes back to the walk where it left off");
   // drag
-  await page.mouse.move(900, 500); await page.mouse.down();
-  for (let k = 1; k <= 10; k++) await page.mouse.move(900 - k * 30, 500, { steps: 1 });
+  await page.mouse.move(500, 500); await page.mouse.down(); // on the picture side, not the reading sheet
+  for (let k = 1; k <= 10; k++) await page.mouse.move(500 - k * 30, 500, { steps: 1 });
   await page.mouse.up(); await idle(page);
   s = await L(page);
   expect(s.free, "dragging takes the camera");
   // wheel notch zooms around the cursor, trackpad pinch too, trackpad scroll pans
   const z0 = s.cam.z;
-  await page.mouse.move(720, 450); await page.mouse.wheel(0, 100); await idle(page);
+  await page.mouse.move(400, 450); await page.mouse.wheel(0, 100); await idle(page);
   const z1 = (await L(page)).cam.z;
   expect(z1 < z0 * 0.9, `mouse wheel notch zooms out (${z0.toFixed(3)} → ${z1.toFixed(3)})`);
   await page.evaluate(() => { for (let k = 0; k < 10; k++) document.getElementById("map").dispatchEvent(new WheelEvent("wheel", { deltaY: -8, ctrlKey: true, clientX: 700, clientY: 400, bubbles: true, cancelable: true })); });
@@ -259,11 +259,14 @@ for (const [view, body, credit] of [[DESK, 17, 11], [{ viewport: { width: 1920, 
   const broken = await page.evaluate(() => {
     const out = [];
     for (const t of document.querySelectorAll('.ms[data-lod="far"] .t')) {
-      const node = t.firstChild; if (!node) continue;
-      const txt = node.textContent; let at = 0;
-      for (const w of txt.split(/(\s+)/)) {
-        if (w.trim()) { const r = document.createRange(); r.setStart(node, at); r.setEnd(node, at + w.length); if (r.getClientRects().length > 1) out.push(w); }
-        at += w.length;
+      // every word, as laid out: one line box each
+      const walker = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+      for (let node; (node = walker.nextNode());) {
+        const txt = node.textContent; let at = 0;
+        for (const w of txt.split(/(\s+)/)) {
+          if (w.trim()) { const r = document.createRange(); r.setStart(node, at); r.setEnd(node, at + w.length); if (r.getClientRects().length > 1) out.push(w); }
+          at += w.length;
+        }
       }
     }
     return out;
@@ -313,16 +316,16 @@ for (const view of [PHONE, { ...PHONE, viewport: { width: 360, height: 740 } }])
   await page.tap("#next"); await idle(page);
   expect((await L(page)).i === 0, "'start the walk' button");
   // quick flick left: next stop
-  await touch(Array.from({ length: 6 }, (_, k) => [[W * 0.8 - k * 30, H * 0.55]]));
+  await touch(Array.from({ length: 6 }, (_, k) => [[W * 0.8 - k * 30, H * 0.3]]));
   await idle(page);
   const sw = await L(page);
   expect(sw.i === 1, `a quick swipe steps the walk (at ${sw.i}, free ${sw.free})`);
   // slow drag: pans
-  await touch(Array.from({ length: 30 }, (_, k) => [[W * 0.5, H * 0.6 - k * 6]]));
+  await touch(Array.from({ length: 30 }, (_, k) => [[W * 0.5 - k * 5, H * 0.32]]));
   await idle(page);
   expect((await L(page)).free, "a slow one-finger drag pans the map");
   const z0 = (await L(page)).cam.z;
-  await touch(Array.from({ length: 12 }, (_, k) => [[W / 2 - 30 - k * 8, H / 2], [W / 2 + 30 + k * 8, H / 2]]));
+  await touch(Array.from({ length: 12 }, (_, k) => [[W / 2 - 30 - k * 8, H * 0.3], [W / 2 + 30 + k * 8, H * 0.3]]));
   await idle(page);
   const z1 = (await L(page)).cam.z;
   expect(z1 > z0 * 1.5, `pinch zooms (${z0.toFixed(3)} → ${z1.toFixed(3)})`);

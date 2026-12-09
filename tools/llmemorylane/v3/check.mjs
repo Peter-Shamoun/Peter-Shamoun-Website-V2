@@ -141,6 +141,14 @@ const Y = (p) => p.evaluate(() => scrollY);
   await p.waitForTimeout(150); await p.mouse.up(); await p.waitForTimeout(1000);
   r = await restState(p, 1440);
   ok(r.on || r.free, `a slow 300 px drag comes to rest on a picture (${JSON.stringify(r)})`);
+
+  // #12 one frame for photos and drawings: same mat, border and tilt rule
+  const frames = await p.evaluate(() => {
+    const st = window.__v3.stops, f = (s) => { const c = getComputedStyle(s.el.querySelector(".frame")); return [c.borderTopWidth, c.borderTopStyle, c.paddingTop, c.backgroundColor, c.transform !== "none" || s.el.style.getPropertyValue("--tilt") === "0deg"].join("|"); };
+    const ph = st.filter((s) => s.photo).map(f), dr = st.filter((s) => s.el.classList.contains("has-framed")).map(f);
+    return { ph: [...new Set(ph)], dr: [...new Set(dr)], n: dr.length };
+  });
+  ok(frames.n === 0 || (frames.ph.length === 1 && frames.dr.length === 1 && frames.ph[0] === frames.dr[0]), `photos and drawings share one frame ${JSON.stringify(frames)}`);
   // #03–#07 the page itself
   const outroText = await p.textContent(".outro");
   ok(/1943 to 2026\. 83 years\./.test(outroText) && !/spaced|squeezed/.test(outroText), "ending: 1943 to 2026. 83 years., no layout explanation");
@@ -283,6 +291,19 @@ const Y = (p) => p.evaluate(() => scrollY);
     }).map((m) => m.textContent);
   });
   ok(clipped.length === 0, `phone: flag labels fit before the next picture ${clipped.join(", ")}`);
+  // #12 phones: drawings carry the weight of portrait photos and sit mid-box
+  const weight = await p.evaluate(() => {
+    const st = window.__v3.stops;
+    const area = (s) => s.pw * s.ph;
+    const portraits = st.filter((s) => s.photo && s.ratio < 1).map(area).sort((a, b) => a - b);
+    const drawings = st.filter((s) => s.el.classList.contains("has-framed")).map(area);
+    const med = portraits[Math.floor(portraits.length / 2)] || 1;
+    const s = st.find((s) => s.el.classList.contains("has-framed"));
+    let centred = true;
+    if (s) { const b = s.el.querySelector(".pic").getBoundingClientRect(), f = s.el.querySelector(".frame").getBoundingClientRect(); centred = Math.abs((b.top + b.bottom) / 2 - (f.top + f.bottom) / 2) < 3; }
+    return { ratio: drawings.length ? Math.min(...drawings) / med : 1, centred };
+  });
+  ok(weight.ratio >= 0.75 && weight.centred, `phone: drawings are ${Math.round(weight.ratio * 100)}% of a median portrait photo's area, centred in the box`);
   const minGap = await p.evaluate(() => { const st = window.__v3.stops; return Math.min(...st.slice(1).map((s, i) => s.x - st[i].x)) / innerWidth; });
   ok(minGap >= 1, `phone: at least a screen per picture (${minGap.toFixed(2)})`);
   const hs = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);

@@ -17,7 +17,8 @@ const touchFirst = matchMedia("(hover: none) and (pointer: coarse)");
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const START = 1943; // the title says "1943 to now"; the lead-in and the ending count from here
+const START = 1943;
+const MAT = 2 * (5 + 1.5); // the frame: 5 px white mat + 1.5 px ink border, each side // the title says "1943 to now"; the lead-in and the ending count from here
 
 // "1997-11-15" -> 1997.87 (a year as a number, for spacing and the readout)
 function when(d) {
@@ -109,14 +110,15 @@ stops.forEach((s, i) => {
   const capText = photo ? shortCaption(photo) : "";
   const who = photo ? [bare(photo.author), bare(photo.licence)].filter(Boolean).join(", ") : "";
   const cap = photo ? `<p class="caption"><span class="what">${esc(capText)}</span>${capText && who ? '<span class="dot"> · </span>' : ""}<span class="who">${esc(who)}</span></p>` : `<p class="caption"></p>`;
-  a.innerHTML = `<button class="pic" type="button" tabindex="-1" aria-hidden="true">${pic}</button>${cap}
+  // one frame for every picture: white mat, thin ink border, slight tilt (see .frame in style.css)
+  a.innerHTML = `<button class="pic" type="button" tabindex="-1" aria-hidden="true"><span class="frame"><span class="crop">${pic}</span></span></button>${cap}
     <h2 class="name">${esc(e.title)}</h2>
     <p class="line">${esc(lineOf(e))} <button class="more" type="button" tabindex="-1">more</button></p>`;
   s.el = a;
   s.img = a.querySelector("img");
   if (i === 0) s.img.setAttribute("fetchpriority", "high"); // the first picture you meet
   s.ratio = photo ? (photo.w || 640) / (photo.h || 480) : fr ? fr.w / fr.h : 1;
-  s.mat = photo ? 12 : 0; // px the photo's mat adds to its width
+  s.mat = photo || fr ? MAT : 0; // px the frame adds (old square drawings stand bare)
   frag.appendChild(a);
 
   const li = document.createElement("li");
@@ -174,7 +176,14 @@ function layout() {
   document.documentElement.style.setProperty("--box-w", boxW + "px");
   // each picture's drawn width at full box height (photos carry a 6 px mat each side)
   for (const s of stops) {
-    s.w = Math.round(Math.min(boxW, (boxH - s.mat) * s.ratio + s.mat));
+    // On phones a landscape picture may use nearly the full width, so a 4:3 drawing carries about
+    // the same weight as a tall portrait photo; elsewhere the box is the limit.
+    const maxW = phone && s.ratio > 1 ? W * 0.94 : boxW;
+    const pw = Math.min(maxW - s.mat, (boxH - s.mat) * s.ratio);
+    s.pw = pw; s.ph = pw / s.ratio;
+    s.w = Math.round(pw + s.mat);
+    s.el.style.setProperty("--pw", pw.toFixed(1) + "px");
+    s.el.style.setProperty("--ph", s.ph.toFixed(1) + "px");
     s.el.style.setProperty("--w", Math.max(s.w, phone ? W * 0.84 : 300) + "px");
   }
   // Spacing follows the square root of the time between two pictures: a quarter of a year

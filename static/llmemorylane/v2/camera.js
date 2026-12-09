@@ -50,6 +50,8 @@ export class Camera {
   get view() { return { ...this.v }; }
   get busy() { return !!(this.flight || this.coast || this.zoomGoal); }
   get flying() { return !!this.flight; }
+  // how far along the current flight is, eased like the camera (1 when not flying)
+  get progress() { const F = this.flight; return F ? ease(Math.min(1, (clock() - F.t0) / F.dur)) : 1; }
 
   resize(W, H) { this.W = W; this.H = H; this.apply(); }
 

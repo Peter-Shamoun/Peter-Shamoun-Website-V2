@@ -135,6 +135,8 @@ export function bindInput(el, h) {
       case "+": case "=": act = "zoomin"; break;
       case "-": case "_": act = "zoomout"; break;
       case "ArrowUp": act = "up"; break;
+      case "Escape": act = "less"; break;
+      case "Enter": if (!onButton && !(t && t.closest && t.closest("#stops"))) act = "more"; break;
       case "ArrowDown": act = "down"; break;
     }
     if (act && h.key(act, e)) e.preventDefault();

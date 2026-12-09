@@ -58,7 +58,7 @@ async function boot() {
   // How much of the screen a stop's card gets: early, small cards a modest share, the giants
   // nearly all of it, so the walk itself shows things growing (#20). Phones have less to give.
   const kMax = Math.max(...items.map((it) => it.k));
-  const fillFor = (k) => { const t = Math.log(Math.max(1, k)) / Math.log(Math.max(1.01, kMax)); return box.portrait ? 0.84 + 0.16 * t : 0.6 + 0.4 * t; };
+  const fillFor = (k) => { const t = Math.log(Math.max(1, k)) / Math.log(Math.max(1.01, kMax)); return box.portrait ? 0.86 + 0.14 * t : 0.74 + 0.26 * t; };
   const frame = (i, b = box) => frameFor(items[i], b, safeArea(), fillFor(items[i].k));
   const overview = () => {
     const s = safeArea();
@@ -76,7 +76,12 @@ async function boot() {
     bounds: () => {
       const o = overview();
       const m = UNIT * 6;
-      const zMax = Math.max(...items.map((it) => frameFor(it, box, safeArea()).z)) * 3;
+      // zoom in to 2.5x the framing of the card nearest the camera, no further (#35)
+      let zMax = Math.max(...items.map((it) => frameFor(it, box, safeArea()).z)) * 3;
+      if (typeof camera !== "undefined" && camera) {
+        const v = camera.v, p = Math.round(walkPos(items, v.x, v.y));
+        zMax = frameFor(items[p], box, safeArea()).z * 2.5;
+      }
       return { x0: map.bbox.x0 - m, y0: map.bbox.y0 - m, x1: map.bbox.x1 + m, y1: map.bbox.y1 + m, zMin: o.z * 0.55, zMax };
     },
     onChange: (v, moving) => render(v, moving),
@@ -109,6 +114,12 @@ async function boot() {
     const [wx, wy] = camera.toWorld(W / 2 + s.cx, H / 2 + s.cy);
     const far = v.z < overview().z * 1.7 && !camera.flying;
     const pos = walkPos(items, wx, wy);
+    // the readout prints only real stops' figures (#27): mid-flight it holds where it came from,
+    // snaps to the destination near the end, and the year runs from one to the other
+    if (camera.flying && flightTo >= 0) {
+      const p = camera.progress, from = flightFrom >= 0 ? flightFrom : flightTo;
+      readout.fix = { i: p < 0.9 ? from : flightTo, year: stops[from].year + (stops[flightTo].year - stops[from].year) * p };
+    } else readout.fix = !free && cur >= 0 && !ended ? { i: cur, year: null } : null;
     readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: "the whole map", cmp: span } : null;
     readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
     document.body.classList.toggle("far", far);
@@ -121,13 +132,17 @@ async function boot() {
   }
 
   function controls() {
-    prevB.disabled = cur <= 0 && !free;
-    nextB.disabled = cur >= n - 1 && !free;
+    prevB.disabled = cur <= 0 && !free && !ended;
+    nextB.disabled = false;
+    document.body.classList.toggle("ended", ended);
     document.body.classList.toggle("free", free && cur >= 0);
     document.body.classList.toggle("started", cur >= 0);
-    nextB.querySelector(".lab").textContent = cur < 0 ? "start the walk" : "next";
-    if (cur < 0) nextB.removeAttribute("aria-label"); else nextB.setAttribute("aria-label", "Next stop");
-    label.textContent = cur < 0 ? `${n} stops, 1943 to now` : `${cur + 1} of ${n} · ${stops[cur].raw.title}`;
+    nextB.querySelector(".lab").textContent = cur < 0 ? "start the walk" : ended ? "walk it again ↺" : "next";
+    if (cur < 0 || ended) nextB.removeAttribute("aria-label");
+    else nextB.setAttribute("aria-label", cur === n - 1 ? "The whole road" : "Next stop");
+    const short = (st) => st.raw.short && st.raw.short.length < st.raw.title.length && !/^[a-z]/.test(st.raw.short) ? st.raw.short : st.raw.title;
+    label.innerHTML = cur < 0 ? `${n} stops, 1943 to now` : ended ? "the whole road" :
+      `<span class="n">${cur + 1} / ${n}</span> <span class="tt">${esc(short(stops[cur]))}</span>`;
   }
 
   function settle() {
@@ -136,6 +151,7 @@ async function boot() {
       const i = reveal;
       reveal = -1;
       clearTimeout(revealT);
+      flightFrom = i;
       revealT = setTimeout(() => { if (cur === i && !free) camera.fly(frame(i), { min: 900 }); }, 420);
       return;
     }
@@ -161,6 +177,7 @@ async function boot() {
     i = Math.max(0, Math.min(n - 1, i));
     const prev = cur, wasFree = free;
     const fromI = ended ? -1 : prev;
+    if (moreOpen >= 0) { world.showMore(moreOpen, false); moreOpen = -1; }
     cur = i; free = false; pending = i; refit = false; ended = false; reveal = -1;
     clearTimeout(revealT);
     world.animate(-1);
@@ -174,7 +191,7 @@ async function boot() {
     // a step where the card's size jumps by a quarter or more: pull back to show the old card
     // beside the new one, true to size, then go in (#20)
     const ratio = prev >= 0 && Math.abs(i - prev) === 1 && !wasFree ? items[i].k / items[prev].k : 1;
-    if (ratio >= 1.25 || ratio <= 0.8) {
+    if (ratio >= 1.2 || ratio <= 1 / 1.2) {
       reveal = i;
       camera.fly(pairFor(items[prev], items[i], safeArea(), frame(i).r), { min: 800 });
     } else camera.fly(frame(i));
@@ -236,6 +253,8 @@ async function boot() {
       else if (act === "first") go(0);
       else if (act === "last") go(n - 1);
       else if (act === "overview") showOverview();
+      else if (act === "down" || act === "more") { if (cur >= 0 && !free && moreOpen < 0) return openMore(cur); return false; }
+      else if (act === "up" || act === "less") return closeMore();
       else if (act === "resume") { if (cur >= 0) go(cur); else go(0); }
       else if (act === "zoomin" || act === "zoomout") { takeOver(); camera.zoomSmooth(act === "zoomin" ? 1.5 : 1 / 1.5, W / 2, H / 2); }
       else return false;
@@ -246,6 +265,31 @@ async function boot() {
   nextB.addEventListener("click", () => step(1));
   overB.addEventListener("click", showOverview);
   backB.addEventListener("click", () => go(Math.max(0, cur)));
+  // read more / back to the card
+  let moreOpen = -1;
+  function openMore(i) {
+    if (!stops[i].raw.more || cur !== i) return false;
+    world.animate(-1);
+    world.showMore(i, true);
+    moreOpen = i;
+    const sp = world.moreSpot(i), f = frameFor(sp.it, sp.box, safeArea(), 1);
+    if (still.matches) camera.cut(f); else camera.fly(f, { min: 700 });
+    live.textContent = `More on ${stops[i].raw.title}.`;
+    return true;
+  }
+  function closeMore() {
+    if (moreOpen < 0) return false;
+    const i = moreOpen;
+    moreOpen = -1;
+    world.showMore(i, false);
+    if (cur === i && !free) { if (still.matches) camera.cut(frame(i)); else camera.fly(frame(i), { min: 700 }); }
+    return true;
+  }
+  worldEl.addEventListener("click", (e) => {
+    const m = e.target.closest(".more-b"), l = e.target.closest(".less-b");
+    if (m) { const i = world.cardAt(m); if (i !== cur || free) go(i); else openMore(i); }
+    else if (l) closeMore();
+  });
   const dlg = $("#credits");
   $("#photo-credits").innerHTML = stops.filter((s) => photos.get(s.id)).map((s) => {
     const p = photos.get(s.id);

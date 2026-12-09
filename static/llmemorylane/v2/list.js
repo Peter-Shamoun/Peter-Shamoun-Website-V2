@@ -9,9 +9,10 @@ export function buildList(ol, stops, photos, { focus, blur }) {
     const e = s.raw, p = photos.get(e.id);
     const text = e.text ?? (e.line && e.size === "small" ? e.line : e.blurb);
     const src = (e.sources || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></li>`).join("");
-    const pic = p ? `<p>Photo${p.alt ? ": " + esc(p.alt) : ""}. ${esc(p.caption || "")}. ${creditHTML(p, esc)}</p>` : e.alt ? `<p>Drawing: ${esc(e.alt)}</p>` : "";
+    const stop = (t) => esc(String(t || "").trim().replace(/[.\s]+$/, ""));
+    const pic = p ? `<p>Photo: ${stop(p.alt || p.caption)}.${p.alt && p.caption ? ` ${stop(p.caption)}.` : ""} ${creditHTML(p, esc, "", stop(p.caption || e.title))}</p>` : e.alt ? `<p>Drawing: ${esc(e.alt)}</p>` : "";
     return `<li data-i="${i}"><h2><a class="go" href="#${encodeURIComponent(e.id)}">${esc(s.dateLabel || s.year)}: ${esc(e.title)}</a></h2>` +
-      `${e.kicker ? `<p>${esc(e.kicker)}</p>` : ""}<p>${esc(text || "")}</p>${e.why ? `<p>Why it's here: ${esc(e.why)}</p>` : ""}${pic}${src ? `<ul aria-label="Sources">${src}</ul>` : ""}</li>`;
+      `${e.kicker ? `<p>${esc(e.kicker)}</p>` : ""}<p>${esc(text || "")}</p>${e.why ? `<p>Why it's here: ${esc(e.why)}</p>` : ""}${e.more ? `<p>${esc(e.more)}</p>` : ""}${pic}${src ? `<ul aria-label="Sources">${src}</ul>` : ""}</li>`;
   }).join("");
   ol.innerHTML = html;
   const lis = [...ol.children];

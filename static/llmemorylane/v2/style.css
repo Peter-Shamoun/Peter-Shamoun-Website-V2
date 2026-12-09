@@ -236,11 +236,21 @@ body.free .resume { display: inline-block; }
 .credits ul { margin: 0; padding-left: 1.1em; font-size: .92rem; }
 .credits li { margin: 0 0 6px; }
 .credits form { margin-top: 14px; text-align: right; }
-@media (max-width: 760px), (max-height: 520px) { .started .credits-b, body:not(.started) #overview { display: none; } }
+@media (max-width: 760px), (max-height: 520px) {
+  /* credits stay reachable on phones: on the whole map (before the walk, at its end, or via O) */
+  .started:not(.far) .credits-b, body:not(.started) #overview, .far #overview { display: none; }
+  .walk-label { white-space: normal; line-height: 1.15; }
+  .walk-label .n { display: block; font-size: .8rem; }
+  .walk-label .tt { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .far .compare { display: none; }
+  /* licence notices must stay legible on a phone card (~10 px on screen) */
+  .portrait .pic .credit { font-size: 17px; }
+  .portrait .pic .cap { font-size: 22px; }
+}
 
 /* ---------- the magnifying glass over 1943–1990, on the whole map ---------- */
 .hud, .walk, .minimap, .home { z-index: 3; }
-.magnifier { position: fixed; z-index: 2; left: 0; top: 0; width: 320px; height: 320px; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; pointer-events: none; }
+.magnifier { position: fixed; z-index: 2; left: 0; top: 0; width: 320px; height: 320px; opacity: 0; visibility: hidden; transition: none; pointer-events: none; } /* hides at once, so the first flight doesn't drag a fading lens along (#34) */
 .magnifier.on { opacity: 1; visibility: visible; transition: opacity .35s; }
 .mag-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .mag-paper { fill: var(--paper); }
@@ -257,3 +267,24 @@ body.free .resume { display: inline-block; }
 .mag-year { font-family: var(--hand); fill: var(--ink-soft); }
 .mag-note { position: absolute; left: 46%; top: 7%; transform: translateY(-100%) rotate(-4deg); margin: 0; font: 1.05rem/1.2 var(--hand); color: #c2410c; width: max-content; max-width: min(17rem, 48vw); }
 @media (prefers-reduced-motion: reduce) { .magnifier, .magnifier.on { transition: none; } }
+
+/* the finale: the road lit up in sequence */
+.road .road-edge { transition: stroke .5s; }
+.road.lit .road-edge { stroke: #e8590c; }
+.walk-label .n { font-variant-numeric: tabular-nums; }
+
+/* "read more": the longer story on a second sheet beside the card */
+.more-b, .less-b { margin-top: 14px; padding: 4px 0; border: 0; background: none; font: 20px var(--hand); color: var(--blue); cursor: pointer; }
+.more-b:hover, .less-b:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ms[data-lod="mid"] .more-b { display: none; }
+.more-panel { position: absolute; left: 570px; top: -340px; width: 580px; min-height: 300px; max-height: 680px; padding: 26px 30px; background: var(--paper); font-size: 19px; line-height: 1.6; }
+.more-panel[hidden] { display: none; }
+.more-panel .more-frame { position: absolute; left: -8px; top: -8px; overflow: visible; pointer-events: none; color: var(--ink); }
+.more-panel p { margin: 0 0 12px; }
+.more-panel .more-h { font: 30px/1.1 var(--hand); color: #c2410c; margin-bottom: 14px; }
+.portrait .more-panel { left: -220px; top: 520px; width: 440px; max-height: none; font-size: 18px; }
+
+/* the 1943 card, to scale, stamped on the big cards */
+.ghost { position: absolute; left: -14px; bottom: 6px; border: 2px dashed #868e96; border-radius: 3px; background: rgba(251, 250, 246, .85); pointer-events: none; }
+.ghost span { position: absolute; left: 0; top: 100%; margin-top: 4px; font: 15px var(--hand); color: var(--ink-soft); white-space: nowrap; }
+.ms[data-lod="far"] .ghost { display: none; }

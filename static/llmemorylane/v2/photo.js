@@ -15,10 +15,12 @@ export function photoFiles(p) {
 }
 export const photoURL = (p) => photoFiles(p).small;
 
-// "Photo: Name, CC BY 2.0", with the licence and the source as links
-export function creditHTML(p, esc, tab = "") {
-  const lic = p.licence ? (p.licence_url ? `<a href="${esc(p.licence_url)}"${tab} target="_blank" rel="noopener">${esc(p.licence)}</a>` : esc(p.licence)) : "";
+// "Photo: Name, CC BY 2.0 · source", with the licence and the source as links. In the screen-reader
+// list (`about` given) the links get names that say what they're for (#36).
+export function creditHTML(p, esc, tab = "", about = "") {
+  const al = (what) => (about ? ` aria-label="${esc(what)} for the photo of ${esc(about)}"` : "");
+  const lic = p.licence ? (p.licence_url ? `<a href="${esc(p.licence_url)}"${tab}${al("Licence " + p.licence)} target="_blank" rel="noopener">${esc(p.licence)}</a>` : esc(p.licence)) : "";
   const who = p.author ? esc(p.author) : "";
-  const src = p.source_url ? ` · <a href="${esc(p.source_url)}"${tab} target="_blank" rel="noopener">source</a>` : "";
-  return `Photo: ${[who, lic].filter(Boolean).join(", ")}${src}`;
+  const src = p.source_url ? ` · <a href="${esc(p.source_url)}"${tab}${al("Source")} target="_blank" rel="noopener">source</a>` : "";
+  return `${about ? "Credit" : "Photo"}: ${[who, lic].filter(Boolean).join(", ")}${src}`;
 }

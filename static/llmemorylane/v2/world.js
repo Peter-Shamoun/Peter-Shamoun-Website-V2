@@ -206,6 +206,20 @@ export class World {
     }
   }
 
+  // the finale: the road lights up from 1943 to now, piece by piece, in about a second
+  lightRoad(on) {
+    clearTimeout(this.lightT);
+    const pieces = this.chunks.filter((c) => c.el.classList.contains("road"));
+    if (!on) { pieces.forEach((c) => c.el.classList.remove("lit")); return; }
+    let n = 0;
+    const next = () => {
+      const end = Math.min(pieces.length, n + Math.ceil(pieces.length / 30));
+      for (; n < end; n++) pieces[n].el.classList.add("lit");
+      if (n < pieces.length) this.lightT = setTimeout(next, 1100 / 30);
+    };
+    this.lightT = setTimeout(next, 1500);
+  }
+
   setBox(box) {
     this.box = box;
     for (const c of this.cards.values()) c.el.remove();
@@ -261,6 +275,15 @@ export class World {
     d.innerHTML = `<div class="card"><figure class="pic"></figure><div class="txt"><p class="date">${esc(s.dateLabel)}</p><h2 class="t">${esc(e.title)}</h2></div></div>`;
     this.layer.appendChild(d);
     const card = { el: d, lod: "", filled: false, fs: 0, title: d.querySelector(".t"), it };
+    // a stamp of the 1943 card, to scale, on the big ones: the person-for-scale of an architect's drawing (#20)
+    if (it.k >= 6 && !this.box.portrait) {
+      const g = document.createElement("div");
+      g.className = "ghost";
+      g.style.width = (1060 / it.k).toFixed(1) + "px";
+      g.style.height = (680 / it.k).toFixed(1) + "px";
+      g.innerHTML = `<span>1943's card, to scale</span>`;
+      d.querySelector(".card").appendChild(g);
+    }
     this.picture(card);
     if (it.i === this.animI && this.animIds instanceof Set) this.moving(card);
     return card;
@@ -296,7 +319,8 @@ export class World {
     // room for the caption (Virgil, ~9.5 px a character) and the credit line under the photo
     const capW = Math.max(F * 0.8, Math.min(F, (F - 120) * a));
     const creditLen = [p.author, p.licence, "Photo: , · source"].join("").length;
-    const capH = 22 + Math.ceil(((p.caption || "").length * 10.5) / capW) * 25 + Math.ceil((creditLen * 6.9) / capW) * 17;
+    const cf = this.box.portrait ? 22 : 19, rf = this.box.portrait ? 17 : 12.5; // caption and credit sizes (style.css)
+    const capH = 22 + Math.ceil(((p.caption || "").length * cf * 0.55) / capW) * cf * 1.32 + Math.ceil((creditLen * rf * 0.55) / capW) * rf * 1.4;
     let w = Math.min(F, (F - capH) * a), h = w / a;
     // on portrait cards the words follow straight on, so a wide photo doesn't leave a gap
     const x = (F - w) / 2, y = this.box.portrait ? 0 : Math.max(0, (F - capH - h) / 2);
@@ -358,7 +382,47 @@ export class World {
     const claimed = e.status === "claimed" ? `<p class="claimed">claimed, not yet confirmed</p>` : "";
     extra.innerHTML = `<p class="kicker">${esc(e.kicker || "")}</p>${claimed}<p class="blurb">${esc(text || "")}</p>` +
       `${e.why ? `<p class="why"><span>why it's here</span> ${esc(e.why)}</p>` : ""}${src ? `<div class="src"><span>sources</span>${src}${all.length > 2 ? `<details><summary tabindex="-1">${all.length - 2} more</summary>${all.slice(2).map((x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}</details>` : ""}</div>` : ""}`;
+    if (e.more) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "more-b"; b.tabIndex = -1;
+      b.textContent = "read more ↘";
+      extra.appendChild(b);
+    }
     txt.appendChild(extra);
+  }
+
+  // "read more": a second sheet beside the card with the longer story; the camera moves in to it (#21)
+  showMore(i, on) {
+    for (const c of this.cards.values()) if (c.more && (c.it.i !== i || !on)) c.more.hidden = true;
+    const card = this.cards.get(i);
+    if (!card || !on) return;
+    if (!card.more) {
+      const e = this.stops[i].raw;
+      const m = document.createElement("div");
+      m.className = "more-panel";
+      m.innerHTML = `<p class="more-h">more on ${esc(e.short && e.short.length < e.title.length ? e.short : e.title)}</p>` +
+        String(e.more || "").split(/\n\n+/).map((t) => `<p>${esc(t)}</p>`).join("") +
+        `<button type="button" class="less-b" tabindex="-1">↖ back to the card</button>`;
+      const sv = document.createElementNS(NS, "svg");
+      sv.setAttribute("class", "more-frame"); sv.setAttribute("aria-hidden", "true");
+      m.prepend(sv);
+      card.el.appendChild(m);
+      card.more = m;
+      requestAnimationFrame(() => {
+        const w = m.offsetWidth, h = m.offsetHeight;
+        sv.setAttribute("viewBox", `-8 -8 ${w + 16} ${h + 16}`);
+        sv.style.cssText = `width:${w + 16}px;height:${h + 16}px`;
+        path(rect(0, 0, w, h, i + 41, { rough: 1 }), { "stroke-width": 1.8 }, sv);
+      });
+    }
+    card.more.hidden = false;
+  }
+  // where the "more" sheet sits, as a pseudo-card the camera can frame
+  moreSpot(i) {
+    const it = this.map.items[i], P = this.box.portrait;
+    const lx = P ? 0 : 530 + 40 + 290, ly = P ? 480 + 40 + 420 : 0;
+    const c = Math.cos(it.rot), s = Math.sin(it.rot);
+    return { it: { x: it.x + it.k * (c * lx - s * ly), y: it.y + it.k * (s * lx + c * ly), k: it.k, rot: it.rot, R: it.R }, box: P ? { w: 440, h: 840 } : { w: 580, h: 680 } };
   }
 
   // How tall the card's content really is (in card px), when it outgrows its box: long kickers,

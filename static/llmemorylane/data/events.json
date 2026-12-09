@@ -1971,6 +1971,7 @@
     "short": "China's AI plan",
     "kicker": "State Council of the People's Republic of China",
     "blurb": "In July 2017 China's State Council published a plan to make the country the world's main centre of AI innovation by 2030. It came with numbers: a core AI industry worth over 150 billion yuan by 2020, 400 billion by 2025 and a trillion by 2030. Two months earlier AlphaGo had beaten Ke Jie, then the world's top-ranked player, 3–0 in Wuzhen.",
+    "line": "Two months after AlphaGo beat the world's best Go player in China, Beijing set a target: lead AI by 2030.",
     "more": "The plan was more signal than budget. Provincial governments, banks and companies read it as a priority from the very top, and money followed into face recognition, chips, data centres and university courses. It framed AI as a contest with the United States, and Washington ended up seeing it the same way: from 2022, US export controls cut off China's access to Nvidia's best chips. The Chinese open-weight models further along this road, Qwen, DeepSeek and Kimi, came out of the industry this document set out to build, working around those controls.",
     "era": "attention",
     "kind": "event",
@@ -1978,6 +1979,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "china-ai-plan",
     "sources": [
       {
@@ -1998,6 +2000,7 @@
     "short": "AlphaGo Zero",
     "kicker": "David Silver, Julian Schrittwieser and team · DeepMind",
     "blurb": "AlphaGo Zero began with the rules of Go, random moves and no human games. After three days of playing itself it beat the version that had beaten Lee Sedol, 100 games to 0. It learned in a strange order. Ladders, a capture pattern that is among the first things human players learn, only clicked late in training. In December, AlphaZero did the same trick for chess and shogi.",
+    "line": "Starting from the rules alone, AlphaGo Zero beat the Lee Sedol version 100–0 after three days of playing itself.",
     "more": "One residual network both chose moves and judged positions, about 46 million parameters by Epoch AI's count, and the finished system played on four TPUs where AlphaGo Lee had used 48. After 40 days it also beat AlphaGo Master. AlphaZero's preprint says it reached superhuman chess within 24 hours and then beat Stockfish, the world-champion chess program. Epoch AI's compute figure covers only the network's training updates. The millions of self-play games that fed them, 4.9 million in the first three days alone, cost a great deal more and aren't counted.",
     "era": "attention",
     "kind": "model",
@@ -2005,6 +2008,7 @@
     "params": 46400244.0,
     "estimate": null,
     "compute_of": "AlphaGo Zero",
+    "size": "small",
     "illus": "alphazero",
     "sources": [
       {
@@ -2029,6 +2033,7 @@
     "short": "GPT-1",
     "kicker": "Alec Radford, Karthik Narasimhan, Tim Salimans & Ilya Sutskever · OpenAI",
     "blurb": "The first GPT learned its English from over 7,000 free books by unpublished authors, scraped from the self-publishing site Smashwords. The collection they came from was about a quarter romance. OpenAI trained a 117-million-parameter transformer to predict the next word in those books for a month on eight GPUs, then fine-tuned it for each task. It set new records on 9 of the 12 tasks it was tested on.",
+    "line": "The first GPT learned its English from 7,000 unpublished novels, about a quarter romance, and set nine records.",
     "more": "The paper never says \"GPT\". Its title is \"Improving Language Understanding by Generative Pre-Training\", and the name came later. Books were chosen because they have long unbroken stretches of text, which teach a model to keep track of things across paragraphs. The model could do a little with no fine-tuning at all: tack the word \"very\" onto a film review, check whether \"positive\" or \"negative\" is more likely to come next, and you got sentiment about 80% right. A 2021 audit of the book collection found thousands of duplicates and likely copyright problems. GPT-2 followed eight months later.",
     "era": "attention",
     "kind": "model",
@@ -2036,6 +2041,7 @@
     "params": 117000000.0,
     "estimate": "epoch-likely",
     "compute_of": null,
+    "size": "small",
     "illus": "gpt-1",
     "sources": [
       {
@@ -2300,6 +2306,7 @@
     "short": "DDPM",
     "kicker": "Jonathan Ho, Ajay Jain & Pieter Abbeel · UC Berkeley",
     "blurb": "Take a photo, add a little random noise, and repeat a thousand times until it's pure static. Ho, Jain and Abbeel trained a network to run that film backwards, one step at a time. Start from static, denoise a thousand times, and out comes a picture. On CIFAR-10 their samples scored a state-of-the-art FID of 3.17. Within two years OpenAI's DALL·E 2 was using it to paint pictures from captions.",
+    "line": "Add noise to a photo until it's static, then train a network to run the film backwards.",
     "more": "The idea was five years old: Jascha Sohl-Dickstein and colleagues had proposed diffusion models in 2015, borrowing from non-equilibrium thermodynamics. Ho's paper made it work, partly through a simplification: train the network to predict the noise that was added, with a plain squared-error loss. Speed was the problem. A thousand passes through the network for every image is slow, and a lot of the next few years went into cutting that number down. Epoch AI puts the biggest model in the paper at 256 million parameters and under 10^20 FLOP of training, tiny by later standards.",
     "era": "attention",
     "kind": "paper",
@@ -2307,6 +2314,7 @@
     "params": 256000000.0,
     "estimate": null,
     "compute_of": "DDPM (LSUN Bedroom model)",
+    "size": "small",
     "illus": "ddpm",
     "sources": [
       {
@@ -2331,6 +2339,7 @@
     "short": "Waymo's driverless rides",
     "kicker": "Waymo · Phoenix, Arizona",
     "blurb": "The first members of the public to ride with nobody behind the wheel were Waymo One customers around Phoenix, from October 8, 2020. Waymo's announcement began with Steve Mahan, who is blind and who in 2015 had ridden alone through Austin in Waymo's little Firefly prototype, top speed 25 mph. By March 2026 Waymo said it was giving 500,000 paid rides a week across ten US cities.",
+    "line": "Waymo's announcement began with Steve Mahan, a blind man who had ridden alone in its prototype five years earlier.",
     "more": "Waymo said a small group of early riders had already been taking driverless rides for about a year. What changed was that ordinary customers could book one and bring friends along. Rides with a safety driver were to come back later, once barriers between the front and back seats were fitted. It was 2020, after all. The 2026 figure comes from a Waymo post on X, as reported by TechCrunch, which counted roughly tenfold growth in under two years.",
     "era": "attention",
     "kind": "event",
@@ -2338,6 +2347,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "waymo-driverless",
     "sources": [
       {
@@ -2420,6 +2430,7 @@
     "short": "Codex",
     "kicker": "GitHub & OpenAI",
     "blurb": "GitHub put a language model inside the code editor: Copilot, a technical preview from June 29, 2021, running Codex, which was GPT-3 fine-tuned on public code from GitHub. You typed a function name and a docstring, faint grey text offered the body, and Tab accepted it. On OpenAI's new HumanEval test, the 12-billion-parameter Codex solved 28.8% of the problems on the first try. Plain GPT-3 solved none.",
+    "line": "Grey text offered the rest of your function and Tab accepted it. Plain GPT-3 couldn't solve one test problem.",
     "more": "Let Codex make 100 attempts and keep any that passed the tests, and it solved 70.2%. That trick, sampling many times and checking, came back years later in the reasoning models. Copilot went on general sale in June 2022 at $10 a month, free for verified students and maintainers of popular open-source projects. For a lot of programmers it was the first language model they used every working day.",
     "era": "attention",
     "kind": "system",
@@ -2427,6 +2438,7 @@
     "params": 12000000000.0,
     "estimate": "epoch-likely",
     "compute_of": "Codex 12B",
+    "size": "small",
     "illus": "copilot",
     "sources": [
       {
@@ -2451,6 +2463,7 @@
     "short": "InstructGPT",
     "kicker": "Long Ouyang, Jan Leike, Ryan Lowe and others · OpenAI",
     "blurb": "GPT-3 was good at continuing text and bad at doing what you asked. So OpenAI had people write example answers and rank the model's attempts, and fine-tuned GPT-3 on that. The labellers preferred answers from a 1.3-billion-parameter InstructGPT to those of the 175-billion GPT-3, a model more than 100 times bigger. In January 2022 these became the default models on OpenAI's API. Ten months later the same recipe made ChatGPT.",
+    "line": "Labellers preferred a 1.3-billion-parameter model tuned on human feedback to the 175-billion GPT-3.",
     "more": "The recipe has three steps. Fine-tune on demonstrations written by people, train a reward model on people's rankings, then use reinforcement learning to push the language model toward answers the reward model likes. OpenAI said InstructGPT made things up less often than GPT-3 and produced slightly less toxic text. The models had been quietly in beta on the API for more than a year before the announcement. Whose preferences they learned is a fair question: a small group of hired labellers, following OpenAI's instructions, and the paper says as much.",
     "era": "scale",
     "kind": "model",
@@ -2458,6 +2471,7 @@
     "params": 175000000000.0,
     "estimate": null,
     "compute_of": "InstructGPT 175B",
+    "size": "small",
     "illus": "instructgpt",
     "sources": [
       {
@@ -2509,6 +2523,7 @@
     "short": "Chinchilla",
     "kicker": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch and others · DeepMind",
     "blurb": "DeepMind trained over 400 language models to answer one question: for a fixed compute budget, how big should the model be? Their answer was that parameters and training tokens should grow together, about 20 tokens for every parameter. To prove it they trained Chinchilla, 70 billion parameters on 1.4 trillion tokens, with the same compute as their 280-billion Gopher. The smaller model won nearly everywhere.",
+    "line": "DeepMind's 70-billion-parameter model, fed more than four times the data, beat its own 280-billion model on equal compute.",
     "more": "Which meant GPT-3 and most of its rivals had been oversized and underfed, trained on too little text for their size. Chinchilla scored 67.5% on the MMLU benchmark, more than seven points above Gopher. There was a practical bonus too: a smaller model is cheaper to run, and that bill arrives every time someone sends a prompt. A year later Meta's LLaMA took the logic further and trained small models on far more tokens than the Chinchilla ratio asks for, because a model that is cheap to run is worth overtraining.",
     "era": "scale",
     "kind": "model",
@@ -2516,6 +2531,7 @@
     "params": 70000000000.0,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "chinchilla",
     "sources": [
       {
@@ -2536,6 +2552,7 @@
     "short": "DALL·E 2",
     "kicker": "Aditya Ramesh, Prafulla Dhariwal, Alex Nichol and others · OpenAI",
     "blurb": "Fifteen months after the first DALL·E, its successor made images at four times the resolution, many of them photo-like. It worked in two steps: turn the caption into a CLIP image embedding, then have a diffusion model paint a picture to match. It could also repaint a masked patch of a photo. Access was by waitlist, and when that was dropped in September, 1.5 million people were using it.",
+    "line": "Caption to CLIP embedding to diffusion: four times the first DALL·E's resolution, and 1.5 million users by September.",
     "more": "When OpenAI removed the waitlist, users were making more than 2 million images a day. OpenAI had filtered violent and sexual images out of the training data and blocked photorealistic faces of real people, public figures included. Users found the model's limits quickly. It couldn't spell, so signs came out in confident gibberish, and it mixed up which property belonged to which object: ask for a red cube on top of a blue cube and you might get them the other way round. Epoch AI marks its compute figure as speculative, because OpenAI didn't publish enough to calculate it.",
     "era": "scale",
     "kind": "model",
@@ -2543,6 +2560,7 @@
     "params": 3500000000.0,
     "estimate": "epoch-speculative",
     "compute_of": null,
+    "size": "small",
     "illus": "dall-e-2",
     "sources": [
       {
@@ -3053,6 +3071,7 @@
     "short": "the OpenAI board crisis",
     "kicker": "OpenAI's non-profit board vs. Sam Altman",
     "blurb": "On Friday, November 17, 2023, OpenAI's non-profit board fired Sam Altman, saying he had not been \"consistently candid in his communications with the board\". It never said much more than that. By Monday more than 700 of OpenAI's roughly 770 staff had signed a letter threatening to follow him to Microsoft. Within five days a deal brought him back as CEO, and most of the board was gone.",
+    "line": "Fired on a Friday, Sam Altman was back within five days, after over 700 of about 770 staff threatened to leave.",
     "more": "The board's statement said Greg Brockman would step down as chairman but stay at the company. He quit instead. Among the 700-plus signatories was Ilya Sutskever, OpenAI's chief scientist, who had voted to remove Altman and then said publicly that he regretted it. The new board was Bret Taylor as chair, Larry Summers, and Adam D'Angelo, the only member left from the old one, with a non-voting seat for Microsoft. The non-profit board had been set up as the check on the company, and it lasted one weekend against its own staff and its biggest investor.",
     "era": "scale",
     "kind": "event",
@@ -3060,6 +3079,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "openai-board-crisis",
     "sources": [
       {
@@ -3084,6 +3104,7 @@
     "short": "Gemini 1.0",
     "kicker": "Google DeepMind",
     "blurb": "Google's answer to GPT-4 came in three sizes: Ultra for hard problems, Pro to run Bard, and Nano small enough for the Pixel 8 Pro phone. Gemini was trained from the start on text, images, audio and video together, rather than having vision bolted on later. Google said Ultra was the first model to beat human experts on the MMLU benchmark, at 90.0%. Only selected testers got Ultra at first.",
+    "line": "The real-time demo video had been put together from still frames and typed prompts, as Google's own developer blog showed.",
     "more": "The launch video, \"Hands-on with Gemini\", seemed to show the model chatting in real time about drawings and a game of rock, paper, scissors. A post on Google's developer blog the same day showed how those demos had really been prompted: still frames and typed text, not live video. The 90% MMLU score also came from a different prompting method, 32 samples with chain-of-thought reasoning, from the scores it was compared with. Epoch AI's estimate of 5×10^25 FLOP for Ultra's training is marked speculative.",
     "era": "scale",
     "kind": "model",
@@ -3091,6 +3112,7 @@
     "params": null,
     "estimate": "epoch-speculative",
     "compute_of": "Gemini 1.0 Ultra",
+    "size": "small",
     "illus": "gemini-1",
     "sources": [
       {
@@ -3332,6 +3354,7 @@
     "short": "Claude computer use",
     "kicker": "Anthropic",
     "blurb": "In October 2024 Anthropic put out a public beta in which Claude 3.5 Sonnet used a computer the way a person does: it looked at screenshots, moved the cursor, clicked and typed. It was slow and often wrong: 14.9% on the OSWorld benchmark from screenshots alone, where people score around 70–75%. But the next-best AI system managed 7.7%.",
+    "line": "Claude worked a computer from screenshots, scoring 14.9% where people score about 70% and the next-best AI 7.7%.",
     "more": "Anthropic's write-up admitted to the bloopers. In one test Claude accidentally stopped a long screen recording and lost all the footage. In another it broke off from a coding demo and started browsing photos of Yellowstone National Park. The hard part, Anthropic said, was teaching the model to count pixels, so it could work out how far to move the cursor to click in the right place. Two years later OpenAI launched GPT-6 Astra with the heading \"The world's best computer use model\".",
     "era": "scale",
     "kind": "system",
@@ -3339,6 +3362,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "computer-use",
     "sources": [
       {
@@ -3359,6 +3383,7 @@
     "short": "π0",
     "kicker": "Physical Intelligence · San Francisco",
     "blurb": "Physical Intelligence wanted one model that could drive many kinds of robot. π0 is a 3-billion-parameter vision-language model, Google's PaliGemma, with a 300-million-parameter 'action expert' bolted on that streams motor commands up to 50 times a second. It learned from over 10,000 hours of robot data on seven robot types. Its showpiece takes laundry out of a dryer, carries the hamper to a table and folds it.",
+    "line": "One robot model for seven kinds of robot, trained on 10,000 hours of demonstrations. Its showpiece folds laundry.",
     "more": "Language models write one token at a time, but a robot arm needs smooth, continuous motion. π0 handles that with flow matching, a cousin of diffusion, producing a chunk of future movement at once. The 68 training tasks were humble: bussing tables, bagging groceries, putting eggs in a carton, folding a cardboard box. The company was founded in 2024 by researchers including Sergey Levine, Chelsea Finn and Karol Hausman, and days after π0 it announced $400 million in funding. In February 2025 it released π0's weights.",
     "era": "scale",
     "kind": "model",
@@ -3366,6 +3391,7 @@
     "params": 3300000000,
     "estimate": null,
     "compute_of": "π0",
+    "size": "small",
     "illus": "pi-zero",
     "sources": [
       {
@@ -3386,6 +3412,7 @@
     "short": "o3",
     "kicker": "OpenAI · ARC Prize Foundation",
     "blurb": "ARC is a set of puzzles that are easy for people and hard for machines: a few coloured grids, work out the rule, draw the answer. Language models crawled from 0% with GPT-3 in 2020 to 5% with GPT-4o in 2024. On December 20, 2024, the ARC Prize team reported that OpenAI's o3 had scored 75.7% within its $10,000 compute limit, and 87.5% using 172 times as much compute.",
+    "line": "On grid puzzles easy for people, o3 hit 75.7% within budget, and 87.5% spending 172 times as much.",
     "more": "Then there was the bill. ARC Prize's table, revised twice as OpenAI's prices changed, puts the efficient run at about $26 a task and the 87.5% run, 1,024 attempts per puzzle, at about $4,560 a task. The o3 it tested had also been trained on 75% of ARC's public training set. Still, it showed what test-time compute could buy: spend enough on thinking and a model solves puzzles its training alone hadn't taught it. ARC-AGI-2, a harder set, was already on the way.",
     "era": "scale",
     "kind": "event",
@@ -3393,6 +3420,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "o3-arc-agi",
     "sources": [
       {
@@ -3409,6 +3437,7 @@
     "short": "DeepSeek-V3",
     "kicker": "DeepSeek · Hangzhou",
     "blurb": "DeepSeek-V3, released with open weights on Boxing Day 2024, is a mixture-of-experts model with 671 billion parameters, of which only 37 billion work on any one token. It was trained on 14.8 trillion tokens, and the paper says the whole job took 2.788 million GPU-hours on Nvidia H800s. For comparison, Meta's Llama 3.1 405B had taken about 30.8 million H100-hours.",
+    "line": "A 671-billion-parameter open model trained in 2.788 million GPU-hours, about a tenth of Llama 3.1 405B's.",
     "more": "At an assumed $2 an hour the paper prices the run at $5.576 million, and says plainly that this leaves out the research and experiments that came before. Most headlines left that sentence out. The engineering was real, though: training mostly in 8-bit floating point at this scale, predicting more than one token ahead, and balancing the experts without the usual extra loss term. The paper also says the run never had a loss spike it couldn't recover from, which anyone who has babysat a big training run will envy.",
     "era": "scale",
     "kind": "model",
@@ -3416,6 +3445,7 @@
     "params": 671000000000.0,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "deepseek-v3",
     "sources": [
       {
@@ -3467,6 +3497,7 @@
     "short": "Stargate",
     "kicker": "OpenAI, SoftBank, Oracle & MGX",
     "blurb": "Stargate, announced by OpenAI the day after Donald Trump's second inauguration, was a new company meant to spend $500 billion over four years on AI data centres for OpenAI in the US, with $100 billion going in \"immediately\". SoftBank took financial responsibility and OpenAI operational, with Oracle and MGX also putting in equity, and SoftBank's Masayoshi Son as chairman. Building had already started in Texas.",
+    "line": "A new company backed by SoftBank, OpenAI and Oracle planned $500 billion of US data centres over four years.",
     "more": "The announcement didn't spell out where most of the money would come from, and that question followed Stargate around. The buildings were real, though. By September 2025 OpenAI was calling the Abilene, Texas campus its flagship and talking about nearly 7 gigawatts of planned capacity. The same post put the plan at more than $400 billion over the next three years, which went some way to answering the money question.",
     "era": "scale",
     "kind": "event",
@@ -3474,6 +3505,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "stargate",
     "sources": [
       {
@@ -3498,6 +3530,7 @@
     "short": "Claude 3.7 Sonnet",
     "kicker": "Anthropic",
     "blurb": "Anthropic shipped two things on February 24, 2025. Claude 3.7 Sonnet could answer at once or think first, and showed you its thinking. Claude Code, a \"limited research preview\", was a command-line tool that let the model search a codebase, edit files, run the tests and keep going. Most of the coverage was about the model.",
+    "line": "Anthropic shipped a model that could think first, and a terminal tool that let it edit and test code.",
     "more": "Anthropic said that in early testing Claude Code finished, in one pass, tasks that would normally take 45 minutes or more by hand. It went from preview to the product Anthropic's IPO prospectus, in November 2026, calls the clearest example of its work: \"Claude Code shifted the market's understanding of what frontier models could do\". The same filing says NASA engineers used it to plan navigation commands for the Perseverance rover. The 3.7 announcement also mentioned Pokémon: the model did better than any earlier Claude at playing Pokémon.",
     "era": "scale",
     "kind": "system",
@@ -3505,6 +3538,7 @@
     "params": null,
     "estimate": "epoch-likely",
     "compute_of": "Claude 3.7 Sonnet",
+    "size": "small",
     "illus": "claude-code",
     "sources": [
       {
@@ -3707,6 +3741,7 @@
     "short": "GPT-5",
     "kicker": "OpenAI",
     "blurb": "GPT-5 got rid of ChatGPT's model menu. Instead of choosing between GPT-4o, o3 and the rest, users got one system with a router that decided, prompt by prompt, whether to answer quickly or think longer, and \"think hard about this\" would nudge it. OpenAI said nearly 700 million people used ChatGPT every week, and reasoning models went from a paid extra to the default.",
+    "line": "One system with a router replaced ChatGPT's model menu, and reasoning went from a paid extra to the default.",
     "more": "The launch went worse than the model. OpenAI removed the older models from ChatGPT the same day, and a lot of people turned out to be attached to GPT-4o's personality. After a weekend of protests OpenAI brought 4o back for paying users, and Sam Altman wrote that \"suddenly deprecating old models that users depended on in their workflows was a mistake\". Epoch AI's estimate of GPT-5's training compute, about 6.6×10^25 FLOP, is marked speculative, and it's well below GPT-4.5's. As far as anyone outside OpenAI can tell, the gains came mostly from reasoning training.",
     "era": "scale",
     "kind": "model",
@@ -3714,6 +3749,7 @@
     "params": null,
     "estimate": "epoch-speculative",
     "compute_of": null,
+    "size": "small",
     "illus": "gpt-5",
     "sources": [
       {
@@ -4244,6 +4280,7 @@
     "short": "MAI-Base-2",
     "kicker": "Microsoft AI",
     "blurb": "Microsoft spent years as OpenAI's biggest backer and its cloud. In October 2026 it said it had finished pre-training MAI-Base-2, a mixture-of-experts model with 2.8 trillion parameters, 80 billion active per token, trained on 50 trillion tokens using 16,000 Nvidia GB200s for 38 days in August and September. Microsoft claimed it was 4 to 12 times more efficient in pre-training than DeepSeek's strongest open base model.",
+    "line": "OpenAI's biggest backer trained its own 2.8-trillion-parameter model on 16,000 GB200s in 38 days.",
     "more": "The report gives numbers big labs usually keep to themselves: 21% average hardware utilisation, training making progress 89% of the time, the Muon optimiser, and a held-out coding test made from Microsoft AI's own codebase, which is unlikely to be in anyone else's training data. Microsoft stresses that its data is \"organic\", with no distillation from other companies' models, and says that lets it license the weights to trusted partners. It's a base checkpoint, not a product; post-training was still going on. Epoch AI's 2.4×10^25 FLOP comes straight from Microsoft's own figures.",
     "era": "scale",
     "kind": "model",
@@ -4251,6 +4288,7 @@
     "params": 2800000000000.0,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "mai-base-2",
     "sources": [
       {
@@ -4271,6 +4309,7 @@
     "short": "the Anthropic IPO",
     "kicker": "Anthropic, PBC · Nasdaq: ANT",
     "blurb": "Anthropic, ticker ANT, sold 980 million shares at $83, an $81.34 billion offering and, by press accounts, the largest IPO on record, while seven chip and cloud companies, Nvidia, Google and Microsoft among them, bought another $26 billion privately. The prospectus shows revenue of $41 million in 2023. By October 2026 Anthropic put its run-rate at about $81 billion.",
+    "line": "The largest IPO on record, by press accounts: $81 billion of shares, from a company with $41 million of 2023 revenue.",
     "more": "Control works differently from most listed companies. Anthropic is a public benefit corporation, and a Long-Term Benefit Trust of \"financially disinterested\" trustees holds Class T stock that elects a majority of the board and has no economic rights at all. The risk factors warn that advanced AI could pose \"catastrophic or existential risks to humanity\". The filing also shows a $104 billion net loss for the first nine months of 2026, $94 billion of it from revaluing convertible notes and SAFEs; the operating loss was $1.3 billion. First trade, per press reports: $111.50. Close: $97.17.",
     "era": "scale",
     "kind": "event",
@@ -4278,6 +4317,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "anthropic-ipo",
     "sources": [
       {

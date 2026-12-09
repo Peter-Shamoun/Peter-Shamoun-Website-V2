@@ -23,6 +23,7 @@ step() {
 }
 
 step data node check-data.mjs
+step unlisted node check-unlisted.mjs
 step e2e node e2e.mjs
 step a11y node a11y.mjs
 step perf node perf.mjs
@@ -33,7 +34,7 @@ fail=0
 for i in "${!NAMES[@]}"; do
   read -r rc dur <<<"${STATUS[$i]}"
   if [ "$rc" = 0 ]; then mark="PASS"; else mark="FAIL"; fail=1; fi
-  line=$(grep -E "^(check-data|e2e|a11y|perf): " "results/${NAMES[$i]}.log" | tail -1)
+  line=$(grep -E "^(check-data|check-unlisted|e2e|a11y|perf): " "results/${NAMES[$i]}.log" | tail -1)
   printf '%-5s %-5s %6s  %s\n' "$mark" "${NAMES[$i]}" "$dur" "$line"
   grep -E '^  FAIL ' "results/${NAMES[$i]}.log" | sed 's/^  FAIL /        - /'
 done

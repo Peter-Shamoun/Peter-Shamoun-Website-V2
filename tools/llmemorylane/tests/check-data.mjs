@@ -16,7 +16,7 @@ export const KINDS = ["model", "paper", "event", "system", "dataset", "book", "h
 export const ESTIMATES = ["epoch-likely", "epoch-speculative", "leaked"]; // forum data-schema, lead-writer 2026-12-08
 const REQUIRED = ["id", "date", "title", "kicker", "blurb", "era", "kind", "illus", "sources"];
 const NULLABLE_NUM = ["compute_flop", "params"];
-const KNOWN = new Set([...REQUIRED, ...NULLABLE_NUM, "more", "alt", "status", "estimate"]);
+const KNOWN = new Set([...REQUIRED, ...NULLABLE_NUM, "more", "alt", "status", "estimate", "compute_of", "short"]);
 const ERA_FIELDS = ["id", "title", "years", "caption"];
 
 // spec.md "Writing rules"
@@ -66,7 +66,7 @@ export function checkEvents(events, { illusDir = join(SITE, "illus"), eras = nul
       else if (e[f] !== null && !(typeof e[f] === "number" && isFinite(e[f]) && e[f] > 0)) E(id, `${f} must be a positive number or null, got ${JSON.stringify(e[f])}`);
     }
     for (const k of Object.keys(e)) if (!KNOWN.has(k)) W(id, `unknown field "${k}"`);
-    for (const f of ["id", "date", "title", "kicker", "blurb", "more", "era", "kind", "illus", "alt", "status", "estimate"]) if (e[f] != null && typeof e[f] !== "string") E(id, `${f} must be a string`);
+    for (const f of ["id", "date", "title", "kicker", "blurb", "more", "era", "kind", "illus", "alt", "status", "estimate", "compute_of", "short"]) if (e[f] != null && typeof e[f] !== "string") E(id, `${f} must be a string`);
     if (typeof e.id === "string") {
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.id)) E(id, "id is not kebab-case");
       if (["end", ""].includes(e.id) || e.id.startsWith("era-") || e.id.startsWith("stop-")) E(id, "id collides with an engine stop id (end, era-*, stop-*)");
@@ -89,6 +89,9 @@ export function checkEvents(events, { illusDir = join(SITE, "illus"), eras = nul
 
     if (typeof e.blurb === "string") { const n = words(e.blurb); if (n > BLURB_MAX) E(id, `blurb is ${n} words (max ${BLURB_MAX})`); }
     if (typeof e.more === "string") { const n = words(e.more); if (n > MORE_MAX) E(id, `more is ${n} words (max ${MORE_MAX})`); }
+    if (e.short != null && (typeof e.short !== "string" || !e.short.trim())) E(id, "short must be a non-empty string");
+    if (typeof e.short === "string" && e.short.length > 40) W(id, `short is ${e.short.length} chars; it goes inside sentences`);
+    if (e.compute_of != null && e.compute_flop == null && e.params == null) W(id, "compute_of is set but there is no compute_flop or params");
     if (typeof e.title === "string" && e.title.length > 60) W(id, `title is ${e.title.length} chars; the jump line quotes it in a sentence`);
 
     if (typeof e.illus === "string" && e.illus) {
@@ -104,7 +107,7 @@ export function checkEvents(events, { illusDir = join(SITE, "illus"), eras = nul
     else if (e.sources != null) E(id, "sources must be an array");
 
     // prose
-    for (const f of ["title", "kicker", "blurb", "more", "alt"]) {
+    for (const f of ["title", "short", "kicker", "blurb", "more", "alt"]) {
       const t = e[f];
       if (typeof t !== "string") continue;
       const em = (t.match(/—/g) || []).length;

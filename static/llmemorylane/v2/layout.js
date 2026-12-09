@@ -6,7 +6,7 @@ import { UNIT, footprint } from "./data.js";
 import { rng } from "./sketch.js";
 
 const TH0 = -0.36;          // general heading: right and a little up (y grows downward)
-const BEND = 0.52;          // how far the road swings either side of that heading
+const BEND = 0.62;          // how far the road swings either side of that heading
 // Each card is boxed in a circle: the landscape card is 960 x 600 (half-diagonal 566),
 // the portrait (phone) card 440 x 880 (half-diagonal 492).
 const RAD = 0.6;
@@ -23,7 +23,7 @@ export function layoutMap(stops) {
     let left = dist;
     while (left > 0) {
       const ds = Math.min(left, u * 0.06);
-      phase += ds / (u * 1.7);
+      phase += ds / (u * 1.05);
       th = TH0 + BEND * Math.sin(phase);
       x += Math.cos(th) * ds; y += Math.sin(th) * ds;
       left -= ds;

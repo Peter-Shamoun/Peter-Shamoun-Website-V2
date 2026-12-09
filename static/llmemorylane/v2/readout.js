@@ -29,6 +29,7 @@ export class Readout {
     this.cur = { year: stops[0].year || 0, log: FLOP_MIN, max: stops[0].range || 15 };
     this.hold = null;
     this.tw = null;
+    this.pin = null; // {year, era}: text to show instead, e.g. over the whole map
     // the constructor may run twice (a stub readout paints before the data arrives)
     if (!root.querySelector(".offscale")) {
       const off = document.createElement("span");
@@ -176,7 +177,7 @@ export class Readout {
     }
     this.cur = { year, log, max };
 
-    const ys = A.year == null ? "" : String(Math.round(year));
+    const ys = this.pin ? this.pin.year : A.year == null ? "" : String(Math.round(year));
     if (ys !== this.last.year) { this.yearEl.textContent = ys; this.last.year = ys; }
 
     if (Math.abs(max - this.last.max) > 0.001) { this.layout(max); this.last.max = max; }
@@ -199,9 +200,10 @@ export class Readout {
     const ft = none ? "no training yet" : `<span aria-hidden="true">${approx}${flopHTML(log)}${approx ? ' <span class="est">est.</span>' : ""}</span><span class="sr-only">${approx ? "about " : ""}${flopWords(log)}</span>`;
     if (ft !== this.last.flop) { this.flopEl.innerHTML = ft; this.last.flop = ft; }
 
-    if (near !== this.last.near) {
-      this.last.near = near;
-      this.eraEl.textContent = N.type === "intro" ? "the walk starts here" : N.type === "outro" ? "the walk so far" : ERAS[N.era].name;
+    const nearKey = this.pin ? -2 : near;
+    if (nearKey !== this.last.near) {
+      this.last.near = nearKey;
+      this.eraEl.textContent = this.pin ? this.pin.era : ERAS[N.era].name;
       this.root.classList.toggle("grey", (N.type === "event" && N.estimated) || N.type === "era");
       this.recLab.textContent = N.recName ? `record: ${N.recName}` : "";
       const v = N.gaugeLog == null ? FLOP_MIN : N.gaugeLog;
@@ -209,7 +211,7 @@ export class Readout {
       this.box.setAttribute("aria-valuenow", v.toFixed(1));
       this.box.setAttribute("aria-valuetext", N.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${N.type === "event" && N.estimated ? ", held from the last model" : ""}`);
       this.root.classList.toggle("frost", !!(ERAS[N.era] && ERAS[N.era].cold));
-      this.cmpEl.textContent = this.comparison(N);
+      this.cmpEl.textContent = this.pin ? this.pin.cmp || "" : this.comparison(N);
     }
   }
 

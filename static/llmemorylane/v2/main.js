@@ -14,6 +14,7 @@ import { Weather } from "./weather.js";
 import { Minimap } from "./minimap.js";
 import { buildList } from "./list.js";
 import { line, poly, path, svg } from "./sketch.js";
+import { power, bigNumber } from "./format.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (s) => document.querySelector(s);
@@ -29,7 +30,7 @@ async function boot() {
   const mapEl = $("#map"), worldEl = $("#world");
   let W = innerWidth, H = innerHeight;
   const portrait = () => W / H < 0.82;
-  const boxFor = () => (portrait() ? { w: 440, h: 880, pic: 440, portrait: true } : { w: 960, h: 600, pic: 520, portrait: false });
+  const boxFor = () => (portrait() ? { w: 440, h: 880, pic: 440, portrait: true } : { w: 1060, h: 600, pic: 500, portrait: false });
   let box = boxFor();
   document.body.classList.toggle("portrait", box.portrait);
 
@@ -60,6 +61,7 @@ async function boot() {
   let free = false;      // has the reader taken the camera?
   let pending = -1;      // stop the camera is flying to
   let settleTimer = 0;
+  let lastNear = -1, hudRaf = 0, ready = false;
 
   const camera = new Camera(worldEl, {
     bounds: () => {
@@ -71,24 +73,24 @@ async function boot() {
     onChange: (v, moving) => render(v, moving),
     onSettle: () => settle(),
   });
-  camera.resize(W, H);
-
   const minimap = new Minimap($(".minimap"), map, { pick: (i) => go(i, { from: "minimap" }) });
   const listEl = buildList($("#stops"), stops, photos, {
     focus: (i) => { if (i !== cur || free) go(i, { from: "list" }); world.focus(i); },
     blur: () => world.focus(-1),
   });
 
-  let lastNear = -1, hudRaf = 0;
+  const logs = stops.filter((s) => s.log != null).map((s) => s.log);
+  const span = logs.length > 1 ? `From ${power(Math.min(...logs))} to ${power(Math.max(...logs))} FLOP: ${bigNumber(Math.pow(10, Math.max(...logs) - Math.min(...logs)))} times more arithmetic` : "";
   function render(v, moving) {
+    if (!ready) return;
     world.update(v, W, H, moving);
     const s = safeArea();
     const [wx, wy] = camera.toWorld(W / 2 + s.cx, H / 2 + s.cy);
     const far = v.z < overview().z * 1.7;
     const pos = walkPos(items, wx, wy);
+    readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: "the whole map", cmp: span } : null;
     readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
     document.body.classList.toggle("far", far);
-    if (far) { readout.yearEl.textContent = `${stops[0].year}–${stops[n - 1].year}`; readout.last.year = null; readout.eraEl.textContent = "the whole map"; readout.last.near = -1; }
     const near = Math.round(pos);
     const era = far ? "overview" : stops[near].era;
     if (era !== lastNear) { lastNear = era; weather.set(era); }
@@ -217,6 +219,8 @@ async function boot() {
     cards: () => world.cards.size,
   };
 
+  ready = true;
+  camera.resize(W, H);
   controls();
   const h0 = fromHash();
   camera.cut(overview());

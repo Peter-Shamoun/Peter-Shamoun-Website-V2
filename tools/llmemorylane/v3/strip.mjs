@@ -22,7 +22,7 @@ const errors = [];
 page.on("console", (m) => m.type() === "error" && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("response", (r) => r.status() >= 400 && !/\/v3\/data\//.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
-await page.goto(srv.base + "v3/", { waitUntil: "networkidle" });
+await page.goto(srv.base + (process.env.LLML_V3_PATH ?? "v3/"), { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 const L = await page.evaluate(() => window.__v3.L());
 

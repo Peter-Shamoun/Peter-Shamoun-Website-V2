@@ -24,8 +24,35 @@ All of these need Playwright. They use a local install if there is one, else `/o
 | `node tools/llmemorylane/v3/strip.mjs <outdir> [W H frames]` | Scrolls start to end and saves evenly spaced frames plus `strip.png` (a contact sheet). Also measures fps on a continuous scroll. |
 | `node tools/llmemorylane/v3/lighthouse.mjs` | Lighthouse, mobile and desktop, best of two runs. Fails under 95 on performance, accessibility or best practices. SEO is low on purpose (`noindex`). |
 | `node tools/llmemorylane/v3/stress.mjs` | Slow 3G with 4× CPU on a phone, and fast 3G with 4× CPU on a laptop. Reports first paint, track ready, first picture loaded, and glide fps. |
+| `node tools/llmemorylane/v3/smoke.mjs v1/ v2/ ""` | Each page loads with no script errors and no 4xx, keeps `noindex`, and its pictures arrive. |
+| `node tools/llmemorylane/v3/og.mjs` | Redraws the share image `v3/og.png` (1200×630, about 80 KB): the title and five framed pictures with their years. |
 
 To test against a copy of `static/` (for example, a fixture with extra data), set `LLML_STATIC=<path to static>`.
+`LLML_V3_PATH` tells the v3 tools where the page lives under `/llmemorylane/`: `v3/` by default, and empty after the swap.
+
+## Release: make v3 the main page
+
+`bash tools/llmemorylane/v3/release.sh [static/llmemorylane]` moves the current top-level map (v2)
+into `/llmemorylane/v2/` and moves v3 up to `/llmemorylane/`. v1 stays at `/llmemorylane/v1/`.
+It checks everything first and stops before moving anything if a precondition fails. Then it
+rewrites the few paths that change:
+- v2's `ROOT` becomes `../` and its v1 redirect becomes `../v1/`;
+- v3's `SHARED` becomes `""` and its `OLDER` becomes `"v2/"`;
+- og and canonical URLs are updated, and `noindex` is checked on all three pages.
+
+After the swap, deep links still work. `#alexnet` opens v3, a marker id like `#dartmouth` opens
+on its flag, an id only v2 has (`#mcculloch-pitts`) goes to `v2/`, and a v1-only id is forwarded
+from there to `v1/` through v2's `aliases.json`. Try it on a copy first:
+
+```sh
+T=$(mktemp -d)/static && mkdir -p $T && cp -r static/llmemorylane static/assets $T/
+bash tools/llmemorylane/v3/release.sh $T/llmemorylane
+LLML_STATIC=$T LLML_V3_PATH= node tools/llmemorylane/v3/check.mjs
+LLML_STATIC=$T LLML_PATH=v2/ node tools/llmemorylane/v2/check.mjs
+LLML_STATIC=$T node tools/llmemorylane/v3/smoke.mjs v1/ v2/ ""
+```
+
+It doesn't commit or push.
 
 ## Change what's on the track
 

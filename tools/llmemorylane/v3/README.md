@@ -25,10 +25,21 @@ All of these need Playwright. They use a local install if there is one, else `/o
 | `node tools/llmemorylane/v3/lighthouse.mjs` | Lighthouse, mobile and desktop, best of two runs. Fails under 95 on performance, accessibility or best practices. SEO is low on purpose (`noindex`). |
 | `node tools/llmemorylane/v3/stress.mjs` | Slow 3G with 4× CPU on a phone, and fast 3G with 4× CPU on a laptop. Reports first paint, track ready, first picture loaded, and glide fps. |
 | `node tools/llmemorylane/v3/smoke.mjs v1/ v2/ ""` | Each page loads with no script errors and no 4xx, keeps `noindex`, and its pictures arrive. |
-| `node tools/llmemorylane/v3/og.mjs` | Redraws the share image `v3/og.png` (1200×630, about 80 KB): the title and five framed pictures with their years. |
+| `node tools/llmemorylane/v3/og.mjs [v2]` | Redraws a share image (1200×630, under 100 KB). With no argument it draws `v3/og.png`: the title and five framed pictures with their years. With `v2` it draws `og.png`, the map's overview. |
 
 To test against a copy of `static/` (for example, a fixture with extra data), set `LLML_STATIC=<path to static>`.
 `LLML_V3_PATH` tells the v3 tools where the page lives under `/llmemorylane/`: `v3/` by default, and empty after the swap.
+
+## Share images: public-domain and CC0 photos only
+
+A share image travels without its page, so it can't carry photo credits. It may only use photos
+whose licence needs no attribution (public domain or CC0) plus our own drawings. `og.mjs` enforces
+this with its `ALLOW` list, which matches a `licence` in `photos-*.json` starting with "Public
+domain" or "CC0":
+- the page sees only allowed photo records, so other stops fall back to their drawings;
+- every request to `photos/` is checked, and the run fails if any other photo is requested.
+
+To change which pictures v3's image shows, edit `PICK` in `og.mjs`. Don't widen `ALLOW`.
 
 ## Release: make v3 the main page
 

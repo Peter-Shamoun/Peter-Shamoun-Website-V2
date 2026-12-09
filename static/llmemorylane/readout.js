@@ -29,6 +29,7 @@ export class Readout {
     this.cur = { year: stops[0].year || 0, log: FLOP_MIN, max: stops[0].range || 15 };
     this.hold = null;
     this.tw = null;
+    this.pin = null; // {year, era}: text to show instead, e.g. over the whole map
     // the constructor may run twice (a stub readout paints before the data arrives)
     if (!root.querySelector(".offscale")) {
       const off = document.createElement("span");
@@ -95,6 +96,7 @@ export class Readout {
     this.recG = el("g", { class: "record" }, s);
     path(line(0, by - 4, 0, by + bh + 2, 9, { rough: 0.4, once: true }), { "stroke-width": 1.4, "stroke-dasharray": "3 3" }, this.recG);
     this.recLab = el("text", { x: -4, y: by - 4, "text-anchor": "end", class: "rec-label" }, this.recG);
+
     // the needle
     this.needle = el("g", { class: "needle" }, s);
     path(line(0, by - 3, 0, by + bh + 3, 5, { rough: 0.5 }), { "stroke-width": 2.2 }, this.needle);
@@ -176,7 +178,12 @@ export class Readout {
     }
     this.cur = { year, log, max };
 
-    const ys = A.year == null ? "" : String(Math.round(year));
+    // Digits only ever belong to a real stop: the flight's destination (this.fix) or the nearest
+    // stop while dragging. The bar and needle may glide in between; the printed figure doesn't.
+    const di = this.fix ? this.fix.i : near, D = st[di];
+    if (this.fix && this.fix.year != null) year = this.fix.year;
+    this.root.classList.toggle("moving", !settled);
+    const ys = this.pin ? this.pin.year : A.year == null ? "" : String(Math.round(year));
     if (ys !== this.last.year) { this.yearEl.textContent = ys; this.last.year = ys; }
 
     if (Math.abs(max - this.last.max) > 0.001) { this.layout(max); this.last.max = max; }
@@ -189,27 +196,52 @@ export class Readout {
     if (rec != null && N.type !== "intro") {
       const rx = Math.min(bx + bw, bx + ((rec - FLOP_MIN) / (max - FLOP_MIN)) * bw);
       this.recG.setAttribute("transform", `translate(${rx.toFixed(1)} 0)`);
+      // on a narrow gauge, drop the basis (and then "then") rather than run out of the box
+      if (this.fitRec) {
+        this.fitRec = false;
+        const room = Math.max(rx - bx, bx + bw - rx) - 6;
+        const tsp = this.recLab.querySelector(".rec-basis");
+        try {
+          if (tsp && this.recLab.getComputedTextLength() > room) { tsp.textContent = "· biggest known run"; if (this.recLab.getComputedTextLength() > room) tsp.remove(); }
+          if (this.recLab.getComputedTextLength() > room) this.recLab.firstChild.textContent = this.recLab.firstChild.textContent.replace("record then: ", "record: ");
+        } catch (err) { /* not laid out yet */ }
+      }
+      // labels hang left of the mark, or right of it when it sits near the start of the bar
+      const side = rx - bx < bw * 0.45 ? "start" : "end";
+      if (side !== this.recSide) {
+        this.recSide = side;
+        this.recLab.setAttribute("text-anchor", side); this.recLab.setAttribute("x", side === "end" ? -4 : 4);
+      }
       this.recG.style.opacity = rec - log > 0.15 ? 1 : 0;
     } else this.recG.style.opacity = 0;
     this.root.classList.toggle("over", beyond && !!H);
     this.root.classList.toggle("empty", log <= FLOP_MIN + 0.01);
 
-    const approx = N.type === "event" && N.log != null && N.estimate ? "≈ " : "";
-    const none = N.type === "intro" || (N.gaugeLog == null && log <= FLOP_MIN + 0.01);
-    const ft = none ? "no training yet" : `<span aria-hidden="true">${approx}${flopHTML(log)}${approx ? ' <span class="est">est.</span>' : ""}</span><span class="sr-only">${approx ? "about " : ""}${flopWords(log)}</span>`;
+    const dl = this.pin ? log : D.gaugeLog;
+    const approx = D.log != null && D.estimate ? "≈ " : "";
+    const none = D.gaugeLog == null && !this.pin;
+    const ft = !this.pin && D.undisclosed ? "undisclosed" : none ? "no training yet" : `<span aria-hidden="true">${approx}${flopHTML(dl)}${approx ? ' <span class="est">est.</span>' : ""}</span><span class="sr-only">${approx ? "about " : ""}${flopWords(dl)}</span>`;
     if (ft !== this.last.flop) { this.flopEl.innerHTML = ft; this.last.flop = ft; }
 
-    if (near !== this.last.near) {
-      this.last.near = near;
-      this.eraEl.textContent = N.type === "intro" ? "the walk starts here" : N.type === "outro" ? "the walk so far" : ERAS[N.era].name;
-      this.root.classList.toggle("grey", (N.type === "event" && N.estimated) || N.type === "era");
-      this.recLab.textContent = N.recName ? `record: ${N.recName}` : "";
-      const v = N.gaugeLog == null ? FLOP_MIN : N.gaugeLog;
-      this.box.setAttribute("aria-valuemax", String(N.range || 27));
+    const nearKey = this.pin ? -2 : di;
+    if (nearKey !== this.last.near) {
+      this.last.near = nearKey;
+      this.eraEl.textContent = this.pin ? this.pin.era : ERAS[D.era].name;
+      this.root.classList.toggle("grey", D.estimated || D.undisclosed);
+      // "record then: GPT-4", and in small type what the record is: record_basis, shortened
+      this.recLab.textContent = D.recName ? `record then: ${D.recName}${D.recGuess ? " (a guess)" : ""}` : "";
+      if (D.recName && D.recBasis) {
+        const basis = D.recBasis.replace(/^largest known neural-network training run/, "biggest known neural-net run");
+        el("tspan", { class: "rec-basis", dx: 5 }, this.recLab).textContent = `· ${basis}`;
+      }
+      this.fitRec = true;
+      const v = D.gaugeLog == null ? FLOP_MIN : D.gaugeLog;
+      this.box.setAttribute("aria-valuemax", String(D.range || 27));
       this.box.setAttribute("aria-valuenow", v.toFixed(1));
-      this.box.setAttribute("aria-valuetext", N.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${N.type === "event" && N.estimated ? ", held from the last model" : ""}`);
-      this.root.classList.toggle("frost", !!(ERAS[N.era] && ERAS[N.era].cold));
-      this.cmpEl.textContent = this.comparison(N);
+      this.box.setAttribute("aria-valuetext", (D.undisclosed ? "not disclosed" : D.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${D.estimated ? ", held from the last model" : ""}`) +
+        (D.recName && D.recLog != null ? `; record then: ${D.recName}, ${flopWords(D.recLog)}${D.recBasis ? ` (${D.recBasis})` : ""}` : ""));
+      this.root.classList.toggle("frost", !!(ERAS[D.era] && ERAS[D.era].cold));
+      this.cmpEl.textContent = this.pin ? this.pin.cmp || "" : this.comparison(D);
     }
   }
 
@@ -223,6 +255,7 @@ export class Readout {
     }
     if (s.type === "era") return s.gaugeLog == null ? "Nothing has been trained yet, so the meter is empty" : "Between eras the meter holds the last number";
     if (s.log != null) return compare(s.log);
+    if (s.undisclosed) return s.recLog != null ? `Not disclosed. The biggest known run by then was about ${power(s.recLog)} FLOP` : "Not disclosed";
     if (s.gaugeLog == null) return "Nothing was trained here, so the meter stays empty";
     return "No training run here, so the meter holds the last number";
   }

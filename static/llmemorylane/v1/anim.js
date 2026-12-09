@@ -11,12 +11,12 @@
 // Restarting: changing an <img> src restarts the SVG's animation clock, even for the same file,
 // so each activation adds a fresh #r<n> fragment (no refetch).
 //
-//   const anim = createAnim({ base: "illus/" });
+//   const anim = createAnim({ base: "../illus/" });
 //   anim.onActive(stopEl);        // the stop came to rest; its drawing starts moving
 //   anim.onInactive(stopEl);      // it stopped being the current stop; back to the still
 //   anim.preload(nextStopEl);     // warm the cache for the stop we'll probably visit next
 
-export function createAnim({ base = "illus/", list = "anim.json", media = "(prefers-reduced-motion: reduce)" } = {}) {
+export function createAnim({ base = "../illus/", list = "anim.json", media = "(prefers-reduced-motion: reduce)" } = {}) {
   const mq = typeof matchMedia === "function" ? matchMedia(media) : { matches: true };
   let ids = null;        // Set of animated ids once anim.json has arrived
   let loading = null;    // the pending fetch

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>US chip export controls: an A100 graphics card sits in a shipping crate stamped licence required, and the dotted route from the crate to a distant port is crossed out in red</title>
+<line x1="40" y1="330" x2="250" y2="330" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<rect x="72" y="118" width="150" height="92" fill="#e9ecef" data-fill="solid" stroke-width="2.2"/>
+<rect x="92" y="132" width="62" height="54" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<text x="123" y="166" font-size="22" text-anchor="middle">A100</text>
+<line x1="166" y1="132" x2="166" y2="190" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<line x1="178" y1="132" x2="178" y2="190" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<line x1="190" y1="132" x2="190" y2="190" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<line x1="202" y1="132" x2="202" y2="190" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<rect x="48" y="186" width="196" height="144" fill="#ffd8a8" data-gap="7" stroke-width="2.4"/>
+<line x1="48" y1="234" x2="244" y2="234" stroke-width="1.4" data-strokes="1"/>
+<line x1="48" y1="282" x2="244" y2="282" stroke-width="1.4" data-strokes="1"/>
+<g transform="rotate(-9 146 262)"><rect x="56" y="236" width="180" height="50" fill="#ffffff" data-fill="solid" stroke="#e03131" stroke-width="3"/>
+<text x="146" y="258" font-size="20" text-anchor="middle" fill="#e03131">licence</text>
+<text x="146" y="280" font-size="20" text-anchor="middle" fill="#e03131">required</text></g>
+<path d="M246 230 C 290 220, 270 150, 318 132" stroke="#868e96" stroke-width="2" stroke-dasharray="7 7" data-strokes="1"/>
+<path d="M262 172 L292 202 M292 172 L262 202" stroke="#e03131" stroke-width="3.2"/>
+<path d="M300 120 C 312 116, 322 124, 334 120 C 346 116, 352 122, 362 120" stroke="#1971c2" stroke-width="1.8"/>
+<polygon points="304,108 356,108 350,118 310,118" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<rect x="316" y="96" width="22" height="12" stroke-width="1.6" data-rough="0.5"/>
+<path d="M344 108 L344 60 L326 60 M344 66 L332 60 M330 60 L330 76" stroke-width="1.8" data-strokes="1"/>
+</svg>

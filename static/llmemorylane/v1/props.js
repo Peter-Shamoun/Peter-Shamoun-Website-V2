@@ -12,7 +12,7 @@
 // Under prefers-reduced-motion it shows the road as a static band and no props.
 // Decorative only: aria-hidden, empty alts, pointer-events none.
 
-const BASE = "illus/props/";
+const BASE = "../illus/props/";
 const DEF = { ratio: 0.6, keep: 3, perStop: 2, base: BASE };
 
 // eras that have no props of their own borrow a neighbour's

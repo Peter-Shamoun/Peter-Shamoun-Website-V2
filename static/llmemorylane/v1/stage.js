@@ -6,7 +6,8 @@ import { path, rect, line, ellipse, hachure, poly, el, NS } from "./sketch.js";
 import { flopHTML, flopWords, params as paramsText, bigNumber, power } from "./format.js";
 import { sourceSummary, ERAS } from "./data.js";
 
-const KEEP = 4; // articles kept built on each side of the current stop
+const KEEP = 4;
+export const CLAIM_TAG = "claimed, not yet peer-reviewed"; // articles kept built on each side of the current stop
 
 const h = (tag, cls, text, parent) => {
   const e = document.createElement(tag);
@@ -60,7 +61,7 @@ export class Stage {
     sign.setAttribute("aria-hidden", "true");
     const frame = fig.appendChild(h("div", "frame drawn"));
     frame.appendChild(sign);
-    altArt(frame, `illus/era-${s.era}.svg`, 400, 240);
+    altArt(frame, `../illus/era-${s.era}.svg`, 400, 240);
     const cold = !!ERAS[s.era].cold;
     drawSign(sign, { main: s.info.sign, sub: s.info.years.replace(/^(\d{4})–(\d{2})(\d{2})$/, "$1–$3"), seed: 40 + i, snow: cold, forward: true });
     const text = h("div", "text", null, a);
@@ -88,19 +89,22 @@ export class Stage {
       img.alt = typeof e.alt === "string" ? e.alt : "";
       if (typeof e.alt !== "string") img.dataset.alt = "title"; // filled from the SVG's <title> once loaded
       img.decoding = "async";
-      img.dataset.src = `illus/${e.illus}.svg`;
+      img.dataset.src = `../illus/${e.illus}.svg`;
       this.fitInk(img, e.illus);
     } else frame.classList.add("missing");
     if (s.claimed) frame.appendChild(stamp(i));
-    if (e.illus) zoomable(frame, e.title);
-    if (s.rung) this.rungParts(fig, s);
+    if (e.illus) zoomable(frame, s.name);
+    if (s.rung) this.rungParts(frame, s);
 
     const text = h("div", "text", null, a);
     const date = h("p", "date", null, text);
-    // year-only dates are already shown big in the readout; keep them for screen readers
-    h("span", s.dateLabel && !/\s/.test(s.dateLabel) ? "sr-only" : "when-txt", s.dateLabel, date);
-    if (e.kind) { h("span", "sr-only", ", ", date); h("span", "kind", e.kind, date); }
-    if (s.claimed) { h("span", "sr-only", ", ", date); h("span", "kind claim", "claimed, not yet verified", date); }
+    // what you see (year-only dates are already big in the readout) and one clean phrase for screen readers
+    const seen = h("span", null, null, date);
+    seen.setAttribute("aria-hidden", "true");
+    if (s.dateLabel && /\s/.test(s.dateLabel)) h("span", "when-txt", s.dateLabel, seen);
+    if (e.kind) h("span", "kind", e.kind, seen);
+    if (s.claimed) h("span", "kind claim", CLAIM_TAG, seen);
+    h("span", "sr-only", [s.dateLabel, e.kind, s.claimed ? CLAIM_TAG : ""].filter(Boolean).join(", "), date);
     const t = h("h2", "title", nobreak(e.title), text);
     t.id = "t-" + s.id;
     t.tabIndex = -1;
@@ -178,7 +182,7 @@ export class Stage {
     sign.setAttribute("aria-hidden", "true");
     const frame = fig.appendChild(h("div", "frame drawn"));
     frame.appendChild(sign);
-    altArt(frame, "illus/outro.svg");
+    altArt(frame, "../illus/outro.svg");
     drawSign(sign, { main: "you are here", sub: "1943", seed: 9, flat: true });
 
     const text = h("div", "text", null, a);
@@ -298,7 +302,9 @@ export class Stage {
     label.textContent = dot ? `${s.rung.name} (${s.rung.year}) would be smaller than this dot` : `${s.rung.name}, ${s.rung.year}, to scale`;
     box.classList.toggle("dot", dot);
     box.style.setProperty("--end", end.toFixed(5));
-    label.style.left = (end * W + 14).toFixed(0) + "px";
+    // the label hangs under the ground line from the old drawing's left edge
+    const inkLeft = this.inkBox(s.raw.illus).left * W;
+    label.style.left = Math.max(0, inkLeft - end * W - 0.01 * W - 4).toFixed(0) + "px";
     a.classList.remove("rung-done");
     if (still || !ref.animate) { a.classList.add("rung-done"); return; }
     // the camera pulls back: the old record shrinks (in log space) while the new drawing settles from close up
@@ -306,8 +312,10 @@ export class Stage {
     const z0 = Math.min(2.4, 1 + Math.log10(r0 / end) / 3);
     for (let k = 0; k <= N; k++) {
       const t = ease(k / N);
-      shrink.push({ transform: `scale(${Math.exp(Math.log(r0) + (Math.log(end) - Math.log(r0)) * t)})` });
-      zoom.push({ transform: `scale(${Math.exp(Math.log(z0) * (1 - t))})` });
+      // the ref lives inside the zooming frame, so divide the camera back out of its own scale
+      const z = Math.exp(Math.log(z0) * (1 - t));
+      shrink.push({ transform: `scale(${Math.exp(Math.log(r0) + (Math.log(end) - Math.log(r0)) * t) / z})` });
+      zoom.push({ transform: `scale(${z})` });
     }
     const opts = { duration: 2600, delay: 350, easing: "linear", fill: "backwards" };
     a.classList.add("rung-play");
@@ -327,16 +335,31 @@ export class Stage {
     img.style.transform = `translate(${(-(cx - 200) * k / 4).toFixed(2)}%, ${(-(cy - 200) * k / 4).toFixed(2)}%) scale(${k.toFixed(3)})`;
   }
 
-  rungParts(fig, s) {
+  // The ink box of a drawing inside its frame, after fitInk (fractions of the frame).
+  inkBox(id) {
+    const b = this.extent[id];
+    if (!Array.isArray(b) || b.length !== 4) return { left: 0.1, right: 0.9, top: 0.1, bottom: 0.9 };
+    const [x0, y0, x1, y1] = b, long = Math.max(x1 - x0, y1 - y0);
+    const k = long > 40 ? Math.min(1.35, Math.max(0.85, 320 / long)) : 1;
+    const w = ((x1 - x0) * k) / 400, h2 = ((y1 - y0) * k) / 400;
+    return { left: 0.5 - w / 2, right: 0.5 + w / 2, top: 0.5 - h2 / 2, bottom: 0.5 + h2 / 2 };
+  }
+
+  // The old record-holder stands on a ground line just left of this drawing's ink, and its label
+  // goes under the ground line, so no label text ever crosses the drawing.
+  rungParts(frame, s) {
     const r = s.rung;
-    const box = h("div", "rung", null, fig);
+    const ink = this.inkBox(s.raw.illus);
+    const box = h("div", "rung", null, frame);
+    box.style.setProperty("--ink-left", (ink.left * 100).toFixed(1) + "%");
+    box.style.setProperty("--ground", (Math.min(0.97, ink.bottom + 0.01) * 100).toFixed(1) + "%");
     box.setAttribute("aria-hidden", "true");
     const ref = h("div", "rung-ref", null, box);
     const img = h("img", null, null, ref);
     img.width = 400; img.height = 400; img.alt = "";
-    img.dataset.src = `illus/${r.illus}.svg`;
+    img.dataset.src = `../illus/${r.illus}.svg`;
     this.fitInk(img, r.illus);
-    fig.classList.add("has-rung");
+    frame.parentNode.classList.add("has-rung");
     h("span", "rung-dot", null, box);
     h("span", "rung-label", null, box);
     const g = document.createElementNS(NS, "svg");
@@ -366,14 +389,14 @@ export function armZoom(frame) {
   if (on) {
     frame.tabIndex = 0;
     frame.setAttribute("role", "button");
-    frame.setAttribute("aria-label", `Enlarge the drawing of ${frame.dataset.title}`);
-    frame.setAttribute("aria-pressed", frame.classList.contains("zoomed") ? "true" : "false");
+    frame.setAttribute("aria-label", `Enlarge the drawing: ${frame.dataset.title}`);
+    frame.setAttribute("aria-expanded", frame.classList.contains("zoomed") ? "true" : "false");
     frame.style.setProperty("--zoom", Math.min(2.6, 300 / w).toFixed(2));
   } else {
     frame.removeAttribute("tabindex");
     frame.removeAttribute("role");
     frame.removeAttribute("aria-label");
-    frame.removeAttribute("aria-pressed");
+    frame.removeAttribute("aria-expanded");
     frame.classList.remove("zoomed");
   }
 }
@@ -381,7 +404,7 @@ export function armZoom(frame) {
 function toggleZoom(frame) {
   if (!frame.classList.contains("can-zoom")) return;
   const z = frame.classList.toggle("zoomed");
-  frame.setAttribute("aria-pressed", z ? "true" : "false");
+  frame.setAttribute("aria-expanded", z ? "true" : "false");
 }
 
 function nobreak(t) {

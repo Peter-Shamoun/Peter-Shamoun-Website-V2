@@ -230,7 +230,12 @@ function frame(force) {
 }
 const kick = () => { if (!queued) { queued = true; requestAnimationFrame(() => frame()); } };
 addEventListener("scroll", kick, { passive: true });
-addEventListener("resize", () => { const f = scrollY / (L || 1); layout(); scrollTo(0, f * L); });
+// Phones resize the viewport as the address bar slides in and out while you scroll; re-laying
+// the track then would make it jump, so only a width change or a big height change counts.
+addEventListener("resize", () => {
+  if (innerWidth === W && Math.abs(innerHeight - H) < 160) return;
+  const f = scrollY / (L || 1); layout(); scrollTo(0, f * L);
+});
 
 // ---------- sideways input -> scroll ----------
 const go = (dy, smooth) => scrollBy({ top: dy, behavior: smooth && !still.matches ? "smooth" : "instant" });

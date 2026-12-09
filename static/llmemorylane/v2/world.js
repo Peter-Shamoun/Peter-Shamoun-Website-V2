@@ -1,0 +1,264 @@
+// Draws the map into the world layer: era districts, the road, signposts, the title lettered on
+// the ground, and the milestone cards. Cards are virtualised (built only near the viewport) and
+// change level of detail with their size on screen: a dot, a title, a picture, the full card.
+
+import { ROOT, ERAS, UNIT } from "./data.js";
+import { line, rect, ellipse, path, el, rng, NS } from "./sketch.js";
+
+const f1 = (n) => Math.round(n * 10) / 10;
+
+// screen px per card px, where each level of detail starts
+const LOD = { show: 0.03, far: 0.03, mid: 0.2, near: 0.42 };
+
+export class World {
+  constructor(root, map, stops, { extent = {}, photos = new Map(), box }) {
+    this.root = root;
+    this.map = map;
+    this.stops = stops;
+    this.extent = extent;
+    this.photos = photos;
+    this.box = box;
+    this.cards = new Map(); // i -> {el, lod}
+    this.ground = el("svg", {}, null);
+    this.drawGround();
+    this.layer = document.createElement("div");
+    this.layer.className = "cards";
+    root.appendChild(this.layer);
+  }
+
+  // ---------- the ground: districts, road, signposts, title ----------
+  drawGround() {
+    const { road, eras, items, bbox } = this.map;
+    const pad = UNIT * 4;
+    const X0 = bbox.x0 - pad, Y0 = bbox.y0 - pad, W = bbox.x1 - bbox.x0 + pad * 2, H = bbox.y1 - bbox.y0 + pad * 2;
+    // one svg per district, so the browser can skip the ones off screen
+    for (const e of eras) {
+      const pts = road.slice(e.from, e.to + 1);
+      const wide = (p) => p.u * 1.25;
+      const L = pts.map((p) => [p.x - Math.sin(p.th) * wide(p), p.y + Math.cos(p.th) * wide(p)]);
+      const Rr = pts.map((p) => [p.x + Math.sin(p.th) * wide(p), p.y - Math.cos(p.th) * wide(p)]);
+      const poly = L.concat(Rr.reverse());
+      const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
+      const b = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+      const sv = this.svgAt(b, "district d-" + e.id + (ERAS[e.id] && ERAS[e.id].cold ? " cold" : ""));
+      const sm = smooth(poly, 3);
+      el("path", { d: closed(sm), class: "land" }, sv);
+      path(roughClosed(sm, hash(e.id), pts[0].u * 0.012), { class: "land-edge", "stroke-width": f1(pts[Math.floor(pts.length / 2)].u * 0.006) }, sv);
+      if (ERAS[e.id] && ERAS[e.id].cold) this.snow(sv, pts, hash(e.id));
+      e.svg = sv;
+      e.bbox = b;
+    }
+    // the road on top, in one svg (it is long and thin; chunks would only add seams)
+    const rb = { x0: X0, y0: Y0, x1: X0 + W, y1: Y0 + H };
+    const sv = this.svgAt(rb, "road");
+    const edges = [-1, 1].map((sd) => road.map((p) => [p.x - Math.sin(p.th) * p.u * 0.09 * sd, p.y + Math.cos(p.th) * p.u * 0.09 * sd]));
+    // the asphalt (paper-coloured) and its two pencil edges, in pieces so the line weight can grow
+    const N = road.length, step = 24;
+    let fill = "";
+    for (let i = 0; i < N - 1; i += step) {
+      const j = Math.min(N - 1, i + step);
+      const a = edges[0].slice(i, j + 1), c = edges[1].slice(i, j + 1).reverse();
+      fill += closed(a.concat(c));
+    }
+    el("path", { d: fill, class: "asphalt" }, sv);
+    for (let sd = 0; sd < 2; sd++) {
+      for (let i = 0; i < N - 1; i += step) {
+        const j = Math.min(N - 1, i + step + 1);
+        const seg = edges[sd].slice(i, j + 1);
+        const u = road[i].u;
+        path(roughOpen(seg, i * 7 + sd, u * 0.006), { class: "road-edge", "stroke-width": f1(u * 0.011) }, sv);
+      }
+    }
+    // centre dashes, in pieces so their weight grows with the road
+    let acc = 0, piece = "", pu = road[0].u;
+    for (let i = 1; i < N; i++) {
+      const p = road[i], q = road[i - 1];
+      acc += Math.hypot(p.x - q.x, p.y - q.y);
+      if (acc > p.u * 0.36) {
+        acc = 0;
+        const L = p.u * 0.14;
+        piece += `M${f1(p.x)} ${f1(p.y)}L${f1(p.x + Math.cos(p.th) * L)} ${f1(p.y + Math.sin(p.th) * L)}`;
+      }
+      if (i % step === 0 || i === N - 1) {
+        if (piece) path(piece, { class: "road-dash", "stroke-width": f1(pu * 0.012) }, sv);
+        piece = ""; pu = p.u;
+      }
+    }
+    // signposts: a dot on the road, a short spur toward the card, and the year
+    for (const it of items) {
+      const s = this.stops[it.i], a = it.at, u = UNIT * it.k;
+      const g = el("g", { class: "post" }, sv);
+      const dx = it.x - a.x, dy = it.y - a.y, d = Math.hypot(dx, dy) || 1;
+      const reach = d - it.R * 0.72;
+      path(line(a.x, a.y, a.x + (dx / d) * reach, a.y + (dy / d) * reach, it.i + 3, { rough: 0.6, once: true }), { "stroke-width": f1(u * 0.008), "stroke-dasharray": `${f1(u * 0.02)} ${f1(u * 0.025)}` }, g);
+      el("circle", { cx: f1(a.x), cy: f1(a.y), r: f1(u * 0.045), class: "stone" }, g);
+      path(ellipse(a.x, a.y, u * 0.09, u * 0.09, it.i + 11, { once: true }), { "stroke-width": f1(u * 0.008) }, g);
+      const t = el("text", { x: f1(a.x - (dx / d) * u * 0.16), y: f1(a.y - (dy / d) * u * 0.16 + u * 0.03), "font-size": f1(u * 0.085), "text-anchor": "middle", class: "post-year" }, g);
+      t.textContent = s.year || "";
+    }
+    // era names lettered on the ground, near where each district starts
+    for (const e of eras) {
+      const p = road[Math.min(road.length - 1, e.from + Math.round((e.to - e.from) * 0.08) + 4)];
+      const ang = (p.th * 180) / Math.PI;
+      const off = p.u * 0.55;
+      const sideIt = e.items[0];
+      const sd = sideIt ? -sideIt.side : 1;
+      const tx = p.x - Math.sin(p.th) * off * sd, ty = p.y + Math.cos(p.th) * off * sd;
+      const t = el("text", { x: f1(tx), y: f1(ty), "font-size": f1(p.u * 0.3), "text-anchor": "start", class: "era-name" + (ERAS[e.id].cold ? " cold" : ""), transform: `rotate(${ang.toFixed(1)} ${f1(tx)} ${f1(ty)})` }, sv);
+      t.textContent = ERAS[e.id].name;
+    }
+    // the title, lettered on the map below the start of the road
+    const st = road[0];
+    const tu = UNIT * 2.2;
+    const ttl = el("g", { class: "map-title" }, sv);
+    const tx = st.x - tu * 0.2, ty = st.y + tu * 1.25;
+    const t1 = el("text", { x: f1(tx), y: f1(ty), "font-size": f1(tu * 0.5) }, ttl);
+    t1.textContent = "LLMemoryLane";
+    const t2 = el("text", { x: f1(tx + tu * 0.02), y: f1(ty + tu * 0.3), "font-size": f1(tu * 0.13), class: "sub" }, ttl);
+    t2.textContent = "machine learning, 1943 to now. Start bottom left.";
+    path(line(tx, ty + tu * 0.07, tx + tu * 3.25, ty + tu * 0.05, 5, { rough: 1 }), { "stroke-width": f1(tu * 0.012), class: "underline" }, ttl);
+  }
+
+  svgAt(b, cls) {
+    const w = b.x1 - b.x0, h = b.y1 - b.y0;
+    const sv = document.createElementNS(NS, "svg");
+    sv.setAttribute("class", "ground " + cls);
+    sv.setAttribute("viewBox", `${f1(b.x0)} ${f1(b.y0)} ${f1(w)} ${f1(h)}`);
+    sv.setAttribute("width", f1(w));
+    sv.setAttribute("height", f1(h));
+    sv.setAttribute("aria-hidden", "true");
+    sv.style.transform = `translate(${f1(b.x0)}px, ${f1(b.y0)}px)`;
+    this.root.appendChild(sv);
+    return sv;
+  }
+
+  snow(sv, pts, seed) {
+    // pen asterisks scattered over the district, and a few drifts along the verge
+    const r = rng(seed);
+    let d = "";
+    for (let n = 0; n < pts.length * 1.2; n++) {
+      const p = pts[Math.floor(r() * pts.length)];
+      const ang = r() * 6.28, dist = p.u * (0.25 + r() * 0.95) * (r() < 0.5 ? -1 : 1);
+      const x = p.x - Math.sin(p.th) * dist + Math.cos(ang) * p.u * 0.1, y = p.y + Math.cos(p.th) * dist;
+      const s = p.u * (0.02 + r() * 0.025), a0 = r() * 3;
+      for (let k = 0; k < 3; k++) {
+        const a = a0 + (k * Math.PI) / 3;
+        d += `M${f1(x - Math.cos(a) * s)} ${f1(y - Math.sin(a) * s)}L${f1(x + Math.cos(a) * s)} ${f1(y + Math.sin(a) * s)}`;
+      }
+    }
+    path(d, { class: "flakes", "stroke-width": f1(pts[0].u * 0.006) }, sv);
+  }
+
+  // ---------- cards ----------
+  update(view, W, H, moving) {
+    const { items } = this.map;
+    // the visible part of the world, as an axis-aligned box around the rotated screen, plus a margin
+    const c = Math.cos(view.r), s = Math.sin(view.r);
+    const hw = (W / 2 / view.z) * 1.35, hh = (H / 2 / view.z) * 1.35;
+    const ex = Math.abs(c) * hw + Math.abs(s) * hh, ey = Math.abs(s) * hw + Math.abs(c) * hh;
+    for (const it of items) {
+      const e = view.z * it.k;
+      const vis = e >= LOD.show && Math.abs(it.x - view.x) < ex + it.R && Math.abs(it.y - view.y) < ey + it.R;
+      let card = this.cards.get(it.i);
+      if (!vis) {
+        if (card) { card.el.remove(); this.cards.delete(it.i); }
+        continue;
+      }
+      if (!card) { card = this.build(it); this.cards.set(it.i, card); }
+      const lod = e < LOD.mid ? "far" : e < LOD.near ? "mid" : "near";
+      if (lod !== card.lod) {
+        card.el.dataset.lod = card.lod = lod;
+        if (lod !== "far") this.fill(card);
+      }
+      if (lod === "far") {
+        // titles stay readable from far away: counter-scale them, within the card's width
+        const fs = Math.min(150, 15 / e);
+        if (Math.abs(fs - card.fs) > card.fs * 0.06 || !card.fs) { card.fs = fs; card.title.style.fontSize = fs.toFixed(0) + "px"; }
+      } else if (card.fs) { card.fs = 0; card.title.style.fontSize = ""; }
+    }
+  }
+
+  build(it) {
+    const s = this.stops[it.i], e = s.raw;
+    const d = document.createElement("div");
+    d.className = "ms" + (ERAS[s.era] && ERAS[s.era].cold ? " cold" : "");
+    d.dataset.i = it.i;
+    d.style.transform = `translate(${f1(it.x)}px,${f1(it.y)}px) rotate(${it.rot.toFixed(4)}rad) scale(${it.k.toFixed(4)})`;
+    d.innerHTML = `<div class="card"><figure class="pic"></figure><div class="txt"><p class="date">${esc(s.dateLabel)}</p><h2 class="t">${esc(e.title)}</h2></div></div>`;
+    this.layer.appendChild(d);
+    const card = { el: d, lod: "", filled: false, fs: 0, title: d.querySelector(".t"), it };
+    this.picture(card);
+    return card;
+  }
+
+  picture(card) {
+    const s = this.stops[card.it.i], e = s.raw;
+    const fig = card.el.querySelector(".pic");
+    const F = this.box.pic;
+    const svgF = document.createElementNS(NS, "svg");
+    svgF.setAttribute("class", "frame");
+    svgF.setAttribute("viewBox", `-10 -10 ${F + 20} ${F + 20}`);
+    svgF.setAttribute("aria-hidden", "true");
+    path(rect(0, 0, F, F, card.it.i + 5, { rough: 1.1 }), { "stroke-width": 2 }, svgF);
+    fig.appendChild(svgF);
+    const img = new Image();
+    img.decoding = "async";
+    img.alt = "";
+    img.draggable = false;
+    const ink = this.extent[e.illus];
+    if (ink) {
+      const [x0, y0, x1, y1] = ink;
+      const k = Math.min((F * 0.84) / (x1 - x0), (F * 0.84) / (y1 - y0));
+      img.width = img.height = Math.round(400 * k);
+      img.style.left = f1(F / 2 - ((x0 + x1) / 2) * k) + "px";
+      img.style.top = f1(F / 2 - ((y0 + y1) / 2) * k) + "px";
+    } else { img.width = img.height = F; img.style.left = img.style.top = "0px"; }
+    img.src = ROOT + "illus/" + (e.illus || e.id) + ".svg";
+    fig.appendChild(img);
+  }
+
+  fill(card) {
+    if (card.filled) return;
+    card.filled = true;
+    const s = this.stops[card.it.i], e = s.raw;
+    const txt = card.el.querySelector(".txt");
+    const extra = document.createElement("div");
+    extra.className = "body";
+    const blurb = e.line && e.size === "small" ? e.line : e.blurb;
+    const src = (e.sources || []).slice(0, 3).map((x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("");
+    extra.innerHTML = `<p class="kicker">${esc(e.kicker || "")}</p><p class="blurb">${esc(blurb || "")}</p>${src ? `<p class="src"><span>sources</span>${src}</p>` : ""}`;
+    txt.appendChild(extra);
+  }
+
+  cardAt(target) {
+    const m = target && target.closest && target.closest(".ms");
+    return m ? +m.dataset.i : -1;
+  }
+}
+
+// ---------- little geometry helpers ----------
+function hash(s) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 997; }
+function smooth(p, n) {
+  for (let k = 0; k < n; k++) {
+    const q = [];
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i], b = p[(i + 1) % p.length];
+      q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+    }
+    p = q;
+  }
+  return p;
+}
+function closed(p) { return "M" + p.map((q) => f1(q[0]) + " " + f1(q[1])).join("L") + "Z"; }
+function roughOpen(p, seed, j) {
+  const r = rng(seed + 1);
+  const pts = p.filter((_, i) => i % 3 === 0 || i === p.length - 1).map((q) => [q[0] + (r() - 0.5) * j, q[1] + (r() - 0.5) * j]);
+  return "M" + pts.map((q) => f1(q[0]) + " " + f1(q[1])).join("L");
+}
+function roughClosed(p, seed, j) {
+  const r = rng(seed);
+  const pts = p.filter((_, i) => i % 6 === 0).map((q) => [q[0] + (r() - 0.5) * j, q[1] + (r() - 0.5) * j]);
+  pts.push(pts[0], pts[1]);
+  return "M" + pts.map((q) => f1(q[0]) + " " + f1(q[1])).join("L");
+}
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

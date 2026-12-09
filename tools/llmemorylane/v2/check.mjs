@@ -39,7 +39,10 @@ async function open(view, hash = "", { reduced = false } = {}) {
   await page.waitForTimeout(300);
   return { ctx, page, bytes };
 }
-const idle = (page) => page.waitForFunction(() => !window.LLMemoryLane.busy, null, { timeout: 6000 }).then(() => page.waitForTimeout(250));
+// at rest: no flight, and none about to start (a card may refit ~120 ms after arriving)
+const idle = async (page) => {
+  for (let k = 0; k < 2; k++) { await page.waitForFunction(() => !window.LLMemoryLane.busy, null, { timeout: 8000 }); await page.waitForTimeout(300); }
+};
 const L = (page) => page.evaluate(() => ({ i: window.LLMemoryLane.index, free: window.LLMemoryLane.free, cam: window.LLMemoryLane.camera, hash: location.hash, live: document.getElementById("live").textContent, cards: window.LLMemoryLane.cards(), n: window.LLMemoryLane.ids.length }));
 
 const DESK = { viewport: { width: 1440, height: 900 } };
@@ -191,7 +194,8 @@ for (const view of [PHONE, { ...PHONE, viewport: { width: 360, height: 740 } }])
   // quick flick left: next stop
   await touch(Array.from({ length: 6 }, (_, k) => [[W * 0.8 - k * 30, H * 0.55]]));
   await idle(page);
-  expect((await L(page)).i === 1, "a quick swipe steps the walk");
+  const sw = await L(page);
+  expect(sw.i === 1, `a quick swipe steps the walk (at ${sw.i}, free ${sw.free})`);
   // slow drag: pans
   await touch(Array.from({ length: 30 }, (_, k) => [[W * 0.5, H * 0.6 - k * 6]]));
   await idle(page);

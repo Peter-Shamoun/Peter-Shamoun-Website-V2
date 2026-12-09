@@ -273,6 +273,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "dendral",
     "sources": [
       {
@@ -504,6 +505,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "mycin",
     "sources": [
       {
@@ -1766,7 +1768,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "tpu",
     "sources": [
       {
@@ -1885,6 +1886,7 @@
     "params": null,
     "estimate": "epoch-likely",
     "compute_of": "Libratus",
+    "size": "small",
     "illus": "libratus",
     "sources": [
       {
@@ -2784,6 +2786,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "claude",
     "sources": [
       {
@@ -2843,6 +2846,7 @@
     "params": 70000000000.0,
     "estimate": null,
     "compute_of": "Llama 2 70B",
+    "size": "small",
     "illus": "llama-2",
     "sources": [
       {
@@ -3072,6 +3076,7 @@
     "params": null,
     "estimate": "epoch-speculative",
     "compute_of": "Gemini 1.0 Ultra",
+    "size": "small",
     "illus": "gemini-1",
     "sources": [
       {
@@ -3127,7 +3132,7 @@
     "short": "Blackwell",
     "kicker": "Nvidia · GTC, San Jose",
     "blurb": "At GTC in March 2024 Nvidia showed a GPU made of two chips joined so tightly that software sees one: 208 billion transistors in all. The bigger news was the rack. A GB200 NVL72 wires 72 Blackwell GPUs and 36 Grace CPUs into a single NVLink domain, so a whole cabinet behaves like one enormous accelerator.",
-    "more": "Its namesake, David Blackwell, was a statistician and game theorist and the first Black scholar elected to the US National Academy of Sciences. His Rao–Blackwell theorem is still in every graduate statistics course. The chips were hard to build. A design problem pushed volume shipments towards the end of 2024, and the dense racks needed liquid cooling, which data centres had to be rebuilt for. The labs wanted them anyway, and that June Nvidia's market value passed $3 trillion on the expectation.",
+    "more": "Its namesake, David Blackwell, was a statistician and game theorist and the first Black scholar elected to the US National Academy of Sciences. A design problem pushed volume shipments towards the end of 2024, and the dense racks needed liquid cooling, which data centres had to be rebuilt for. The labs wanted them anyway. The successor, named after Vera Rubin, the astronomer whose galaxy measurements made dark matter hard to deny, went into full production in May 2026: 72 GPUs per rack, each with 288 GB of HBM4 memory, and Nvidia's claim of up to ten times the tokens per megawatt.",
     "era": "scale",
     "kind": "hardware",
     "compute_flop": null,
@@ -3144,6 +3149,18 @@
       {
         "label": "Epoch AI, Notable AI Models (GPT-6 Astra hardware notes)",
         "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "NVIDIA, Vera Rubin full production announcement (31 May 2026)",
+        "url": "https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory"
+      },
+      {
+        "label": "NVIDIA, Vera Rubin NVL72 specifications",
+        "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
+      },
+      {
+        "label": "Groq, non-exclusive inference technology licensing agreement with NVIDIA (December 2025)",
+        "url": "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale"
       }
     ],
     "alt": "A rack holding 72 GPUs drawn as equal to one giant GPU, because the rack wires them into a single domain."
@@ -3162,6 +3179,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "gpt-4o",
     "sources": [
       {
@@ -3445,6 +3463,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "stargate",
     "sources": [
       {
@@ -3620,6 +3639,7 @@
     "params": 116830000000.0,
     "estimate": null,
     "compute_of": "gpt-oss-120b",
+    "size": "small",
     "illus": "gpt-oss",
     "sources": [
       {
@@ -3703,7 +3723,7 @@
     "short": "Nvidia's $5 trillion",
     "kicker": "Nvidia",
     "blurb": "Before ChatGPT came out, Nvidia was worth about $400 billion. On October 29, 2025, it became the first company worth $5 trillion. It passed $1 trillion in June 2023 and $4 trillion in July 2025. The day before the record, Jensen Huang told Nvidia's conference in Washington, D.C. that it had more than $500 billion in orders for its current Blackwell chips and the Rubin generation to come.",
-    "more": "Most of the big training runs on this page from 2023 on ran on Nvidia hardware, and Fortune put the company's share of AI data-centre chips at about 90%. Money also flowed the other way: Nvidia invested in AI labs that buy its chips, and in November 2026 it was one of seven chip and cloud companies buying $26 billion of Anthropic shares alongside Anthropic's IPO. Whether that's a healthy industry or the same money going round in a circle was the argument of late 2025, and nobody had settled it by the end of 2026.",
+    "more": "Most of the big training runs on this page from 2023 on ran on Nvidia hardware, and Fortune put the company's share of AI data-centre chips at about 90%. Money also flowed the other way: Nvidia invested in AI labs that buy its chips, including Anthropic at its IPO. Then, on November 12, 2026, Jensen Huang resigned as CEO with no reason given; press reports linked it to an alleged foreign intelligence effort aimed at him. Eleven days later the board reinstated him, saying senior US officials had told it his return posed no national security risk.",
     "era": "scale",
     "kind": "event",
     "compute_flop": null,
@@ -3724,6 +3744,18 @@
       {
         "label": "Anthropic, PBC, pricing term sheet (free writing prospectus), SEC (2026)",
         "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074937/anthropicpbc-fwppricing.htm"
+      },
+      {
+        "label": "NVIDIA, 'NVIDIA Announces CEO Transition' (12 November 2026)",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition"
+      },
+      {
+        "label": "NVIDIA, 'NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director' (23 November 2026)",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+      },
+      {
+        "label": "TechCrunch, 'Nvidia's Jensen Huang resigns' (12 November 2026)",
+        "url": "https://techcrunch.com/2026/11/12/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as-interim-ceo/"
       }
     ],
     "alt": "An office tower beside a tall stack of gold coins with marks at $1T, $4T and $5T."
@@ -3742,6 +3774,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "gemini-3",
     "sources": [
       {
@@ -3796,6 +3829,7 @@
     "params": 1600000000000.0,
     "estimate": "epoch-likely",
     "compute_of": "DeepSeek-V4-Pro",
+    "size": "small",
     "illus": "deepseek-v4",
     "sources": [
       {
@@ -3839,38 +3873,6 @@
       }
     ],
     "alt": "A triangular lattice of yellow points joined by unit-length blue lines labelled '1', beside a chart of pairs against points where a 'found' line climbs above the dashed 'guess' line."
-  },
-  {
-    "id": "vera-rubin",
-    "date": "2026-05-31",
-    "title": "Nvidia Vera Rubin in full production",
-    "short": "Vera Rubin",
-    "kicker": "Nvidia · GTC Taipei",
-    "blurb": "Nvidia names its chips after scientists, and Vera Rubin is the astronomer whose measurements of spinning galaxies made dark matter hard to deny. At GTC Taipei on May 31, 2026, the company said the platform was ramping into full production. A Vera Rubin NVL72 rack holds 72 Rubin GPUs, each with 288 GB of HBM4 memory, and 36 Vera CPUs with 88 cores apiece.",
-    "more": "Nvidia now sells data centres more than chips. The Taipei announcement was a five-rack 'POD': GPU racks, CPU racks, storage, networking and a rack of Groq 3 LPX inference chips. Groq had been a rival until Nvidia licensed its technology, and hired its founder, in December 2025. Nvidia claims up to ten times as many tokens per megawatt as a Grace Blackwell rack, a vendor projection marked as subject to change. Production shipments were due to start in the autumn.",
-    "era": "scale",
-    "kind": "hardware",
-    "compute_flop": null,
-    "params": null,
-    "estimate": null,
-    "compute_of": null,
-    "size": "small",
-    "illus": "vera-rubin",
-    "sources": [
-      {
-        "label": "NVIDIA, Vera Rubin full production announcement (31 May 2026)",
-        "url": "https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory"
-      },
-      {
-        "label": "NVIDIA, Vera Rubin NVL72 specifications",
-        "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
-      },
-      {
-        "label": "Groq, non-exclusive inference technology licensing agreement with NVIDIA (December 2025)",
-        "url": "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale"
-      }
-    ],
-    "alt": "A wafer of dies feeding a conveyor belt of identical new chips, labelled 'full production', with a small telescope for the astronomer the chip is named after."
   },
   {
     "id": "us-frontier-ai-eo-2026",
@@ -3918,6 +3920,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "fable-5",
     "sources": [
       {
@@ -3969,6 +3972,7 @@
     "params": 2800000000000.0,
     "estimate": "epoch-speculative",
     "compute_of": null,
+    "size": "small",
     "illus": "kimi-k3",
     "sources": [
       {
@@ -4082,7 +4086,7 @@
     "short": "OpenAI's Navier–Stokes claim",
     "kicker": "OpenAI · internal model, about 10,000 agents",
     "blurb": "OpenAI announced on September 8 that about 10,000 agents running an internal model had spent 88 hours on one version of the Navier–Stokes Millennium Prize problem. Their 166-page proof claims a smooth fluid starting at rest can reach infinite speed in finite time, as long as a smooth outside force keeps pushing it. A Lean formalisation came with it. OpenAI said it would not claim the $1 million prize.",
-    "more": "The official problem can be won four ways, and only two allow an outside force. The no-force version most people picture was untouched. The announcement came a day after NYU's Tristan Buckmaster said he and Levent Alpöge had related results for other fluid equations and accused OpenAI of building on their work, which OpenAI denies. The Clay Institute said the problem had \"apparently been settled\". In October three researchers showed the Lean proof and the written proof disagree in places. Then on November 30 Zhen Lei and Xiao Ren posted a simplified, self-contained proof of the forced result, the best support it has. Nothing is peer-reviewed yet.",
+    "more": "The official problem can be won four ways, and only two allow an outside force. The announcement came a day after NYU's Tristan Buckmaster said he and Levent Alpöge had related results and accused OpenAI of building on their work, which OpenAI denies. Clay said the problem had \"apparently been settled\". In October three researchers showed the Lean and written proofs disagree in places. On November 20 Alpöge and Buckmaster claimed the no-force version too, with 600,000 lines of Lean, though by their own account pieces needed to check it aren't public yet. On November 30 Zhen Lei and Xiao Ren posted a simplified, self-contained proof of OpenAI's forced result.",
     "era": "scale",
     "kind": "paper",
     "compute_flop": null,
@@ -4111,6 +4115,14 @@
       {
         "label": "Lei & Ren, \"A Simplified Proof of Finite-time Blowup of Navier-Stokes with Smooth Forcing\" (2026)",
         "url": "https://arxiv.org/abs/2611.41379"
+      },
+      {
+        "label": "Alpöge & Buckmaster, \"Finite-time blow-up for the Navier–Stokes equations\" (repository)",
+        "url": "https://github.com/tristanbuckmaster/navier-stokes"
+      },
+      {
+        "label": "Alpöge, Buckmaster & Coiculescu, \"Finite-Time Singularity Formation for the Three-Dimensional Euler Equations\" (2026)",
+        "url": "https://arxiv.org/abs/2611.26772"
       }
     ],
     "alt": "Three frames of fluid pushed by a smooth force: calm flow at rest, a swirl, then a vortex with a red point at its centre where the speed blows up."
@@ -4216,6 +4228,7 @@
     "params": 2800000000000.0,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "mai-base-2",
     "sources": [
       {
@@ -4228,38 +4241,6 @@
       }
     ],
     "alt": "A tall server rack labelled '2.8T' with a red stamp across it reading 'made in-house', a hammer and a spanner at its feet."
-  },
-  {
-    "id": "nvidia-ceo-crisis",
-    "date": "2026-11-12",
-    "title": "Jensen Huang resigns, then returns",
-    "short": "the Nvidia CEO crisis",
-    "kicker": "Nvidia board · Santa Clara",
-    "blurb": "Jensen Huang had run Nvidia since co-founding it 33 years earlier. On November 12, 2026 the company said he had resigned as CEO and as a director, effective immediately, and gave no reason. Press reports linked it to an alleged foreign intelligence effort aimed at him, and the shares fell sharply. Eleven days later the board voted unanimously to reinstate him.",
-    "more": "Colette Kress, the finance chief, ran the company in between while keeping her old job. The board's reinstatement notice says it took input from senior levels of the US government and is confident that Huang's return 'poses no national security risk'. A committee of independent directors, with its own lawyers, is still investigating, and the board has added a national security and export control committee. Huang's own comment was 'I can't wait to get back to work.' For eleven days, the company selling most of the world's AI training chips had a stand-in at the top.",
-    "era": "scale",
-    "kind": "event",
-    "compute_flop": null,
-    "params": null,
-    "estimate": null,
-    "compute_of": null,
-    "size": "small",
-    "illus": "nvidia-ceo-crisis",
-    "sources": [
-      {
-        "label": "NVIDIA, 'NVIDIA Announces CEO Transition' (12 November 2026)",
-        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition"
-      },
-      {
-        "label": "NVIDIA, 'NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director' (23 November 2026)",
-        "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
-      },
-      {
-        "label": "TechCrunch, 'Nvidia's Jensen Huang resigns' (12 November 2026)",
-        "url": "https://techcrunch.com/2026/11/12/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as-interim-ceo/"
-      }
-    ],
-    "alt": "An empty office chair with a black jacket left on it, beside a November calendar with the 12th crossed out and the 23rd circled, 11 days apart."
   },
   {
     "id": "anthropic-ipo",
@@ -4299,7 +4280,7 @@
     "short": "the Riemann claim",
     "kicker": "Levent Alpöge, working with Claude · Anthropic",
     "blurb": "On November 20 Levent Alpöge, a number theorist at Anthropic on leave from Harvard, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean: about 17 million lines in 175,000 files. The next day the Lean FRO and the Mathlib Initiative certified that the statement and proof both check. There is no human-readable proof yet.",
-    "more": "Alpöge explained the Lean-only release himself: posting \"some massive unreadable travesty\" of a write-up would have been inappropriate, and he intends \"to write it properly\". His note also claims the generalised version for Dirichlet L-functions. The joint certificate covers only RH, but independent checks by Michael Rubinstein and Andrew Sutherland found those theorems compile on Lean's standard axioms too. A far shorter Lean version from Luke Sernau and colleagues passed its own checks on November 26. James Maynard told Nature he suspects the proof \"will turn out to be correct\". Hours after the announcement, Stanford's Ravi Vakil posted a rival, \"all human\" proof by Alessandro Masullo. Neither has been peer-reviewed.",
+    "more": "Alpöge explained the Lean-only release himself: posting \"some massive unreadable travesty\" of a write-up would have been inappropriate, and he intends \"to write it properly\". His note also claims the generalised version for Dirichlet L-functions, which independent rebuilds by Michael Rubinstein and Andrew Sutherland check too. James Maynard told Nature he suspects the proof \"will turn out to be correct\". Hours later, Stanford's Ravi Vakil posted a rival, \"all human\" proof by Alessandro Masullo. On December 4 the Clay Mathematics Institute called the announcement \"a moment of enormous historic significance\" and declared nothing solved: its rules want publication, two years of scrutiny and general acceptance first. \"The unhurried nature of the evaluation process remains valuable.\"",
     "era": "scale",
     "kind": "event",
     "compute_flop": null,
@@ -4324,55 +4305,7 @@
       {
         "label": "Nature, \"Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis\" (2026)",
         "url": "https://www.nature.com/articles/d41586-026-03812-7"
-      }
-    ],
-    "alt": "A 4-page paper beside a towering printout labelled 17M lines of Lean with a green tick, and a silhouetted reader with a question mark over their head."
-  },
-  {
-    "id": "ns-unforced-claim",
-    "date": "2026-11-20",
-    "title": "Navier–Stokes, without a push",
-    "short": "the unforced Navier–Stokes claim",
-    "kicker": "Levent Alpöge & Tristan Buckmaster",
-    "blurb": "The same day as the Riemann announcement, Alpöge and NYU's Tristan Buckmaster posted a claimed proof that Navier–Stokes fluids can blow up in finite time with no outside force at all. That's the version of the Millennium problem most mathematicians actually care about. It comes with about 600,000 lines of Lean. The authors say pieces needed to check it aren't public yet.",
-    "more": "Their repository is candid about the gaps. A certificate whose hash the paper gives \"is not in this repository\". A rigorous interval-arithmetic computation the argument depends on \"is not part of the formalization\". And a patched package \"was not rebuilt when this repository was assembled\". Until those pieces are public and someone rebuilds them, this is a claim with a lot of scaffolding around it and no independent check. A day earlier, Alpöge, Buckmaster and Matei Coiculescu posted an arXiv paper constructing finite-time blowup for the 3D Euler equations, the frictionless cousin of Navier–Stokes.",
-    "era": "scale",
-    "kind": "paper",
-    "compute_flop": null,
-    "params": null,
-    "estimate": null,
-    "compute_of": null,
-    "status": "claimed",
-    "illus": "ns-unforced-claim",
-    "sources": [
-      {
-        "label": "Alpöge & Buckmaster, \"Finite-time blow-up for the Navier–Stokes equations\" (repository)",
-        "url": "https://github.com/tristanbuckmaster/navier-stokes"
       },
-      {
-        "label": "Alpöge, Buckmaster & Coiculescu, \"Finite-Time Singularity Formation for the Three-Dimensional Euler Equations\" (2026)",
-        "url": "https://arxiv.org/abs/2611.26772"
-      }
-    ],
-    "alt": "The same three frames with the force crossed out: the swirl tightens toward a red question mark labelled blowup?, and the Lean box beside the paper has a dashed, missing piece."
-  },
-  {
-    "id": "clay-statement",
-    "date": "2026-12-04",
-    "title": "Clay takes its time",
-    "short": "Clay's statement",
-    "kicker": "Clay Mathematics Institute · Oxford",
-    "blurb": "The Clay Mathematics Institute, which offers $1 million per Millennium Problem, called the Riemann announcement \"a moment of enormous historic significance\" and declared nothing solved. Its standing rules want publication in a qualifying outlet, then at least two years of scrutiny and general acceptance before any prize. The statement ends: \"The unhurried nature of the evaluation process remains valuable.\" On that clock, 2028 is the earliest anything could win.",
-    "more": "Clay's point is that a proof is meant to be understood as well as checked. The statement says the prize rules were written when formal verification was \"far less developed\", but that the principles behind them, correctness and \"the broad acceptance that flows from understanding\", still hold. It took the same line on Navier–Stokes in September. So as of this month there are machine-checked claims on two Millennium Problems, a further claim that nobody can check yet, and no prizes. Clay expects the road to \"rigorous human understanding\" to be \"arduous\".",
-    "era": "scale",
-    "kind": "event",
-    "compute_flop": null,
-    "params": null,
-    "estimate": null,
-    "compute_of": null,
-    "size": "small",
-    "illus": "clay-statement",
-    "sources": [
       {
         "label": "Clay Mathematics Institute, \"Millennium Prize Problems Update\" (4 Dec 2026)",
         "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
@@ -4382,7 +4315,7 @@
         "url": "https://claymath.org/millennium-problems/rules"
       }
     ],
-    "alt": "A $1M prize locked in a display case under a calendar reading 2+ years, beside a clipboard where checked is ticked and understood is still a question mark."
+    "alt": "A 4-page paper beside a towering printout labelled 17M lines of Lean with a green tick, and a silhouetted reader with a question mark over their head."
   },
   {
     "id": "poincare-4d-claim",

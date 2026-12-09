@@ -24,12 +24,15 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
+  performance.mark("llml:fetch");
   const { events, eras, extent, photos } = await loadAll();
+  performance.mark("llml:data");
   const stops = buildStops(events);
   const n = stops.length;
   if (!n) { $("#walk-label").textContent = "The map didn't load. Try reloading the page."; return; }
   const map = layoutMap(stops);
   const items = map.items;
+  performance.mark("llml:layout");
 
   const mapEl = $("#map"), worldEl = $("#world");
   let W = innerWidth, H = innerHeight;
@@ -39,6 +42,7 @@ async function boot() {
   document.body.classList.toggle("portrait", box.portrait);
 
   const world = new World(worldEl, map, stops, { extent, photos, box });
+  performance.mark("llml:world");
   const readout = new Readout($(".readout"), stops);
   const reader = new Reader($(".reader"), stops, photos, { more: () => openMore(), less: () => closeMore() });
   {
@@ -131,7 +135,9 @@ async function boot() {
     onSettle: () => settle(),
   });
   const minimap = new Minimap($(".minimap"), map, { pick: (i) => go(i, { from: "minimap" }) });
+  performance.mark("llml:hud");
   const magnifier = new Magnifier(map, stops, world, photos, { pick: (i) => go(i) });
+  performance.mark("llml:magnifier");
   const listEl = buildList($("#stops"), stops, photos, {
     focus: (i) => { if (i !== cur || free) go(i, { from: "list" }); world.focus(i); },
     blur: () => world.focus(-1),
@@ -453,6 +459,7 @@ async function boot() {
   controls();
   const h0 = fromHash();
   camera.cut(overview());
+  performance.mark("llml:painted");
   if (h0 >= 0) go(h0, { cut: true });
   else oldLink(decodeURIComponent(location.hash.slice(1)), { cut: true });
   document.body.classList.add("ready");

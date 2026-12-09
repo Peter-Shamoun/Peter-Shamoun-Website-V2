@@ -307,6 +307,54 @@ for (const view of [DESK, { ...PHONE, viewport: { width: 360, height: 740 } }]) 
   await ctx.close();
 }
 
+// ---------- round 6: graceful failures; roadside props ----------
+console.log("\nround 6");
+for (const [what, pattern, status] of [["photos-a.json", "**/data/photos-a.json", 500], ["props.json", "**/illus/props/props.json", 404], ["eras.json", "**/data/eras.json", 500], ["extent.json", "**/illus/extent.json", 404], ["every photo file", "**/photos/*.webp", 404], ["every drawing", "**/illus/*.svg", 404]]) {
+  const ctx = await browser.newContext(DESK), page = await ctx.newPage();
+  const errs = [];
+  page.on("pageerror", (e) => errs.push(e.message));
+  await page.route(pattern, (r) => r.fulfill({ status, body: "nope" }));
+  await page.goto(URL0 + "#alphago", { waitUntil: "networkidle" });
+  const ready = await page.waitForSelector("body.ready", { timeout: 8000 }).then(() => true, () => false);
+  await page.waitForTimeout(600);
+  const shown = await page.evaluate(() => !!document.querySelector(".reader:not([hidden]) .r-title"));
+  expect(ready && shown && !errs.length, `with ${what} failing (${status}), the map still loads and AlphaGo reads${errs.length ? ": " + errs.join("; ") : ""}`);
+  await ctx.close();
+}
+{
+  const ctx = await browser.newContext(DESK), page = await ctx.newPage();
+  const errs = [];
+  page.on("pageerror", (e) => errs.push(e.message));
+  await page.route("**/data/events.json", (r) => r.abort());
+  await page.goto(URL0, { waitUntil: "load" });
+  await page.waitForTimeout(1500);
+  const msg = await page.textContent("#walk-label");
+  expect(/didn't load/.test(msg) && !errs.length, `with events.json unreachable, the page says so ("${msg.trim()}")`);
+  await ctx.close();
+}
+{
+  const { ctx, page } = await open(DESK);
+  const ids = await page.evaluate(() => window.LLMemoryLane.ids);
+  await page.evaluate((i) => window.LLMemoryLane.go(i, { cut: true }), ids.indexOf("alexnet"));
+  await page.mouse.move(400, 450);
+  for (let k = 0; k < 3; k++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(80); }
+  await idle(page);
+  const pr = await page.evaluate(() => window.LLMemoryLane.props());
+  const overlap = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll(".ms .pic")].map((e) => e.getBoundingClientRect());
+    let n = 0;
+    for (const p of document.querySelectorAll(".prop")) {
+      const r = p.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      if (cards.some((c) => cx > c.left && cx < c.right && cy > c.top && cy < c.bottom)) n++;
+    }
+    return n;
+  });
+  expect(pr.placed >= 20 && pr.shown > 0 && overlap === 0, `roadside props: ${pr.placed} placed, ${pr.shown} on screen near AlexNet, none on a picture`);
+  await page.keyboard.press("o"); await idle(page);
+  expect((await page.evaluate(() => window.LLMemoryLane.props())).shown === 0, "props hide on the whole map (level of detail)");
+  await ctx.close();
+}
+
 // ---------- deep link ----------
 {
   const { ctx, page } = await open(DESK, "#alexnet");

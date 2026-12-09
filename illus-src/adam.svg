@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>Adam and normalisation: a ball rolls down a bumpy loss valley carrying momentum, three dials set a different step size for each parameter, and a layer's uneven activations are squeezed into an even, normalised row</title>
+<path d="M40 70 C 70 70, 80 120, 100 128 C 116 134, 120 112, 136 116 C 158 122, 170 196, 214 204 C 250 210, 262 150, 300 140 C 318 136, 330 150, 340 160 L340 220 L40 220 Z" fill="#e9ecef" stroke="none" data-gap="8"/>
+<path d="M40 70 C 70 70, 80 120, 100 128 C 116 134, 120 112, 136 116 C 158 122, 170 196, 214 204 C 250 210, 262 150, 300 140 C 318 136, 330 150, 340 160" stroke-width="2.6"/>
+<circle cx="66" cy="82" r="10" stroke="#868e96" stroke-width="1.4" stroke-dasharray="4 4" data-strokes="1"/>
+<circle cx="86" cy="104" r="10" stroke="#868e96" stroke-width="1.4" stroke-dasharray="4 4" data-strokes="1"/>
+<circle cx="150" cy="138" r="13" fill="#a5d8ff" data-fill="solid" stroke-width="2.2"/>
+<path d="M120 112 L134 122 M116 124 L132 132 M124 102 L136 112" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+<path d="M168 150 C 180 170, 190 184, 202 192" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 5" data-strokes="1"/>
+<polyline points="190,190 203,193 200,180" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+<circle cx="266" cy="66" r="16" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<line x1="266" y1="66" x2="255.6" y2="60.0" stroke="#e03131" stroke-width="2.4" data-strokes="1"/>
+<circle cx="306" cy="66" r="16" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<line x1="306" y1="66" x2="308.1" y2="54.2" stroke="#e03131" stroke-width="2.4" data-strokes="1"/>
+<circle cx="346" cy="66" r="16" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<line x1="346" y1="66" x2="341.9" y2="54.7" stroke="#e03131" stroke-width="2.4" data-strokes="1"/>
+<text x="306" y="112" font-size="20" text-anchor="middle">step sizes</text>
+<rect x="52" y="276" width="12" height="64" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="322" width="12" height="18" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="88" y="296" width="12" height="44" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="106" y="332" width="12" height="8" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="124" y="268" width="12" height="72" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="142" y="310" width="12" height="30" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="252" y="306" width="12" height="34" fill="#b2f2bb" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="270" y="314" width="12" height="26" fill="#b2f2bb" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="288" y="308" width="12" height="32" fill="#b2f2bb" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="306" y="318" width="12" height="22" fill="#b2f2bb" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="324" y="302" width="12" height="38" fill="#b2f2bb" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<rect x="342" y="312" width="12" height="28" fill="#b2f2bb" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+<line x1="44" y1="340" x2="160" y2="340" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<line x1="244" y1="340" x2="360" y2="340" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<path d="M174 306 L230 306 M220 298 L231 306 L220 314" stroke="#1971c2" stroke-width="2.2"/>
+<path d="M180 286 C 190 294, 214 294, 224 286 M180 326 C 190 318, 214 318, 224 326" stroke-width="1.8" data-strokes="1"/>
+<text x="202" y="266" font-size="22" text-anchor="middle">normalise</text>
+</svg>

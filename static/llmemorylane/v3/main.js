@@ -38,7 +38,7 @@ async function getJSON(f) {
 }
 
 // Data lives in v3/data/ (the v3 list, with `line` fields and markers.json). Each file falls
-// back to the shared ../data/ copy only if v3 doesn't have its own.
+// back to the shared ../data/ copy only if v3 doesn't have its own. Photos are always shared.
 const fromData = (name) => getJSON("data/" + name).catch(() => getJSON("../data/" + name));
 const [events, markerData, pa, pb, include] = await Promise.all([
   fromData("events.json"),
@@ -46,8 +46,9 @@ const [events, markerData, pa, pb, include] = await Promise.all([
   // Without one, the era starts from eras.json stand in.
   getJSON("data/markers.json").catch(() => fromData("eras.json").then((eras) =>
     eras.map((r) => ({ year: String(r.years).slice(0, 4), label: r.title.replace(/^The /, "") })))),
-  fromData("photos-a.json").catch(() => []),
-  fromData("photos-b.json").catch(() => []),
+  // photos are shared with the main build and only live in ../data/ (no probe, no 404)
+  getJSON("../data/photos-a.json").catch(() => []),
+  getJSON("../data/photos-b.json").catch(() => []),
   // include.json: an optional array of ids to show. Empty or missing means every entry.
   getJSON("include.json").catch(() => null),
 ]);

@@ -19,9 +19,10 @@ const Y = (p) => p.evaluate(() => scrollY);
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errs = [];
   p.on("pageerror", (e) => errs.push(String(e)));
-  // v3/data/* may not exist yet: the page falls back to ../data/ on a 404 there
-  p.on("response", (r) => r.status() >= 400 && !/\/v3\/data\//.test(r.url()) && errs.push(r.status() + " " + r.url()));
+  // a normal load makes no 4xx requests at all (the v3/data fallback is for missing files only)
+  p.on("response", (r) => r.status() >= 400 && errs.push(r.status() + " " + r.url()));
   await p.goto(url, { waitUntil: "networkidle" });
+  ok(errs.length === 0, "no 4xx or errors on load " + errs.join(" "));
   ok(await p.$eval('meta[name="robots"]', (m) => m.content.includes("noindex")), "noindex");
   const n = await p.evaluate(() => window.__v3.stops.length);
   const want = await p.evaluate(async () => {

@@ -7,7 +7,7 @@
     "kicker": "Warren McCulloch & Walter Pitts · \"A logical calculus of the ideas immanent in nervous activity\"",
     "text": "A neurologist in his forties and a runaway with no high-school diploma wrote down the first maths of a neuron. It adds up its inputs and fires if the total clears a threshold. Wire enough of them together and you can build any logic circuit.",
     "more": "The runaway was Walter Pitts, who had worked through Principia Mathematica at 12 and moved in with Warren McCulloch's family at 18. Their paper ran in the Bulletin of Mathematical Biophysics in 1943. Nothing in it learns: every connection is set by hand, and a single inhibitory input shuts a unit off outright. The biology was wrong in lots of details, and they knew it. Pitts went on to MIT to work with Norbert Wiener but never took a degree of any kind. When MIT offered him a PhD, he refused to sign the paperwork.",
-    "why": "Every artificial neuron since is a threshold unit like this one, with a learning rule added.",
+    "why": "Every artificial neuron since descends from this threshold unit.",
     "era": "cybernetics",
     "kind": "paper",
     "compute_flop": null,
@@ -15,6 +15,7 @@
     "estimate": null,
     "compute_of": null,
     "record": null,
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "mcculloch-pitts",
     "alt": "Two inputs of 1 feed a unit with threshold θ = 2 that fires a 1, drawn as equal to an AND gate: a neuron doing logic.",
     "sources": [
@@ -43,12 +44,8 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "record": {
-      "model": "Theseus",
-      "flop": 40.0,
-      "date": "1950-07-02",
-      "estimate": null
-    },
+    "record": null,
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "turing-test",
     "alt": "A person at a terminal types to two closed doors, A and B, and has to guess which one hides the machine.",
     "sources": [
@@ -73,12 +70,8 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "record": {
-      "model": "Theseus",
-      "flop": 40.0,
-      "date": "1950-07-02",
-      "estimate": null
-    },
+    "record": null,
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "dartmouth",
     "alt": "A blackboard reading summer 1956, 2 months, 10 men, under a small network sketch, an arrow and a question mark.",
     "sources": [
@@ -108,7 +101,7 @@
     "kicker": "Frank Rosenblatt · Cornell Aeronautical Laboratory",
     "text": "In July 1958 Frank Rosenblatt's program on an IBM 704 taught itself, after 50 tries, to tell cards marked on the left from cards marked on the right. The New York Times reported that the Navy expected it to \"walk, talk, see, write, reproduce itself\".",
     "more": "The learning rule is the part that lasted: when the machine gets an example wrong, nudge each weight toward the right answer, and leave it alone when it's right. Rosenblatt, a psychologist, wrote it up in Psychological Review that year, and the New York Times headline was \"New Navy Device Learns By Doing\". Custom hardware followed. The Mark I Perceptron of 1960 had an eye of 400 photocells in a 20-by-20 grid, and its weights were potentiometers that electric motors turned whenever it made a mistake. It now belongs to the Smithsonian. Rosenblatt spent the next decade arguing that machines like it could grow into something much bigger.",
-    "why": "Machines that learn their weights from examples begin with Rosenblatt, as does AI's habit of promising the moon.",
+    "why": "Machines that learn their weights from examples begin with Rosenblatt, and so did AI's first hype cycle.",
     "era": "golden-age",
     "kind": "system",
     "compute_flop": 694894.9377361819,
@@ -121,6 +114,7 @@
       "date": "1957-01-01",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "perceptron",
     "alt": "A punch-card grid with its left side shaded feeds through dial-shaped weights into a summing unit that lights a bulb labelled left.",
     "sources": [
@@ -154,11 +148,12 @@
     "estimate": "epoch-likely",
     "compute_of": null,
     "record": {
-      "model": "Pandemonium (morse)",
-      "flop": 600000000.0,
-      "date": "1959-02-01",
-      "estimate": "epoch-speculative"
+      "model": "Samuel Neural Checkers",
+      "flop": 428400000.0,
+      "date": "1959-07-01",
+      "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "samuel-checkers",
     "alt": "A checkers board mid-game, with a chart pinned over it showing skill climbing as the number of games grows.",
     "sources": [
@@ -197,6 +192,7 @@
       "date": "1960-03-30",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "eliza",
     "alt": "A teletype printout: the user types i feel sad and the machine replies WHY DO YOU FEEL SAD?",
     "sources": [
@@ -235,6 +231,7 @@
       "date": "1960-03-30",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "shakey",
     "alt": "A tall boxy robot on wheels with a camera head beside its map of the room, where a blue A* route bends around a wall to the block.",
     "sources": [
@@ -273,6 +270,7 @@
       "date": "1960-03-30",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "perceptrons-book",
     "alt": "XOR on a grid: circles at two opposite corners, squares at the other two, and every dashed straight line tried between them gets a red cross.",
     "sources": [
@@ -307,6 +305,7 @@
       "date": "1960-03-30",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "lighthill",
     "alt": "A 1973 report on a page stamped with a blue snowflake, with snow falling around it: the start of the first AI winter.",
     "sources": [
@@ -345,6 +344,7 @@
       "date": "1960-03-30",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "jelinek-speech",
     "alt": "A sound wave runs into a chain of looping hidden states, then a table of word probabilities (the 0.6, a 0.3, thee 0.1), while a grammar book lies crossed out.",
     "sources": [
@@ -379,6 +379,7 @@
       "date": "1960-03-30",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "xcon",
     "alt": "A stack of IF–THEN rule cards feeds a tall VAX cabinet with tape reels and a row of lights.",
     "sources": [
@@ -412,7 +413,7 @@
     "kicker": "Rumelhart, Hinton & Williams · \"Learning representations by back-propagating errors\", Nature",
     "text": "Four pages in Nature showed how to train hidden layers. Run the network forward, measure the error, then use the chain rule to pass the blame back through every weight. Rumelhart, Hinton and Williams didn't invent the maths. They got people using it.",
     "more": "Seppo Linnainmaa (1970) and Paul Werbos (1974) had the maths first, and in 1967 Shun-ichi Amari trained a classifier by nudging its weights downhill one example at a time, the stochastic gradient descent nearly every network still uses. The paper's best demo was a family-tree network, 720 weights by Epoch AI's count, shown facts about two families, one English and one Italian. Nobody told it about nationality or generations, yet some hidden units came to encode exactly those. In 2024 Hinton shared the Nobel Prize in Physics with John Hopfield.",
-    "why": "Nothing on the rest of this map trains without it.",
+    "why": "Nearly every network on the rest of this map trains with it.",
     "era": "expert-systems",
     "kind": "paper",
     "compute_flop": 673920000.0,
@@ -425,6 +426,7 @@
       "date": "1960-03-30",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "backprop",
     "alt": "A small network with a pink error node on the right; blue arrows run forward across the top, and red arrows carry the error backward through every connection.",
     "sources": [
@@ -467,6 +469,7 @@
       "date": "1989-12-01",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "lenet",
     "alt": "The last digit, 3, of a handwritten zip code on an envelope is cut out and passed through shrinking stacks of feature maps to a lit output for 3, captioned smaller, deeper.",
     "sources": [
@@ -513,6 +516,7 @@
       "date": "1992-05-01",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "td-gammon",
     "alt": "A backgammon board with dice, and an arrow over it labelled vs itself.",
     "sources": [
@@ -555,6 +559,7 @@
       "date": "1994-12-02",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "svm",
     "alt": "Blue circles and red crosses on either side of a wide hatched street, its edges touched by three ringed support points, with an arrow marking the margin's width.",
     "sources": [
@@ -593,6 +598,7 @@
       "date": "1994-12-02",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "deep-blue",
     "alt": "A chess position from 1997 next to two tall black server cabinets dotted with lights.",
     "sources": [
@@ -631,6 +637,7 @@
       "date": "1997-11-15",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "lstm",
     "alt": "A memory pipe runs left to right through a dashed cell, with valves labelled forget, in and out controlling what enters, stays and leaves.",
     "sources": [
@@ -665,6 +672,7 @@
       "date": "2000-11-28",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "darpa-grand-challenge",
     "alt": "A sensor-roofed SUV kicks up desert dust; a dotted route labelled 132 miles runs back toward the mesas, and a chequered finish flag waits ahead.",
     "sources": [
@@ -719,6 +727,7 @@
       "date": "2000-11-28",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "cuda-gpus",
     "alt": "A small CPU chip with four cores above a long graphics card whose chip is a dense grid of hundreds of tiny cores.",
     "sources": [
@@ -756,11 +765,12 @@
     "estimate": null,
     "compute_of": null,
     "record": {
-      "model": "SB-LM",
-      "flop": 1.4494464e+18,
-      "date": "2007-06-22",
-      "estimate": "epoch-likely"
+      "model": "Neural LM",
+      "flop": 6339000000000000.0,
+      "date": "2000-11-28",
+      "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "imagenet",
     "alt": "A wall of small labelled photos (cat, fish, mushroom and more) running off the bottom of the frame.",
     "sources": [
@@ -794,11 +804,12 @@
     "estimate": null,
     "compute_of": null,
     "record": {
-      "model": "SB-LM",
-      "flop": 1.4494464e+18,
-      "date": "2007-06-22",
+      "model": "Unsupervised High-level Feature Learner",
+      "flop": 6e+17,
+      "date": "2012-07-12",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "alexnet",
     "alt": "A cat photo enters two parallel stacks of layers, one labelled GPU 1 and one GPU 2, which cross-connect in places and end in 1,000 outputs.",
     "sources": [
@@ -849,6 +860,7 @@
       "date": "2013-01-16",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "word2vec",
     "alt": "Words as points on a plane: the arrow from man to woman is parallel to the arrow from king to queen, above the sum king − man + woman ≈ queen.",
     "sources": [
@@ -887,6 +899,7 @@
       "date": "2013-01-16",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "dqn",
     "alt": "A Breakout game on an old TV, the ball's dashed path going up a tunnel at the wall's edge, with the note dig a tunnel!",
     "sources": [
@@ -929,6 +942,7 @@
       "date": "2013-01-16",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "gans",
     "alt": "Two silhouettes stand either side of an easel, one painting a picture and the other inspecting it with a magnifier, with arrows marked real! and fake. passing between them.",
     "sources": [
@@ -963,6 +977,7 @@
       "date": "2014-06-18",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "attention-bahdanau",
     "alt": "The words the black cat linked to le chat noir by lines, the strongest drawn bold and crossing, so black lines up with noir.",
     "sources": [
@@ -1000,11 +1015,12 @@
     "estimate": null,
     "compute_of": "ResNet-152",
     "record": {
-      "model": "AlphaGo Fan",
-      "flop": 3.8e+20,
-      "date": "2015-10-01",
+      "model": "Inception v3",
+      "flop": 1e+20,
+      "date": "2015-12-02",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "resnet",
     "alt": "A tall stack of paired layers, bracketed 152 layers, with a blue arrow looping around each pair to add its input back in.",
     "sources": [
@@ -1039,6 +1055,7 @@
       "date": "2016-01-27",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "alphago",
     "alt": "A corner of a Go board with a black stone ringed in red and numbered 37, marked ?! and sitting on the fifth line from the edge.",
     "sources": [
@@ -1085,6 +1102,7 @@
       "date": "2016-09-26",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "sparse-moe",
     "alt": "A gate sends the word cat to four lit boxes in a big grid of small expert boxes; the rest sit idle. Label: 4 of 65,536.",
     "sources": [
@@ -1123,6 +1141,7 @@
       "date": "2016-09-26",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "transformer",
     "alt": "The encoder and decoder stacks drawn as boxes of attention criss-cross and arrow layers, each repeated N times, with the encoder's output arrowing into the decoder.",
     "sources": [
@@ -1161,6 +1180,7 @@
       "date": "2018-05-02",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "bert",
     "alt": "The sentence the [MASK] barked, with arrows from the words on both sides into the gap; dog gets a tick and a crossed-out cat is rejected.",
     "sources": [
@@ -1199,6 +1219,7 @@
       "date": "2019-10-30",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "scaling-laws",
     "alt": "One log-log plot of loss against compute, data and parameters, its dots falling so straight that a ruler laid along them touches nearly every one.",
     "sources": [
@@ -1233,6 +1254,7 @@
       "date": "2020-05-28",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "gpt-3",
     "alt": "A stick figure stands next to a tower of stacked books many times its height, labelled 175B.",
     "sources": [
@@ -1279,6 +1301,7 @@
       "date": "2020-05-28",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "ddpm",
     "alt": "A row of grey image frames with an arrow above labelled 'add noise' and a curved arrow back underneath labelled 'undo it, step by step', with a small house drawing at the clean end.",
     "sources": [
@@ -1325,6 +1348,7 @@
       "date": "2020-05-28",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "alphafold2",
     "alt": "A string of beads, the amino-acid chain, curls up into blue helices and yellow folded arrows: a protein in 3D.",
     "sources": [
@@ -1367,6 +1391,7 @@
       "date": "2020-05-28",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "clip-dalle",
     "alt": "An armchair shaped like an avocado, under a caption card reading avocado armchair: a picture drawn from a sentence.",
     "sources": [
@@ -1404,11 +1429,12 @@
     "estimate": null,
     "compute_of": "InstructGPT 175B",
     "record": {
-      "model": "FLAN 137B",
+      "model": "LaMDA-PT / FLAN 137B",
       "flop": 2.047e+24,
       "date": "2021-09-03",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "instructgpt",
     "alt": "A tall grey block labelled '175B GPT-3' next to a small green block labelled '1.3B' with a star above it marked 'preferred'.",
     "sources": [
@@ -1442,11 +1468,12 @@
     "estimate": "epoch-likely",
     "compute_of": null,
     "record": {
-      "model": "Minerva (540B)",
+      "model": "PaLM / Minerva (540B)",
       "flop": 2.7415e+24,
       "date": "2022-06-29",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "stable-diffusion",
     "alt": "Four panels in a loop: pure noise, then a faint sailboat, then a clearer one, then a finished sailboat under the sun, each step removing a little noise.",
     "sources": [
@@ -1492,11 +1519,12 @@
     "estimate": null,
     "compute_of": null,
     "record": {
-      "model": "Minerva (540B)",
+      "model": "PaLM / Minerva (540B)",
       "flop": 2.7415e+24,
       "date": "2022-06-29",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "chip-export-controls",
     "alt": "A graphics chip labelled A100 sits in a shipping crate stamped licence required, and the dotted route from the crate to a distant port is crossed out in red.",
     "sources": [
@@ -1530,11 +1558,12 @@
     "estimate": "epoch-speculative",
     "compute_of": "GPT-3.5",
     "record": {
-      "model": "Minerva (540B)",
+      "model": "PaLM / Minerva (540B)",
       "flop": 2.7415e+24,
       "date": "2022-06-29",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "chatgpt",
     "alt": "A laptop showing a chat window, with a queue of people that starts as tiny dots far away and winds up to the screen.",
     "sources": [
@@ -1568,11 +1597,12 @@
     "estimate": null,
     "compute_of": "LLaMA-65B",
     "record": {
-      "model": "Minerva (540B)",
+      "model": "PaLM / Minerva (540B)",
       "flop": 2.7415e+24,
       "date": "2022-06-29",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "llama",
     "alt": "A llama carrying a stack of four boxes labelled 7B, 13B, 33B and 65B.",
     "sources": [
@@ -1615,6 +1645,7 @@
       "date": "2023-03-14",
       "estimate": null
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "gpt-4",
     "alt": "A bar-exam answer sheet with GPT-4 written in the name box and 298/400 circled in red.",
     "sources": [
@@ -1673,6 +1704,7 @@
       "date": "2023-12-06",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "eu-ai-act",
     "alt": "A thick rulebook titled AI Act 2024 with four coloured tabs down its edge, banned, high, limited and minimal, one per risk tier.",
     "sources": [
@@ -1716,6 +1748,7 @@
       "date": "2023-12-06",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "o1",
     "alt": "A speech bubble of working-out in which x = 3? is crossed out, then wait…, another false start crossed out, and finally a green box with x = 7.",
     "sources": [
@@ -1754,6 +1787,7 @@
       "date": "2023-12-06",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "deepseek-r1",
     "alt": "A cheerful whale spouting in the sea beneath a stock chart that climbs and then plunges, marked −$589B.",
     "sources": [
@@ -1781,9 +1815,9 @@
     "title": "Coding agents",
     "short": "coding agents",
     "kicker": "Anthropic · Claude Code",
-    "text": "Since 2021 coding models had suggested the next line and waited for you. On 24 February 2025 Anthropic's Claude Code, a terminal tool, let the model search a codebase, edit files, run the tests and push the result itself.",
-    "more": "It launched as a \"limited research preview\" alongside Claude 3.7 Sonnet, and Anthropic said that in early testing it finished, in one pass, tasks that would normally take 45 minutes or more by hand. It was generally available by May. OpenAI answered with the open-source Codex CLI in April and, in May, a cloud Codex agent that worked on many tasks in parallel. GitHub Copilot, which since 2021 had offered grey text you accepted with Tab, suddenly looked like autocomplete. Anthropic's November 2026 prospectus says \"Claude Code shifted the market's understanding of what frontier models could do\", and that NASA engineers used it to plan navigation commands for the Perseverance rover.",
-    "why": "Language models stopped advising programmers and started doing the work, and for many of them it was the biggest change of 2025.",
+    "text": "Through 2024 coding agents such as Devin were demos and previews, and most programmers still took suggestions line by line. In February 2025 Anthropic's Claude Code put an agent in the terminal that searched code, edited files, ran the tests and pushed. It caught on.",
+    "more": "It launched as a \"limited research preview\" alongside Claude 3.7 Sonnet. Anthropic said that in early testing it finished, in one pass, tasks that would normally take 45 minutes or more by hand, and it was generally available by May. It wasn't alone. GitHub had given Copilot an agent mode 18 days earlier, OpenAI released the open-source Codex CLI in April and a cloud Codex agent in May, and SWE-agent and Devin had shown the idea in 2024. Anthropic's prospectus claims \"Claude Code shifted the market's understanding of what frontier models could do in collaboration with software developers\", and says NASA engineers used it to plan navigation commands for the Perseverance rover.",
+    "why": "This is when coding agents went from demos to everyday tools, and for many programmers that was the biggest change of 2025.",
     "era": "scale",
     "kind": "system",
     "compute_flop": 3.35e+25,
@@ -1796,6 +1830,7 @@
       "date": "2025-02-17",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "claude-code",
     "alt": "A terminal window with the prompt '> fix the bug', a diff with one red and two green lines, and a green tick beside 'tests pass'.",
     "sources": [
@@ -1820,8 +1855,20 @@
         "url": "https://openai.com/index/introducing-codex/"
       },
       {
-        "label": "GitHub, \"Introducing GitHub Copilot: your AI pair programmer\" (2021)",
-        "url": "https://github.blog/2021-06-29-introducing-github-copilot-ai-pair-programmer/"
+        "label": "TechCrunch, \"OpenAI debuts Codex CLI, an open source coding tool for terminals\" (16 Apr 2025)",
+        "url": "https://techcrunch.com/2025/04/16/openai-debuts-codex-cli-an-open-source-coding-tool-for-terminals/"
+      },
+      {
+        "label": "GitHub, \"GitHub Copilot: The agent awakens\" (6 Feb 2025)",
+        "url": "https://github.blog/news-insights/product-news/github-copilot-the-agent-awakens/"
+      },
+      {
+        "label": "Cognition, \"Introducing Devin, the first AI software engineer\" (2024)",
+        "url": "https://cognition.ai/blog/introducing-devin"
+      },
+      {
+        "label": "Yang et al., \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering\" (2024)",
+        "url": "https://arxiv.org/abs/2405.15793"
       }
     ]
   },
@@ -1833,7 +1880,7 @@
     "kicker": "Anthropic · Project Glasswing",
     "text": "In April Anthropic announced a model it wasn't going to release to the public. By its own count, Claude Mythos Preview had found thousands of high-severity security holes, some in every major operating system and browser. It went to Apple, Google, Microsoft and critical-software maintainers.",
     "more": "Two of its finds, both since patched: a 27-year-old OpenBSD bug that let anyone crash a machine just by connecting to it, and a 16-year-old one in FFmpeg, on a line automated testers had run five million times. Project Glasswing had eleven launch partners and over 40 maintainer groups. In June Anthropic's general release sent some risky cyber questions to an older model, while a less restricted version stayed with partners. That month Executive Order 14409 let developers give the US government up to 30 days with such models before wider release. In September OpenAI rolled GPT-6 Astra out to a limited set of organisations first, and Google gave Gemini 4 to vetted cyber defenders before anyone else.",
-    "why": "Holding back a frontier model for what it could do was new in April 2026, and by December other labs were launching the same way.",
+    "why": "Holding a frontier model back and handing it to defenders first was new in April 2026, and by December other labs were launching the same way.",
     "era": "scale",
     "kind": "model",
     "compute_flop": null,
@@ -1847,6 +1894,7 @@
       "date": "2025-07-09",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "mythos-glasswing",
     "alt": "A glass-winged butterfly spread over a page of code, with bugs circled in red all around it, captioned for defenders only.",
     "sources": [
@@ -1897,6 +1945,7 @@
       "date": "2025-07-09",
       "estimate": "epoch-speculative"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "erdos-unit-distance",
     "alt": "A triangular lattice of yellow points joined by unit-length blue lines labelled '1', beside a chart of pairs against points where a 'found' line climbs above the dashed 'guess' line.",
     "sources": [
@@ -1925,7 +1974,7 @@
     "short": "the Riemann claim",
     "kicker": "Levent Alpöge, working with Claude · Anthropic",
     "text": "Anthropic's Levent Alpöge, on leave from Harvard, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean, about 17 million lines; a 76,000-line rewrite followed five days later. No human-readable proof exists yet.",
-    "more": "Six weeks earlier an OpenAI model had claimed that every zeta zero lies between 1/8 and 7/8, a strip nobody had managed. Lean accepts that proof; no journal has reviewed it. The Lean FRO and the Mathlib Initiative certified Alpöge's proof on 21 November, and Rubinstein and Sutherland checked Luke Sernau's short version. The Clay Institute has declared nothing solved. OpenAI's Lean-formalised Navier–Stokes blow-up needs an outside force, and its Lean and written proofs disagree in places, though Zhen Lei and Xiao Ren have posted a simplified, self-contained proof of it. A no-force claim by Alpöge and Tristan Buckmaster can't be fully checked yet. OpenAI's claimed 4D Poincaré disproof passes Lean's comparator check, Qiuyu Ren reports, but is unreviewed.",
+    "more": "Six weeks earlier an OpenAI model had claimed that every nontrivial zeta zero has real part between 1/8 and 7/8, a strip nobody had managed. Lean accepts that proof; no journal has reviewed it. The Lean FRO and the Mathlib Initiative certified Alpöge's proof on 21 November, and Rubinstein and Sutherland checked Luke Sernau's short version. The Clay Institute has declared nothing solved. OpenAI's Lean-formalised Navier–Stokes blow-up needs an outside force, and its Lean and written proofs disagree in places, though Zhen Lei and Xiao Ren have posted a simplified, self-contained proof of it. Alpöge and Tristan Buckmaster's no-force claim can't yet be fully checked. OpenAI's claimed 4D Poincaré disproof passes Lean's comparator check, Qiuyu Ren reports, but is unreviewed.",
     "why": "For the first time, the most famous open problem in mathematics has a proof that a machine accepts and people cannot yet follow.",
     "era": "scale",
     "kind": "event",
@@ -1940,6 +1989,7 @@
       "date": "2026-09-03",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "riemann-alpoge",
     "alt": "A 4-page paper beside a towering printout labelled 17M lines of Lean with a green tick, and a silhouetted reader with a question mark over their head.",
     "sources": [
@@ -2011,8 +2061,8 @@
     "title": "Now",
     "short": "where we are now",
     "kicker": "Epoch AI's estimate for the largest training run",
-    "text": "The largest training run on record, GPT-6 Astra, took an estimated 9×10²⁶ FLOP, about a billion trillion times the perceptron. The strongest models now go to vetted defenders first, and the boldest maths claims arrive as Lean files before anyone has read them.",
-    "more": "That top number is Epoch AI's estimate, somewhere between 5×10²⁶ and 2×10²⁷ FLOP; OpenAI hasn't confirmed it, and Anthropic doesn't publish sizes either. Both labs now sell their newest models with the safety catches on and keep the less restricted versions for vetted organisations. The largest open-weights model, Moonshot's Kimi K3, has 2.8 trillion parameters, and anyone can download it. The open question is from 5 December: Anthropic and OpenAI said their researchers, testing unreleased models, had found weaknesses in some of the cryptography that protects the internet, without saying which. Both are moving their own systems to post-quantum standards by mid-2027. Ask again next year.",
+    "text": "The biggest training run on record, GPT-6 Astra, took an estimated 9×10²⁶ FLOP, about a billion trillion times the perceptron. The strongest models' least restricted versions go only to vetted defenders, and the boldest maths claims arrive with Lean proofs, sometimes before anyone reads them.",
+    "more": "That top number is Epoch AI's estimate, somewhere between 5×10²⁶ and 2×10²⁷ FLOP; OpenAI hasn't confirmed it, and Anthropic doesn't publish sizes either. Both labs now sell their newest models with the safety catches on and keep the less restricted versions for vetted organisations. The largest open-weights model, Moonshot's Kimi K3, has 2.8 trillion parameters, and anyone can download it. The open question is from 5 December: Anthropic and OpenAI said their researchers, testing unreleased models, had found weaknesses in some of the cryptography that protects the internet, without saying which. Both are moving their own systems to post-quantum standards in the first half of 2027. Ask again next year.",
     "why": "By the end of 2026 the hard questions were about access and checking: who gets the strongest models, and how anyone verifies what they produce.",
     "era": "scale",
     "kind": "event",
@@ -2026,6 +2076,7 @@
       "date": "2026-09-03",
       "estimate": "epoch-likely"
     },
+    "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "now",
     "alt": "A ruler marked in powers of ten, 10⁵ up to 10²⁶, runs out at the top, where a strip of tape has been added to reach 10²⁷, with a pen lying beside it.",
     "sources": [

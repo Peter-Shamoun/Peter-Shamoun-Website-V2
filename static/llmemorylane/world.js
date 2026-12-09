@@ -65,6 +65,7 @@ export class World {
       posts.get(k).push(it);
     }
     let acc = 0;
+    const yearsLettered = new Set();
     for (let i = 0; i < N - 1; i += step) {
       const j = Math.min(N - 1, i + step + 1);
       const u = road[i].u;
@@ -95,8 +96,12 @@ export class World {
         path(line(a.x, a.y, a.x + (dx / d) * reach, a.y + (dy / d) * reach, it.i + 3, { rough: 0.6, once: true }), { "stroke-width": 1.4, "stroke-dasharray": "4 5", "vector-effect": "non-scaling-stroke" }, g);
         el("circle", { cx: f1(a.x), cy: f1(a.y), r: f1(pu * 0.045), class: "stone" }, g);
         path(ellipse(a.x, a.y, pu * 0.09, pu * 0.09, it.i + 11, { once: true }), { "stroke-width": 1.6, "vector-effect": "non-scaling-stroke" }, g);
-        const t = el("text", { x: f1(a.x - (dx / d) * pu * 0.13), y: f1(a.y - (dy / d) * pu * 0.13 + pu * 0.018), "font-size": f1(pu * 0.05), "text-anchor": "middle", class: "post-year" }, g);
-        t.textContent = st.year || "";
+        // each year is lettered once, at its first post (#102)
+        if (st.year && !yearsLettered.has(st.year)) {
+          yearsLettered.add(st.year);
+          const t = el("text", { x: f1(a.x - (dx / d) * pu * 0.13), y: f1(a.y - (dy / d) * pu * 0.13 + pu * 0.018), "font-size": f1(pu * 0.05), "text-anchor": "middle", class: "post-year" }, g);
+          t.textContent = st.year;
+        }
       }
     }
     // era names lettered on the ground, near where each district starts
@@ -254,23 +259,11 @@ export class World {
     const labels = [];
     for (const lb of this.labels) { const L = lb.L, len = L.text.length * L.fs * 0.55; labels.push({ x: L.x + Math.cos(L.a) * len / 2, y: L.y + Math.sin(L.a) * len / 2, r: len / 2 + L.fs }); }
     const tb = this.titleBox;
-    let acc = 0, side = 1;
     const out = [];
-    for (let j = 1; j < road.length; j++) {
-      const p = road[j], q = road[j - 1];
-      acc += Math.hypot(p.x - q.x, p.y - q.y);
-      if (acc < p.u * 0.22) continue;
-      acc = r() * p.u * 0.12;
-      if (r() < 0.15) continue; // sparse
-      const pool = byEra[eraAt(j)];
-      if (!pool) continue;
-      const pr = pool[Math.floor(r() * pool.length)];
-      side = r() < 0.7 ? -side : side;
-      const hgt = p.u * (0.26 + r() * 0.1), sc = hgt / pr.h, wid = pr.w * sc;
-      const rad = Math.max(wid, hgt) * 0.6;
-      // try the verge first, then further out into the district
-      let spot = null;
-      for (const reach of [0.2, 0.42, 0.7, 0.95]) {
+    // place prop `pr` beside road point j at height `hgt`, on `side`, as near the verge as it fits
+    const place = (j, pr, hgt, side, reaches, extra = {}) => {
+      const p = road[j], sc = hgt / pr.h, wid = pr.w * sc, rad = Math.max(wid, hgt) * 0.6;
+      for (const reach of reaches) {
         const off = p.u * (reach + r() * 0.08) + wid * 0.3;
         const gx = p.x - Math.sin(p.th) * off * side, gy = p.y + Math.cos(p.th) * off * side; // ground point
         const cx = gx, cy = gy - hgt * 0.5;
@@ -283,15 +276,44 @@ export class World {
         if (hitsCard || labels.some((l) => Math.hypot(l.x - cx, l.y - cy) < l.r + rad)) continue;
         if (tb && cx + rad > tb.x0 && cx - rad < tb.x1 && cy + rad > tb.y0 && cy - rad < tb.y1) continue;
         let onRoad = false; // a bend may bring the road back near
-        for (let k = Math.max(0, j - 60); k < Math.min(road.length, j + 60) && !onRoad; k += 2) onRoad = Math.hypot(road[k].x - cx, road[k].y - cy) < road[k].u * 0.11 + rad * 0.7;
+        for (let k = Math.max(0, j - 80); k < Math.min(road.length, j + 80) && !onRoad; k += 2) onRoad = Math.hypot(road[k].x - cx, road[k].y - cy) < road[k].u * 0.11 + rad * 0.7;
         if (onRoad || out.some((o) => Math.hypot(o.cx - cx, o.cy - cy) < o.rad + rad)) continue;
-        spot = { gx, gy, cx, cy };
-        break;
+        const ay = (pr.anchor_y || pr.h) * sc;
+        const prop = { file: pr.file, name: pr.name || "", x: gx - wid / 2, y: gy - ay, w: wid, h: pr.h * sc, cx, cy, rad, rot: (p.th + 0.36) * 0.42, el: null, ...extra };
+        out.push(prop);
+        return prop;
       }
-      if (!spot) continue;
-      const { gx, gy, cx, cy } = spot;
-      const ay = (pr.anchor_y || pr.h) * sc;
-      out.push({ file: pr.file, name: pr.name || "", x: gx - wid / 2, y: gy - ay, w: wid, h: pr.h * sc, cx, cy, rad, rot: (p.th + 0.36) * 0.42, el: null });
+      return null;
+    };
+    // One landmark per era, about 2.5x the others (#102), on the stretch of road a flight crosses:
+    // from the middle of the district outwards until it fits.
+    const LANDMARK = { "cybernetics": "telegraph pole", "golden-age": "vintage car", "winter-1": "snowy pine", "expert-systems": "desk terminal",
+      "winter-2": "lisp machine for sale", "statistical": "bookshelf", "deep-learning": "gaming tower", "attention": "server rack", "scale": "cooling tower" };
+    for (const e of eras) {
+      const pool = byEra[e.id];
+      if (!pool) continue;
+      const pr = pool.find((q) => q.name === LANDMARK[e.id]) || pool[0];
+      const mid = Math.round((e.from + e.to) / 2), span = Math.max(1, e.to - e.from);
+      for (let t = 0, done = false; t < span * 0.6 && !done; t += 2) {
+        for (const j of [mid + t, mid - t]) {
+          if (j < 1 || j >= road.length || done) continue;
+          for (const sd of [1, -1]) if (!done && place(j, pr, road[j].u * 0.72, sd, [0.25, 0.5, 0.8, 1.1, 1.4], { landmark: true })) done = true;
+        }
+      }
+    }
+    // then the scatter
+    let acc = 0, side = 1;
+    for (let j = 1; j < road.length; j++) {
+      const p = road[j], q = road[j - 1];
+      acc += Math.hypot(p.x - q.x, p.y - q.y);
+      if (acc < p.u * 0.22) continue;
+      acc = r() * p.u * 0.12;
+      if (r() < 0.15) continue; // sparse
+      const pool = byEra[eraAt(j)];
+      if (!pool) continue;
+      const pr = pool[Math.floor(r() * pool.length)];
+      side = r() < 0.7 ? -side : side;
+      place(j, pr, p.u * (0.26 + r() * 0.1), side, [0.2, 0.42, 0.7, 0.95]);
     }
     this.props = out;
   }
@@ -300,7 +322,7 @@ export class World {
     // far views (a 1943 card under 40 px) show no props at all: the map reads as a map
     for (const p of this.props) {
       const px = p.h * view.z;
-      const on = view.z * UNIT > 40 && px > 14 && px < 900 && p.cx + p.rad > vx0 && p.cx - p.rad < vx1 && p.cy + p.rad > vy0 && p.cy - p.rad < vy1;
+      const on = view.z * UNIT > 40 && px > 14 && px < (p.landmark ? 1400 : 900) && p.cx + p.rad > vx0 && p.cx - p.rad < vx1 && p.cy + p.rad > vy0 && p.cy - p.rad < vy1;
       if (on && !p.el) {
         const im = new Image();
         im.alt = ""; im.decoding = "async"; im.draggable = false;

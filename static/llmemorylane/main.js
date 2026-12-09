@@ -448,7 +448,7 @@ async function boot() {
     get lastDur() { return camera.lastDur; },
     get lastS() { return camera.lastS; },
     cards: () => world.cards.size,
-    props: () => ({ placed: world.props.length, shown: world.props.filter((p) => p.el).length }),
+    props: () => ({ placed: world.props.length, shown: world.props.filter((p) => p.el).length, landmarks: world.props.filter((p) => p.landmark).map((p) => p.name) }),
     hasPhoto: (id) => photos.has(id) && !world.badPhoto.has(id),
   };
 

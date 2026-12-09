@@ -345,8 +345,8 @@ body.free .resume { display: inline-block; }
 /* the stamp hangs under the picture and is framed with it, so it stays clear of the home link (#63) */
 
 /* phones: the sheet leads with the photo, and says when there's more below (#62) */
-.r-pic { margin: -4px 0 12px; }
-.r-pic img { display: block; width: 100%; height: auto; max-height: 46vh; object-fit: contain; background: #ece9df; border: 1.5px solid var(--ink); border-radius: 2px 4px 3px 2px; }
+.r-pic { margin: 2px 0 10px; }
+.r-pic img { display: block; width: 100%; height: auto; max-height: var(--pic-max, 30vh); object-fit: contain; background: #ece9df; border: 1.5px solid var(--ink); border-radius: 2px 4px 3px 2px; }
 .r-pic .r-photo { margin: 6px 0 0; padding: 0; border: 0; }
 .r-cue { position: sticky; bottom: -18px; margin: 0 -24px -18px; padding: 26px 0 8px; text-align: center; font: 15px var(--hand); color: #c2410c; background: linear-gradient(rgba(251, 250, 246, 0), var(--paper) 55%); pointer-events: none; opacity: 0; transition: opacity .2s; }
 .reader.below .r-cue { margin: 0 -16px -14px; bottom: -14px; }

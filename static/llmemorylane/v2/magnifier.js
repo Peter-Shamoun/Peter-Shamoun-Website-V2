@@ -45,7 +45,7 @@ export class Magnifier {
     const dx = Math.min(40, 140 / Math.max(1, cols - 1)), dy = rows === 3 ? 52 : 60;
     const cell = Math.min(dx, dy) * 0.66;
     const pos = this.early.map((it, n) => {
-      const r = Math.floor(n / cols), c = n % cols, cc = r % 2 ? cols - 1 - c : c;
+      const r = Math.floor(n / cols), cc = n % cols; // every row reads left to right
       return [LX + (cc - (cols - 1) / 2) * dx, LY + (r - (rows - 1) / 2) * dy + 4];
     });
     // the road: straight runs joined by hairpins, drawn twice like a pen line
@@ -54,10 +54,10 @@ export class Magnifier {
       if (!n) { d = `M${f1(x - dx * 0.6)} ${f1(y)}L${f1(x)} ${f1(y)}`; return; }
       const [px, py] = pos[n - 1];
       if (py === y) d += `L${f1(x)} ${f1(y)}`;
-      else { const side = x > LX ? 1 : -1, bx = px + side * dx * 0.6; d += `C${f1(bx)} ${f1(py)} ${f1(bx)} ${f1(y)} ${f1(x)} ${f1(y)}`; }
+      else d += `C${f1(px + dx * 0.9)} ${f1(py + dy * 0.45)} ${f1(x - dx * 0.9)} ${f1(y - dy * 0.55)} ${f1(x)} ${f1(y)}`; // sweep back to the next row
     });
     const [lx, ly] = pos[N - 1];
-    d += `L${f1(lx + (Math.floor((N - 1) / cols) % 2 ? -1 : 1) * dx * 0.7)} ${f1(ly)}`;
+    d += `L${f1(lx + dx * 0.7)} ${f1(ly)}`;
     const g = el("g", {}, this.inner);
     // era tint under each stop, so the districts read as patches
     pos.forEach(([x, y], n) => el("circle", { cx: f1(x), cy: f1(y), r: f1(cell * 0.95), class: "mag-land d-" + this.stops[this.early[n].i].era }, g));
@@ -87,20 +87,39 @@ export class Magnifier {
     this.el.appendChild(note);
   }
 
-  // place the lens over the corner it magnifies, kept inside the safe area; shown on the whole map only
-  update(show, camera, safeTop, safeBottom, W) {
+  // Place the lens near the corner it magnifies, as one composition with the rest of the first
+  // screen (#24): its rim, its note (above it) and its handle keep clear of the title, the HUD and
+  // the walk bar, and of the cards after 1989, which stay visible beside it.
+  update(show, camera, safeTop, safeBottom, W, avoid = []) {
     if (!this.el) return;
     if (show !== this.on) { this.on = show; this.el.classList.toggle("on", show); }
     if (!show) return;
-    const S = Math.max(230, Math.min(460, Math.min(W * 0.92, (safeBottom - safeTop) * 0.68)));
-    const u = S / 400;
-    let [sx, sy] = camera.toScreen(this.box.cx, this.box.cy);
-    const r = (LR + 16) * u;
-    sx = Math.max(r + 6, Math.min(W - r - 6, sx));
-    // the lens stays in the safe area; the handle may tuck under the walk bar
-    sx = Math.min(W - (366 - LX) * u - 4, sx);
-    sy = Math.max(safeTop + r + 30, Math.min(safeBottom - r, sy));
+    const S = Math.max(220, Math.min(440, Math.min(W * 0.9, (safeBottom - safeTop) * 0.66)));
+    const u = S / 400, r = (LR + 14) * u;
+    const [cx, cy] = camera.toScreen(this.box.cx, this.box.cy);
+    const z = camera.view.z;
+    const later = this.map.items.filter((it) => (this.stops[it.i].year || 0) >= 1990).map((it) => {
+      const [x, y] = camera.toScreen(it.x, it.y);
+      return { x, y, r: it.R * z * 0.62 };
+    });
+    const H = safeBottom;
+    const over = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    let best = null;
+    for (let gy = -3; gy <= 2; gy++) {
+      for (let gx = -2; gx <= 4; gx++) {
+        const sx = cx + gx * r * 0.45, sy = cy + gy * r * 0.45;
+        const lens = { x0: sx - r, y0: sy - r, x1: sx + r, y1: sy + r };
+        const note = { x0: sx - r * 0.9, y0: sy - r - 40, x1: sx + r * 1.1, y1: sy - r - 6 };
+        const handle = { x0: sx + r * 0.55, y0: sy + r * 0.55, x1: sx + (366 - LX) * u, y1: sy + (366 - LY) * u };
+        let cost = Math.hypot(sx - cx, sy - cy) / r * 40;
+        // off screen, or into the HUD / walk bar
+        if (lens.x0 < 4 || lens.x1 > W - 4 || lens.y0 < safeTop + 4 || lens.y1 > H + 2 || note.y0 < safeTop) cost += 1e6;
+        for (const A of avoid) cost += (over(lens, A) * 3 + over(note, A) * 3 + over(handle, A)) / 40;
+        for (const c of later) { const d = Math.hypot(c.x - sx, c.y - sy); if (d < r + c.r) cost += (r + c.r - d) * 4; }
+        if (!best || cost < best.cost) best = { sx, sy, cost };
+      }
+    }
     this.el.style.width = this.el.style.height = S.toFixed(0) + "px";
-    this.el.style.transform = `translate(${(sx - LX * u).toFixed(1)}px, ${(sy - LY * u).toFixed(1)}px)`;
+    this.el.style.transform = `translate(${(best.sx - LX * u).toFixed(1)}px, ${(best.sy - LY * u).toFixed(1)}px)`;
   }
 }

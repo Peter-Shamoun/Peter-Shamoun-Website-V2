@@ -129,7 +129,7 @@ export function overviewFor(map, safe, turn = false) {
   for (const it of map.items) pts.push([it.x - it.R, it.y - it.R], [it.x + it.R, it.y + it.R], [it.x - it.R, it.y + it.R], [it.x + it.R, it.y - it.R]);
   for (let j = 0; j < map.road.length; j += 8) pts.push([map.road[j].x, map.road[j].y]);
   const b0 = map.bbox;
-  pts.push([b0.x0, b0.y0], [b0.x1, b0.y0]); // the title's corner
+  if (!turn) pts.push([b0.x0, b0.y0], [b0.x1, b0.y0]); // the title's corner (phones letter the title in the HUD)
   let best = null;
   for (let deg = turn ? -40 : 0; deg <= (turn ? 40 : 0); deg += 5) {
     const r = (deg * Math.PI) / 180, c = Math.cos(r), sn = Math.sin(r);

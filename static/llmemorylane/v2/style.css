@@ -265,7 +265,7 @@ body.free .resume { display: inline-block; }
 .mag-era.cold { fill: #5f7f9f; }
 .mag-stop:hover .mag-card { stroke: #e8590c; stroke-width: 1.6; }
 .mag-year { font-family: var(--hand); fill: var(--ink-soft); }
-.mag-note { position: absolute; left: 46%; top: 7%; transform: translateY(-100%) rotate(-4deg); margin: 0; font: 1.05rem/1.2 var(--hand); color: #c2410c; width: max-content; max-width: min(17rem, 48vw); }
+.mag-note { position: absolute; left: 30%; top: 9%; transform: translateY(-100%) rotate(-3deg); margin: 0; font: 1.05rem/1.2 var(--hand); color: #c2410c; width: max-content; max-width: min(17rem, 48vw); }
 @media (prefers-reduced-motion: reduce) { .magnifier, .magnifier.on { transition: none; } }
 
 /* the finale: the road lit up in sequence */
@@ -288,3 +288,6 @@ body.free .resume { display: inline-block; }
 .ghost { position: absolute; left: -14px; bottom: 6px; border: 2px dashed #868e96; border-radius: 3px; background: rgba(251, 250, 246, .85); pointer-events: none; }
 .ghost span { position: absolute; left: 0; top: 100%; margin-top: 4px; font: 15px var(--hand); color: var(--ink-soft); white-space: nowrap; }
 .ms[data-lod="far"] .ghost { display: none; }
+
+/* phones turn the whole-map view, so the title moves into the HUD instead of lying sideways */
+.portrait .map-title:not(.start) { display: none; }

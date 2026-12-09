@@ -120,10 +120,18 @@ async function boot() {
       const p = camera.progress, from = flightFrom >= 0 ? flightFrom : flightTo;
       readout.fix = { i: p < 0.9 ? from : flightTo, year: stops[from].year + (stops[flightTo].year - stops[from].year) * p };
     } else readout.fix = !free && cur >= 0 && !ended ? { i: cur, year: null } : null;
-    readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: "the whole map", cmp: span } : null;
+    readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: box.portrait ? "LLMemoryLane, the whole map" : "the whole map", cmp: span } : null;
     readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
     document.body.classList.toggle("far", far);
-    magnifier.update(far && !moving, camera, H / 2 + s.cy - s.h / 2, H / 2 + s.cy + s.h / 2, W);
+    if (far && !moving) {
+      const rect = (el) => { const r = el.getBoundingClientRect(); return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }; };
+      const tb = world.titleBox, avoid = [rect($(".hud")), rect($(".walk")), rect($(".minimap"))];
+      if (tb && !box.portrait) {
+        const c = [[tb.x0, tb.y0], [tb.x1, tb.y0], [tb.x0, tb.y1], [tb.x1, tb.y1]].map(([x, y]) => camera.toScreen(x, y));
+        avoid.push({ x0: Math.min(...c.map((q) => q[0])), y0: Math.min(...c.map((q) => q[1])), x1: Math.max(...c.map((q) => q[0])), y1: Math.max(...c.map((q) => q[1])) });
+      }
+      magnifier.update(true, camera, H / 2 + s.cy - s.h / 2, H / 2 + s.cy + s.h / 2, W, avoid);
+    } else magnifier.update(false);
     const near = Math.round(pos);
     const era = far ? "overview" : stops[near].era;
     if (era !== lastNear) { lastNear = era; weather.set(era); }

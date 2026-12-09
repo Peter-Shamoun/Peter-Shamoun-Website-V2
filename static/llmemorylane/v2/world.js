@@ -108,6 +108,7 @@ export class World {
     }
     // the title, lettered large in the empty corner above the start, to be read from the whole-map view
     const T = placeTitle(this.map, 13), fs = T.fs;
+    this.titleBox = { x0: T.x - fs * 0.2, y0: T.y - fs, x1: T.x + fs * 6.8, y1: T.y + fs * 1.2 };
     const ttl = el("g", { class: "map-title" }, this.svgAt({ x0: T.x - fs, y0: T.y - fs * 1.2, x1: T.x + fs * 8, y1: T.y + fs * 1.6 }, "label"));
     const tx = T.x, ty = T.y;
     el("text", { x: f1(tx), y: f1(ty), "font-size": f1(fs) }, ttl).textContent = "LLMemoryLane";

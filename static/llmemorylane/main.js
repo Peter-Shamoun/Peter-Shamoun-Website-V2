@@ -4,7 +4,7 @@
 // milestone to the next; or you take over (drag, wheel, pinch) and wander. Click any milestone to
 // fly to it, O for the whole map, R or "back to the walk" to return to where the walk left off.
 
-import { loadAll, buildStops, ERAS, UNIT } from "./data.js";
+import { loadAll, buildStops, ERAS, UNIT, ROOT } from "./data.js";
 import { layoutMap, frameFor, pairFor, overviewFor, walkPos } from "./layout.js";
 import { World } from "./world.js";
 import { Camera } from "./camera.js";
@@ -442,9 +442,12 @@ async function boot() {
     get lastDur() { return camera.lastDur; },
     get lastS() { return camera.lastS; },
     cards: () => world.cards.size,
+    props: () => ({ placed: world.props.length, shown: world.props.filter((p) => p.el).length }),
     hasPhoto: (id) => photos.has(id) && !world.badPhoto.has(id),
   };
 
+  // roadside props arrive after the first paint; the map works without them
+  fetch(ROOT + "illus/props/props.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((m) => { if (m) { world.setProps(m); render(camera.view, false); } });
   ready = true;
   camera.resize(W, H);
   controls();

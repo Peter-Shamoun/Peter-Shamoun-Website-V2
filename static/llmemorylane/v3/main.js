@@ -50,7 +50,7 @@ async function getJSON(f) {
   return r.json();
 }
 const fromData = (name) => getJSON("data/" + name).catch(() => getJSON("../data/" + name));
-const [events, markerData, pa, pb, include] = await Promise.all([
+const [events, markerData, pa, pb, include, illusV3] = await Promise.all([
   fromData("events.json"),
   // markers.json: [{date|year, label, label_short?}], drawn as flags on the ground line
   getJSON("data/markers.json").catch(() => []),
@@ -58,7 +58,14 @@ const [events, markerData, pa, pb, include] = await Promise.all([
   getJSON("../data/photos-b.json").catch(() => []),
   // include.json: an optional array of ids to show. Empty or missing means every entry.
   getJSON("include.json").catch(() => null),
+  // ../illus/v3/index.json: the redrawn, self-framed drawings (ids, or {id, w, h}; default 480×360)
+  getJSON("../illus/v3/index.json").catch(() => []),
 ]);
+const framed = {};
+for (const d of Array.isArray(illusV3) ? illusV3 : []) {
+  const o = typeof d === "string" ? { id: d } : d;
+  if (o && o.id) framed[o.id] = { w: o.w || 480, h: o.h || 360 };
+}
 
 const photos = {};
 for (const p of [...pa, ...pb]) {
@@ -89,11 +96,14 @@ const frag = document.createDocumentFragment();
 stops.forEach((s, i) => {
   const { e, photo } = s;
   const a = document.createElement("article");
-  a.className = "stop" + (photo ? " has-photo" : " has-drawing");
+  // a photo gets a paper mat and a slight tilt; a v3 drawing brings its own mat; an old square drawing stands bare
+  const fr = !photo && framed[e.id];
+  a.className = "stop" + (photo ? " has-photo" : fr ? " has-framed" : " has-drawing");
   a.dataset.i = i;
   a.style.setProperty("--tilt", `${((i * 37) % 7 - 3) * 0.25}deg`);
   const pic = photo
     ? `<img alt="" draggable="false" decoding="async" data-src="${esc(photoURL(photo.file))}" data-srcset="${esc(photoURL(photo.file))} ${photo.w || 640}w${photo.file_1280 ? `, ${esc(photoURL(photo.file_1280))} ${photo.w_1280 || 1280}w` : ""}" width="${photo.w || 640}" height="${photo.h || 480}">`
+    : fr ? `<img alt="" draggable="false" decoding="async" data-src="../illus/v3/${esc(e.id)}.svg" width="${fr.w}" height="${fr.h}">`
     : `<img alt="" draggable="false" decoding="async" data-src="${esc(illusURL(e))}" width="400" height="400">`;
   // under a photo: what it actually shows, then who took it, so a stand-in never reads as the event
   const capText = photo ? shortCaption(photo) : "";
@@ -104,7 +114,9 @@ stops.forEach((s, i) => {
     <p class="line">${esc(lineOf(e))} <button class="more" type="button" tabindex="-1">more</button></p>`;
   s.el = a;
   s.img = a.querySelector("img");
-  s.ratio = photo ? (photo.w || 640) / (photo.h || 480) : 1;
+  if (i === 0) s.img.setAttribute("fetchpriority", "high"); // the first picture you meet
+  s.ratio = photo ? (photo.w || 640) / (photo.h || 480) : fr ? fr.w / fr.h : 1;
+  s.mat = photo ? 12 : 0; // px the photo's mat adds to its width
   frag.appendChild(a);
 
   const li = document.createElement("li");
@@ -160,9 +172,9 @@ function layout() {
   boxW = Math.round(Math.min(W * (phone ? 0.84 : 0.52), 760));
   document.documentElement.style.setProperty("--box-h", boxH + "px");
   document.documentElement.style.setProperty("--box-w", boxW + "px");
-  // each picture's drawn width (photos carry a 6 px mat each side)
+  // each picture's drawn width at full box height (photos carry a 6 px mat each side)
   for (const s of stops) {
-    s.w = Math.round(s.photo ? Math.min(boxW, (boxH - 12) * s.ratio + 12) : Math.min(boxW, boxH));
+    s.w = Math.round(Math.min(boxW, (boxH - s.mat) * s.ratio + s.mat));
     s.el.style.setProperty("--w", Math.max(s.w, phone ? W * 0.84 : 300) + "px");
   }
   // Spacing follows the square root of the time between two pictures: a quarter of a year
@@ -283,9 +295,14 @@ function frame(force) {
   // load pictures within two screens either side
   for (let j = Math.max(0, i - 4); j < Math.min(stops.length, i + 5); j++) {
     const s = stops[j];
-    if (!s.loaded && Math.abs(s.x - x) < W * 2.2) {
+    if (!s.loaded && (Math.abs(s.x - x) < W * 2.2 || j === 0)) { // the first picture always loads at once
       s.loaded = true;
-      if (s.img.dataset.srcset) { s.img.sizes = s.w + "px"; s.img.srcset = s.img.dataset.srcset; }
+      if (s.img.dataset.srcset) {
+        // the 640 file is fine up to ~10% upscaling; past that, srcset picks the 1280 one
+        const need = s.w * devicePixelRatio;
+        s.img.sizes = (need <= 704 ? Math.min(s.w, 640 / devicePixelRatio) : s.w) + "px";
+        s.img.srcset = s.img.dataset.srcset;
+      }
       s.img.src = s.img.dataset.src;
     }
   }

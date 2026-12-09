@@ -323,3 +323,13 @@ body.free .resume { display: inline-block; }
 .reader.below .r-photo { font-size: 11.5px; }
 .reader.below .r-photo .cap { font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { .reader { transition: none; } }
+.mag-note-t { font-family: var(--hand); fill: #c2410c; }
+
+/* the ending, written on the map (#53) */
+.finale { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .6s; }
+.finale.on { opacity: 1; }
+.finale-svg { position: absolute; inset: 0; overflow: visible; }
+.finale-arrow { stroke: #e8590c; }
+.finale-line { position: absolute; width: 340px; margin: 0; font: 1.45rem/1.25 var(--hand); color: #c2410c; transform: rotate(-3deg); text-align: center; }
+@media (max-width: 760px) { .finale-line { width: 240px; font-size: 1.15rem; } }
+@media (prefers-reduced-motion: reduce) { .finale { transition: none; } }

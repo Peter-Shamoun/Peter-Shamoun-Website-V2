@@ -191,14 +191,14 @@ console.log("\nround 3");
     const t = await page.evaluate(() => document.querySelector(".flop").textContent + " / " + document.querySelector(".compare").textContent);
     expect(/undisclosed/i.test(t) && !/No training run/.test(t), `o1's gauge: "${t}"`);
   }
-  // read more: Enter opens the sheet and the camera moves to it; ↑ comes back
+  // read more: Enter turns the reading sheet to the longer story and the camera leans in; ↑ comes back
   await go("alexnet");
   const z0 = (await L(page)).cam;
   await page.keyboard.press("Enter"); await idle(page);
   const z1 = (await L(page)).cam;
-  expect(await page.isVisible(".ms.here .more-panel") && Math.hypot(z1.x - z0.x, z1.y - z0.y) > 10, "Enter opens 'more' beside the card and the camera moves to it");
+  expect(/more of the story/.test(await page.textContent(".reader")) && z1.z > z0.z * 1.1, "Enter opens 'more' on the sheet and the camera leans in");
   await page.keyboard.press("ArrowUp"); await idle(page);
-  expect(!(await page.isVisible(".ms.here .more-panel")), "↑ goes back to the card");
+  expect(!/more of the story/.test(await page.textContent(".reader")), "↑ goes back to the card");
   expect(await page.evaluate(() => { const t = document.getElementById("stops").innerText; return !/\.\./.test(t) && /DNNresearch|auction/i.test(t); }), "the hidden list carries 'more' and has no '..'");
   // zoom cap near a big card
   await go("now", { cut: true });
@@ -213,6 +213,7 @@ console.log("\nround 3");
   await page.keyboard.press("ArrowRight"); await idle(page);
   const e = await L(page);
   expect(e.cam.z < 0.05 && /whole road/.test(e.live) && /walk it again/.test(await page.textContent("#next")), "→ at the end pulls back to the whole road, with 'walk it again'");
+  expect(await page.isVisible(".finale.on .finale-line"), `the ending writes its line on the map: "${(await page.textContent(".finale-line").catch(() => "")).trim()}"`);
   await page.keyboard.press("ArrowRight"); await idle(page);
   expect((await L(page)).i === 0, "and → walks it again from 1943");
   await ctx.close();
@@ -223,15 +224,51 @@ for (const view of [DESK, { viewport: { width: 1920, height: 1080 } }, PHONE, { 
     const R = (el) => el && el.getBoundingClientRect();
     const mag = document.querySelector(".magnifier"), u = mag.getBoundingClientRect().width / 400;
     const m = R(mag), lens = { left: m.left + 44 * u, top: m.top + 44 * u, right: m.left + 296 * u, bottom: m.top + 296 * u };
-    const parts = { lens, note: R(document.querySelector(".mag-note")) };
+    const parts = { lens };
     const others = { title: R(document.querySelector(".map-title:not(.start) text")), hud: R(document.querySelector(".readout")), walk: R(document.querySelector(".walk")) };
     const hit = (a, b) => a && b && b.width !== 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
     const out = [];
     for (const [k, a] of Object.entries(parts)) for (const [j, b] of Object.entries(others)) if (hit(a, b)) out.push(`${k}/${j}`);
-    if (parts.note.left < 0 || parts.note.right > innerWidth) out.push("note off screen");
+    if (m.right > innerWidth + 1) out.push("handle off screen");
     return out;
   });
   expect(!hits.length, `${view.viewport.width}: the magnifier and its note clear the title, HUD and walk bar${hits.length ? " (" + hits.join(", ") + ")" : ""}`);
+  await ctx.close();
+}
+
+// ---------- round 4: reading sizes and level text at rest (#50), far labels never break a word (#52) ----------
+for (const [view, body, credit] of [[DESK, 17, 11], [{ viewport: { width: 1920, height: 1080 } }, 17, 11], [PHONE, 15, 11], [{ ...PHONE, viewport: { width: 360, height: 740 } }, 15, 11]]) {
+  const { ctx, page } = await open(view);
+  const ids = await page.evaluate(() => window.LLMemoryLane.ids);
+  const bad = [];
+  for (const id of ids) {
+    await page.evaluate((i) => window.LLMemoryLane.go(i, { cut: true }), ids.indexOf(id));
+    await page.waitForTimeout(140);
+    const m = await page.evaluate(() => {
+      const r = document.querySelector(".reader");
+      if (!r || r.hidden) return { hidden: true };
+      const px = (sel) => { const e = r.querySelector(sel); return e ? parseFloat(getComputedStyle(e).fontSize) : 99; };
+      const t = getComputedStyle(r).transform;
+      return { body: px(".r-text"), credit: px(".r-photo .credit"), why: px(".r-why"), level: t === "none" };
+    });
+    if (m.hidden || m.body < body || m.credit < credit || !m.level) bad.push(`${id} ${JSON.stringify(m)}`);
+  }
+  expect(!bad.length, `${view.viewport.width}: every stop's words at rest are level, body ≥ ${body} px, credit ≥ ${credit} px${bad.length ? ": " + bad.slice(0, 3).join("; ") : ""}`);
+  // overview: no far label breaks inside a word
+  await page.evaluate(() => window.LLMemoryLane.overview()); await idle(page);
+  const broken = await page.evaluate(() => {
+    const out = [];
+    for (const t of document.querySelectorAll('.ms[data-lod="far"] .t')) {
+      const node = t.firstChild; if (!node) continue;
+      const txt = node.textContent; let at = 0;
+      for (const w of txt.split(/(\s+)/)) {
+        if (w.trim()) { const r = document.createRange(); r.setStart(node, at); r.setEnd(node, at + w.length); if (r.getClientRects().length > 1) out.push(w); }
+        at += w.length;
+      }
+    }
+    return out;
+  });
+  expect(!broken.length, `${view.viewport.width}: far labels keep their words whole${broken.length ? " (" + broken.join(", ") + ")" : ""}`);
   await ctx.close();
 }
 

@@ -82,11 +82,9 @@ export class Magnifier {
         t.textContent = ERAS[s.era].name.replace(/^the /, "");
       }
     });
+    // the note is written inside the glass, above the first row, so it can't land on the map (#52)
+    el("text", { x: LX, y: 93, "font-size": 12.5, "text-anchor": "middle", class: "mag-note-t" }, this.inner).textContent = "before 1990, magnified";
     this.el.appendChild(sv);
-    const note = document.createElement("p");
-    note.className = "mag-note";
-    note.textContent = "everything before 1990, magnified";
-    this.el.appendChild(note);
   }
 
   // Place the lens near the corner it magnifies, as one composition with the rest of the first
@@ -111,13 +109,11 @@ export class Magnifier {
       for (let gx = -3; gx <= 4; gx++) {
         const sx = cx + gx * r * 0.45, sy = cy + gy * r * 0.45;
         const lens = { x0: sx - r, y0: sy - r, x1: sx + r, y1: sy + r };
-        // the note as style.css places it: left 30%, its foot at 9% of the glass, wrapping at 48vw
-        const nx = sx - LX * u + 0.3 * 400 * u, ny = sy - LY * u + 0.09 * 400 * u, nw = Math.min(272, 0.48 * W);
-        const note = { x0: nx, y0: ny - (nw < 260 ? 54 : 28), x1: nx + nw, y1: ny };
+        const note = { x0: 0, y0: 0, x1: 0, y1: 0 }; // the note now lives inside the lens
         const handle = { x0: sx + r * 0.55, y0: sy + r * 0.55, x1: sx + (366 - LX) * u, y1: sy + (366 - LY) * u };
         let cost = Math.hypot(sx - cx, sy - cy) / r * 40;
         // off screen, or into the HUD / walk bar
-        if (lens.x0 < 4 || lens.x1 > W - 4 || lens.y0 < safeTop + 4 || lens.y1 > H + 2 || note.y0 < safeTop || note.x1 > W - 4 || handle.x1 > W - 2) cost += 1e6;
+        if (lens.x0 < 4 || lens.x1 > W - 4 || lens.y0 < safeTop + 4 || lens.y1 > H + 2 || handle.x1 > W - 2) cost += 1e6;
         for (const A of avoid) cost += (over(lens, A) * 3 + over(note, A) * 3 + over(handle, A)) / 40;
         for (const c of later) {
           const d = Math.hypot(c.x - sx, c.y - sy); if (d < r + c.r) cost += (r + c.r - d) * 4;

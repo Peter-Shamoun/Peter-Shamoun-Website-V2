@@ -125,7 +125,9 @@ export function buildStops(events) {
     // footprint: by compute; with no number, after 1958 it takes 0.6 of the record's footprint so
     // late events sit at the scale of their era instead of the 1943 size
     const ref = s.recLog != null ? s.recLog : rec ? rec.log : null;
-    s.k = log != null ? footprint(log) : year && year < 1958 ? 1 : Math.max(1, 0.6 * footprint(ref));
+    // No number: before 1958, one unit. A model that kept its compute secret is drawn at the
+    // record holder's size for its date (it was a frontier run, #25); other events at 0.6 of it.
+    s.k = log != null ? footprint(log) : year && year < 1958 ? 1 : Math.max(1, (s.undisclosed ? 1 : 0.6) * footprint(ref));
     stops.push(s);
   }
   for (let i = 0; i < stops.length; i++) if (stops[i].year == null) stops[i].year = i ? stops[i - 1].year : 1943;

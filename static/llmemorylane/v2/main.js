@@ -178,7 +178,43 @@ async function boot() {
       `<span class="n">${cur + 1} / ${n}</span> <span class="tt">${esc(short(stops[cur]))}</span>`;
   }
 
+  // The ending, written on the map (#53): an arrow in the pen from 1943 to now and the payoff line.
+  // Only after the walk, never on the landing view.
+  const lo = stops.reduce((a, s) => (s.log != null && (a == null || s.log < a.log) ? s : a), null);
+  const hi = stops.reduce((a, s) => (s.log != null && (a == null || s.log > a.log) ? s : a), null);
+  const NAMES = [[24, "trillion trillion"], [21, "billion trillion"], [18, "billion billion"], [15, "million billion"], [12, "trillion"], [9, "billion"], [6, "million"]];
+  function timesWords(x) {
+    const e = Math.log10(x);
+    for (const [k, name] of NAMES) if (e >= k) { const m = x / Math.pow(10, k); return `${m < 9.95 ? m.toFixed(1).replace(/\.0$/, "") : Math.round(m)} ${name}`; }
+    return Math.round(x).toLocaleString("en-US");
+  }
+  const finaleEl = document.createElement("div");
+  finaleEl.className = "finale";
+  finaleEl.setAttribute("aria-hidden", "true");
+  document.body.appendChild(finaleEl);
+  function drawFinale(on) {
+    finaleEl.classList.toggle("on", on);
+    if (!on || !lo || !hi) return;
+    const a = camera.toScreen(map.road[0].x, map.road[0].y), bIt = items[n - 1], b = camera.toScreen(bIt.x, bIt.y + bIt.R * 0.2);
+    finaleEl.textContent = "";
+    const sv = svg(W, H, "finale-svg", finaleEl);
+    const mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) + (Math.abs(a[1] - b[1])) * 0.85 + 40;
+    const d = `M${a[0].toFixed(1)} ${(a[1] - 10).toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${(b[0] - 14).toFixed(1)} ${(b[1] + 8).toFixed(1)}`;
+    path(d, { "stroke-width": 3, class: "finale-arrow" }, sv);
+    const ang = Math.atan2(b[1] + 8 - my, b[0] - 14 - mx);
+    const hx = b[0] - 14, hy = b[1] + 8, L = 16;
+    path(`M${(hx - L * Math.cos(ang - 0.45)).toFixed(1)} ${(hy - L * Math.sin(ang - 0.45)).toFixed(1)}L${hx.toFixed(1)} ${hy.toFixed(1)}L${(hx - L * Math.cos(ang + 0.45)).toFixed(1)} ${(hy - L * Math.sin(ang + 0.45)).toFixed(1)}`, { "stroke-width": 3, class: "finale-arrow" }, sv);
+    const p = document.createElement("p");
+    p.className = "finale-line";
+    p.innerHTML = `1943 → now: about ${timesWords(Math.pow(10, hi.log - lo.log))} times<br>the arithmetic of ${esc(lo.raw.short && !/^the /i.test(lo.raw.short) ? lo.raw.short : lo.raw.title.replace(/^The /, "the "))}`;
+    const s2 = safeArea();
+    p.style.left = Math.max(16, Math.min(W - 360, mx - 170)).toFixed(0) + "px";
+    p.style.top = Math.max(H / 2 + s2.cy - s2.h / 2 + 8, Math.min(H / 2 + s2.cy + s2.h / 2 - 80, my + 14)).toFixed(0) + "px";
+    finaleEl.appendChild(p);
+  }
+
   function settle() {
+    if (ended && !camera.busy) { drawFinale(true); return; }
     if (reveal >= 0) {
       // the pull-back is done: hold both cards in shot for a beat, then go in
       const i = reveal;
@@ -207,6 +243,7 @@ async function boot() {
     const prev = cur, wasFree = free;
     const fromI = ended ? -1 : prev;
     unread();
+    drawFinale(false);
     cur = i; free = false; pending = i; ended = false; reveal = -1;
     clearTimeout(revealT);
     world.animate(-1);
@@ -239,6 +276,7 @@ async function boot() {
   }
   function showOverview() {
     world.animate(-1);
+    drawFinale(false);
     unread();
     flightTo = -1;
     free = cur >= 0;
@@ -262,6 +300,7 @@ async function boot() {
   }
   function takeOver() {
     camera.stop();
+    drawFinale(false);
     world.animate(-1);
     unread();
     pending = -1;
@@ -336,7 +375,7 @@ async function boot() {
       readout.draw();
       minimap.draw();
       if (!free && cur >= 0) { camera.cut(frame(cur)); if (reader.i >= 0) reader.place(areas().sheet); }
-      else if (cur < 0 && !free) camera.cut(overview());
+      else if ((cur < 0 || ended) && !free) { camera.cut(overview()); if (ended) drawFinale(true); }
       else render(camera.view, false);
     }, 80);
   });

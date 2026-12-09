@@ -41,12 +41,13 @@ const idle = (page) => page.waitForFunction(() => !window.LLMemoryLane.busy, nul
 async function measure(page, name, act) {
   await page.evaluate(() => {
     window.__ft = []; let last = performance.now();
-    const loop = (t) => { window.__ft.push(t - last); last = t; if (window.__rec) requestAnimationFrame(loop); };
-    window.__rec = true; requestAnimationFrame(loop);
+    const gen = (window.__gen = (window.__gen || 0) + 1);
+    const loop = (t) => { if (gen !== window.__gen) return; window.__ft.push(t - last); last = t; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
   });
   await act();
   await idle(page);
-  const ft = await page.evaluate(() => { window.__rec = false; return window.__ft.slice(1); });
+  const ft = await page.evaluate(() => { window.__gen++; return window.__ft.slice(1); });
   const moving = ft.slice(0, Math.max(1, ft.length - 18)); // drop the rest frames at the end
   const avg = moving.reduce((a, b) => a + b, 0) / moving.length;
   const sorted = [...moving].sort((a, b) => a - b);

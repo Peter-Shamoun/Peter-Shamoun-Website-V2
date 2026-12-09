@@ -94,6 +94,38 @@ Set `fill="#hex"` and choose a style with `data-fill`:
   the middle. Check every drawing on a 220 px contact sheet next to its neighbours in date order.
 - **Labels:** at most about 25 characters per drawing (each character costs ~0.5 KB). Prefer one strong word.
 
+## Animation (data-anim)
+
+Only a handful of stops move (the lead capped it at 16). Stillness is the default, and it is what makes the few that move land.
+
+Put `data-anim` on a `<g>`. The build then writes `illus/<id>.anim.svg` next to the normal `illus/<id>.svg`, and the normal file
+comes out exactly as if the attribute weren't there. `illus/anim.json` lists every id that has an `.anim.svg`. The engine uses
+the animated file only when the reader hasn't asked for reduced motion, and swaps it in when the stop becomes current (a
+new src restarts it). Each `.anim.svg` also carries its own `prefers-reduced-motion` off-switch.
+
+The vocabulary. Each motion ends on the still drawing:
+
+| data-anim | what it does | default | use for |
+|---|---|---|---|
+| `light` | flickers on, once | 1.8s after 0.8s | a lamp or screen coming on |
+| `pop` | scales up from nothing with a small overshoot, once | 0.5s after 0.6s | an answer, a ring, a badge |
+| `drop` | falls in from 150 px above with a small bounce, once | 0.9s after 0.6s | a stone, a coin, a stamp |
+| `grow` | rises from its bottom edge, once | 3s after 0.4s | something assembling (a fold, a stack) |
+| `pulse` | slow opacity breathing, loops | 2.4s | lines of attention, a signal |
+| `boil` | 2–3 hand-drawn takes shown in turn, loops | 0.6s per cycle | small sparks, rays, drips. It costs N× the group, so keep the group small |
+| `move` | follows `data-anim-path="x,y x,y … 0,0"` offsets, loops (`data-anim-once="1"` plays once) | 3s | a ball, a marble, a dot on a route |
+
+Modifiers: `data-anim-delay` (e.g. `1.2s`, to stagger several groups), `data-anim-dur`, and `data-anim-frames` (boil only, 2 or 3).
+Groups can nest (e.g. `boil` rays inside a `light` lamp). Keep the `.anim.svg` under 25 KB as well. The build prints both sizes.
+For play-once motions, put the "before" state outside the group, e.g. an unlit white bulb under the lit one (see perceptron).
+
+## Subfolders and the thin pen
+
+- One level of subfolders works: `illus-src/props/road.svg` → `static/llmemorylane/illus/props/road.svg`, id `props/road`.
+  The no-argument build includes them.
+- `<svg data-pen-width="1.5">` sets the default stroke width for the whole drawing (outline strokes without their own
+  `stroke-width`). Use it for quiet background art such as roadside props, together with `<g opacity="0.7">`. Stops keep 2.2.
+
 ## Allowed SVG elements
 
 `svg` (root), `title`, `desc`, `g` (with optional `transform`, `opacity`),
@@ -112,6 +144,7 @@ Anything else (gradients, filters, `use`, `image`, `clipPath`, `tspan`, `style`)
 | `data-strokes="1"` | draw the outline once instead of twice (cleaner, smaller; good for dense grids) |
 | `stroke-dasharray` | dashed line; pair it with `data-strokes="1"` or the two passes blur the dashes |
 | `transform`, `opacity` | kept as a wrapping `<g>` |
+| `data-anim` (on `<g>`) and friends | see Animation above |
 
 The `<title>` in the source becomes the output's `<title>` and `aria-label`.
 

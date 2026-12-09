@@ -185,6 +185,8 @@ function build(id, anim = false) {
   const root = doc.querySelector("svg");
   if (!root) throw new Error("no <svg> root");
   const vb = root.getAttribute("viewBox") || "0 0 400 400";
+  // optional thinner (or heavier) pen for the whole drawing, e.g. roadside props: <svg data-pen-width="1.5">
+  const penW = root.hasAttribute("data-pen-width") ? parseFloat(root.getAttribute("data-pen-width")) : PEN.strokeWidth;
   let base = hash(id);
   let n = 0;
   const P = id.replace(/[^a-z0-9]/gi, "") + "-";
@@ -251,7 +253,9 @@ function build(id, anim = false) {
         continue;
       }
       const seed = (base + (++n) * 7919) % 2147483646 + 1;
-      const drawable = drawShape(el, optionsFor(el, seed));
+      const opts = optionsFor(el, seed);
+      if (!el.hasAttribute("stroke-width")) opts.strokeWidth = penW;
+      const drawable = drawShape(el, opts);
       const dash = el.getAttribute("stroke-dasharray");
       const parts = gen.toPaths(drawable).map((p, i) => ({
         attrs: {
@@ -280,7 +284,7 @@ function build(id, anim = false) {
     let a = "";
     if (fill !== "none") a += ` fill="${fill}"`;
     if (stroke !== INK) a += ` stroke="${stroke}"`;
-    if (sw != null && sw !== PEN.strokeWidth) a += ` stroke-width="${sw}"`;
+    if (sw != null && sw !== penW) a += ` stroke-width="${sw}"`;
     if (dash) a += ` stroke-dasharray="${esc(dash)}"`;
     return `<path${a} d="${it.d}"/>`;
   }).join("\n");
@@ -288,7 +292,7 @@ function build(id, anim = false) {
   const body = ser(walk(root));
   const style = css.size ? `<style>${[...css.values()].join("")}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>\n` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${esc(title)}">` +
-    `<title>${esc(title)}</title>\n${style}<g fill="none" stroke="${INK}" stroke-width="${PEN.strokeWidth}" stroke-linecap="round" stroke-linejoin="round">\n${body}\n</g></svg>\n`;
+    `<title>${esc(title)}</title>\n${style}<g fill="none" stroke="${INK}" stroke-width="${penW}" stroke-linecap="round" stroke-linejoin="round">\n${body}\n</g></svg>\n`;
 }
 
 // ---- cli
@@ -296,12 +300,16 @@ const args = process.argv.slice(2);
 const flag = f => { const i = args.indexOf(f); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
 const pngDir = flag("--png");
 const sheet = flag("--sheet");
-const ids = args.length ? args : fs.readdirSync(SRC).filter(f => f.endsWith(".svg")).map(f => f.slice(0, -4)).sort();
+// ids are paths under illus-src without .svg; one level of subfolders (e.g. props/road) is included
+const listSvgs = (dir, pre = "") => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() && !pre ? listSvgs(path.join(dir, e.name), e.name + "/") : e.name.endsWith(".svg") ? [pre + e.name.slice(0, -4)] : []);
+const ids = args.length ? args : listSvgs(SRC).sort();
 fs.mkdirSync(OUT, { recursive: true });
 let failed = 0;
 for (const id of ids) {
   try {
     const svg = build(id);
+    fs.mkdirSync(path.dirname(path.join(OUT, id + ".svg")), { recursive: true });
     fs.writeFileSync(path.join(OUT, id + ".svg"), svg);
     const kb = (Buffer.byteLength(svg) / 1024).toFixed(1);
     let note = "";

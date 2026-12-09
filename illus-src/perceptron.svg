@@ -47,7 +47,7 @@
   <circle cx="292" cy="184" r="30" fill="#ffec99"/>
   <text x="292" y="194" text-anchor="middle" font-size="30">Σ</text>
   <path d="M292 214 V254 M284 242 L292 254 L300 242"/>
-  <circle cx="292" cy="284" r="20" fill="#ffffff" data-fill="solid"/>
+  <circle cx="292" cy="284" r="20" fill="#ffffff" data-fill="solid" data-strokes="1"/>
   <g data-anim="light">
   <circle cx="292" cy="284" r="20" fill="#ffec99" data-fill="solid"/>
     <g data-anim="boil" data-anim-frames="2" data-anim-dur=".5s">

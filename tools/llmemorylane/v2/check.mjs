@@ -151,6 +151,90 @@ console.log("\ndesktop 1440x900");
   await ctx.close();
 }
 
+
+// ---------- round 3: size, more, ending, honest readout, roll, zoom cap, overview layout ----------
+console.log("\nround 3");
+{
+  const { ctx, page } = await open(DESK);
+  const ids = await page.evaluate(() => window.LLMemoryLane.ids);
+  const go = async (id, opt) => { await page.evaluate(([i, o]) => window.LLMemoryLane.go(i, o), [ids.indexOf(id), opt]); await idle(page); };
+  // the walk shows size: GPT-4's card takes more of the screen than AlexNet's, and the step into it pulls back first
+  const share = () => page.evaluate(() => { const r = document.querySelector(".ms.here .pic").getBoundingClientRect(); return r.width * r.height / (innerWidth * innerHeight); });
+  await go("alexnet", { cut: true }); const sA = await share();
+  await go("gpt-4", { cut: true }); const sG = await share();
+  expect(sG > sA * 1.15, `GPT-4's card fills more of the screen than AlexNet's (${(sG * 100).toFixed(0)}% vs ${(sA * 100).toFixed(0)}%)`);
+  await go(ids[ids.indexOf("gpt-4") - 1], { cut: true });
+  await page.evaluate(() => window.LLMemoryLane.step(1));
+  let minZ = 9;
+  for (let k = 0; k < 40; k++) { minZ = Math.min(minZ, (await L(page)).cam.z); await page.waitForTimeout(40); }
+  await idle(page);
+  const zG = (await L(page)).cam.z;
+  expect(minZ < zG * 0.7, `stepping into GPT-4 pulls back to show both cards first (z ${minZ.toFixed(3)} → ${zG.toFixed(3)})`);
+  // roll never more than 4°
+  let maxR = 0;
+  for (const id of ["lenet", "resnet", "gpt-3", "chatgpt", "gpt-4"]) { if (ids.includes(id)) { await go(id, { cut: true }); maxR = Math.max(maxR, Math.abs((await L(page)).cam.r)); } }
+  expect(maxR <= 0.0702, `camera roll stays within 4° (max ${(maxR * 57.3).toFixed(1)}°)`);
+  // digits mid-flight belong to real stops only
+  await go("alexnet", { cut: true });
+  const real = new Set();
+  for (const id of ["alexnet", "word2vec"]) { await go(id, { cut: true }); real.add(await page.evaluate(() => document.querySelector(".flop").textContent)); }
+  await go("alexnet", { cut: true });
+  await page.evaluate((i) => window.LLMemoryLane.go(i), ids.indexOf("word2vec"));
+  const seen = new Set();
+  for (let k = 0; k < 30; k++) { seen.add(await page.evaluate(() => document.querySelector(".flop").textContent)); await page.waitForTimeout(30); }
+  await idle(page);
+  const fake = [...seen].filter((t) => !real.has(t));
+  expect(!fake.length, `no in-between compute figures mid-flight${fake.length ? ": " + fake.join(" | ") : ""}`);
+  // undisclosed, not "no training run"
+  if (ids.includes("o1")) {
+    await go("o1", { cut: true });
+    const t = await page.evaluate(() => document.querySelector(".flop").textContent + " / " + document.querySelector(".compare").textContent);
+    expect(/undisclosed/i.test(t) && !/No training run/.test(t), `o1's gauge: "${t}"`);
+  }
+  // read more: Enter opens the sheet and the camera moves to it; ↑ comes back
+  await go("alexnet");
+  const z0 = (await L(page)).cam;
+  await page.keyboard.press("Enter"); await idle(page);
+  const z1 = (await L(page)).cam;
+  expect(await page.isVisible(".ms.here .more-panel") && Math.hypot(z1.x - z0.x, z1.y - z0.y) > 10, "Enter opens 'more' beside the card and the camera moves to it");
+  await page.keyboard.press("ArrowUp"); await idle(page);
+  expect(!(await page.isVisible(".ms.here .more-panel")), "↑ goes back to the card");
+  expect(await page.evaluate(() => { const t = document.getElementById("stops").innerText; return !/\.\./.test(t) && /DNNresearch|auction/i.test(t); }), "the hidden list carries 'more' and has no '..'");
+  // zoom cap near a big card
+  await go("now", { cut: true });
+  const zf = (await L(page)).cam.z;
+  await page.mouse.move(720, 450);
+  for (let k = 0; k < 30; k++) await page.mouse.wheel(0, -100);
+  await idle(page);
+  const zc = (await L(page)).cam.z;
+  expect(zc <= zf * 2.6, `zooming in stops at about 2.5x the framing (${(zc / zf).toFixed(2)}x)`);
+  // the ending: → on the last stop shows the whole road and offers the walk again
+  await go("now", { cut: true });
+  await page.keyboard.press("ArrowRight"); await idle(page);
+  const e = await L(page);
+  expect(e.cam.z < 0.05 && /whole road/.test(e.live) && /walk it again/.test(await page.textContent("#next")), "→ at the end pulls back to the whole road, with 'walk it again'");
+  await page.keyboard.press("ArrowRight"); await idle(page);
+  expect((await L(page)).i === 0, "and → walks it again from 1943");
+  await ctx.close();
+}
+for (const view of [DESK, { viewport: { width: 1920, height: 1080 } }, PHONE, { ...PHONE, viewport: { width: 360, height: 740 } }]) {
+  const { ctx, page } = await open(view);
+  const hits = await page.evaluate(() => {
+    const R = (el) => el && el.getBoundingClientRect();
+    const mag = document.querySelector(".magnifier"), u = mag.getBoundingClientRect().width / 400;
+    const m = R(mag), lens = { left: m.left + 44 * u, top: m.top + 44 * u, right: m.left + 296 * u, bottom: m.top + 296 * u };
+    const parts = { lens, note: R(document.querySelector(".mag-note")) };
+    const others = { title: R(document.querySelector(".map-title:not(.start) text")), hud: R(document.querySelector(".readout")), walk: R(document.querySelector(".walk")) };
+    const hit = (a, b) => a && b && b.width !== 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const out = [];
+    for (const [k, a] of Object.entries(parts)) for (const [j, b] of Object.entries(others)) if (hit(a, b)) out.push(`${k}/${j}`);
+    if (parts.note.left < 0 || parts.note.right > innerWidth) out.push("note off screen");
+    return out;
+  });
+  expect(!hits.length, `${view.viewport.width}: the magnifier and its note clear the title, HUD and walk bar${hits.length ? " (" + hits.join(", ") + ")" : ""}`);
+  await ctx.close();
+}
+
 // ---------- deep link ----------
 {
   const { ctx, page } = await open(DESK, "#alexnet");

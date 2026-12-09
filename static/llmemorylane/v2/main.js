@@ -58,7 +58,7 @@ async function boot() {
   // How much of the screen a stop's card gets: early, small cards a modest share, the giants
   // nearly all of it, so the walk itself shows things growing (#20). Phones have less to give.
   const kMax = Math.max(...items.map((it) => it.k));
-  const fillFor = (k) => { const t = Math.log(Math.max(1, k)) / Math.log(Math.max(1.01, kMax)); return box.portrait ? 0.86 + 0.14 * t : 0.74 + 0.26 * t; };
+  const fillFor = (k) => { const t = (Math.max(1, k) - 1) / Math.max(0.01, kMax - 1); return box.portrait ? 0.86 + 0.14 * t : 0.72 + 0.28 * t; };
   const frame = (i, b = box) => frameFor(items[i], b, safeArea(), fillFor(items[i].k));
   const overview = () => {
     const s = safeArea();

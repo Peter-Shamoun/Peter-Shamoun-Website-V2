@@ -54,10 +54,10 @@
     "estimate": "epoch-likely",
     "compute_of": null,
     "record": {
-      "model": "Samuel Neural Checkers",
-      "flop": 428400000.0,
-      "date": "1959-07-01",
-      "estimate": "epoch-likely"
+      "model": "Pandemonium (morse)",
+      "flop": 600000000.0,
+      "date": "1959-02-01",
+      "estimate": "epoch-speculative"
     },
     "record_basis": "largest known neural-network training run (Epoch AI)",
     "illus": "samuel-checkers",
@@ -1335,7 +1335,7 @@
     "title": "Now",
     "short": "where we are now",
     "kicker": "Epoch AI's estimate for the largest training run",
-    "line": "The biggest run yet used about a billion trillion times the perceptron's arithmetic.",
+    "line": "The biggest known run took an estimated billion trillion times the perceptron's sums.",
     "text": "The biggest training run on record, GPT-6 Astra, took an estimated 9×10²⁶ FLOP, about a billion trillion times the perceptron. The strongest models' least restricted versions go only to vetted defenders, and the boldest maths claims arrive with Lean proofs, sometimes before anyone reads them.",
     "more": "That top number is Epoch AI's estimate, somewhere between 5×10²⁶ and 2×10²⁷ FLOP; OpenAI hasn't confirmed it. OpenAI and Anthropic now sell their newest models with the safety catches on and keep the less restricted versions for vetted organisations. The largest open-weights model, Moonshot's Kimi K3, has 2.8 trillion parameters, and anyone can download it. The open question is from 5 December: Anthropic and OpenAI said their researchers, testing unreleased models, had found weaknesses in some of the cryptography that protects the internet. They didn't say which, only that the weaknesses aren't an immediate threat to the public. Both are moving their own systems to post-quantum standards in the first half of 2027. Ask again next year.",
     "era": "scale",

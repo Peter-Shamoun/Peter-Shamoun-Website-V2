@@ -108,16 +108,28 @@ export async function settle(page, extra = 380) {
 }
 
 // A trackpad flick: a ramp up, then an inertial tail that decays over `tail` events,
-// with a little deterministic jitter, every `gap` ms.
-export async function flick(page, { dy = 1, dx = 0, peak = 60, decay = 0.93, tail = 70, ramp = 4, gap = 14 } = {}) {
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (let k = 0; k < ramp + tail; k++) {
-    const m = k < ramp ? peak * (k + 1) / (ramp + 1) : peak * Math.pow(decay, k - ramp);
-    const v = Math.max(0.5, m * (0.85 + 0.3 * rnd())) + 0.37; // trackpad deltas are not integers
-    await page.mouse.wheel(dx * v, dy * v);
-    await page.waitForTimeout(gap);
-  }
+// with a little deterministic jitter, every `gap` ms. The events are dispatched inside the
+// page on a timer, because CDP round trips in a busy container stretch 16 ms gaps to 50-100 ms,
+// which no real trackpad does (and which makes big deltas look like mouse-wheel notches).
+export async function flick(page, { dy = 1, dx = 0, peak = 60, decay = 0.93, tail = 70, ramp = 4, gap = 16, x, y } = {}) {
+  await page.evaluate(({ dy, dx, peak, decay, tail, ramp, gap, x, y }) => new Promise((done) => {
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const target = document.elementFromPoint(x ?? innerWidth * 0.27, y ?? innerHeight * 0.5) || document.body;
+    let k = 0;
+    const t0 = performance.now();
+    const fire = () => {
+      // catch up on any late timer ticks so the stream keeps its real rate
+      while (k < ramp + tail && performance.now() - t0 >= k * gap) {
+        const m = k < ramp ? peak * (k + 1) / (ramp + 1) : peak * Math.pow(decay, k - ramp);
+        const v = Math.max(0.5, m * (0.85 + 0.3 * rnd())) + 0.37; // trackpad deltas are not integers
+        target.dispatchEvent(new WheelEvent("wheel", { deltaX: dx * v, deltaY: dy * v, deltaMode: 0, bubbles: true, cancelable: true, clientX: x ?? innerWidth * 0.27, clientY: y ?? innerHeight * 0.5 }));
+        k++;
+      }
+      if (k < ramp + tail) setTimeout(fire, 4); else done();
+    };
+    fire();
+  }), { dy, dx, peak, decay, tail, ramp, gap, x, y });
 }
 
 // Every stop id in order, found by walking the page with ArrowRight (reduced motion: instant).

@@ -5,7 +5,7 @@
 // fly to it, O for the whole map, R or "back to the walk" to return to where the walk left off.
 
 import { loadAll, buildStops, ERAS, UNIT } from "./data.js";
-import { layoutMap, frameFor, overviewFor, walkPos } from "./layout.js";
+import { layoutMap, frameFor, pairFor, overviewFor, walkPos } from "./layout.js";
 import { World } from "./world.js";
 import { Camera } from "./camera.js";
 import { bindInput } from "./input.js";
@@ -55,7 +55,11 @@ async function boot() {
     const w = W - side * 2, h = Math.max(120, y1 - y0);
     return { w, h, cx: 0, cy: (y0 + y1) / 2 - H / 2 };
   }
-  const frame = (i) => frameFor(items[i], box, safeArea());
+  // How much of the screen a stop's card gets: early, small cards a modest share, the giants
+  // nearly all of it, so the walk itself shows things growing (#20). Phones have less to give.
+  const kMax = Math.max(...items.map((it) => it.k));
+  const fillFor = (k) => { const t = Math.log(Math.max(1, k)) / Math.log(Math.max(1.01, kMax)); return box.portrait ? 0.84 + 0.16 * t : 0.6 + 0.4 * t; };
+  const frame = (i, b = box) => frameFor(items[i], b, safeArea(), fillFor(items[i].k));
   const overview = () => {
     const s = safeArea();
     return overviewFor(map, { ...s, w: s.w * 0.96, h: s.h * 0.96 }, portrait());
@@ -66,6 +70,7 @@ async function boot() {
   let pending = -1;      // stop the camera is flying to
   let settleTimer = 0;
   let lastNear = -1, hudRaf = 0, ready = false, refit = false;
+  let reveal = -1, revealT = 0, ended = false, flightFrom = -1, flightTo = -1;
 
   const camera = new Camera(worldEl, {
     bounds: () => {
@@ -126,6 +131,14 @@ async function boot() {
   }
 
   function settle() {
+    if (reveal >= 0) {
+      // the pull-back is done: hold both cards in shot for a beat, then go in
+      const i = reveal;
+      reveal = -1;
+      clearTimeout(revealT);
+      revealT = setTimeout(() => { if (cur === i && !free) camera.fly(frame(i), { min: 900 }); }, 420);
+      return;
+    }
     if (pending < 0) return;
     const i = pending;
     pending = -1;
@@ -138,7 +151,7 @@ async function boot() {
       if (cur === i && !free) world.animate(i);
       // a card whose words run past its box: back off a little so all of it shows
       const need = cur === i && !free && !refit ? world.needH(i) : 0;
-      if (need) { refit = true; const f = frameFor(items[i], { ...box, h: need }, safeArea()); if (still.matches) camera.cut(f); else camera.fly(f, { min: 450 }); }
+      if (need) { refit = true; const f = frame(i, { ...box, h: need }); if (still.matches) camera.cut(f); else camera.fly(f, { min: 450 }); }
       else refit = false;
     }, 120);
   }
@@ -146,18 +159,40 @@ async function boot() {
   // fly (or cut) to stop i, which becomes the walk's current stop
   function go(i, { cut = false } = {}) {
     i = Math.max(0, Math.min(n - 1, i));
-    const prev = cur;
-    cur = i; free = false; pending = i; refit = false;
+    const prev = cur, wasFree = free;
+    const fromI = ended ? -1 : prev;
+    cur = i; free = false; pending = i; refit = false; ended = false; reveal = -1;
+    clearTimeout(revealT);
     world.animate(-1);
+    world.lightRoad(false);
+    flightFrom = fromI; flightTo = i;
     readout.arrive(i, prev);
     listEl.current(i);
     world.current(i);
     controls();
-    if (cut || still.matches) camera.cut(frame(i));
-    else camera.fly(frame(i));
+    if (cut || still.matches) { camera.cut(frame(i)); return; }
+    // a step where the card's size jumps by a quarter or more: pull back to show the old card
+    // beside the new one, true to size, then go in (#20)
+    const ratio = prev >= 0 && Math.abs(i - prev) === 1 && !wasFree ? items[i].k / items[prev].k : 1;
+    if (ratio >= 1.25 || ratio <= 0.8) {
+      reveal = i;
+      camera.fly(pairFor(items[prev], items[i], safeArea(), frame(i).r), { min: 800 });
+    } else camera.fly(frame(i));
+  }
+
+  // → on the last stop: the whole road again, slowly, with the closing line (#28)
+  function finale() {
+    world.animate(-1);
+    ended = true; free = false; flightTo = -1;
+    controls();
+    live.textContent = `The whole road, 1943 to now. ${span}.`;
+    if (still.matches) camera.cut(overview());
+    else camera.fly(overview(), { min: 2200, max: 2200 });
+    world.lightRoad(!still.matches);
   }
   function showOverview() {
     world.animate(-1);
+    flightTo = -1;
     free = cur >= 0;
     controls();
     if (still.matches) camera.cut(overview()); else camera.fly(overview(), { max: 1600 });
@@ -173,6 +208,8 @@ async function boot() {
       return go(dir > 0 ? Math.floor(p + 0.15) + 1 : Math.ceil(p - 0.15) - 1);
     }
     if (cur < 0 && dir < 0) return;
+    if (ended) return dir > 0 ? go(0) : go(n - 1);
+    if (dir > 0 && cur === n - 1) return finale();
     go(cur + dir);
   }
   function takeOver() {

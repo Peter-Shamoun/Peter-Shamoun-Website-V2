@@ -94,18 +94,32 @@ export function layoutMap(stops) {
   return { items, road, bbox, eras };
 }
 
-// The framing for one milestone: centre, zoom and rotation so its card fills the safe area.
-export function frameFor(it, box, safe) {
-  const w = box.w * it.k * 1.03, h = (box.h + 36) * it.k; // a little air for the frame strokes
-  const z = Math.min(safe.w / w, safe.h / h);
-  // the safe area may sit off-centre (HUD on top, controls below): shift the camera to match
-  const ox = safe.cx, oy = safe.cy; // screen offset of the safe centre from the screen centre
-  const dx = -ox / z, dy = -oy / z;
+// The framing for one milestone: centre, zoom and roll. `fill` (0..1) is how much of the safe area
+// the card takes: the walk gives small, early cards a modest share of the screen and lets the big
+// ones crowd it, so size reads as you arrive (#20).
+export function frameFor(it, box, safe, fill = 1) {
   // the camera rolls only a quarter of the card's lean, at most 4° (#23): the card sits a little
   // askew in the frame, like paper on a desk, and the horizon doesn't rock from stop to stop
   const R = Math.max(-0.07, Math.min(0.07, it.rot * 0.25));
+  const a = Math.abs(it.rot - R);
+  const w0 = box.w * it.k * 1.03, h0 = (box.h + 36) * it.k; // a little air for the frame strokes
+  const w = w0 * Math.cos(a) + h0 * Math.sin(a), h = h0 * Math.cos(a) + w0 * Math.sin(a);
+  const z = Math.min(safe.w / w, safe.h / h) * fill;
+  // the safe area may sit off-centre (HUD on top, controls below): shift the camera to match
+  const dx = -safe.cx / z, dy = -safe.cy / z;
   const cr = Math.cos(R), sr = Math.sin(R);
   return { x: it.x + cr * dx - sr * dy, y: it.y + sr * dx + cr * dy, z, r: R };
+}
+
+// Two neighbouring cards in one shot, true to size: the pull-back on a step where size jumps.
+export function pairFor(a, b, safe, r = 0) {
+  const x0 = Math.min(a.x - a.R, b.x - b.R), x1 = Math.max(a.x + a.R, b.x + b.R);
+  const y0 = Math.min(a.y - a.R, b.y - b.R), y1 = Math.max(a.y + a.R, b.y + b.R);
+  const c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r));
+  const w = (x1 - x0) * c + (y1 - y0) * s, h = (y1 - y0) * c + (x1 - x0) * s;
+  const z = Math.min(safe.w / w, safe.h / h) * 0.94;
+  const dx = -safe.cx / z, dy = -safe.cy / z, cr = Math.cos(r), sr = Math.sin(r);
+  return { x: (x0 + x1) / 2 + cr * dx - sr * dy, y: (y0 + y1) / 2 + sr * dx + cr * dy, z, r };
 }
 
 // The whole map. Upright on wide screens; on tall ones it may turn up to 40° if that lets it

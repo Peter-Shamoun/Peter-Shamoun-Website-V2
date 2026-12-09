@@ -32,7 +32,7 @@ async function boot() {
   const mapEl = $("#map"), worldEl = $("#world");
   let W = innerWidth, H = innerHeight;
   const portrait = () => W / H < 0.82;
-  const boxFor = () => (portrait() ? { w: 440, h: 960, pic: 400, portrait: true } : { w: 1060, h: 600, pic: 500, portrait: false });
+  const boxFor = () => (portrait() ? { w: 440, h: 960, pic: 400, portrait: true } : { w: 1060, h: 680, pic: 500, portrait: false });
   let box = boxFor();
   document.body.classList.toggle("portrait", box.portrait);
 
@@ -119,7 +119,7 @@ async function boot() {
     document.body.classList.toggle("started", cur >= 0);
     nextB.querySelector(".lab").textContent = cur < 0 ? "start the walk" : "next";
     if (cur < 0) nextB.removeAttribute("aria-label"); else nextB.setAttribute("aria-label", "Next stop");
-    label.textContent = cur < 0 ? `${n} stops, 1943 to now` : `${cur + 1} of ${n} · ${stops[cur].name}`;
+    label.textContent = cur < 0 ? `${n} stops, 1943 to now` : `${cur + 1} of ${n} · ${stops[cur].raw.title}`;
   }
 
   function settle() {

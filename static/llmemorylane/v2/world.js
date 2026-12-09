@@ -45,7 +45,7 @@ export class World {
       const sv = this.svgAt(b, "district d-" + e.id + (ERAS[e.id] && ERAS[e.id].cold ? " cold" : ""));
       const sm = smooth(poly, 3);
       el("path", { d: closed(sm), class: "land" }, sv);
-      path(roughClosed(sm, hash(e.id), pts[0].u * 0.012), { class: "land-edge", "stroke-width": f1(pts[Math.floor(pts.length / 2)].u * 0.006) }, sv);
+      path(roughClosed(sm, hash(e.id), pts[0].u * 0.012), { class: "land-edge", "stroke-width": 1.4, "vector-effect": "non-scaling-stroke" }, sv);
       if (ERAS[e.id] && ERAS[e.id].cold) this.snow(sv, pts, hash(e.id));
       e.svg = sv;
       e.bbox = b;
@@ -69,7 +69,7 @@ export class World {
       const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), m = road[j].u * 0.2;
       const sv = this.svgAt({ x0: Math.min(...xs) - m, y0: Math.min(...ys) - m, x1: Math.max(...xs) + m, y1: Math.max(...ys) + m }, "road");
       el("path", { d: closed(edges[0].slice(i, j + 1).concat(edges[1].slice(i, j + 1).reverse())), class: "asphalt" }, sv);
-      for (let sd = 0; sd < 2; sd++) path(roughOpen(edges[sd].slice(i, j + 1), i * 7 + sd, u * 0.006), { class: "road-edge", "stroke-width": f1(u * 0.011) }, sv);
+      for (let sd = 0; sd < 2; sd++) path(roughOpen(edges[sd].slice(i, j + 1), i * 7 + sd, u * 0.006), { class: "road-edge", "stroke-width": 1.8, "vector-effect": "non-scaling-stroke" }, sv);
       let dash = "";
       for (let q = Math.max(1, i); q < j; q++) {
         const p = road[q], o = road[q - 1];
@@ -87,9 +87,9 @@ export class World {
         const g = el("g", { class: "post" }, sv);
         const dx = it.x - a.x, dy = it.y - a.y, d = Math.hypot(dx, dy) || 1;
         const reach = d - it.R * 0.72;
-        path(line(a.x, a.y, a.x + (dx / d) * reach, a.y + (dy / d) * reach, it.i + 3, { rough: 0.6, once: true }), { "stroke-width": f1(pu * 0.008), "stroke-dasharray": `${f1(pu * 0.02)} ${f1(pu * 0.025)}` }, g);
+        path(line(a.x, a.y, a.x + (dx / d) * reach, a.y + (dy / d) * reach, it.i + 3, { rough: 0.6, once: true }), { "stroke-width": 1.4, "stroke-dasharray": "4 5", "vector-effect": "non-scaling-stroke" }, g);
         el("circle", { cx: f1(a.x), cy: f1(a.y), r: f1(pu * 0.045), class: "stone" }, g);
-        path(ellipse(a.x, a.y, pu * 0.09, pu * 0.09, it.i + 11, { once: true }), { "stroke-width": f1(pu * 0.008) }, g);
+        path(ellipse(a.x, a.y, pu * 0.09, pu * 0.09, it.i + 11, { once: true }), { "stroke-width": 1.6, "vector-effect": "non-scaling-stroke" }, g);
         const t = el("text", { x: f1(a.x - (dx / d) * pu * 0.16), y: f1(a.y - (dy / d) * pu * 0.16 + pu * 0.03), "font-size": f1(pu * 0.085), "text-anchor": "middle", class: "post-year" }, g);
         t.textContent = st.year || "";
       }
@@ -143,12 +143,13 @@ export class World {
       const ang = r() * 6.28, dist = p.u * (0.25 + r() * 0.95) * (r() < 0.5 ? -1 : 1);
       const x = p.x - Math.sin(p.th) * dist + Math.cos(ang) * p.u * 0.1, y = p.y + Math.cos(p.th) * dist;
       const s = p.u * (0.02 + r() * 0.025), a0 = r() * 3;
+      if (this.map.items.some((it) => Math.hypot(it.x - x, it.y - y) < it.R * 0.9)) continue;
       for (let k = 0; k < 3; k++) {
         const a = a0 + (k * Math.PI) / 3;
         d += `M${f1(x - Math.cos(a) * s)} ${f1(y - Math.sin(a) * s)}L${f1(x + Math.cos(a) * s)} ${f1(y + Math.sin(a) * s)}`;
       }
     }
-    path(d, { class: "flakes", "stroke-width": f1(pts[0].u * 0.006) }, sv);
+    path(d, { class: "flakes", "stroke-width": 1.3, "vector-effect": "non-scaling-stroke" }, sv);
   }
 
   // ---------- cards ----------
@@ -298,10 +299,11 @@ export class World {
     const extra = document.createElement("div");
     extra.className = "body";
     const text = e.text ?? (e.line && e.size === "small" ? e.line : e.blurb);
-    const src = (e.sources || []).slice(0, 3).map((x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("");
+    const all = e.sources || [];
+    const src = all.slice(0, 2).map((x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("");
     const claimed = e.status === "claimed" ? `<p class="claimed">claimed, not yet confirmed</p>` : "";
     extra.innerHTML = `<p class="kicker">${esc(e.kicker || "")}</p>${claimed}<p class="blurb">${esc(text || "")}</p>` +
-      `${e.why ? `<p class="why"><span>why it's here</span> ${esc(e.why)}</p>` : ""}${src ? `<p class="src"><span>sources</span>${src}</p>` : ""}`;
+      `${e.why ? `<p class="why"><span>why it's here</span> ${esc(e.why)}</p>` : ""}${src ? `<div class="src"><span>sources</span>${src}${all.length > 2 ? `<details><summary tabindex="-1">${all.length - 2} more</summary>${all.slice(2).map((x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}</details>` : ""}</div>` : ""}`;
     txt.appendChild(extra);
   }
 

@@ -7,9 +7,9 @@ import { rng } from "./sketch.js";
 
 const TH0 = -0.36;          // general heading: right and a little up (y grows downward)
 const BEND = 0.62;          // how far the road swings either side of that heading
-// Each card is boxed in a circle: the landscape card is 1060 x 600 (half-diagonal 609),
-// the portrait (phone) card 440 x 880 (half-diagonal 492).
-const RAD = 0.64;
+// Each card is boxed in a circle: the landscape card is 1060 x 680 (half-diagonal 630),
+// the portrait (phone) card 440 x 960 (half-diagonal 528).
+const RAD = 0.66;
 
 export function layoutMap(stops) {
   const r = rng(1943);

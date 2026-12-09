@@ -70,7 +70,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 
 /* ---------- milestone cards ---------- */
 .ms { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.card { position: absolute; width: 1060px; height: 600px; left: -530px; top: -300px; display: grid; grid-template-columns: 500px minmax(0, 1fr); column-gap: 48px; align-items: center; cursor: pointer; }
+.card { position: absolute; width: 1060px; height: 680px; left: -530px; top: -340px; display: grid; grid-template-columns: 500px minmax(0, 1fr); column-gap: 48px; align-items: center; cursor: pointer; }
 .here .card { cursor: auto; }
 .pic { position: relative; margin: 0; width: 500px; height: 500px; }
 .pic img { position: absolute; max-width: none; pointer-events: none; }
@@ -86,11 +86,15 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .claimed { display: inline-block; margin: 0 0 10px; padding: 0 8px; font: 17px var(--hand); color: #c92a2a; border: 1.5px solid #c92a2a; border-radius: 6px 12px 8px 10px; transform: rotate(-2deg); }
 .txt { min-width: 0; }
 .date { margin: 0; font: 26px/1.2 var(--hand); color: var(--ink-soft); }
-.t { margin: 6px 0 14px; font: 52px/1.08 var(--hand); letter-spacing: -.005em; overflow-wrap: break-word; hyphens: manual; }
+.t { margin: 6px 0 14px; font: 48px/1.08 var(--hand); letter-spacing: -.005em; overflow-wrap: break-word; hyphens: manual; }
 .kicker { margin: 0 0 12px; font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
 .blurb { margin: 0; font-size: 20px; line-height: 1.55; }
-.src { margin: 16px 0 0; font-size: 15px; line-height: 1.4; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.src { margin: 14px 0 0; font-size: 15px; line-height: 1.4; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .src span { font-family: var(--hand); color: var(--ink-soft); }
+.src details { display: contents; }
+.src summary { font-family: var(--hand); color: var(--blue); cursor: pointer; list-style: none; }
+.src summary::-webkit-details-marker { display: none; }
+.src summary::before { content: "+ "; }
 .here .t { background: linear-gradient(transparent 58%, #ffec99 58%, #ffec99 92%, transparent 92%); background-size: 100% 100%; display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .here .t + * { margin-top: 18px; }
 .kfocus .card { outline: 4px dashed var(--blue); outline-offset: 24px; }
@@ -98,7 +102,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 /* level of detail: far = picture and a big title; mid = picture, date and title; near = everything */
 .ms[data-lod="far"] .date, .ms[data-lod="far"] .body, .ms[data-lod="mid"] .body { display: none; }
 .ms[data-lod="far"] .card { align-items: start; }
-.ms[data-lod="far"] .txt { position: absolute; left: 0; top: 525px; width: 1060px; }
+.ms[data-lod="far"] .txt { position: absolute; left: 0; top: 570px; width: 1060px; }
 .ms[data-lod="far"] .t { margin: 0; line-height: 1; background: none; display: block; }
 .ms:not([data-lod]) .txt { visibility: hidden; }
 
@@ -161,7 +165,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .walk { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: var(--bg); transition: background-color 1.4s ease; max-width: calc(100vw - 16px); }
 .walk::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--ink); border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px; pointer-events: none; opacity: .85; }
 .walk-label { margin: 0; font: 1.02rem/1.2 var(--hand); color: var(--ink-soft); min-width: 13rem; max-width: 22rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.step { display: inline-flex; align-items: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 8px; background: none; border: 0; cursor: pointer; font: 1.15rem var(--hand); }
+.step { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 8px; background: none; border: 0; cursor: pointer; font: 1.15rem var(--hand); }
 .step:disabled { opacity: .3; cursor: default; }
 .step .arrow { width: 40px; height: 24px; display: block; }
 .step:not(:disabled):hover .arrow { transform: translateX(2px); }

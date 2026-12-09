@@ -1,0 +1,235 @@
+// LLMemoryLane v2: the map. Wires data, layout, the world layer, the camera, input and the HUD.
+//
+// Two ways to move: the guided walk (→ ← space, the buttons, swipes) flies the camera from one
+// milestone to the next; or you take over (drag, wheel, pinch) and wander. Click any milestone to
+// fly to it, O for the whole map, R or "back to the walk" to return to where the walk left off.
+
+import { loadAll, buildStops, ERAS, UNIT } from "./data.js";
+import { layoutMap, frameFor, overviewFor, walkPos } from "./layout.js";
+import { World } from "./world.js";
+import { Camera } from "./camera.js";
+import { bindInput } from "./input.js";
+import { Readout } from "./readout.js";
+import { Weather } from "./weather.js";
+import { Minimap } from "./minimap.js";
+import { buildList } from "./list.js";
+import { line, poly, path, svg } from "./sketch.js";
+
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const $ = (s) => document.querySelector(s);
+
+async function boot() {
+  const { events, eras, extent, photos } = await loadAll();
+  const stops = buildStops(events);
+  const n = stops.length;
+  if (!n) { $("#walk-label").textContent = "The map didn't load. Try reloading the page."; return; }
+  const map = layoutMap(stops);
+  const items = map.items;
+
+  const mapEl = $("#map"), worldEl = $("#world");
+  let W = innerWidth, H = innerHeight;
+  const portrait = () => W / H < 0.82;
+  const boxFor = () => (portrait() ? { w: 440, h: 880, pic: 440, portrait: true } : { w: 960, h: 600, pic: 520, portrait: false });
+  let box = boxFor();
+  document.body.classList.toggle("portrait", box.portrait);
+
+  const world = new World(worldEl, map, stops, { extent, photos, box });
+  const readout = new Readout($(".readout"), stops);
+  const weather = new Weather($(".snow"));
+  const live = $("#live");
+  const label = $("#walk-label");
+  const prevB = $("#prev"), nextB = $("#next"), overB = $("#overview"), backB = $("#resume");
+  drawArrow(prevB, -1); drawArrow(nextB, 1);
+
+  // the part of the screen a framed card may use: below the readout, above the walk buttons
+  function safeArea() {
+    const top = $(".hud").getBoundingClientRect().bottom;
+    const bot = $(".walk").getBoundingClientRect().top;
+    const side = portrait() ? 14 : Math.max(28, W * 0.05);
+    const y0 = top + (portrait() ? 8 : 18), y1 = bot - (portrait() ? 8 : 18);
+    const w = W - side * 2, h = Math.max(120, y1 - y0);
+    return { w, h, cx: 0, cy: (y0 + y1) / 2 - H / 2 };
+  }
+  const frame = (i) => frameFor(items[i], box, safeArea());
+  const overview = () => {
+    const s = safeArea();
+    return overviewFor(map.bbox, { ...s, w: s.w * 0.96, h: s.h * 0.96 });
+  };
+
+  let cur = -1;          // the walk's current stop, -1 before it starts
+  let free = false;      // has the reader taken the camera?
+  let pending = -1;      // stop the camera is flying to
+  let settleTimer = 0;
+
+  const camera = new Camera(worldEl, {
+    bounds: () => {
+      const o = overview();
+      const m = UNIT * 6;
+      const zMax = Math.max(...items.map((it) => frameFor(it, box, safeArea()).z)) * 3;
+      return { x0: map.bbox.x0 - m, y0: map.bbox.y0 - m, x1: map.bbox.x1 + m, y1: map.bbox.y1 + m, zMin: o.z * 0.55, zMax };
+    },
+    onChange: (v, moving) => render(v, moving),
+    onSettle: () => settle(),
+  });
+  camera.resize(W, H);
+
+  const minimap = new Minimap($(".minimap"), map, { pick: (i) => go(i, { from: "minimap" }) });
+  const listEl = buildList($("#stops"), stops, photos, {
+    focus: (i) => { if (i !== cur || free) go(i, { from: "list" }); world.focus(i); },
+    blur: () => world.focus(-1),
+  });
+
+  let lastNear = -1, hudRaf = 0;
+  function render(v, moving) {
+    world.update(v, W, H, moving);
+    const s = safeArea();
+    const [wx, wy] = camera.toWorld(W / 2 + s.cx, H / 2 + s.cy);
+    const far = v.z < overview().z * 1.7;
+    const pos = walkPos(items, wx, wy);
+    readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
+    document.body.classList.toggle("far", far);
+    if (far) { readout.yearEl.textContent = `${stops[0].year}–${stops[n - 1].year}`; readout.last.year = null; readout.eraEl.textContent = "the whole map"; readout.last.near = -1; }
+    const near = Math.round(pos);
+    const era = far ? "overview" : stops[near].era;
+    if (era !== lastNear) { lastNear = era; weather.set(era); }
+    minimap.view(camera, W, H);
+    if (readout.busy() && !hudRaf) hudRaf = requestAnimationFrame(() => { hudRaf = 0; render(camera.view, camera.busy); });
+  }
+
+  function controls() {
+    prevB.disabled = cur <= 0 && !free;
+    nextB.disabled = cur >= n - 1 && !free;
+    document.body.classList.toggle("free", free && cur >= 0);
+    document.body.classList.toggle("started", cur >= 0);
+    nextB.querySelector(".lab").textContent = cur < 0 ? "start the walk" : "next";
+    label.textContent = cur < 0 ? `${n} stops, 1943 to now` : `${cur + 1} of ${n} · ${stops[cur].name}`;
+  }
+
+  function settle() {
+    if (pending < 0) return;
+    const i = pending;
+    pending = -1;
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
+      const url = "#" + encodeURIComponent(stops[i].id);
+      if (location.hash !== url) history.replaceState(null, "", url);
+      const s = stops[i];
+      live.textContent = `${s.dateLabel || s.year}. ${s.raw.title}. Stop ${i + 1} of ${n}.`;
+    }, 120);
+  }
+
+  // fly (or cut) to stop i, which becomes the walk's current stop
+  function go(i, { cut = false } = {}) {
+    i = Math.max(0, Math.min(n - 1, i));
+    const prev = cur;
+    cur = i; free = false; pending = i;
+    readout.arrive(i, prev);
+    listEl.current(i);
+    world.current(i);
+    controls();
+    if (cut || still.matches) camera.cut(frame(i));
+    else camera.fly(frame(i));
+  }
+  function showOverview() {
+    free = cur >= 0;
+    controls();
+    if (still.matches) camera.cut(overview()); else camera.fly(overview(), { max: 1600 });
+  }
+  function step(dir) {
+    if (free) {
+      // from wherever you wandered to, the walk carries on from the nearest stop in that direction
+      const s = safeArea();
+      const [wx, wy] = camera.toWorld(W / 2 + s.cx, H / 2 + s.cy);
+      const p = walkPos(items, wx, wy);
+      const far = camera.view.z < overview().z * 1.7;
+      if (far) return go(dir > 0 ? Math.max(0, cur + 1) : cur - 1);
+      return go(dir > 0 ? Math.floor(p + 0.15) + 1 : Math.ceil(p - 0.15) - 1);
+    }
+    if (cur < 0 && dir < 0) return;
+    go(cur + dir);
+  }
+  function takeOver() {
+    camera.stop();
+    pending = -1;
+    if (!free) { free = true; controls(); }
+  }
+
+  bindInput(mapEl, {
+    grab: takeOver,
+    pan: (dx, dy) => camera.panBy(dx, dy),
+    zoomAt: (k, x, y) => camera.zoomAt(k, x, y),
+    zoomSmooth: (k, x, y) => (still.matches ? camera.zoomAt(k, x, y) : camera.zoomSmooth(k, x, y)),
+    fling: (vx, vy) => (still.matches ? camera.settled() : camera.fling(vx, vy)),
+    tap: (target) => {
+      const i = world.cardAt(target);
+      if (i >= 0 && (i !== cur || free)) go(i);
+    },
+    swipe: (dir) => { if (free && cur < 0) return false; step(dir); return true; },
+    key: (act) => {
+      if (act === "next") step(1);
+      else if (act === "prev") step(-1);
+      else if (act === "first") go(0);
+      else if (act === "last") go(n - 1);
+      else if (act === "overview") showOverview();
+      else if (act === "resume") { if (cur >= 0) go(cur); else go(0); }
+      else if (act === "zoomin" || act === "zoomout") { takeOver(); camera.zoomSmooth(act === "zoomin" ? 1.5 : 1 / 1.5, W / 2, H / 2); }
+      else return false;
+      return true;
+    },
+  });
+  prevB.addEventListener("click", () => step(-1));
+  nextB.addEventListener("click", () => step(1));
+  overB.addEventListener("click", showOverview);
+  backB.addEventListener("click", () => go(Math.max(0, cur)));
+  mapEl.addEventListener("dblclick", (e) => { if (world.cardAt(e.target) < 0) { takeOver(); camera.zoomSmooth(2, e.clientX, e.clientY); } });
+
+  const fromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    return id ? stops.findIndex((s) => s.id === id) : -1;
+  };
+  addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && (i !== cur || free)) go(i); });
+
+  let rt = 0;
+  addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      W = innerWidth; H = innerHeight;
+      const nb = boxFor();
+      if (nb.portrait !== box.portrait) { box = nb; world.setBox(box); document.body.classList.toggle("portrait", box.portrait); }
+      camera.resize(W, H);
+      readout.draw();
+      minimap.draw();
+      if (!free && cur >= 0) camera.cut(frame(cur));
+      else if (cur < 0 && !free) camera.cut(overview());
+      else render(camera.view, false);
+    }, 80);
+  });
+
+  // a handle for tests and QA scripts
+  window.LLMemoryLane = {
+    ids: stops.map((s) => s.id),
+    items: items.map((it) => ({ id: it.id, x: it.x, y: it.y, k: it.k, rot: it.rot })),
+    go, step, overview: showOverview,
+    get index() { return cur; },
+    get free() { return free; },
+    get camera() { return camera.view; },
+    get busy() { return camera.busy; },
+    cards: () => world.cards.size,
+  };
+
+  controls();
+  const h0 = fromHash();
+  camera.cut(overview());
+  if (h0 >= 0) go(h0, { cut: true });
+  document.body.classList.add("ready");
+  if (document.fonts) document.fonts.ready.then(() => { readout.draw(); render(camera.view, false); });
+}
+
+function drawArrow(btn, dir) {
+  const s = svg(40, 24, "arrow", btn.querySelector(".ico"));
+  const a = dir > 0 ? [[4, 12], [35, 12]] : [[36, 12], [5, 12]];
+  const head = dir > 0 ? [[26, 4], [36, 12], [26, 20]] : [[14, 4], [4, 12], [14, 20]];
+  path(line(a[0][0], a[0][1], a[1][0], a[1][1], dir > 0 ? 3 : 4, { rough: 0.8 }) + poly(head, dir > 0 ? 5 : 6, { rough: 0.6, once: true }), { "stroke-width": 1.8 }, s);
+}
+
+boot();

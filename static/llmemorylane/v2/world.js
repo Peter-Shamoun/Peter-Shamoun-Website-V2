@@ -19,6 +19,7 @@ export class World {
     this.photos = photos;
     this.box = box;
     this.cards = new Map(); // i -> {el, lod}
+    this.here = -1; this.focused = -1;
     this.ground = el("svg", {}, null);
     this.drawGround();
     this.layer = document.createElement("div");
@@ -178,11 +179,27 @@ export class World {
     }
   }
 
+  setBox(box) {
+    this.box = box;
+    for (const c of this.cards.values()) c.el.remove();
+    this.cards.clear();
+  }
+
+  current(i) { this.mark("here", this.here, i); this.here = i; }
+  focus(i) { this.mark("kfocus", this.focused, i); this.focused = i; }
+  mark(cls, from, to) {
+    const a = this.cards.get(from), b = this.cards.get(to);
+    if (a) a.el.classList.remove(cls);
+    if (b) b.el.classList.add(cls);
+  }
+
   build(it) {
     const s = this.stops[it.i], e = s.raw;
     const d = document.createElement("div");
     d.className = "ms" + (ERAS[s.era] && ERAS[s.era].cold ? " cold" : "");
     d.dataset.i = it.i;
+    if (it.i === this.here) d.classList.add("here");
+    if (it.i === this.focused) d.classList.add("kfocus");
     d.style.transform = `translate(${f1(it.x)}px,${f1(it.y)}px) rotate(${it.rot.toFixed(4)}rad) scale(${it.k.toFixed(4)})`;
     d.innerHTML = `<div class="card"><figure class="pic"></figure><div class="txt"><p class="date">${esc(s.dateLabel)}</p><h2 class="t">${esc(e.title)}</h2></div></div>`;
     this.layer.appendChild(d);

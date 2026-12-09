@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>TD-Gammon: a backgammon board seen from above, mid-game, with a badge in the middle showing two arrows chasing each other: it learned by playing itself</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="26" y="26" width="428" height="308" fill="#ffd8a8" data-fill="solid" stroke-width="3"/>
+<rect x="42" y="42" width="188" height="276" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<polygon points="42.0,42 73.3,42 57.7,150" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="42.0,318 73.3,318 57.7,210" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="73.3,42 104.7,42 89.0,150" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="73.3,318 104.7,318 89.0,210" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="104.7,42 136.0,42 120.3,150" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="104.7,318 136.0,318 120.3,210" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="136.0,42 167.3,42 151.7,150" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="136.0,318 167.3,318 151.7,210" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="167.3,42 198.7,42 183.0,150" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="167.3,318 198.7,318 183.0,210" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="198.7,42 230.0,42 214.3,150" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="198.7,318 230.0,318 214.3,210" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<rect x="250" y="42" width="188" height="276" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<polygon points="250.0,42 281.3,42 265.7,150" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="250.0,318 281.3,318 265.7,210" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="281.3,42 312.7,42 297.0,150" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="281.3,318 312.7,318 297.0,210" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="312.7,42 344.0,42 328.3,150" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="312.7,318 344.0,318 328.3,210" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="344.0,42 375.3,42 359.7,150" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="344.0,318 375.3,318 359.7,210" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="375.3,42 406.7,42 391.0,150" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="375.3,318 406.7,318 391.0,210" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="406.7,42 438.0,42 422.3,150" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<polygon points="406.7,318 438.0,318 422.3,210" fill="#ffc9c9" data-fill="solid" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<circle cx="57.7" cy="56" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="57.7" cy="82" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="214.3" cy="56" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="214.3" cy="82" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="214.3" cy="108" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="214.3" cy="134" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="214.3" cy="160" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="183.0" cy="304" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="183.0" cy="278" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="183.0" cy="252" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="57.7" cy="304" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="57.7" cy="278" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="57.7" cy="252" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="57.7" cy="226" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="57.7" cy="200" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="265.7" cy="56" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="265.7" cy="82" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="265.7" cy="108" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="422.3" cy="56" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="422.3" cy="82" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="359.7" cy="304" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="359.7" cy="278" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="359.7" cy="252" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="359.7" cy="226" r="13" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="422.3" cy="304" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="422.3" cy="278" r="13" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<g transform="rotate(-12 136 180)"><rect x="120" y="164" width="32" height="32" rx="4" fill="#ffffff" data-fill="solid" stroke-width="2.2" data-rough="0.5" data-strokes="1"/>
+<path d="M128 172 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+<path d="M144 172 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+<path d="M136 180 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+<path d="M128 188 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+<path d="M144 188 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+</g>
+<g transform="rotate(10 178 186)"><rect x="162" y="170" width="32" height="32" rx="4" fill="#ffffff" data-fill="solid" stroke-width="2.2" data-rough="0.5" data-strokes="1"/>
+<path d="M170 178 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+<path d="M178 186 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+<path d="M186 194 l0.1 0" stroke-width="6" data-rough="0" data-strokes="1"/>
+</g>
+<circle cx="344" cy="180" r="62" fill="#ffffff" data-fill="solid" stroke-width="2.6"/>
+<path d="M300 160 C 310 126, 370 120, 390 154" stroke="#1971c2" stroke-width="3"/><polyline points="379.8,147.8 390,154 389.7,142.0" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+<path d="M388 202 C 378 236, 318 242, 298 208" stroke="#1971c2" stroke-width="3"/><polyline points="308.2,214.2 298,208 298.3,220.0" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+<text x="344" y="190" font-size="26" text-anchor="middle" fill="#1e1e1e">vs itself</text>
+</svg>

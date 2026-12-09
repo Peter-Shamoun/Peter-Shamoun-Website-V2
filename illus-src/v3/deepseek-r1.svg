@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>DeepSeek-R1: a stock chart that climbs and then drops off a cliff in red, minus 589 billion dollars in one day, with an opened crate labelled R1 at the foot of the drop</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="328" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<line x1="56" y1="80" x2="452" y2="80" stroke="#868e96" stroke-width="1.2" stroke-dasharray="5 7" data-strokes="1"/>
+<line x1="56" y1="140" x2="452" y2="140" stroke="#868e96" stroke-width="1.2" stroke-dasharray="5 7" data-strokes="1"/>
+<line x1="56" y1="200" x2="452" y2="200" stroke="#868e96" stroke-width="1.2" stroke-dasharray="5 7" data-strokes="1"/>
+<line x1="56" y1="260" x2="452" y2="260" stroke="#868e96" stroke-width="1.2" stroke-dasharray="5 7" data-strokes="1"/>
+<path d="M56 36 L56 310 L456 310" stroke-width="2.8"/>
+<polygon points="62,310 62,280 100,262 130,268 170,226 200,236 240,182 272,190 310,120 330,104 344,74 352,310" fill="#a5d8ff" data-fill="hachure" data-gap="9" stroke="none"/>
+<polyline points="62,280 100,262 130,268 170,226 200,236 240,182 272,190 310,120 330,104 344,74" stroke-width="3.6" data-rough="0.8"/>
+<polyline points="344,74 354,300" stroke="#e03131" stroke-width="5" data-rough="0.6" data-strokes="1"/>
+<polyline points="344.0,285.0 354,300 361.2,283.5" stroke="#e03131" stroke-width="4" data-strokes="1"/>
+<text x="326" y="60" font-size="40" text-anchor="end" fill="#e03131">−$589B</text>
+<text x="326" y="92" font-size="22" text-anchor="end" fill="#e03131">in one day</text>
+<rect x="372" y="248" width="76" height="56" fill="#ffd8a8" data-gap="6" stroke-width="2.4"/>
+<g transform="rotate(-24 372 248)"><rect x="372" y="236" width="76" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="2"/></g>
+<rect x="384" y="262" width="52" height="28" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<text x="410" y="284" font-size="22" text-anchor="middle" fill="#1e1e1e">R1</text>
+<text x="150" y="340" font-size="22" text-anchor="middle" fill="#868e96">27 January 2025</text>
+</svg>

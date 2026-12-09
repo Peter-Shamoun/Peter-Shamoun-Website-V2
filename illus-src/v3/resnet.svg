@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>ResNet: a long line of layers shrinking into the distance, each with a blue skip arc that carries its input around it and adds it back in, 152 layers in all</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="328" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<path d="M24.0 190.0 C 24.0 51.0, 120.0 51.0, 120.0 182.0" stroke="#1971c2" stroke-width="3.2"/>
+<path d="M136.8 190.0 C 136.8 78.8, 212.0 78.8, 212.0 183.6" stroke="#1971c2" stroke-width="2.6"/>
+<path d="M226.6 190.0 C 226.6 101.0, 286.8 101.0, 286.8 184.9" stroke="#1971c2" stroke-width="2.0"/>
+<path d="M299.7 190.0 C 299.7 118.8, 347.8 118.8, 347.8 185.9" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+<path d="M359.4 190.0 C 359.4 133.1, 397.9 133.1, 397.9 186.7" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+<path d="M408.3 190.0 C 408.3 144.5, 439.1 144.5, 439.1 187.4" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+<path d="M448.6 190.0 C 448.6 153.6, 473.3 153.6, 473.3 187.9" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+<path d="M482.1 190.0 C 482.1 160.8, 501.8 160.8, 501.8 188.3" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+<rect x="40.0" y="85.0" width="58.0" height="210.0" fill="#a5d8ff" data-fill="solid" stroke-width="2.8"/>
+<line x1="98.0" y1="190.0" x2="109.0" y2="190.0" stroke-width="2.4" data-strokes="1"/>
+<circle cx="120.0" cy="190.0" r="11.0" fill="#ffec99" data-fill="solid" stroke-width="2.2" data-rough="0.5"/>
+<path d="M114.0 190.0 L126.0 190.0 M120.0 183.9 L120.0 196.1" stroke-width="2.0" data-strokes="1"/>
+<line x1="131.0" y1="190.0" x2="148.0" y2="190.0" stroke-width="2.4" data-strokes="1"/>
+<rect x="148.0" y="106.0" width="46.4" height="168.0" fill="#a5d8ff" data-fill="solid" stroke-width="2.2"/>
+<line x1="194.4" y1="190.0" x2="202.8" y2="190.0" stroke-width="1.9" data-strokes="1"/>
+<circle cx="212.0" cy="190.0" r="9.2" fill="#ffec99" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+<path d="M206.9 190.0 L217.1 190.0 M212.0 184.9 L212.0 195.1" stroke-width="1.6" data-strokes="1"/>
+<line x1="221.2" y1="190.0" x2="235.6" y2="190.0" stroke-width="1.9" data-strokes="1"/>
+<rect x="235.6" y="122.8" width="37.1" height="134.4" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+<line x1="272.7" y1="190.0" x2="279.0" y2="190.0" stroke-width="1.5" data-strokes="1"/>
+<circle cx="286.8" cy="190.0" r="7.8" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5"/>
+<path d="M282.5 190.0 L291.1 190.0 M286.8 185.7 L286.8 194.3" stroke-width="1.3" data-strokes="1"/>
+<line x1="294.6" y1="190.0" x2="306.9" y2="190.0" stroke-width="1.5" data-strokes="1"/>
+<rect x="306.9" y="136.2" width="29.7" height="107.5" fill="#a5d8ff" data-fill="solid" stroke-width="1.4"/>
+<line x1="336.6" y1="190.0" x2="341.2" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<circle cx="347.8" cy="190.0" r="6.6" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.5"/>
+<path d="M344.2 190.0 L351.5 190.0 M347.8 186.4 L347.8 193.6" stroke-width="1.2" data-strokes="1"/>
+<line x1="354.4" y1="190.0" x2="365.1" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<rect x="365.1" y="147.0" width="23.8" height="86.0" fill="#a5d8ff" data-fill="solid" stroke-width="1.4"/>
+<line x1="388.9" y1="190.0" x2="392.2" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<circle cx="397.9" cy="190.0" r="5.7" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.5"/>
+<path d="M394.7 190.0 L401.0 190.0 M397.9 186.9 L397.9 193.1" stroke-width="1.2" data-strokes="1"/>
+<line x1="403.6" y1="190.0" x2="412.9" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<rect x="412.9" y="155.6" width="19.0" height="68.8" fill="#a5d8ff" data-fill="solid" stroke-width="1.4"/>
+<line x1="431.9" y1="190.0" x2="434.1" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<circle cx="439.1" cy="190.0" r="4.9" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.5"/>
+<line x1="444.0" y1="190.0" x2="452.3" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<rect x="452.3" y="162.5" width="15.2" height="55.1" fill="#a5d8ff" data-fill="solid" stroke-width="1.4"/>
+<line x1="467.5" y1="190.0" x2="468.9" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<circle cx="473.3" cy="190.0" r="4.4" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.5"/>
+<line x1="477.6" y1="190.0" x2="485.0" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<rect x="485.0" y="168.0" width="12.2" height="44.0" fill="#a5d8ff" data-fill="solid" stroke-width="1.4"/>
+<line x1="497.2" y1="190.0" x2="497.9" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<circle cx="501.8" cy="190.0" r="3.9" fill="#ffec99" data-fill="solid" stroke-width="1.2" data-rough="0.5"/>
+<line x1="505.7" y1="190.0" x2="512.4" y2="190.0" stroke-width="1.4" data-strokes="1"/>
+<rect x="512.4" y="172.4" width="9.7" height="35.2" fill="#a5d8ff" data-fill="solid" stroke-width="1.4"/>
+<path d="M532.2 190 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M544.2 190 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M556.2 190 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M40 318 L40 330 L444 330 L444 318" stroke-width="2" data-strokes="1"/>
+<text x="240" y="320" font-size="30" text-anchor="middle" fill="#1e1e1e">152 layers</text>
+<text x="40" y="52" font-size="24" text-anchor="start" fill="#1971c2">add the input back</text>
+</svg>

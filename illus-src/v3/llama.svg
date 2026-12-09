@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>LLaMA: a llama carrying a 13B box leaps over a fence with a sign reading researchers only</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="262" fill="#a5d8ff" data-fill="solid" stroke="none"/>
+<rect x="16" y="278" width="448" height="66" fill="#b2f2bb" data-fill="solid" stroke="none"/>
+<line x1="16" y1="278" x2="464" y2="278" stroke-width="2.2"/>
+<rect x="34" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="86" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="138" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="190" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="242" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="294" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="346" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="398" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="450" y="206" width="14" height="90" fill="#ffd8a8" data-fill="solid" stroke-width="2.2" data-strokes="1"/>
+<rect x="22" y="222" width="436" height="14" fill="#ffd8a8" data-fill="solid" stroke-width="2.2"/>
+<rect x="22" y="258" width="436" height="14" fill="#ffd8a8" data-fill="solid" stroke-width="2.2"/>
+<rect x="36" y="160" width="190" height="42" fill="#ffffff" data-fill="solid" stroke-width="2.4"/>
+<line x1="131" y1="202" x2="131" y2="222" stroke-width="2.4"/>
+<text x="131" y="188" font-size="22" text-anchor="middle" fill="#1e1e1e">researchers only</text>
+<path d="M190 300 C 220 110, 330 70, 420 150" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="9 8" data-strokes="1"/>
+<g transform="translate(296 104) rotate(-18) scale(0.74) translate(-200 -180)">
+<path d="M112 226 C 98 220, 92 236, 104 242" stroke-width="3.4"/>
+<path d="M110 230 C 110 205, 140 198, 180 200 C 210 202, 232 204, 240 196 C 248 170, 250 130, 256 104 C 258 92, 270 82, 286 84 C 300 86, 320 94, 320 104 C 320 113, 306 117, 292 117 C 286 140, 282 180, 274 226 C 270 260, 240 274, 180 274 C 130 274, 110 258, 110 230 Z" fill="#ffd8a8" data-fill="solid" stroke-width="4"/>
+<polygon points="266,88 262,66 276,84" fill="#ffd8a8" data-fill="solid" stroke-width="3" data-strokes="1"/>
+<polygon points="278,85 284,64 290,86" fill="#ffd8a8" data-fill="solid" stroke-width="3" data-strokes="1"/>
+<circle cx="296" cy="96" r="5" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<line x1="132" y1="262" x2="96.8" y2="291.6" stroke-width="12" data-strokes="1"/>
+<line x1="152" y1="262" x2="125.0" y2="299.2" stroke-width="12" data-strokes="1"/>
+<line x1="240" y1="262" x2="267.0" y2="299.2" stroke-width="12" data-strokes="1"/>
+<line x1="258" y1="262" x2="293.2" y2="291.6" stroke-width="12" data-strokes="1"/>
+<rect x="146" y="166" width="80" height="40" fill="#ffffff" data-fill="solid" stroke-width="3"/>
+<text x="186" y="196" font-size="30" text-anchor="middle" fill="#1e1e1e">13B</text>
+</g>
+</svg>

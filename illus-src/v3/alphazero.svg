@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>AlphaGo Zero: a Go board crowded with stones beside a scoreboard reading 100 to 0, with a note: no human games</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="328" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<rect x="30" y="30" width="268" height="300" fill="#ffd8a8" data-fill="solid" stroke-width="2.8"/>
+<line x1="48" y1="48" x2="312" y2="48" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="48" x2="48" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="81" x2="312" y2="81" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="81" y1="48" x2="81" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="114" x2="312" y2="114" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="114" y1="48" x2="114" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="147" x2="312" y2="147" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="147" y1="48" x2="147" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="180" x2="312" y2="180" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="180" y1="48" x2="180" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="213" x2="312" y2="213" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="213" y1="48" x2="213" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="246" x2="312" y2="246" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="246" y1="48" x2="246" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="279" x2="312" y2="279" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="279" y1="48" x2="279" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="48" y1="312" x2="312" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<line x1="312" y1="48" x2="312" y2="312" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+<circle cx="48" cy="48" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="48" cy="81" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="48" cy="147" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="48" cy="246" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="48" cy="312" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="81" cy="48" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="81" cy="180" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="81" cy="246" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="81" cy="279" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="81" cy="312" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="114" cy="312" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="147" cy="48" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="147" cy="147" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="180" cy="114" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="180" cy="279" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="213" cy="147" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="246" cy="81" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="246" cy="312" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="279" cy="114" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="279" cy="147" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="279" cy="180" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="279" cy="213" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="279" cy="279" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="279" cy="312" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="312" cy="147" r="15" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<circle cx="312" cy="180" r="15" fill="#1e1e1e" data-fill="solid" stroke-width="2" data-rough="0.5" data-strokes="1"/>
+<rect x="318" y="58" width="134" height="150" fill="#ffffff" data-fill="solid" stroke-width="2.8"/>
+<text x="385" y="150" font-size="60" text-anchor="middle" fill="#1e1e1e">100</text>
+<line x1="334" y1="166" x2="436" y2="166" stroke-width="1.6" data-strokes="1"/>
+<text x="385" y="196" font-size="26" text-anchor="middle" fill="#1e1e1e">to 0</text>
+<rect x="324" y="244" width="122" height="66" fill="#ffec99" data-fill="solid" stroke-width="2.2"/>
+<text x="385" y="272" font-size="22" text-anchor="middle" fill="#1e1e1e">no human</text>
+<text x="385" y="298" font-size="22" text-anchor="middle" fill="#1e1e1e">games</text>
+
+</svg>

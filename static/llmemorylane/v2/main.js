@@ -13,6 +13,7 @@ import { Readout } from "./readout.js";
 import { Weather } from "./weather.js";
 import { Minimap } from "./minimap.js";
 import { buildList } from "./list.js";
+import { Magnifier } from "./magnifier.js";
 import { line, poly, path, svg } from "./sketch.js";
 import { power, bigNumber } from "./format.js";
 import { esc } from "./world.js";
@@ -77,6 +78,7 @@ async function boot() {
     onSettle: () => settle(),
   });
   const minimap = new Minimap($(".minimap"), map, { pick: (i) => go(i, { from: "minimap" }) });
+  const magnifier = new Magnifier(map, stops, world, photos, { pick: (i) => go(i) });
   const listEl = buildList($("#stops"), stops, photos, {
     focus: (i) => { if (i !== cur || free) go(i, { from: "list" }); world.focus(i); },
     blur: () => world.focus(-1),
@@ -105,6 +107,7 @@ async function boot() {
     readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: "the whole map", cmp: span } : null;
     readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
     document.body.classList.toggle("far", far);
+    magnifier.update(far && !moving, camera, H / 2 + s.cy - s.h / 2, H / 2 + s.cy + s.h / 2, W);
     const near = Math.round(pos);
     const era = far ? "overview" : stops[near].era;
     if (era !== lastNear) { lastNear = era; weather.set(era); }

@@ -237,3 +237,22 @@ body.free .resume { display: inline-block; }
 .credits li { margin: 0 0 6px; }
 .credits form { margin-top: 14px; text-align: right; }
 @media (max-width: 760px), (max-height: 520px) { .started .credits-b, body:not(.started) #overview { display: none; } }
+
+/* ---------- the magnifying glass over 1943–1990, on the whole map ---------- */
+.magnifier { position: fixed; left: 0; top: 0; width: 320px; height: 320px; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; pointer-events: none; }
+.magnifier.on { opacity: 1; visibility: visible; transition: opacity .35s; }
+.mag-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mag-paper { fill: var(--paper); }
+.magnifier.on .mag-stop { pointer-events: auto; cursor: pointer; }
+.mag-card { fill: var(--paper); stroke: #495057; stroke-width: .9; }
+.mag-land { stroke: none; }
+.mag-land.d-cybernetics { fill: #efeadc; } .mag-land.d-golden-age { fill: #f5e9c8; } .mag-land.d-winter-1 { fill: #e2eaf3; }
+.mag-land.d-expert-systems { fill: #ebe8dc; } .mag-land.d-winter-2 { fill: #dfe8f2; } .mag-land.d-statistical { fill: #e4ecd9; }
+.mag-road-bed { fill: none; stroke: #495057; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.mag-road { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.mag-era { font-family: var(--hand); fill: #8a7d62; }
+.mag-era.cold { fill: #5f7f9f; }
+.mag-stop:hover .mag-card { stroke: #e8590c; stroke-width: 1.6; }
+.mag-year { font-family: var(--hand); fill: var(--ink-soft); }
+.mag-note { position: absolute; left: 12%; top: -4px; transform: translateY(-100%) rotate(-3deg); margin: 0; font: 1.05rem/1.2 var(--hand); color: #c2410c; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .magnifier, .magnifier.on { transition: none; } }

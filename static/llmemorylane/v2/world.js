@@ -24,6 +24,7 @@ export class World {
     this.here = -1; this.focused = -1; this.animI = -1; this.animIds = null; this.animN = 0;
     this.badPhoto = new Set(); // ids whose photo failed to load: show the drawing
     this.chunks = [];
+    this.labels = [];
     this.drawGround();
     this.layer = document.createElement("div");
     this.layer.className = "cards";
@@ -99,10 +100,11 @@ export class World {
     for (const e of eras) {
       const L = e.label;
       if (!L) continue;
-      const len = L.text.length * L.fs * 0.6;
+      const len = L.text.length * L.fs * 0.6 * 3.5; // room to grow: see eraLabels()
       const sv = this.svgAt({ x0: L.x - len, y0: L.y - len, x1: L.x + len, y1: L.y + len }, "label");
       const t = el("text", { x: f1(L.x), y: f1(L.y), "font-size": f1(L.fs), class: "era-name" + (ERAS[e.id].cold ? " cold" : ""), transform: `rotate(${((L.a * 180) / Math.PI).toFixed(1)} ${f1(L.x)} ${f1(L.y)})` }, sv);
       t.textContent = L.text;
+      this.labels.push({ t, L, e, sc: 1, on: true });
     }
     // the title, lettered large in the empty corner above the start, to be read from the whole-map view
     const T = placeTitle(this.map, 13), fs = T.fs;
@@ -165,6 +167,7 @@ export class World {
       const on = b.x1 > vx0 && b.x0 < vx1 && b.y1 > vy0 && b.y0 < vy1 && ch.size * view.z > 3;
       if (on !== ch.on) { ch.on = on; ch.el.style.display = on ? "" : "none"; }
     }
+    this.eraLabels(view.z);
     for (const it of items) {
       const e = view.z * it.k;
       const vis = e >= LOD.show && Math.abs(it.x - view.x) < ex + it.R && Math.abs(it.y - view.y) < ey + it.R;
@@ -184,6 +187,22 @@ export class World {
         const fs = Math.min(150, 15 / e);
         if (Math.abs(fs - card.fs) > card.fs * 0.06 || !card.fs) { card.fs = fs; card.title.style.fontSize = fs.toFixed(0) + "px"; }
       } else if (card.fs) { card.fs = 0; card.title.style.fontSize = ""; }
+    }
+  }
+
+  // Era names grow (up to 3.5x) to stay readable when zoomed out, and step aside for districts
+  // too small to letter on screen (the magnifier names those).
+  eraLabels(z) {
+    for (const lb of this.labels) {
+      const b = lb.e.bbox, big = Math.max(b.x1 - b.x0, b.y1 - b.y0) * z;
+      const on = big > 140;
+      if (on !== lb.on) { lb.on = on; lb.t.style.display = on ? "" : "none"; }
+      if (!on) continue;
+      const sc = Math.max(1, Math.min(3.5, 17 / (lb.L.fs * z)));
+      if (Math.abs(sc - lb.sc) < lb.sc * 0.04) continue;
+      lb.sc = sc;
+      const { x, y, a } = lb.L;
+      lb.t.setAttribute("transform", `rotate(${((a * 180) / Math.PI).toFixed(1)} ${f1(x)} ${f1(y)}) translate(${f1(x)} ${f1(y)}) scale(${sc.toFixed(3)}) translate(${f1(-x)} ${f1(-y)})`);
     }
   }
 

@@ -17,7 +17,8 @@ const h = (tag, cls, text, parent) => {
 };
 
 export class Stage {
-  constructor(root, stops, events) {
+  constructor(root, stops, events, extent = {}) {
+    this.extent = extent;
     this.root = root;
     this.stops = stops;
     this.events = events;
@@ -88,6 +89,7 @@ export class Stage {
       if (typeof e.alt !== "string") img.dataset.alt = "title"; // filled from the SVG's <title> once loaded
       img.decoding = "async";
       img.dataset.src = `illus/${e.illus}.svg`;
+      this.fitInk(img, e.illus);
     } else frame.classList.add("missing");
     if (s.claimed) frame.appendChild(stamp(i));
     if (s.rung) this.rungParts(fig, s);
@@ -305,6 +307,18 @@ export class Stage {
     frame.animate(zoom, opts).finished.then(() => { a.classList.remove("rung-play"); a.classList.add("rung-done"); }, () => {});
   }
 
+  // Drawings use their 400 box differently; illus/extent.json has each one's ink box, so scale
+  // and centre the ink to a common 320 px long side. Then box size really is compute.
+  fitInk(img, id) {
+    const b = this.extent[id];
+    if (!Array.isArray(b) || b.length !== 4) return;
+    const [x0, y0, x1, y1] = b, long = Math.max(x1 - x0, y1 - y0);
+    if (!(long > 40)) return;
+    const k = Math.min(1.35, Math.max(0.85, 320 / long));
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    img.style.transform = `translate(${(-(cx - 200) * k / 4).toFixed(2)}%, ${(-(cy - 200) * k / 4).toFixed(2)}%) scale(${k.toFixed(3)})`;
+  }
+
   rungParts(fig, s) {
     const r = s.rung;
     const box = h("div", "rung", null, fig);
@@ -313,6 +327,8 @@ export class Stage {
     const img = h("img", null, null, ref);
     img.width = 400; img.height = 400; img.alt = "";
     img.dataset.src = `illus/${r.illus}.svg`;
+    this.fitInk(img, r.illus);
+    fig.classList.add("has-rung");
     h("span", "rung-dot", null, box);
     h("span", "rung-label", null, box);
     const g = document.createElementNS(NS, "svg");

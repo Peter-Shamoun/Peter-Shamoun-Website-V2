@@ -18,13 +18,13 @@ async function boot() {
   paintIntro();
   new Readout($(".readout"), [{ type: "intro", id: "", era: "intro", year: 1943, gaugeLog: null, recLog: null, range: 15 }]).render(0, 0, true);
   await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
-  const { events, from, eras } = await loadEvents();
+  const { events, from, eras, extent } = await loadEvents();
   if (from && from.includes("fixture")) console.info("LLMemoryLane: data/events.json not found, showing the fixture");
   const stops = buildStops(events, eras);
   const n = stops.length;
   const stageEl = $(".stage");
 
-  const stage = new Stage(stageEl, stops, events);
+  const stage = new Stage(stageEl, stops, events, extent);
   const label = (i) => {
     const s = stops[i];
     if (s.type === "intro") return "Start: LLMemoryLane";

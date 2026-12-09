@@ -27,10 +27,10 @@ async function getJSON(url) {
 }
 
 export async function loadEvents() {
-  const [ev, eras] = await Promise.all([getJSON("data/events.json"), getJSON("data/eras.json")]);
+  const [ev, eras, extent] = await Promise.all([getJSON("data/events.json"), getJSON("data/eras.json"), getJSON("illus/extent.json")]);
   let events = Array.isArray(ev) ? ev : ev && ev.events, from = "data/events.json";
   if (!Array.isArray(events) || !events.length) { events = (await getJSON("data/fixture.json")) || []; from = "data/fixture.json"; }
-  return { events, from, eras: Array.isArray(eras) ? eras : [] };
+  return { events, from, eras: Array.isArray(eras) ? eras : [], extent: extent && typeof extent === "object" ? extent : {} };
 }
 
 function eraFor(year) {

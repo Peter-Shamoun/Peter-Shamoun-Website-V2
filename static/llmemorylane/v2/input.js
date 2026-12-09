@@ -21,14 +21,14 @@ export function bindInput(el, h) {
 
   el.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    if (e.target.closest("a, button")) return;
+    if (e.target.closest("button")) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    try { el.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
     h.grab();
     if (pts.size === 1) {
       drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t0: e.timeStamp, moved: false, samples: [[e.timeStamp, e.clientX, e.clientY]], touch: e.pointerType !== "mouse", target: e.target };
       pinch = null;
     } else if (pts.size === 2) {
+      for (const id of pts.keys()) { try { el.setPointerCapture(id); } catch (err) { /* */ } }
       const [cx, cy] = centroid();
       pinch = { d: spread(), cx, cy };
       if (drag) drag.moved = true;
@@ -49,7 +49,12 @@ export function bindInput(el, h) {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < (drag.touch ? 9 : 4)) return;
-    if (!drag.moved) { drag.moved = true; el.classList.add("dragging"); }
+    if (!drag.moved) {
+      drag.moved = true;
+      el.classList.add("dragging");
+      // capture only once it is a drag, so a plain click on a source link still lands on the link
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
+    }
     drag.x = e.clientX; drag.y = e.clientY;
     drag.samples.push([e.timeStamp, e.clientX, e.clientY]);
     if (drag.samples.length > 8) drag.samples.shift();
@@ -73,7 +78,7 @@ export function bindInput(el, h) {
     const d = drag;
     drag = null;
     if (e.type === "pointercancel") { h.fling(0, 0); return; }
-    if (!d.moved) { h.tap(d.target, e.clientX, e.clientY); return; }
+    if (!d.moved) { if (!d.target.closest("a")) h.tap(d.target, e.clientX, e.clientY); return; }
     // velocity over the last ~90 ms
     const now = e.timeStamp, s = d.samples.filter((q) => now - q[0] < 90);
     let vx = 0, vy = 0;

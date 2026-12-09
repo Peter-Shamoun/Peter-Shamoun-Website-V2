@@ -118,6 +118,7 @@ async function boot() {
     document.body.classList.toggle("free", free && cur >= 0);
     document.body.classList.toggle("started", cur >= 0);
     nextB.querySelector(".lab").textContent = cur < 0 ? "start the walk" : "next";
+    if (cur < 0) nextB.removeAttribute("aria-label"); else nextB.setAttribute("aria-label", "Next stop");
     label.textContent = cur < 0 ? `${n} stops, 1943 to now` : `${cur + 1} of ${n} · ${stops[cur].name}`;
   }
 

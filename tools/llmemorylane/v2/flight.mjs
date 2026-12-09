@@ -69,9 +69,9 @@ if (!has("shots-only")) {
     const go = (i) => page.evaluate((i) => window.LLMemoryLane.go(i), i);
     await measure(page, "overview -> first stop", () => go(0));
     await measure(page, "step (1 -> 2)", () => go(1));
-    await measure(page, "step (15 -> 16, AlexNet -> GANs)", async () => { await go(15); await idle(page); await page.evaluate(() => window.__ft.length = 0); await go(16); });
-    await measure(page, "long arc (2 -> 25)", async () => { await go(2); await idle(page); await page.evaluate(() => window.__ft.length = 0); await go(25); });
-    await measure(page, "long arc back (25 -> 3)", () => go(3));
+    await measure(page, "step (21 -> 22, AlexNet -> word2vec)", async () => { await go(21); await idle(page); await page.evaluate(() => window.__ft.length = 0); await go(22); });
+    await measure(page, "long arc (2 -> 41)", async () => { await go(2); await idle(page); await page.evaluate(() => window.__ft.length = 0); await go(41); });
+    await measure(page, "long arc back (41 -> 3)", () => go(3));
     await measure(page, "to the whole map", () => page.evaluate(() => window.LLMemoryLane.overview()));
     await go(20); await idle(page);
     const W = view.viewport.width, H = view.viewport.height;
@@ -113,9 +113,9 @@ if (!has("shots-only")) {
 // screenshot sequences, on a fake clock
 if (!has("fps-only")) {
   const seqs = [
-    { name: "arc-alexnet-to-gpt4", from: 15, to: 25 },
-    { name: "step-perceptron-to-eliza", from: 3, to: 4 },
-    { name: "arc-gpt4-to-backprop", from: 25, to: 8 },
+    { name: "arc-alexnet-to-gpt4", from: 21, to: 41 },
+    { name: "step-perceptron-to-samuel", from: 3, to: 4 },
+    { name: "arc-gpt4-to-backprop", from: 41, to: 11 },
   ];
   for (const view of [{ name: "desktop", viewport: { width: 1440, height: 900 } }, { name: "phone", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]) {
     for (const s of seqs) {

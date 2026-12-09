@@ -175,10 +175,9 @@ export class World {
       }
       if (!card) { card = this.build(it); this.cards.set(it.i, card); }
       const lod = e < LOD.mid ? "far" : e < LOD.near ? "mid" : "near";
-      if (lod !== card.lod) {
-        card.el.dataset.lod = card.lod = lod;
-        if (lod !== "far") this.fill(card);
-      }
+      if (lod !== card.lod) card.el.dataset.lod = card.lod = lod;
+      // body text is built when the camera rests, so a flight doesn't stall on layout
+      if (lod !== "far" && !card.filled && (!moving || lod === "near" && e > 0.8)) this.fill(card);
       if (lod === "near") this.sharpen(card, e);
       if (lod === "far") {
         // titles stay readable from far away: counter-scale them, within the card's width

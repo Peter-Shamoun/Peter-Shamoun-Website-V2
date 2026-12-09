@@ -85,6 +85,23 @@
   "alt": "Aidan Gomez, bearded and in glasses, sits cross-legged in a white chair holding a microphone, in front of a pink-lit Collision stage."
  },
  {
+  "id": "eu-ai-act",
+  "milestone": "eu-ai-act",
+  "file": "eu-ai-act-640.webp",
+  "file_1280": "eu-ai-act.webp",
+  "w": 640,
+  "h": 427,
+  "w_1280": 1280,
+  "h_1280": 853,
+  "caption": "Roberta Metsola in Strasbourg on 11 March 2024, the week MEPs passed the AI Act.",
+  "author": "European Parliament (Pietro Naj-Oleari), via Wikimedia Commons",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Metsola_March_2024.jpg",
+  "retrieved": "2026-12-09",
+  "alt": "European Parliament President Roberta Metsola smiles at the rostrum of the Strasbourg chamber, the EU flag and Parliament logo behind her."
+ },
+ {
   "id": "quasi-riemann",
   "milestone": "quasi-riemann",
   "file": "quasi-riemann-640.webp",
@@ -117,5 +134,39 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:RiemannPrim1859.djvu",
   "retrieved": "2026-12-09",
   "alt": "A printed German page from November 1859 introducing Riemann's note on the number of primes, ending with Euler's product formula."
+ },
+ {
+  "id": "stable-diffusion",
+  "milestone": "stable-diffusion",
+  "file": "stable-diffusion-640.webp",
+  "file_1280": "stable-diffusion.webp",
+  "w": 500,
+  "h": 500,
+  "w_1280": 500,
+  "h_1280": 500,
+  "caption": "Stable Diffusion's answer to 'a photograph of an astronaut riding a horse', August 2022.",
+  "author": "Generated with Stable Diffusion by Asanagi, via Wikimedia Commons",
+  "licence": "CC0 (no human author)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:A_depiction_of_an_astronaut_riding_a_horse_2022-08-28.png",
+  "retrieved": "2026-12-09",
+  "alt": "An AI-generated picture of an astronaut in a white spacesuit riding a brown horse."
+ },
+ {
+  "id": "chatgpt",
+  "milestone": "chatgpt",
+  "file": "chatgpt-640.webp",
+  "file_1280": "chatgpt.webp",
+  "w": 640,
+  "h": 469,
+  "w_1280": 768,
+  "h_1280": 563,
+  "caption": "Sam Altman (centre) and Ilya Sutskever (right) at Tel Aviv University, June 2023.",
+  "author": "Eladkarmel, via Wikimedia Commons",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ilya_Sutskever_and_Sam_Altman_in_TAU.jpg",
+  "retrieved": "2026-12-09",
+  "alt": "Sam Altman, in a dark sweater, and Ilya Sutskever, in a grey suit, sit in armchairs on a stage at Tel Aviv University beside an interviewer."
  }
 ]

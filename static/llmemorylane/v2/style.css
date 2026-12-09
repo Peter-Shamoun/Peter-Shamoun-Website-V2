@@ -172,7 +172,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .step:not(:disabled):hover .arrow { transform: translateX(2px); }
 .prev:not(:disabled):hover .arrow { transform: translateX(-2px); }
 .next .lab { display: none; }
-body:not(.started) .next .lab { display: inline; }
+body:not(.started) .next .lab, body.ended .next .lab { display: inline; }
 body:not(.started) .next { color: #c2410c; animation: nudge 2.4s ease-in-out infinite 1.2s; }
 @keyframes nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(5px); } 90% { transform: translateX(0); } }
 .chip { min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer; font: .98rem var(--hand); color: var(--ink-soft); white-space: nowrap; }
@@ -239,6 +239,7 @@ body.free .resume { display: inline-block; }
 .credits form { margin-top: 14px; text-align: right; }
 @media (max-width: 760px), (max-height: 520px) {
   /* credits stay reachable on phones: on the whole map (before the walk, at its end, or via O) */
+  .ended .walk-label,
   .started:not(.far) .credits-b, body:not(.started) #overview, .far #overview { display: none; }
   .walk-label { white-space: normal; line-height: 1.15; }
   .walk-label .n { display: block; font-size: .8rem; }
@@ -271,7 +272,9 @@ body.free .resume { display: inline-block; }
 
 /* the finale: the road lit up in sequence */
 .road .road-edge { transition: stroke .5s; }
-.road.lit .road-edge { stroke: #e8590c; }
+.road.lit .road-edge { stroke: #e8590c; stroke-width: 3; }
+.road .asphalt { transition: fill .5s; }
+.road.lit .asphalt { fill: #ffe8cc; }
 .walk-label .n { font-variant-numeric: tabular-nums; }
 
 /* "read more": the longer story on a second sheet beside the card */

@@ -158,7 +158,7 @@ async function boot() {
     readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: box.portrait ? "LLMemoryLane, the whole map" : "the whole map", cmp: span } : null;
     readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
     document.body.classList.toggle("far", far);
-    if (far && !moving) {
+    if (far && !moving && !ended) {
       const rect = (el) => { const r = el.getBoundingClientRect(); return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }; };
       const tb = world.titleBox, avoid = [rect($(".hud")), rect($(".walk")), rect($(".minimap"))];
       if (tb && !box.portrait) {
@@ -167,6 +167,7 @@ async function boot() {
       }
       magnifier.update(true, camera, H / 2 + s.cy - s.h / 2, H / 2 + s.cy + s.h / 2, W, avoid);
     } else magnifier.update(false);
+    if (ended) magnifier.update(false); // the ending's arrow starts in that corner
     const near = Math.round(pos);
     const era = far ? "overview" : stops[near].era;
     if (era !== lastNear) { lastNear = era; weather.set(era); }
@@ -217,9 +218,10 @@ async function boot() {
     const p = document.createElement("p");
     p.className = "finale-line";
     p.innerHTML = `1943 → now: about ${timesWords(Math.pow(10, hi.log - lo.log))} times<br>the arithmetic of ${esc(lo.raw.short && !/^the /i.test(lo.raw.short) ? lo.raw.short : lo.raw.title.replace(/^The /, "the "))}`;
-    const s2 = safeArea();
-    p.style.left = Math.max(16, Math.min(W - 360, mx - 170)).toFixed(0) + "px";
-    p.style.top = Math.max(H / 2 + s2.cy - s2.h / 2 + 8, Math.min(H / 2 + s2.cy + s2.h / 2 - 80, my + 14)).toFixed(0) + "px";
+    // the line goes at the top of the map area, where the road doesn't reach (top right on wide screens)
+    const s2 = safeArea(), wLine = box.portrait ? 240 : 340;
+    p.style.left = (box.portrait ? (W - wLine) / 2 : Math.min(W - wLine - 24, W * 0.5)).toFixed(0) + "px";
+    p.style.top = (H / 2 + s2.cy - s2.h / 2 + 4).toFixed(0) + "px";
     finaleEl.appendChild(p);
   }
 

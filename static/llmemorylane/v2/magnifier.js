@@ -42,11 +42,11 @@ export class Magnifier {
     el("circle", { cx: LX, cy: LY, r: LR, class: "mag-paper" }, lens);
     this.inner = el("g", {}, lens);
     const N = this.early.length, rows = N > 10 ? 3 : 2, cols = Math.ceil(N / rows);
-    const dx = Math.min(40, 168 / Math.max(1, cols - 1)), dy = rows === 3 ? 56 : 64;
+    const dx = Math.min(40, 140 / Math.max(1, cols - 1)), dy = rows === 3 ? 52 : 60;
     const cell = Math.min(dx, dy) * 0.66;
     const pos = this.early.map((it, n) => {
       const r = Math.floor(n / cols), c = n % cols, cc = r % 2 ? cols - 1 - c : c;
-      return [LX + (cc - (cols - 1) / 2) * dx, LY + (r - (rows - 1) / 2) * dy - 4];
+      return [LX + (cc - (cols - 1) / 2) * dx, LY + (r - (rows - 1) / 2) * dy + 4];
     });
     // the road: straight runs joined by hairpins, drawn twice like a pen line
     let d = "";
@@ -92,12 +92,14 @@ export class Magnifier {
     if (!this.el) return;
     if (show !== this.on) { this.on = show; this.el.classList.toggle("on", show); }
     if (!show) return;
-    const S = Math.max(230, Math.min(540, Math.min(W * 0.92, (safeBottom - safeTop) * 0.8)));
+    const S = Math.max(230, Math.min(460, Math.min(W * 0.92, (safeBottom - safeTop) * 0.68)));
     const u = S / 400;
     let [sx, sy] = camera.toScreen(this.box.cx, this.box.cy);
     const r = (LR + 16) * u;
     sx = Math.max(r + 6, Math.min(W - r - 6, sx));
-    sy = Math.max(safeTop + r + 26, Math.min(safeBottom - r - 4, sy));
+    // the whole glass, handle included (it reaches 366,366 in the drawing), stays in the safe area
+    sx = Math.min(W - (366 - LX) * u - 4, sx);
+    sy = Math.max(safeTop + r + 30, Math.min(safeBottom - (366 - LY) * u, sy));
     this.el.style.width = this.el.style.height = S.toFixed(0) + "px";
     this.el.style.transform = `translate(${(sx - LX * u).toFixed(1)}px, ${(sy - LY * u).toFixed(1)}px)`;
   }

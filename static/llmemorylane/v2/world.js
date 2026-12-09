@@ -298,7 +298,9 @@ export class World {
     const creditLen = [p.author, p.licence, "Photo: , · source"].join("").length;
     const capH = 22 + Math.ceil(((p.caption || "").length * 10.5) / capW) * 25 + Math.ceil((creditLen * 6.9) / capW) * 17;
     let w = Math.min(F, (F - capH) * a), h = w / a;
-    const x = (F - w) / 2, y = Math.max(0, (F - capH - h) / 2);
+    // on portrait cards the words follow straight on, so a wide photo doesn't leave a gap
+    const x = (F - w) / 2, y = this.box.portrait ? 0 : Math.max(0, (F - capH - h) / 2);
+    if (this.box.portrait) fig.style.height = Math.ceil(Math.min(F, h + 16 + capH)) + "px";
     fig.classList.add("is-photo");
     const files = photoFiles(p);
     const img = new Image();
@@ -357,6 +359,17 @@ export class World {
     extra.innerHTML = `<p class="kicker">${esc(e.kicker || "")}</p>${claimed}<p class="blurb">${esc(text || "")}</p>` +
       `${e.why ? `<p class="why"><span>why it's here</span> ${esc(e.why)}</p>` : ""}${src ? `<div class="src"><span>sources</span>${src}${all.length > 2 ? `<details><summary tabindex="-1">${all.length - 2} more</summary>${all.slice(2).map((x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}</details>` : ""}</div>` : ""}`;
     txt.appendChild(extra);
+  }
+
+  // How tall the card's content really is (in card px), when it outgrows its box: long kickers,
+  // tall photos. 0 when it fits or isn't built.
+  needH(i) {
+    const card = this.cards.get(i);
+    if (!card || !card.filled) return 0;
+    const c = card.el.querySelector(".card");
+    const kids = [...c.children].map((k) => k.offsetHeight);
+    const need = this.box.portrait ? kids.reduce((a, b) => a + b, 0) + 24 : Math.max(...kids) + 16;
+    return need > this.box.h ? need : 0;
   }
 
   cardAt(target) {

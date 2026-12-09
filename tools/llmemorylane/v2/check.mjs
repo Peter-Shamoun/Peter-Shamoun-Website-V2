@@ -52,6 +52,17 @@ console.log("\ndesktop 1440x900");
   expect(bytes.gz < 150 * 1024, `first view ${(bytes.gz / 1024).toFixed(1)} KB gzipped (budget 150, without data, drawings, photos)`);
   let s = await L(page);
   expect(s.i === -1 && s.cam.z < 0.05, "lands on the whole map");
+  // the magnifying glass over 1943–1990, and its stops are clickable
+  expect(await page.isVisible(".magnifier.on"), "the magnifier shows over the early corner");
+  const lensStop = await page.evaluate(() => { const a = document.querySelectorAll(".magnifier .mag-stop")[3]; const r = a.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, n: document.querySelectorAll(".magnifier .mag-stop").length }; });
+  await page.mouse.click(lensStop.x, lensStop.y); await idle(page);
+  expect((await L(page)).i === 3, `clicking a stop in the lens flies there (${lensStop.n} stops in the lens)`);
+  expect(!(await page.isVisible(".magnifier.on")), "the magnifier hides away from the whole map");
+  await page.keyboard.press("o"); await idle(page);
+  await page.evaluate(() => window.LLMemoryLane.go(-1 + 1, { cut: true }));
+  await page.evaluate(() => { history.replaceState(null, "", location.pathname); });
+  await page.reload({ waitUntil: "networkidle" }); await page.waitForSelector("body.ready"); await page.waitForTimeout(300);
+  s = await L(page);
   const ids = await page.evaluate(() => window.LLMemoryLane.ids);
   await page.keyboard.press("ArrowRight"); await idle(page); await page.waitForTimeout(200);
   s = await L(page);
@@ -109,6 +120,18 @@ console.log("\ndesktop 1440x900");
   expect(await page.evaluate(() => document.querySelectorAll("#stops > li").length === window.LLMemoryLane.ids.length), "hidden ordered list mirrors the walk");
   expect(await page.evaluate(() => !!document.querySelector(".ms.kfocus")), "the focused milestone's card is ringed");
   await page.evaluate(() => document.activeElement.blur());
+  // animated drawings: the framed stop only
+  const animId = await page.evaluate(async () => {
+    const list = await (await fetch("../illus/anim.json")).json();
+    return window.LLMemoryLane.ids.find((id) => list.includes(id) && !window.LLMemoryLane.hasPhoto(id));
+  });
+  if (animId) {
+    await page.evaluate((id) => window.LLMemoryLane.go(window.LLMemoryLane.ids.indexOf(id)), animId); await idle(page); await page.waitForTimeout(600);
+    const src = await page.evaluate(() => document.querySelector(".ms.here .pic > img").getAttribute("src"));
+    expect(/\.anim\.svg/.test(src), `the framed stop's drawing animates (${animId})`);
+    await page.keyboard.press("ArrowRight"); await idle(page);
+    expect(await page.evaluate((id) => ![...document.querySelectorAll(".ms .pic > img")].some((im) => im.src.includes(id + ".anim")), animId), "and goes still when the walk moves on");
+  } else bad("no stop with an animated drawing and no photo to test");
   // snow in a winter
   const winter = ids.indexOf("lighthill");
   if (winter >= 0) {
@@ -147,6 +170,8 @@ console.log("\nreduced motion");
   await page.evaluate((i) => window.LLMemoryLane.go(i), ids.indexOf("lighthill")); await page.waitForTimeout(1500);
   const px = await page.evaluate(() => { const c = document.querySelector(".snow"); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
   expect(px === 0, "no snow");
+  await page.evaluate((i) => window.LLMemoryLane.go(i), ids.indexOf("now")); await page.waitForTimeout(800);
+  expect(await page.evaluate(() => ![...document.querySelectorAll(".ms .pic > img")].some((im) => /\.anim\.svg/.test(im.src))), "no animated drawings");
   await ctx.close();
 }
 

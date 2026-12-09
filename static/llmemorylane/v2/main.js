@@ -65,7 +65,7 @@ async function boot() {
   let free = false;      // has the reader taken the camera?
   let pending = -1;      // stop the camera is flying to
   let settleTimer = 0;
-  let lastNear = -1, hudRaf = 0, ready = false;
+  let lastNear = -1, hudRaf = 0, ready = false, refit = false;
 
   const camera = new Camera(worldEl, {
     bounds: () => {
@@ -136,6 +136,10 @@ async function boot() {
       const s = stops[i];
       live.textContent = `${s.dateLabel || s.year}. ${s.raw.title}. Stop ${i + 1} of ${n}.`;
       if (cur === i && !free) world.animate(i);
+      // a card whose words run past its box: back off a little so all of it shows
+      const need = cur === i && !free && !refit ? world.needH(i) : 0;
+      if (need) { refit = true; const f = frameFor(items[i], { ...box, h: need }, safeArea()); if (still.matches) camera.cut(f); else camera.fly(f, { min: 450 }); }
+      else refit = false;
     }, 120);
   }
 
@@ -143,7 +147,7 @@ async function boot() {
   function go(i, { cut = false } = {}) {
     i = Math.max(0, Math.min(n - 1, i));
     const prev = cur;
-    cur = i; free = false; pending = i;
+    cur = i; free = false; pending = i; refit = false;
     world.animate(-1);
     readout.arrive(i, prev);
     listEl.current(i);
@@ -247,6 +251,7 @@ async function boot() {
     get lastDur() { return camera.lastDur; },
     get lastS() { return camera.lastS; },
     cards: () => world.cards.size,
+    hasPhoto: (id) => photos.has(id) && !world.badPhoto.has(id),
   };
 
   ready = true;

@@ -96,7 +96,7 @@ export function layoutMap(stops) {
 
 // The framing for one milestone: centre, zoom and rotation so its card fills the safe area.
 export function frameFor(it, box, safe) {
-  const w = box.w * it.k, h = box.h * it.k;
+  const w = box.w * it.k * 1.03, h = (box.h + 36) * it.k; // a little air for the frame strokes
   const z = Math.min(safe.w / w, safe.h / h);
   // the safe area may sit off-centre (HUD on top, controls below): shift the camera to match
   const ox = safe.cx, oy = safe.cy; // screen offset of the safe centre from the screen centre

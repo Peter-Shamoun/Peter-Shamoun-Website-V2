@@ -93,7 +93,7 @@
     "title": "The perceptron",
     "short": "the perceptron",
     "kicker": "Frank Rosenblatt · Cornell Aeronautical Laboratory",
-    "text": "In July 1958 Frank Rosenblatt's program on an IBM 704 taught itself, after 50 tries, to tell cards marked on the left from cards marked on the right. The Navy said it expected the idea to \"walk, talk, see, write, reproduce itself\".",
+    "text": "In July 1958 Frank Rosenblatt's program on an IBM 704 taught itself, after 50 tries, to tell cards marked on the left from cards marked on the right. The New York Times reported that the Navy expected it to \"walk, talk, see, write, reproduce itself\".",
     "more": "The learning rule is the part that lasted: when the machine gets an example wrong, nudge each weight toward the right answer, and leave it alone when it's right. Rosenblatt, a psychologist, wrote it up in Psychological Review that year, and the New York Times headline was \"New Navy Device Learns By Doing\". Custom hardware followed. The Mark I Perceptron of 1960 had an eye of 400 photocells in a 20-by-20 grid, and its weights were potentiometers that electric motors turned whenever it made a mistake. It now belongs to the Smithsonian. Rosenblatt spent the next decade arguing that machines like it could grow into something much bigger.",
     "why": "Rosenblatt's was the first network to learn its own weights from examples, and it set off AI's first hype cycle.",
     "era": "golden-age",
@@ -409,9 +409,9 @@
     "title": "LeNet reads zip codes",
     "short": "LeNet",
     "kicker": "Yann LeCun and colleagues · AT&T Bell Labs, Holmdel NJ",
-    "text": "The US Postal Service gave Bell Labs 9,298 handwritten zip-code digits from mail through Buffalo, New York. Yann LeCun's team trained a convolutional net on them. One small detector slides across the image, so 9,760 weights were enough. It misread about 1%.",
-    "more": "That 1% came after it was allowed to set aside the messiest 9% of digits. Training took 23 passes over 7,291 tidy 16-by-16 pixel images, about 1.5 trillion operations by Epoch AI's estimate, roughly what a phone does in a second. The layout echoes Kunihiko Fukushima's 1980 Neocognitron, built at the Japanese broadcaster NHK, which stacked feature-spotting layers and pooling layers but had no backprop. In 1998 LeCun's group released MNIST, 70,000 handwritten digits that became nearly everyone's first dataset, and systems built on this work were reading over 10% of US cheques by the late '90s.",
-    "why": "LeNet was the first convolutional network trained end to end on real data, and every image network up to ResNet stands on it.",
+    "text": "The US Postal Service gave Bell Labs 9,298 handwritten zip-code digits from Buffalo mail. Yann LeCun's team trained a convolutional net on them. One small detector slides across the image, so 9,760 weights were enough. Allowed to skip the messiest 9%, it misread about 1%.",
+    "more": "Training took 23 passes over 7,291 tidy 16-by-16 pixel images, about 1.5 trillion operations by Epoch AI's estimate, roughly what a phone does in a second. The layout echoes Kunihiko Fukushima's 1980 Neocognitron, built at the Japanese broadcaster NHK, which stacked feature-spotting layers and pooling layers but had no backprop. In 1998 LeCun's group released MNIST, 70,000 handwritten digits that became nearly everyone's first dataset, and systems built on this work were reading over 10% of US cheques by the late '90s.",
+    "why": "LeNet was one of the first convolutional networks trained end to end with backprop on real data, and every image network up to ResNet stands on it.",
     "era": "winter-2",
     "kind": "paper",
     "compute_flop": 1496338054440.0,
@@ -625,7 +625,7 @@
     "title": "CUDA",
     "short": "CUDA",
     "kicker": "Nvidia",
-    "text": "Graphics chips shade pixels for games, and that arithmetic happens to be neural-net arithmetic: masses of multiply-adds in parallel. In February 2007 Nvidia's CUDA let programmers write C for GeForce 8800 cards. By 2009 a Stanford group was training networks on them 70 times faster.",
+    "text": "Graphics chips shade pixels for games, and that arithmetic is neural-net arithmetic: masses of multiply-adds in parallel. In February 2007 Nvidia's CUDA let programmers write C for GeForce 8800 cards. By 2009 a Stanford group was training networks on them up to 70 times faster.",
     "more": "Before CUDA you had to pretend your data was a texture and your computation a shader. CUDA grew out of Brook, Ian Buck's Stanford project, and Nvidia hired him to turn it into a product. The 70-times figure, from Rajat Raina, Anand Madhavan and Andrew Ng's 2009 paper, was against a dual-core CPU. Google later built a chip for nothing but this arithmetic. Its Tensor Processing Unit, announced in May 2016 after more than a year in service, ran 15 to 30 times faster than the CPUs and GPUs of the day on Google's own workloads.",
     "why": "Gaming GPUs became general-purpose matrix machines, and AlexNet and every compute curve after it run on them.",
     "era": "statistical",
@@ -771,7 +771,7 @@
     "kicker": "Volodymyr Mnih and colleagues · DeepMind, London",
     "text": "A small London startup called DeepMind posted a paper in December 2013. One network learned seven Atari games from nothing but screen pixels and the score, with the same settings for each, and beat a human expert at three. A month later Google bought DeepMind.",
     "more": "The price was a reported £400 million. DQN joined Q-learning, Chris Watkins's 1989 method of scoring every action in every situation, to a convolutional network, and added experience replay: store past moments and train on random handfuls of them. The network had under a million parameters. A 2015 paper in Nature stretched it to 49 games, at a level comparable to a professional games tester across the set. Montezuma's Revenge, a game about exploring, stayed close to zero, which tells you what chasing the score alone can't do.",
-    "why": "DQN turned deep reinforcement learning into a field of its own, and it is why Google bought DeepMind.",
+    "why": "DQN turned deep reinforcement learning into a field of its own, and a month later Google bought DeepMind.",
     "era": "deep-learning",
     "kind": "model",
     "compute_flop": 2846883840000000.0,
@@ -806,8 +806,8 @@
     "short": "the first GAN",
     "kicker": "Ian Goodfellow and colleagues · Université de Montréal",
     "text": "The story goes that Ian Goodfellow got the idea in a Montreal bar. One network makes fakes, a second tries to catch them, and each improves by beating the other. He reportedly coded it that night. Four years later, GAN-made faces could pass for photos.",
-    "more": "The night out was a send-off for a friend, and the June 2014 samples were blurry digits and faces. Yoshua Bengio was one of eight authors. GANs were famously fiddly to train. If the discriminator wins too easily, the generator learns nothing, and sometimes the generator finds one convincing output and makes it over and over, which people call mode collapse. Much of the next five years went into taming that, and Nvidia's StyleGAN faces were the payoff. So were deepfakes. Diffusion models took over image generation a few years later.",
-    "why": "GANs made the first realistic synthetic images, ruled image generation until diffusion, and through deepfakes put synthetic media on lawmakers' agendas.",
+    "more": "The night out was a send-off for a friend, and the June 2014 samples were blurry digits and faces. Yoshua Bengio was one of eight authors. GANs were famously fiddly to train. If the discriminator wins too easily, the generator learns nothing, and sometimes the generator finds one convincing output and makes it over and over, which people call mode collapse. Much of the next five years went into taming that, and Nvidia's StyleGAN faces were the payoff. They also made fake profile photos easy to produce. Diffusion models took over image generation a few years later.",
+    "why": "GANs made the first photorealistic synthetic faces and ruled image generation until diffusion took over.",
     "era": "deep-learning",
     "kind": "paper",
     "compute_flop": 5.184e+17,
@@ -947,7 +947,7 @@
     "estimate": null,
     "compute_of": null,
     "illus": "sparse-moe",
-    "alt": "A small gate box sends a word's arrow to two lit boxes in a long row of grey expert boxes, the rest left dark.",
+    "alt": "A gate sends the word cat to four lit boxes in a big grid of small expert boxes; the rest sit idle. Label: 4 of 65,536.",
     "sources": [
       {
         "label": "Shazeer et al., \"Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer\" (2017)",
@@ -1286,12 +1286,12 @@
   {
     "id": "chip-export-controls",
     "date": "2022-10-07",
-    "title": "The US cuts China off from AI chips",
+    "title": "The US restricts AI chip sales to China",
     "short": "the US chip export controls",
     "kicker": "US Commerce Department · Bureau of Industry and Security",
-    "text": "On 7 October 2022 the US Commerce Department required licences to sell China advanced AI chips and the tools for making top-end chips. Nvidia had been warned in August. Its A100 and H100 needed licences, and about $400 million of expected sales was at risk.",
-    "more": "The rules caught chips that were both fast and quick to talk to each other, with links at 600 GB/s or more, plus anything bound for Chinese supercomputers or for fabs making logic at 16 or 14 nm and below, DRAM at 18 nm half-pitch, or NAND with 128 layers or more. Americans needed a licence even to help those fabs. Nvidia answered with the A800 and H800, cut-down chips with slower links that slipped under the line, until a tighter rule in October 2023 caught them too. DeepSeek later trained V3 on H800s, and its paper reads like a manual for doing more with less.",
-    "why": "Washington started treating AI compute as a strategic resource, which reshaped Nvidia's China sales and pushed DeepSeek toward efficiency.",
+    "text": "On 7 October 2022 the US Commerce Department required licences to sell China advanced AI chips and tools for making top-end chips. Nvidia had been told in August that its A100 and H100 already needed licences, with about $400 million of expected sales at risk.",
+    "more": "The rules caught chips that were both fast and quick to talk to each other, with links at 600 GB/s or more, plus anything bound for Chinese supercomputers or for fabs making logic at 16 or 14 nm and below, DRAM at 18 nm half-pitch or less, or NAND with 128 layers or more. Americans needed a licence even to help those fabs. Nvidia answered with the A800 and H800, cut-down chips with slower links that slipped under the line, until a tighter rule in October 2023 caught them too. DeepSeek later trained V3 on H800s, and its paper reads like a manual for doing more with less.",
+    "why": "Washington started treating AI compute as a strategic resource, which reshaped Nvidia's China sales and is widely thought to have pushed DeepSeek toward efficiency.",
     "era": "scale",
     "kind": "event",
     "compute_flop": null,
@@ -1323,7 +1323,7 @@
     "kicker": "OpenAI",
     "text": "OpenAI called it a research preview and put it online on 30 November 2022, with no big launch. Five days later it had a million users. By January, UBS analysts estimated 100 million a month, the fastest growth for a consumer app on record.",
     "more": "Under the hood was a GPT-3.5 model tuned with InstructGPT's recipe from earlier that year: people rank answers, and the model learns to please them. ChatGPT wasn't much smarter than what came before it. It was much easier to use, because a chat box needs no prompt craft, and that turned out to matter more than the model. Sam Altman announced the million. New York City's public schools banned it in January 2023 and lifted the ban in May.",
-    "why": "The method was InstructGPT's, but the belief changed: 100 million users in two months, an investment rush, and lawmakers everywhere drafting AI bills.",
+    "why": "The method was InstructGPT's, but the belief changed: an estimated 100 million users in two months, an investment rush, and lawmakers everywhere drafting AI bills.",
     "era": "scale",
     "kind": "system",
     "compute_flop": 2.578e+24,
@@ -1545,8 +1545,8 @@
     "title": "Claude Mythos Preview, held back",
     "short": "Mythos Preview",
     "kicker": "Anthropic · Project Glasswing",
-    "text": "In April 2026 Anthropic announced a model it wasn't going to sell. By its own count, Claude Mythos Preview had found thousands of high-severity security holes, some in every major operating system and browser. It went to Apple, Google, Microsoft and critical-software maintainers instead.",
-    "more": "Two of its finds, both since patched: a 27-year-old OpenBSD bug that let anyone crash a machine just by connecting to it, and a 16-year-old one in FFmpeg, on a line automated testers had run five million times. Project Glasswing had eleven launch partners and over 40 maintainer groups. In June the general release, Fable 5, routed some risky cyber questions to an older model, while Mythos 5 stayed with partners. That month Executive Order 14409 let developers give the US government up to 30 days with such models before wider release. In September OpenAI launched GPT-6 Astra to a limited set of organisations first.",
+    "text": "In April Anthropic announced a model it wasn't going to release to the public. By its own count, Claude Mythos Preview had found thousands of high-severity security holes, some in every major operating system and browser. It went to Apple, Google, Microsoft and critical-software maintainers.",
+    "more": "Two of its finds, both since patched: a 27-year-old OpenBSD bug that let anyone crash a machine just by connecting to it, and a 16-year-old one in FFmpeg, on a line automated testers had run five million times. Project Glasswing had eleven launch partners and over 40 maintainer groups. In June the general release, Fable 5, routed some risky cyber questions to an older model, while Mythos 5 stayed with partners. That month Executive Order 14409 let developers give the US government up to 30 days with such models before wider release. In September OpenAI rolled GPT-6 Astra out to a limited set of organisations first, and Google gave Gemini 4 to vetted cyber defenders before anyone else.",
     "why": "It was the first frontier model held back for what it could do and handed to defenders first, and by late 2026 other labs were launching the same way.",
     "era": "scale",
     "kind": "model",
@@ -1576,6 +1576,10 @@
       {
         "label": "OpenAI, \"GPT-6 Astra: A new generation of intelligence\" (2026)",
         "url": "https://openai.com/index/gpt-6-astra/"
+      },
+      {
+        "label": "Google, \"Gemini 4 Argon: our next era of frontier intelligence\" (2026)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
       }
     ]
   },
@@ -1586,7 +1590,7 @@
     "short": "the unit-distance disproof",
     "kicker": "An internal OpenAI model · checked by external mathematicians",
     "text": "Put n points on a plane. How many pairs can sit exactly one unit apart? In 1946 Paul Erdős guessed that a square grid is about as good as it gets. In May 2026 an OpenAI model proved him wrong, and outside mathematicians checked it.",
-    "more": "The model swapped the Gaussian integers behind the grid for richer number fields, using class field towers to show the fields it needed exist. Tim Gowers wrote that if a human had sent it to the Annals of Mathematics he'd have recommended acceptance \"without any hesitation\". Princeton's Will Sawin showed the gain works with an exponent of 0.014, and humans improved on it within weeks. There were precursors. In 2025 DeepMind's AlphaEvolve beat Strassen's 1969 method for 4×4 complex matrices by one multiplication, and models from DeepMind and OpenAI scored gold at the International Mathematical Olympiad. Those problems had known answers. Erdős's had been open for 80 years.",
+    "more": "The model swapped the Gaussian integers behind the grid for richer number fields, using class field towers to show the fields it needed exist. Tim Gowers wrote that if a human had sent it to the Annals of Mathematics he'd have recommended acceptance \"without any hesitation\". Princeton's Will Sawin showed the gain works with an exponent of 0.014, and humans improved on it within weeks. There were precursors. In 2025 DeepMind's AlphaEvolve beat Strassen's 1969 method for 4×4 complex matrices by one multiplication, and models from DeepMind and OpenAI reached gold-medal scores at the International Mathematical Olympiad. Those problems had known answers. Erdős's had been open for 80 years.",
     "why": "It was the first widely accepted case of an AI model settling a well-known open problem: an 80-year-old conjecture, with the proof checked by outside mathematicians.",
     "era": "scale",
     "kind": "event",
@@ -1602,8 +1606,8 @@
         "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
       },
       {
-        "label": "Quanta Magazine, \"How AI tore through a mathematical community\" (2026)",
-        "url": "https://www.quantamagazine.org/how-ai-tore-through-a-mathematical-community-20260803/"
+        "label": "Quanta Magazine, \"Why the Legendary Erdős Problems Are Falling to AI\" (2026)",
+        "url": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/"
       },
       {
         "label": "Google DeepMind, \"AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms\" (2025)",
@@ -1621,9 +1625,9 @@
     "title": "The quasi-Riemann hypothesis",
     "short": "the quasi-Riemann claim",
     "kicker": "OpenAI · internal model",
-    "text": "The Riemann hypothesis says every nontrivial zeta zero has real part exactly 1/2. In October an OpenAI model's proof, checked in Lean, put them all between 1/8 and 7/8, a fixed strip nobody had managed. Maksym Radziwiłł says most of RH's consequences already follow.",
-    "more": "It came in a batch of hundreds of machine-written papers. The 199-page first version, dated 30 September, is the one Lean verified. A 49-page second version claims a tighter strip, 1/12 to 11/12, and isn't formally verified. It's the only paper in the batch a human edited, and being shorter it's the one experts read. Most think it holds. Radziwiłł also called both papers \"horribly written\", and Peter Sarnak won't call it a theorem until humans have checked every detail. In August a Claude model had already pushed the share of zeros proven on the critical line past two-thirds, and a human soon found a simpler proof of the same bound.",
-    "why": "An AI model fenced the zeta zeros into a strip narrower than 0 to 1 for the first time, and human mathematicians are already building on it.",
+    "text": "The Riemann hypothesis says every nontrivial zeta zero has real part exactly 1/2. In October an OpenAI model claimed to put them all between 1/8 and 7/8, a fixed strip nobody had managed, and Lean accepts its proof.",
+    "more": "It came in a batch of hundreds of machine-written papers. The 199-page first version, dated 30 September, is the one Lean verified. A 49-page second version claims a weaker strip, 1/12 to 11/12, and isn't formally verified, but it's shorter and the only one a human edited, so it's the one experts read. Most think the result holds, and Maksym Radziwiłł says most of RH's consequences already follow from it. He also called both papers \"horribly written\", and Peter Sarnak won't call it a theorem until humans have checked every detail. In August a Claude model had pushed the share of zeros proven on the critical line past two-thirds.",
+    "why": "An AI model's Lean-checked proof is the first to fence the zeta zeros into a strip narrower than 0 to 1, and mathematicians are already building on it, though nobody has peer-reviewed it yet.",
     "era": "scale",
     "kind": "paper",
     "status": "claimed",
@@ -1658,8 +1662,8 @@
     "title": "A claimed proof of the Riemann hypothesis",
     "short": "the Riemann claim",
     "kicker": "Levent Alpöge, working with Claude · Anthropic",
-    "text": "Levent Alpöge, a Harvard number theorist on leave at Anthropic, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" It exists only as 17 million lines of Lean. The checker accepts it. No human can yet explain it.",
-    "more": "The Lean FRO and the Mathlib Initiative certified it the next day, and Michael Rubinstein and Andrew Sutherland rebuilt it independently. Alpöge says he intends \"to write it properly\". On 4 December the Clay Institute called it \"a moment of enormous historic significance\" and declared nothing solved. Navier–Stokes is murkier. OpenAI's Lean-formalised blow-up proof covers only a version with an outside force, and in October researchers showed its Lean and written proofs disagree in places. Alpöge and Tristan Buckmaster's no-force claim can't be fully checked yet. OpenAI's claimed disproof of the smooth 4D Poincaré conjecture, posted 4 December, is unreviewed, though one Lean route reportedly compiles. Claude's September Lean proof of Fermat's Last Theorem only checked a known result.",
+    "text": "Anthropic's Levent Alpöge, on leave from Harvard, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean, about 17 million lines; a 76,000-line rewrite followed five days later. No human-readable proof exists yet.",
+    "more": "The Lean FRO and the Mathlib Initiative certified it the next day, and Michael Rubinstein and Andrew Sutherland checked Luke Sernau's short version. On 4 December the Clay Institute called it \"a moment of enormous historic significance\" and declared nothing solved. Navier–Stokes is murkier. OpenAI's Lean-formalised blow-up proof covers only a version with an outside force, and in October researchers showed its Lean and written proofs disagree in places, though on 30 November Zhen Lei and Xiao Ren posted a simplified, self-contained proof of the forced result. Alpöge and Tristan Buckmaster's no-force claim can't be fully checked yet. OpenAI's claimed 4D smooth Poincaré disproof isn't peer-reviewed, but Stanford's Qiuyu Ren reports its Lean route passes the comparator check.",
     "why": "For the first time, the most famous open problem in mathematics has a proof that a machine accepts and people cannot yet follow.",
     "era": "scale",
     "kind": "event",
@@ -1704,6 +1708,10 @@
         "url": "https://arxiv.org/abs/2610.08144"
       },
       {
+        "label": "Lei & Ren, \"A Simplified Proof of Finite-time Blowup of Navier-Stokes with Smooth Forcing\" (2026)",
+        "url": "https://arxiv.org/abs/2611.41379"
+      },
+      {
         "label": "Alpöge & Buckmaster, \"Finite-time blow-up for the Navier–Stokes equations\" (repository)",
         "url": "https://github.com/tristanbuckmaster/navier-stokes"
       },
@@ -1728,7 +1736,7 @@
     "short": "GPT-6 Astra",
     "kicker": "December 2026",
     "text": "From the perceptron's 700,000 or so operations to GPT-6 Astra's estimated 9×10^26 is a factor of about a billion trillion. In November, Anthropic and OpenAI put rival models on sale eight days apart, at exactly the same price.",
-    "more": "Neither lab says how big its model is, so the top of the gauge is Epoch AI's estimate for the original GPT-6 Astra, somewhere between 5×10^26 and 2×10^27 FLOP; OpenAI hasn't confirmed it. Claude Fable 5.2 and GPT-6.2 Astra both cost $8 per million tokens in and $40 out, which is either a coincidence or a market. Kimi K3, at 2.8 trillion parameters, is the largest open-weights model. Anthropic listed on 19 November, in what press reports called the largest IPO on record. And on 5 December, Anthropic and OpenAI said their models had found weaknesses in some of the internet's cryptography, without saying which. For now that one is a question mark.",
+    "more": "Neither lab says how big its model is, so the top of the gauge is Epoch AI's estimate for the original GPT-6 Astra, somewhere between 5×10^26 and 2×10^27 FLOP; OpenAI hasn't confirmed it. Claude Fable 5.2 and GPT-6.2 Astra both cost $8 per million tokens in and $40 out, which is either a coincidence or a market. Kimi K3, at 2.8 trillion parameters, is the largest open-weights model. Anthropic listed on 19 November, in what press reports called the largest IPO on record. And on 5 December, Anthropic and OpenAI said their researchers, testing unreleased models, had found weaknesses in some of the internet's cryptography, without saying which. For now that one is a question mark.",
     "why": "This is the end of the road, where the compute record sits beside everything still too new to judge.",
     "era": "scale",
     "kind": "event",

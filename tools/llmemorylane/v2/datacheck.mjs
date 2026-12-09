@@ -7,7 +7,7 @@ const S = fileURLToPath(new URL("../../../static/llmemorylane/", import.meta.url
 const ev = J("data/events.json"), extent = J("illus/extent.json"), photos = [...J("data/photos-a.json"), ...J("data/photos-b.json")];
 const ERAS = J("data/eras.json").map((e) => e.id), KINDS = ["paper", "event", "system", "book", "model", "hardware", "dataset"];
 const EST = [null, "epoch-likely", "epoch-speculative", "leaked"], FREE = /^(Public domain|CC0|CC BY( |-SA )\d)/;
-const KEYS = ["id", "date", "title", "short", "kicker", "text", "more", "why", "era", "kind", "compute_flop", "params", "estimate", "compute_of", "record", "record_basis", "illus", "alt", "sources"];
+const KEYS = ["id", "date", "title", "short", "kicker", "text", "more", "era", "kind", "compute_flop", "params", "estimate", "compute_of", "record", "record_basis", "illus", "alt", "sources"];
 const words = (s) => String(s || "").split(/\s+/).filter(Boolean).length;
 let n = 0; const fail = (m) => { n++; console.log("FAIL " + m); };
 const ids = new Set(); let last = "";

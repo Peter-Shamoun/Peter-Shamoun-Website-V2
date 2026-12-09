@@ -23,7 +23,7 @@ const DIR = path.resolve(HERE, "../../static/llmemorylane/illus");
 const args = process.argv.slice(2);
 const asJson = args.includes("--json");
 const ids = args.filter(a => !a.startsWith("--"));
-const all = fs.readdirSync(DIR).filter(f => f.endsWith(".svg")).map(f => f.slice(0, -4)).sort();
+const all = fs.readdirSync(DIR).filter(f => f.endsWith(".svg") && !f.endsWith(".anim.svg")).map(f => f.slice(0, -4)).sort(); // .anim.svg frames would measure mid-animation
 const list = ids.length ? ids : all;
 
 const require = createRequire(import.meta.url);

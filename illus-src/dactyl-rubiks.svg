@@ -38,10 +38,6 @@
   <circle cx="216" cy="154" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
   <rect x="205" y="96" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
   <circle cx="216" cy="124" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
-  <g transform="rotate(-40 110 250)">
-  <rect x="62" y="238" width="50" height="22" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
-  <rect x="30" y="238" width="32" height="22" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
-  </g>
   <polygon points="126,224 174.4,252 174.4,308 126,280" stroke-width="2.2" fill="#ffc9c9" data-fill="solid"/>
   <polygon points="222.9,224 174.4,252 174.4,308 222.9,280" stroke-width="2.2" fill="#a5d8ff" data-fill="solid"/>
   <polygon points="126,224 174.4,196 222.9,224 174.4,252" stroke-width="2.2" fill="#ffec99" data-fill="solid"/>

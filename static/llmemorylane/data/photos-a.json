@@ -51,6 +51,23 @@
     "alt": "Black-and-white photo of a man in shirt and tie at the Mark I Perceptron: a camera under two lamps faces a large letter C, with racks of wiring behind."
   },
   {
+    "id": "samuel-checkers",
+    "milestone": "samuel-checkers",
+    "file": "samuel-checkers-640.webp",
+    "file_1280": "samuel-checkers.webp",
+    "w": 640,
+    "h": 640,
+    "w_1280": 960,
+    "h_1280": 960,
+    "caption": "An IBM 701 console, the machine Samuel's program first ran on; photographed in 2009",
+    "author": "Dan",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:IBM_701console.jpg",
+    "retrieved": "2026-12-09",
+    "alt": "Grey IBM 701 console panel with rows of register lights and a keyboard of entry switches."
+  },
+  {
     "id": "eliza",
     "milestone": "eliza",
     "file": "eliza-640.webp",

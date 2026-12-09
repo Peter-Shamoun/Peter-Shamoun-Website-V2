@@ -21,7 +21,7 @@ export function bindInput({ stage, step, go, count, drag }) {
   // A notched mouse wheel steps once per notch, never swallowed. A trackpad flick steps once:
   // after a step we lock while the inertial tail decays, but keep listening, so a fresh flick
   // or a steady push (fingers still moving) steps again. That steady push is how you coast.
-  let acc = 0, lastT = -1e9, lastMag = 0, locked = false, lockT = 0, push = 0;
+  let acc = 0, lastT = -1e9, lastMag = 0, locked = false, lockT = 0, ema = 0, peak = 0, winT = 0;
   addEventListener("wheel", (e) => {
     if (e.ctrlKey) return; // pinch zoom
     const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
@@ -38,16 +38,22 @@ export function bindInput({ stage, step, go, count, drag }) {
     // notches: line/page mode, or big discrete pixel deltas with a real pause before them
     if (e.deltaMode !== 0 || (mag >= 50 && gap > 40)) {
       step(dir);
-      locked = true; lockT = now; acc = 0; push = 0;
+      locked = true; lockT = winT = now; acc = 0; ema = peak = mag;
       return;
     }
-    if (gap > 220) { locked = false; acc = 0; push = 0; }
+    ema = gap > 220 ? mag : ema * 0.75 + mag * 0.25; // smoothed, so trackpad jitter doesn't matter
+    if (gap > 220) { locked = false; acc = 0; }
     if (locked) {
-      if (now - lockT > 260 && mag > prevMag * 1.7 && mag > 14) { locked = false; acc = 0; push = 0; } // a new flick
+      if (now - lockT > 260 && mag > prevMag * 1.7 && mag > 14) { locked = false; acc = 0; } // a new flick
       else {
-        // decaying = inertia; steady or rising = the user is still pushing
-        if (mag >= 3 && mag >= prevMag * 0.98) push += mag; else push = 0;
-        if (push >= THRESHOLD * 3) { step(dir); lockT = now; push = 0; }
+        // An inertial tail decays: 300 ms after its peak it is well under 85% of it. A steady push
+        // (fingers still moving) holds its level, so it coasts on to the next stop.
+        peak = Math.max(peak, ema);
+        if (now - winT >= 300) {
+          if (ema >= peak * 0.85 && ema >= 2) { step(dir); lockT = now; }
+          winT = now;
+          peak = ema;
+        }
         return;
       }
     }
@@ -55,9 +61,10 @@ export function bindInput({ stage, step, go, count, drag }) {
     acc += d;
     if (Math.abs(acc) >= THRESHOLD) {
       step(dir);
-      acc = 0; push = 0;
+      acc = 0;
       locked = true;
-      lockT = now;
+      lockT = winT = now;
+      peak = ema;
     }
   }, { passive: false });
 
@@ -106,7 +113,8 @@ export function bindInput({ stage, step, go, count, drag }) {
   });
   const end = (e) => {
     if (!p || e.pointerId !== p.id) return;
-    if (p.mode === "x") drag.end(e.clientX - p.x, e.type === "pointercancel" ? 0 : p.vx);
+    // the last move, not the up event: some touch stacks report pointerup at (0, 0)
+    if (p.mode === "x") drag.end(p.lx - p.x, e.type === "pointercancel" ? 0 : p.vx);
     p = null;
   };
   stage.addEventListener("pointerup", end);

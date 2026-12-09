@@ -112,12 +112,14 @@ export class Scrubber {
       this.root.classList.add("dragging");
       this.handle.focus({ preventScroll: true });
       const { px, i } = at(e);
+      this.dragIdx = i;
       this.handle.style.transform = `translate(${px.toFixed(1)}px, -50%)`;
       this.seek(i, true);
     });
     rail.addEventListener("pointermove", (e) => {
       const { px, i } = at(e);
       if (this.dragging) {
+        this.dragIdx = i;
         this.handle.style.transform = `translate(${px.toFixed(1)}px, -50%)`;
         this.seek(i, true);
       }
@@ -127,7 +129,9 @@ export class Scrubber {
       if (!this.dragging) return;
       this.dragging = false;
       this.root.classList.remove("dragging");
-      this.seek(this.valueNow, false);
+      // where the pointer was, not valueNow: a click can go down and up before the next frame
+      this.seek(this.dragIdx != null ? this.dragIdx : this.valueNow, false);
+      this.dragIdx = null;
     };
     rail.addEventListener("pointerup", end);
     rail.addEventListener("pointercancel", end);

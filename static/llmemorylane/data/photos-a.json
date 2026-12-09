@@ -287,5 +287,22 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Sepp_Hochreiter.JPG",
   "retrieved": "2026-12-09",
   "alt": "Head-and-shoulders portrait of Sepp Hochreiter, grey-haired, in a tartan shirt, in front of a bookshelf."
+ },
+ {
+  "id": "lenet",
+  "milestone": "lenet",
+  "file": "lenet-640.webp",
+  "file_1280": "lenet.webp",
+  "w": 640,
+  "h": 588,
+  "w_1280": 1280,
+  "h_1280": 1176,
+  "caption": "Yann LeCun, who built LeNet at Bell Labs, lecturing at École Polytechnique, June 2018",
+  "author": "Jérémy Barande / École polytechnique",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2018_(cropped).jpg",
+  "retrieved": "2026-12-09",
+  "alt": "Yann LeCun in black-framed glasses speaking at a podium between two microphones, a laptop in front of him."
  }
 ]

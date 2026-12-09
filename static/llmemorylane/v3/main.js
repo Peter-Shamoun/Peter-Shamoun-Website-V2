@@ -11,7 +11,6 @@
 
 import { flopHTML, flopWords, compare, power } from "../format.js";
 
-const DATA = "../data/";
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -30,17 +29,26 @@ const dateText = (d) => {
 // One short line: an explicit `line` if the data has one, else the first sentence of `text`.
 const lineOf = (e) => e.line || (e.text.match(/^.+?[.!?](?=\s|$)/) || [e.text])[0];
 
+const illusURL = (e) => { const f = e.illus || e.id; return /[/.]/.test(f) ? f : `../illus/${f}.svg`; };
+const photoURL = (f) => (f.includes("/") ? f : "../photos/" + f);
 async function getJSON(f) {
   const r = await fetch(f);
   if (!r.ok) throw new Error(f + " " + r.status);
   return r.json();
 }
 
-const [events, eras, pa, pb, include] = await Promise.all([
-  getJSON(DATA + "events.json"),
-  getJSON(DATA + "eras.json"),
-  getJSON(DATA + "photos-a.json").catch(() => []),
-  getJSON(DATA + "photos-b.json").catch(() => []),
+// Data lives in v3/data/ (the v3 list, with `line` fields and markers.json). Each file falls
+// back to the shared ../data/ copy only if v3 doesn't have its own.
+const fromData = (name) => getJSON("data/" + name).catch(() => getJSON("../data/" + name));
+const [events, markerData, pa, pb, include] = await Promise.all([
+  fromData("events.json"),
+  // markers.json: [{date|year, label|title|name}], drawn as flags on the ground line.
+  // Without one, the era starts from eras.json stand in.
+  getJSON("data/markers.json").catch(() => fromData("eras.json").then((eras) =>
+    eras.map((r) => ({ year: String(r.years).slice(0, 4), label: r.title.replace(/^The /, "") })))),
+  fromData("photos-a.json").catch(() => []),
+  fromData("photos-b.json").catch(() => []),
+  // include.json: an optional array of ids to show. Empty or missing means every entry.
   getJSON("include.json").catch(() => null),
 ]);
 
@@ -80,8 +88,8 @@ stops.forEach((s, i) => {
   a.dataset.i = i;
   a.style.setProperty("--tilt", `${((i * 37) % 7 - 3) * 0.25}deg`);
   const pic = photo
-    ? `<img alt="" decoding="async" data-src="../photos/${esc(photo.file)}" data-srcset="../photos/${esc(photo.file)} ${photo.w || 640}w${photo.file_1280 ? `, ../photos/${esc(photo.file_1280)} ${photo.w_1280 || 1280}w` : ""}" width="${photo.w || 640}" height="${photo.h || 480}">`
-    : `<img alt="" decoding="async" data-src="../illus/${esc(e.illus || e.id)}.svg" width="400" height="400">`;
+    ? `<img alt="" decoding="async" data-src="${esc(photoURL(photo.file))}" data-srcset="${esc(photoURL(photo.file))} ${photo.w || 640}w${photo.file_1280 ? `, ${esc(photoURL(photo.file_1280))} ${photo.w_1280 || 1280}w` : ""}" width="${photo.w || 640}" height="${photo.h || 480}">`
+    : `<img alt="" decoding="async" data-src="${esc(illusURL(e))}" width="400" height="400">`;
   const credit = photo ? `<p class="credit">Photo: ${esc([photo.author && photo.author.replace(/\s*\(.*\)$/, ""), photo.licence && photo.licence.replace(/\s*\(.*\)$/, "")].filter(Boolean).join(", "))}</p>` : "";
   a.innerHTML = `<button class="pic" type="button" tabindex="-1" aria-hidden="true">${pic}</button>${credit}
     <h2 class="name">${esc(e.title)}</h2>
@@ -98,14 +106,17 @@ stops.forEach((s, i) => {
   srList.appendChild(li);
 });
 
-// era markers: a small flag on the ground where each era begins, and decade ticks under it
-const eraStarts = eras.map((r) => ({ id: r.id, name: r.title.replace(/^The /, ""), t: Number(String(r.years).slice(0, 4)) }));
+// markers: a small flag on the ground at each marker's date, a label and nothing to read
 const markers = [];
-for (const r of eraStarts) {
+for (const r of markerData) {
+  const d = r.date ?? r.year ?? r.t;
+  const label = r.label ?? r.title ?? r.name ?? r.text;
+  if (d == null || !label) continue;
   const m = document.createElement("div");
   m.className = "era-mark";
-  m.innerHTML = `<span>${esc(r.name)}</span>`;
-  markers.push({ el: m, t: r.t + 0.001 });
+  m.innerHTML = `<span>${esc(label)}</span>`;
+  // a bare year marks the start of that year; a full date marks the day
+  markers.push({ el: m, t: /^\d{4}$/.test(String(d)) ? Number(d) + 0.001 : when(d) });
   frag.appendChild(m);
 }
 // a ruler along the bottom: a tick for every year, a number every decade. Where the ticks
@@ -125,7 +136,7 @@ const outro = document.createElement("section");
 outro.className = "outro";
 outro.innerHTML = `<p class="big">That's ${Math.round(last - stops[0].t)} years.</p>
   <p>Pictures are spaced by date, with long quiet stretches squeezed so you don't scroll through empty paper.</p>
-  <p><button class="again" type="button" tabindex="-1">back to 1943</button></p>`;
+  <p><button class="again" type="button" tabindex="-1">back to ${yearOf(stops[0].e.date)}</button></p>`;
 frag.appendChild(outro);
 track.appendChild(frag);
 
@@ -172,20 +183,28 @@ function layout() {
   document.body.style.height = `${Math.ceil(L + H)}px`;
   frame(true);
 }
-// date -> x and x -> date, piecewise linear through the stops
+// date -> x and x -> date. While a picture is anywhere near the centre the year holds at that
+// stop's year; time only runs in the paper between pictures. So the year on top always agrees
+// with the picture under it.
+const hold = (i) => Math.min(0.4, (boxW / 2 + 40) / (xs[i] - xs[i - 1] || 1));
 function xAt(t) {
   const n = stops.length;
   if (t <= stops[0].t) return xs[0] - (stops[0].t - t) * 60;
   for (let i = 1; i < n; i++) if (t <= stops[i].t) {
-    const a = stops[i - 1], b = stops[i];
-    return xs[i - 1] + ((t - a.t) / (b.t - a.t || 1)) * (xs[i] - xs[i - 1]);
+    const a = stops[i - 1], b = stops[i], p = hold(i);
+    const u = (t - a.t) / (b.t - a.t || 1);
+    return xs[i - 1] + (p + u * (1 - 2 * p)) * (xs[i] - xs[i - 1]);
   }
   return xs[n - 1];
 }
 function tAt(x) {
   const n = stops.length;
   if (x <= xs[0]) return stops[0].t;
-  for (let i = 1; i < n; i++) if (x <= xs[i]) return stops[i - 1].t + ((x - xs[i - 1]) / (xs[i] - xs[i - 1])) * (stops[i].t - stops[i - 1].t);
+  for (let i = 1; i < n; i++) if (x <= xs[i]) {
+    const p = hold(i), u = (x - xs[i - 1]) / (xs[i] - xs[i - 1] || 1);
+    const k = Math.max(0, Math.min(1, (u - p) / (1 - 2 * p)));
+    return stops[i - 1].t + k * (stops[i].t - stops[i - 1].t);
+  }
   return stops[n - 1].t;
 }
 
@@ -217,7 +236,7 @@ function frame(force) {
     flopEl.classList.toggle("off", near < 0);
   }
   const k = stops[i].e.era;
-  if (k !== era) { era = k; document.body.dataset.era = k; }
+  if (k !== era) { era = k; document.body.dataset.era = k || ""; }
   // load pictures within two screens either side
   for (let j = Math.max(0, i - 3); j < Math.min(stops.length, i + 4); j++) {
     const s = stops[j];

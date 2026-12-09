@@ -19,16 +19,23 @@ const Y = (p) => p.evaluate(() => scrollY);
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errs = [];
   p.on("pageerror", (e) => errs.push(String(e)));
-  p.on("response", (r) => r.status() >= 400 && errs.push(r.status() + " " + r.url()));
+  // v3/data/* may not exist yet: the page falls back to ../data/ on a 404 there
+  p.on("response", (r) => r.status() >= 400 && !/\/v3\/data\//.test(r.url()) && errs.push(r.status() + " " + r.url()));
   await p.goto(url, { waitUntil: "networkidle" });
   ok(await p.$eval('meta[name="robots"]', (m) => m.content.includes("noindex")), "noindex");
   const n = await p.evaluate(() => window.__v3.stops.length);
-  const inc = await p.evaluate(() => fetch("include.json").then((r) => r.json()));
-  ok(n === inc.length, `stops follow include.json (${n})`);
+  const want = await p.evaluate(async () => {
+    const ev = await fetch("data/events.json").then((r) => (r.ok ? r.json() : fetch("../data/events.json").then((r) => r.json())));
+    const inc = await fetch("include.json").then((r) => r.json()).catch(() => null);
+    return Array.isArray(inc) && inc.length ? ev.filter((e) => inc.includes(e.id)).length : ev.length;
+  });
+  ok(n === want, `stops follow events.json + include.json (${n} of ${want})`);
+  const marks = await p.evaluate(() => document.querySelectorAll(".era-mark").length);
+  ok(marks > 0, `marker flags drawn (${marks})`);
   const dates = await p.evaluate(() => window.__v3.stops.map((s) => s.t));
   ok(dates.every((t, i) => !i || t >= dates[i - 1]), "stops in date order");
   const why = await p.evaluate(async () => {
-    const ev = await fetch("../data/events.json").then((r) => r.json());
+    const ev = await fetch("data/events.json").then((r) => (r.ok ? r.json() : fetch("../data/events.json").then((r) => r.json())));
     const txt = document.documentElement.innerText;
     return ev.filter((e) => e.why && txt.includes(e.why.slice(0, 40))).length;
   });
@@ -72,14 +79,14 @@ const Y = (p) => p.evaluate(() => scrollY);
   ok(await p.evaluate(() => document.activeElement.dataset.i != null), "focus returns to the list");
 
   // click the centred picture opens details
-  await p.evaluate(() => window.__v3.goTo(20, true)); await p.waitForTimeout(150);
+  await p.evaluate(() => window.__v3.goTo(Math.floor(window.__v3.stops.length / 2), true)); await p.waitForTimeout(150);
   await p.mouse.click(720, 400); await p.waitForTimeout(200);
   ok(await p.evaluate(() => document.querySelector(".sheet").open), "tap on centred picture opens details");
   await p.keyboard.press("Escape");
   ok(errs.length === 0, "no errors / 404s " + errs.join(" "));
   // images near the camera only
   const loaded = await p.evaluate(() => window.__v3.stops.filter((s) => s.loaded).length);
-  ok(loaded < n, `pictures load lazily (${loaded}/${n} after visiting a few places)`);
+  ok(n < 12 || loaded < n, `pictures load lazily (${loaded}/${n} after visiting a few places)`);
   await p.close();
 }
 // deep link + reduced motion

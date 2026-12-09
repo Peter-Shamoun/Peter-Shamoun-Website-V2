@@ -18,9 +18,10 @@ const browser = await pw.chromium.launch();
 const phone = +W < 640;
 const page = await browser.newPage({ viewport: { width: +W, height: +H }, deviceScaleFactor: 1, isMobile: phone, hasTouch: phone });
 const errors = [];
-page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+// 404s are judged by URL below (v3/data/ may legitimately be missing), not by console text
+page.on("console", (m) => m.type() === "error" && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
-page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
+page.on("response", (r) => r.status() >= 400 && !/\/v3\/data\//.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
 await page.goto(srv.base + "v3/", { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 const L = await page.evaluate(() => window.__v3.L());

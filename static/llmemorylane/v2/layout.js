@@ -15,7 +15,7 @@ export function layoutMap(stops) {
   const r = rng(1943);
   const items = [];
   const road = []; // {x, y, u, th}
-  let x = 0, y = 0, th = TH0, phase = 0.9, u = UNIT * footprint(stops[0] && stops[0].log) * 1.4;
+  let x = 0, y = 0, th = TH0, phase = 0.9, u = UNIT * ((stops[0] && stops[0].k) || 1) * 1.4;
   const push = () => road.push({ x, y, u, th });
   push();
   // a lead-in before the first stop, where the title stands
@@ -35,7 +35,7 @@ export function layoutMap(stops) {
   let side = -1;
   for (let i = 0; i < stops.length; i++) {
     const s = stops[i];
-    const k = footprint(s.log);
+    const k = s.k || footprint(s.log);
     const R = RAD * UNIT * k;
     const prev = items[i - 1];
     // the road's scale eases toward the next milestone's, so it widens ahead of a giant
@@ -100,9 +100,12 @@ export function frameFor(it, box, safe) {
   const z = Math.min(safe.w / w, safe.h / h);
   // the safe area may sit off-centre (HUD on top, controls below): shift the camera to match
   const ox = safe.cx, oy = safe.cy; // screen offset of the safe centre from the screen centre
-  const c = Math.cos(it.rot), s = Math.sin(it.rot);
   const dx = -ox / z, dy = -oy / z;
-  return { x: it.x + c * dx - s * dy, y: it.y + s * dx + c * dy, z, r: it.rot };
+  // the camera rolls only a quarter of the card's lean, at most 4° (#23): the card sits a little
+  // askew in the frame, like paper on a desk, and the horizon doesn't rock from stop to stop
+  const R = Math.max(-0.07, Math.min(0.07, it.rot * 0.25));
+  const cr = Math.cos(R), sr = Math.sin(R);
+  return { x: it.x + cr * dx - sr * dy, y: it.y + sr * dx + cr * dy, z, r: R };
 }
 
 // The whole map. Upright on wide screens; on tall ones it may turn up to 40° if that lets it

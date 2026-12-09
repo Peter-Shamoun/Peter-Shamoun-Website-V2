@@ -89,7 +89,7 @@ export class Camera {
   }
 
   // Fly to a view. Duration grows with the length of the path, 0.6 to 1.6 s.
-  fly(view, { min = 600, max = 1600 } = {}) {
+  fly(view, { min = 750, max = 1600 } = {}) {
     this.coast = null; this.zoomGoal = null;
     const from = { ...this.v }, to = { x: view.x, y: view.y, z: view.z, r: view.r == null ? from.r : view.r };
     const s = Math.min(this.W, this.H);
@@ -97,7 +97,7 @@ export class Camera {
     const dr = angleTo(from.r, to.r);
     const len = Math.max(Math.abs(p.S), Math.abs(dr) * 0.8);
     // calibrated on the map: neighbours come out at S ≈ 1.7–2.2, the 1943 → 2026 jump at ≈ 5.5
-    const dur = Math.max(min, Math.min(max, 600 + ((len - 1.6) / 3.9) * 1000));
+    const dur = Math.max(min, Math.min(max, 750 + ((len - 1.6) / 3.9) * 850));
     this.flight = { from, to, p, dr, dur, t0: clock(), s };
     this.lastDur = dur; this.lastS = len;
     this.kick();
@@ -160,7 +160,7 @@ export class Camera {
       const k = Math.min(1, (now - F.t0) / F.dur), e = ease(k);
       const [x, y, w] = F.p.at(e);
       this.v.x = x; this.v.y = y; this.v.z = F.s / w;
-      this.v.r = F.from.r + F.dr * easeOut(Math.min(1, e * 1.15));
+      this.v.r = F.from.r + F.dr * e; // roll spread over the whole flight, with the pan
       if (k >= 1) { Object.assign(this.v, F.to); this.flight = null; }
     }
     if (this.coast) {

@@ -177,6 +177,11 @@ export class Readout {
     }
     this.cur = { year, log, max };
 
+    // Digits only ever belong to a real stop: the flight's destination (this.fix) or the nearest
+    // stop while dragging. The bar and needle may glide in between; the printed figure doesn't.
+    const di = this.fix ? this.fix.i : near, D = st[di];
+    if (this.fix && this.fix.year != null) year = this.fix.year;
+    this.root.classList.toggle("moving", !settled);
     const ys = this.pin ? this.pin.year : A.year == null ? "" : String(Math.round(year));
     if (ys !== this.last.year) { this.yearEl.textContent = ys; this.last.year = ys; }
 
@@ -195,23 +200,24 @@ export class Readout {
     this.root.classList.toggle("over", beyond && !!H);
     this.root.classList.toggle("empty", log <= FLOP_MIN + 0.01);
 
-    const approx = N.type === "event" && N.log != null && N.estimate ? "≈ " : "";
-    const none = N.type === "intro" || (N.gaugeLog == null && log <= FLOP_MIN + 0.01);
-    const ft = none ? "no training yet" : `<span aria-hidden="true">${approx}${flopHTML(log)}${approx ? ' <span class="est">est.</span>' : ""}</span><span class="sr-only">${approx ? "about " : ""}${flopWords(log)}</span>`;
+    const dl = this.pin ? log : D.gaugeLog;
+    const approx = D.log != null && D.estimate ? "≈ " : "";
+    const none = D.gaugeLog == null && !this.pin;
+    const ft = !this.pin && D.undisclosed ? "undisclosed" : none ? "no training yet" : `<span aria-hidden="true">${approx}${flopHTML(dl)}${approx ? ' <span class="est">est.</span>' : ""}</span><span class="sr-only">${approx ? "about " : ""}${flopWords(dl)}</span>`;
     if (ft !== this.last.flop) { this.flopEl.innerHTML = ft; this.last.flop = ft; }
 
-    const nearKey = this.pin ? -2 : near;
+    const nearKey = this.pin ? -2 : di;
     if (nearKey !== this.last.near) {
       this.last.near = nearKey;
-      this.eraEl.textContent = this.pin ? this.pin.era : ERAS[N.era].name;
-      this.root.classList.toggle("grey", (N.type === "event" && N.estimated) || N.type === "era");
-      this.recLab.textContent = N.recName ? `record: ${N.recName}` : "";
-      const v = N.gaugeLog == null ? FLOP_MIN : N.gaugeLog;
-      this.box.setAttribute("aria-valuemax", String(N.range || 27));
+      this.eraEl.textContent = this.pin ? this.pin.era : ERAS[D.era].name;
+      this.root.classList.toggle("grey", D.estimated || D.undisclosed);
+      this.recLab.textContent = D.recName ? `record then: ${D.recName}` : "";
+      const v = D.gaugeLog == null ? FLOP_MIN : D.gaugeLog;
+      this.box.setAttribute("aria-valuemax", String(D.range || 27));
       this.box.setAttribute("aria-valuenow", v.toFixed(1));
-      this.box.setAttribute("aria-valuetext", N.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${N.type === "event" && N.estimated ? ", held from the last model" : ""}`);
-      this.root.classList.toggle("frost", !!(ERAS[N.era] && ERAS[N.era].cold));
-      this.cmpEl.textContent = this.pin ? this.pin.cmp || "" : this.comparison(N);
+      this.box.setAttribute("aria-valuetext", D.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${D.type === "event" && D.estimated ? ", held from the last model" : ""}`);
+      this.root.classList.toggle("frost", !!(ERAS[D.era] && ERAS[D.era].cold));
+      this.cmpEl.textContent = this.pin ? this.pin.cmp || "" : this.comparison(D);
     }
   }
 
@@ -225,6 +231,7 @@ export class Readout {
     }
     if (s.type === "era") return s.gaugeLog == null ? "Nothing has been trained yet, so the meter is empty" : "Between eras the meter holds the last number";
     if (s.log != null) return compare(s.log);
+    if (s.undisclosed) return s.recLog != null ? `Not disclosed. The biggest known run by then was about ${power(s.recLog)} FLOP` : "Not disclosed";
     if (s.gaugeLog == null) return "Nothing was trained here, so the meter stays empty";
     return "No training run here, so the meter holds the last number";
   }

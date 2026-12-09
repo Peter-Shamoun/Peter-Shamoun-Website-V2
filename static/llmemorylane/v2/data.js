@@ -42,9 +42,10 @@ async function getJSON(url) {
 const list = (x, key) => (Array.isArray(x) ? x : x && Array.isArray(x[key]) ? x[key] : []);
 
 export async function loadAll() {
-  let [ev, eras, extent, pa, pb] = await Promise.all([
+  let [ev, eras, extent, pa, pb, frontier] = await Promise.all([
     getJSON("data/events.json"), getJSON("data/eras.json"), getJSON(ROOT + "illus/extent.json"),
     getJSON(ROOT + "data/photos-a.json"), getJSON(ROOT + "data/photos-b.json"),
+    getJSON("data/frontier.json"), // optional: the record-setters between canon stops (#26)
   ]);
   if (!list(ev, "events").length && ROOT) {
     // no canon build yet: v1's file, cut down to the canon
@@ -64,7 +65,8 @@ export async function loadAll() {
     const key = p && (p.milestone || p.id); // a record may carry its own id and name the milestone
     if (key && p.file && !photos.has(key) && !SKIP.has(p.id) && !SKIP.has(key)) photos.set(key, p);
   }
-  return { events, eras: list(eras, "eras"), extent: extent && typeof extent === "object" ? extent : {}, photos };
+  const front = list(frontier, "frontier").filter((f) => f && f.date && num(f.flop)).map((f) => ({ date: String(f.date), log: Math.log10(f.flop), name: f.model || f.name || "" }));
+  return { events, eras: list(eras, "eras"), extent: extent && typeof extent === "object" ? extent : {}, photos, frontier: front };
 }
 
 function eraFor(year) {
@@ -81,10 +83,17 @@ const rangeFor = (log) => {
   return Math.ceil((log + 0.2) / 3) * 3;
 };
 
-export function buildStops(events) {
+export function buildStops(events, frontier = []) {
   const stops = [];
   let known = null, rec = null;
+  const front = [...frontier].sort((a, b) => (a.date < b.date ? -1 : 1));
+  let fi = 0;
   for (const e of events) {
+    // record-setters that weren't canon stops still move the record marker
+    while (fi < front.length && front[fi].date <= String(e.date || "")) {
+      if (!rec || front[fi].log > rec.log) rec = { log: front[fi].log, name: front[fi].name };
+      fi++;
+    }
     const date = String(e.date || "");
     const year = parseInt(date.slice(0, 4), 10) || null;
     const month = parseInt(date.slice(5, 7), 10);
@@ -98,6 +107,8 @@ export function buildStops(events) {
       estimated: log == null,
       estimate: typeof e.estimate === "string" ? e.estimate : null,
       name: e.short || e.title,
+      // a model whose compute was never published is not the same as no training run (#25)
+      undisclosed: log == null && (e.compute_note === "undisclosed" || e.kind === "model"),
     };
     const name = e.compute_of || e.short || e.title;
     if (log != null && rec) {
@@ -108,6 +119,9 @@ export function buildStops(events) {
     s.recLog = rec ? rec.log : null;
     s.recName = rec ? rec.name : null;
     if (log != null) known = log;
+    // footprint: by compute; with no number, after 1958 it takes 0.6 of the record's footprint so
+    // late events sit at the scale of their era instead of the 1943 size
+    s.k = log != null ? footprint(log) : year && year < 1958 ? 1 : Math.max(1, 0.6 * footprint(rec ? rec.log : null));
     stops.push(s);
   }
   for (let i = 0; i < stops.length; i++) if (stops[i].year == null) stops[i].year = i ? stops[i - 1].year : 1943;

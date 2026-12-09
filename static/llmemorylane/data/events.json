@@ -121,6 +121,7 @@
     "params": 40,
     "estimate": "epoch-speculative",
     "compute_of": null,
+    "size": "small",
     "illus": "snarc",
     "sources": [
       {
@@ -361,6 +362,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "amari-sgd",
     "sources": [
       {
@@ -415,6 +417,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "gmdh-deep-nets",
     "sources": [
       {
@@ -442,6 +445,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "wabot-1",
     "sources": [
       {
@@ -527,6 +531,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "jelinek-speech",
     "sources": [
       {
@@ -643,6 +648,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "fifth-generation",
     "sources": [
       {
@@ -728,6 +734,7 @@
     "params": 18629,
     "estimate": null,
     "compute_of": "NETtalk (transcription)",
+    "size": "small",
     "illus": "nettalk",
     "sources": [
       {
@@ -786,6 +793,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "alvinn",
     "sources": [
       {
@@ -875,6 +883,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "tapestry-cf",
     "sources": [
       {
@@ -1018,6 +1027,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "asimo",
     "sources": [
       {
@@ -1041,6 +1051,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "amazon-item-to-item",
     "sources": [
       {
@@ -1068,6 +1079,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "cifar-ncap",
     "sources": [
       {
@@ -1095,6 +1107,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "darpa-grand-challenge",
     "sources": [
       {
@@ -1157,6 +1170,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "netflix-prize",
     "sources": [
       {
@@ -1250,6 +1264,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "watson-jeopardy",
     "sources": [
       {
@@ -1281,6 +1296,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "scikit-learn",
     "sources": [
       {
@@ -1308,6 +1324,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "siri",
     "sources": [
       {
@@ -1575,6 +1592,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "chainer",
     "sources": [
       {
@@ -1606,6 +1624,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "tensorflow",
     "sources": [
       {
@@ -1633,6 +1652,7 @@
     "params": 38000000,
     "estimate": null,
     "compute_of": "Deep Speech 2 (English)",
+    "size": "small",
     "illus": "deep-speech-2",
     "sources": [
       {
@@ -1687,6 +1707,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "openai-founded",
     "sources": [
       {
@@ -1745,6 +1766,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "tpu",
     "sources": [
       {
@@ -1772,6 +1794,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "wavenet",
     "sources": [
       {
@@ -1803,6 +1826,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "youtube-dnn-recs",
     "sources": [
       {
@@ -1946,6 +1970,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "china-ai-plan",
     "sources": [
       {
@@ -2093,6 +2118,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "turing-award-deep-learning",
     "sources": [
       {
@@ -2155,6 +2181,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "hf-transformers",
     "sources": [
       {
@@ -2182,6 +2209,7 @@
     "params": 27769565,
     "estimate": "epoch-likely",
     "compute_of": "Rubik's cube ADR policy",
+    "size": "small",
     "illus": "dactyl-rubiks",
     "sources": [
       {
@@ -2298,6 +2326,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "waymo-driverless",
     "sources": [
       {
@@ -2445,6 +2474,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "h100",
     "sources": [
       {
@@ -2534,6 +2564,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "midjourney",
     "sources": [
       {
@@ -2561,6 +2592,7 @@
     "params": 176247271424,
     "estimate": null,
     "compute_of": "BLOOM-176B",
+    "size": "small",
     "illus": "bloom",
     "sources": [
       {
@@ -2623,6 +2655,7 @@
     "params": 1550000000,
     "estimate": "epoch-likely",
     "compute_of": "Whisper large",
+    "size": "small",
     "illus": "whisper",
     "sources": [
       {
@@ -2782,6 +2815,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "pause-letter",
     "sources": [
       {
@@ -2836,6 +2870,7 @@
     "params": 55000000000,
     "estimate": null,
     "compute_of": "RT-2 (PaLI-X 55B)",
+    "size": "small",
     "illus": "rt-2",
     "sources": [
       {
@@ -2859,6 +2894,7 @@
     "params": 7000000000,
     "estimate": null,
     "compute_of": "Qwen-7B",
+    "size": "small",
     "illus": "qwen",
     "sources": [
       {
@@ -2890,6 +2926,7 @@
     "params": 7300000000,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "mistral-7b",
     "sources": [
       {
@@ -2917,6 +2954,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "us-ai-executive-order-2023",
     "sources": [
       {
@@ -2975,6 +3013,7 @@
     "params": 36700000,
     "estimate": "epoch-speculative",
     "compute_of": "GraphCast",
+    "size": "small",
     "illus": "graphcast",
     "sources": [
       {
@@ -3095,6 +3134,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "blackwell",
     "sources": [
       {
@@ -3296,6 +3336,7 @@
     "params": 3300000000,
     "estimate": null,
     "compute_of": "π0",
+    "size": "small",
     "illus": "pi-zero",
     "sources": [
       {
@@ -3520,6 +3561,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "veo-3",
     "sources": [
       {
@@ -3605,6 +3647,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "genie-3",
     "sources": [
       {
@@ -3667,6 +3710,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "nvidia-5-trillion",
     "sources": [
       {
@@ -3810,6 +3854,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "vera-rubin",
     "sources": [
       {
@@ -3841,6 +3886,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "us-frontier-ai-eo-2026",
     "sources": [
       {
@@ -3895,6 +3941,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "eu-digital-omnibus",
     "sources": [
       {
@@ -4082,6 +4129,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "super-intelligence-eo",
     "sources": [
       {
@@ -4195,6 +4243,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "nvidia-ceo-crisis",
     "sources": [
       {
@@ -4321,6 +4370,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "clay-statement",
     "sources": [
       {

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Theseus: Shannon's relay-driven mouse learns a 5 by 5 maze by trial and error, then runs it straight</title>
+  <rect x="70" y="30" width="260" height="260" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="80" y="40" width="240" height="240" fill="#ffffff" data-fill="solid" stroke-width="2.6"/>
+  <path d="M128 40 V88 M80 136 H128 M128 184 V232 M128 232 V280 M176 88 V136 M128 136 H176 M176 136 V184 M176 184 V232 M224 88 V136 M224 136 V184 M224 184 V232 M224 232 V280 M224 88 H272 M272 136 V184 M224 232 H272 M272 136 H320" stroke-width="2.6"/>
+  <polyline points="104,256 104,208 104,160 152,160 152,208 152,256 200,256 200,208 200,160 200,112 200,64 248,64 296,64" stroke="#1971c2" stroke-width="2" stroke-dasharray="5 6" data-strokes="1"/>
+  <path d="M290.0 78.0 V48.0" stroke-width="2"/>
+  <polygon points="290.0,48.0 308.0,54.0 290.0,60.0" fill="#e03131" data-fill="solid" stroke-width="1.6"/>
+  <path d="M102 276 C100 288, 118 286, 120 296" stroke-width="1.6"/>
+  <path d="M104 244 C114 254, 116 276, 104 278 C92 276, 94 254, 104 244 Z" fill="#868e96" data-fill="solid"/>
+  <circle cx="97" cy="254" r="5" fill="#ffc9c9" data-fill="solid" stroke-width="1.4"/>
+  <circle cx="111" cy="254" r="5" fill="#ffc9c9" data-fill="solid" stroke-width="1.4"/>
+  <path d="M101 245 L90 238 M107 245 L118 238" stroke-width="1.2" data-strokes="1"/>
+  <rect x="82" y="318" width="30" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M88 340 L106 334" stroke-width="1.8" data-strokes="1"/>
+  <path d="M88 340 l0.1 0 M106 326 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <rect x="124" y="318" width="30" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M130 340 L148 326" stroke-width="1.8" data-strokes="1"/>
+  <path d="M130 340 l0.1 0 M148 326 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <rect x="166" y="318" width="30" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M172 340 L190 334" stroke-width="1.8" data-strokes="1"/>
+  <path d="M172 340 l0.1 0 M190 326 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <rect x="208" y="318" width="30" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M214 340 L232 326" stroke-width="1.8" data-strokes="1"/>
+  <path d="M214 340 l0.1 0 M232 326 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <rect x="250" y="318" width="30" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M256 340 L274 334" stroke-width="1.8" data-strokes="1"/>
+  <path d="M256 340 l0.1 0 M274 326 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <rect x="292" y="318" width="30" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+  <path d="M298 340 L316 326" stroke-width="1.8" data-strokes="1"/>
+  <path d="M298 340 l0.1 0 M316 326 l0.1 0" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <path d="M97 318 C97 306, 120 304, 130 292 M223 318 C223 306, 250 304, 260 292" stroke="#868e96" stroke-width="1.4"/>
+  <text x="200" y="378" text-anchor="middle" font-size="20">relays</text>
+</svg>

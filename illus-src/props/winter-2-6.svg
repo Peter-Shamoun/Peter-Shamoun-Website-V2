@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: sapling net</title>
+  <g opacity="0.7">
+  <line x1="80" y1="150" x2="80" y2="104" stroke-width="1.6"/>
+  <circle cx="68" cy="110" r="4.5" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="92" cy="104" r="4.5" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="80" cy="92" r="4.5" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="72" cy="124" r="4.5" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <line x1="68" y1="110" x2="80" y2="92" stroke-width="1.1" data-strokes="1"/>
+  <line x1="92" y1="104" x2="80" y2="92" stroke-width="1.1" data-strokes="1"/>
+  <line x1="72" y1="124" x2="80" y2="118" stroke-width="1.1" data-strokes="1"/>
+  <path d="M56 150 C 66 142, 94 142, 104 150 Z" stroke="#868e96" stroke-width="1.2" fill="#ffffff" data-fill="solid"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: tree</title>
+  <g opacity="0.7">
+  <line x1="80" y1="150" x2="80" y2="96" stroke-width="2.4"/>
+  <line x1="80" y1="112" x2="64" y2="98" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="80" cy="72" r="38" stroke-width="1.5" fill="#b2f2bb" data-fill="hachure" data-gap="6"/>
+  </g>
+</svg>

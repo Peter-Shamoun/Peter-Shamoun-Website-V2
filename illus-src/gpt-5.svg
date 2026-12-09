@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>GPT-5: a question hits a switch; one road is a short hop marked fast, the other a long looping road marked think, and both end at the same answer</title>
+<path d="M50 150 L106 150 C 112 150, 116 154, 116 160 L116 194 C 116 200, 112 204, 106 204 L78 204 L64 224 L66 204 L50 204 C 44 204, 40 200, 40 194 L40 160 C 40 154, 44 150, 50 150 Z" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+<text x="78" y="190" font-size="34" text-anchor="middle">?</text>
+<path d="M116 178 L140 178" stroke="#1971c2" stroke-width="2.4"/>
+<polygon points="154,164 168,178 154,192 140,178" fill="#ffec99" data-fill="solid" stroke-width="2" data-rough="0.6"/>
+<path d="M168 178 C 210 140, 270 140, 300 170" stroke="#1971c2" stroke-width="2.4"/>
+<polyline points="288,166 302,172 298,158" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+<text x="236" y="132" font-size="26" text-anchor="middle">fast</text>
+<path d="M154 192 C 154 230, 150 250, 150.0 262.0 L147.9 262.1 L143.8 263.2 L139.9 265.3 L136.6 268.3 L134.0 272.2 L132.2 276.7 L131.4 281.8 L131.6 287.3 L133.0 292.9 L135.4 298.5 L138.9 303.9 L143.5 308.9 L149.0 313.2 L155.2 316.8 L162.1 319.5 L169.5 321.3 L177.1 322.0 L184.7 321.6 L192.1 320.2 L199.2 317.8 L205.7 314.5 L211.4 310.4 L216.3 305.6 L220.2 300.4 L223.0 294.8 L224.7 289.2 L225.3 283.6 L224.8 278.4 L223.3 273.6 L221.0 269.5 L217.9 266.2 L214.2 263.8 L210.2 262.4 L206.0 262.0 L201.8 262.7 L197.8 264.5 L194.3 267.2 L191.5 270.8 L189.4 275.1 L188.2 280.1 L188.1 285.5 L189.1 291.1 L191.1 296.7 L194.3 302.2 L198.5 307.3 L203.7 311.8 L209.7 315.7 L216.4 318.7 L223.7 320.8 L231.2 321.9 L238.8 321.9 L246.3 320.8 L253.6 318.7 L260.3 315.7 L266.3 311.8 L271.5 307.3 L275.7 302.2 L278.9 296.7 L280.9 291.1 L281.9 285.5 L281.8 280.1 L280.6 275.1 L278.5 270.8 L275.7 267.2 L272.2 264.5 L268.2 262.7 L264.0 262.0 L259.8 262.4 L255.8 263.8 L252.1 266.2 L249.0 269.5 L246.7 273.6 L245.2 278.4 L244.7 283.6 L245.3 289.2 L247.0 294.8 L249.8 300.4 L253.7 305.6 L258.6 310.4 L264.3 314.5 L270.8 317.8 L277.9 320.2 L285.3 321.6 L292.9 322.0 L300.5 321.3 L307.9 319.5 L314.8 316.8 L321.0 313.2 L326.5 308.9 L331.1 303.9 L334.6 298.5 L337.0 292.9 L338.4 287.3 L338.6 281.8 L337.8 276.7 L336.0 272.2 L333.4 268.3 L330.1 265.3 L326.2 263.2 L322.1 262.1 C 340 260, 336 236, 330 214" stroke="#1971c2" stroke-width="2.2" data-rough="0.7"/>
+<polyline points="322,222 330,210 338,222" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
+<text x="236" y="356" font-size="26" text-anchor="middle">think</text>
+<circle cx="326" cy="182" r="28" fill="#b2f2bb" data-fill="solid" stroke-width="2.2"/>
+<path d="M312 182 L322 194 L340 168" stroke-width="3" data-strokes="1"/>
+<g data-anim="move" data-anim-dur="6s" data-anim-path="-154,8 -132,6 -100,-18 -60,-28 -25,-20 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0">
+<circle cx="300" cy="170" r="7" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4"/>
+</g>
+<g data-anim="move" data-anim-dur="6s" data-anim-path="-176,-22 -178,16 -182,48 -199,68 -181,99 -138,106 -107,81 -112,52 -136,53 -139,83 -106,107 -64,98 -48,66 -66,48 -85,64 -71,96 -30,107 5,84 3,54 8,36 0,0">
+<circle cx="330" cy="214" r="7" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4"/>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The neocognitron: alternating S layers that spot strokes and C layers that blur their position, ending in one cell for the digit</title>
+  <rect x="36" y="150" width="91" height="91" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <rect x="62" y="202" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="88" y="150" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="49" y="215" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="88" y="189" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="88" y="228" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="62" y="150" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="101" y="163" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="75" y="150" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="75" y="189" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="62" y="228" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="101" y="228" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="75" y="228" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="49" y="150" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="49" y="228" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="101" y="176" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <path d="M48 110 Q81 84 114 110 Q81 136 48 110 Z" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <ellipse cx="81" cy="110" rx="4" ry="11" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M81 126 V144 M75 136 L81 145 L87 136" stroke-width="1.6"/>
+  <rect x="164" y="155" width="54" height="54" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <rect x="157" y="162" width="54" height="54" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <rect x="150" y="169" width="54" height="54" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <path d="M161.9 211.1 L192.1 180.9" stroke-width="3"/>
+  <text x="184.0" y="139.0" text-anchor="middle" font-size="22">S</text>
+  <rect x="228" y="162" width="40" height="40" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="221" y="169" width="40" height="40" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="214" y="176" width="40" height="40" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="234.0" cy="196.0" r="8.8" fill="#1971c2" data-fill="solid" stroke="none"/>
+  <text x="241.0" y="146.0" text-anchor="middle" font-size="22">C</text>
+  <rect x="280" y="167" width="30" height="30" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <rect x="273" y="174" width="30" height="30" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <rect x="266" y="181" width="30" height="30" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <path d="M272.6 187.6 L289.4 204.4" stroke-width="3"/>
+  <text x="288.0" y="151.0" text-anchor="middle" font-size="22">S</text>
+  <rect x="324" y="172" width="20" height="20" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="317" y="179" width="20" height="20" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <rect x="310" y="186" width="20" height="20" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="320.0" cy="196.0" r="4.4" fill="#1971c2" data-fill="solid" stroke="none"/>
+  <text x="327.0" y="156.0" text-anchor="middle" font-size="22">C</text>
+  <path d="M132 196 H146 M204 196 H212 M258 196 H264 M302 196 H308" stroke-width="1.8"/>
+  <path d="M336 196 H340" stroke-width="1.8"/>
+  <circle cx="356" cy="156" r="8" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="356" cy="236" r="8" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="356" cy="196" r="17" fill="#b2f2bb" data-fill="solid"/>
+  <text x="356" y="204" text-anchor="middle" font-size="22">2</text>
+  <text x="200" y="330" text-anchor="middle" font-size="20">spot, blur, spot, blur</text>
+</svg>

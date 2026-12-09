@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The EU Digital Omnibus: the August 2026 date for high-risk AI rules crossed out, with arrows pushing it to December 2027 and August 2028</title>
+  <rect x="140" y="50" width="120" height="112" fill="#ffffff" data-fill="solid"/>
+  <rect x="140" y="50" width="120" height="30" stroke-width="2" fill="#e9ecef" data-fill="solid"/>
+  <text x="200" y="72" font-size="18" text-anchor="middle">Aug</text>
+  <text x="200" y="136" font-size="34" text-anchor="middle">2026</text>
+  <line x1="176" y1="40" x2="176" y2="62" stroke-width="2.6"/>
+  <line x1="224" y1="40" x2="224" y2="62" stroke-width="2.6"/>
+  <line x1="160" y1="84" x2="240" y2="164" stroke="#e03131" stroke-width="3" data-strokes="1"/>
+  <line x1="160" y1="164" x2="240" y2="84" stroke="#e03131" stroke-width="3" data-strokes="1"/>
+  <rect x="40" y="236" width="116" height="112" fill="#ffffff" data-fill="solid"/>
+  <rect x="40" y="236" width="116" height="30" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <text x="98" y="258" font-size="18" text-anchor="middle">Dec</text>
+  <text x="98" y="322" font-size="34" text-anchor="middle">2027</text>
+  <line x1="72" y1="226" x2="72" y2="248" stroke-width="2.6"/>
+  <line x1="120" y1="226" x2="120" y2="248" stroke-width="2.6"/>
+  <rect x="244" y="236" width="116" height="112" fill="#ffffff" data-fill="solid"/>
+  <rect x="244" y="236" width="116" height="30" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <text x="302" y="258" font-size="18" text-anchor="middle">Aug</text>
+  <text x="302" y="322" font-size="34" text-anchor="middle">2028</text>
+  <line x1="280" y1="226" x2="280" y2="248" stroke-width="2.6"/>
+  <line x1="328" y1="226" x2="328" y2="248" stroke-width="2.6"/>
+  <path d="M170 168 C 150 200, 120 210, 100 228" stroke="#1971c2" stroke-width="2.4"/>
+  <polyline points="103.4,217.5 100,228 110.8,225.7" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  <path d="M230 168 C 250 200, 280 210, 300 228" stroke="#1971c2" stroke-width="2.4"/>
+  <polyline points="289.2,225.7 300,228 296.6,217.5" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  <text x="200" y="370" font-size="22" text-anchor="middle">high-risk rules</text>
+</svg>

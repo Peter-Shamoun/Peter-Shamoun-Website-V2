@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: beige pc</title>
+  <g opacity="0.7">
+  <rect x="30" y="118" width="100" height="32" stroke-width="1.5" fill="#ffd8a8" data-fill="hachure" data-gap="6"/>
+  <rect x="42" y="58" width="76" height="58" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <rect x="50" y="64" width="60" height="44" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <line x1="60" y1="132" x2="92" y2="132" stroke-width="1.6" data-strokes="1"/>
+  <rect x="100" y="128" width="20" height="6" stroke-width="1.2" data-strokes="1"/>
+  </g>
+</svg>

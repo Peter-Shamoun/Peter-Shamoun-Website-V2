@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">
+  <title>Pencil leader line from a tiny thing (bottom left) to its label (top right)</title>
+  <circle cx="8" cy="70" r="3.5" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <path d="M14 66 C60 40, 120 50, 188 14" stroke-width="1.8" data-rough="1.4"/>
+  <path d="M180 22 L190 13" stroke-width="1.8"/>
+</svg>

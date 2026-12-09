@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>LLMemoryLane: a walk through the history of machine learning</title>
+<meta name="description" content="The history of machine learning from 1943 to now, one stop at a time, with a meter that counts the arithmetic it took to train each model.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://petershamoun.com/llmemorylane/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Peter Shamoun">
+<meta property="og:title" content="LLMemoryLane">
+<meta property="og:description" content="Machine learning from 1943 to now, one stop at a time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://petershamoun.com/llmemorylane/">
+<meta property="og:image" content="https://petershamoun.com/llmemorylane/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Virgil.woff2" crossorigin>
+<link rel="modulepreload" href="data.js">
+<link rel="modulepreload" href="stage.js">
+<link rel="modulepreload" href="readout.js">
+<link rel="modulepreload" href="sketch.js">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body data-era="intro" class="at-intro">
+<canvas class="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="home" href="/">Peter Shamoun</a>
+  <div class="readout">
+    <p class="when"><span class="year">1943</span> <span class="era">the walk starts here</span></p>
+    <div class="gauge">
+      <p class="g-head"><span class="g-label"><span class="wide">training </span>compute</span> <span class="flop">no training yet</span></p>
+      <div class="gauge-art"></div>
+      <p class="compare">How much arithmetic went into training each model. Watch it climb.</p>
+    </div>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Timeline, one milestone at a time">
+  <article class="stop intro current" aria-labelledby="t-intro">
+    <div class="fig"><div class="frame drawn"><svg class="sign" viewBox="0 0 400 400" aria-hidden="true"></svg><img class="alt-art" data-src="illus/intro.svg" width="400" height="400" alt=""></div></div>
+    <div class="text">
+      <h1 class="title" id="t-intro" tabindex="-1">LLMemory<wbr>Lane</h1>
+      <p class="lede">Eighty-odd years of machine learning, one stop at a time. Keep an eye on the compute meter up top.</p>
+      <button class="hint" type="button"><span class="fine">scroll</span><span class="coarse">swipe</span> <span aria-hidden="true">→</span></button>
+      <p class="keys">or use the arrow keys, or drag the timeline at the bottom</p>
+    </div>
+  </article>
+</main>
+
+<nav class="scrub" aria-label="Timeline">
+  <button class="nav prev" type="button" aria-label="Previous stop" disabled></button>
+  <div class="rail">
+    <div class="handle" role="slider" tabindex="0" aria-label="Year" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+    <div class="tip" aria-hidden="true"></div>
+  </div>
+  <button class="nav next" type="button" aria-label="Next stop"></button>
+</nav>
+
+<p id="live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<noscript><p class="nojs">This page walks through the history of machine learning, and it needs JavaScript to do the walking.</p></noscript>
+</body>
+</html>

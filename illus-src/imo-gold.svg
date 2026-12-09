@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>IMO 2025: general language models score 35 of 42, gold-medal level, writing their proofs in plain language within the time limit</title>
+  <path d="M150 34 L168 108 M210 34 L192 108" stroke-width="2"/>
+  <polygon points="138,34 162,34 182,106 166,110" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <polygon points="222,34 198,34 178,106 194,110" fill="#ffc9c9" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="180" cy="168" r="64" fill="#ffec99" data-fill="solid" stroke-width="2.4"/>
+  <circle cx="180" cy="168" r="55" stroke-width="1.4"/>
+  <text x="180" y="177" text-anchor="middle" font-size="26">35/42</text>
+  <circle cx="318" cy="190" r="30" fill="#ffffff" data-fill="solid" stroke-width="2.2"/>
+  <path d="M318 190 V170 M318 190 L332 198" stroke-width="2.4"/>
+  <text x="318" y="246" text-anchor="middle" font-size="20">4.5 h</text>
+  <rect x="44" y="290" width="44" height="56" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(-3 66 318)"/>
+  <path d="M52 302 H80 M52 310 H74" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M56 328 L64 336 L78 320" stroke="#1971c2" stroke-width="2.6"/>
+  <rect x="98" y="290" width="44" height="56" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(2 120 318)"/>
+  <path d="M106 302 H134 M106 310 H128" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M110 328 L118 336 L132 320" stroke="#1971c2" stroke-width="2.6"/>
+  <rect x="152" y="290" width="44" height="56" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(-1 174 318)"/>
+  <path d="M160 302 H188 M160 310 H182" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M164 328 L172 336 L186 320" stroke="#1971c2" stroke-width="2.6"/>
+  <rect x="206" y="290" width="44" height="56" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(3 228 318)"/>
+  <path d="M214 302 H242 M214 310 H236" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M218 328 L226 336 L240 320" stroke="#1971c2" stroke-width="2.6"/>
+  <rect x="260" y="290" width="44" height="56" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(-2 282 318)"/>
+  <path d="M268 302 H296 M268 310 H290" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M272 328 L280 336 L294 320" stroke="#1971c2" stroke-width="2.6"/>
+  <rect x="314" y="290" width="44" height="56" fill="#ffffff" data-fill="solid" stroke-width="1.8" transform="rotate(1 336 318)"/>
+  <path d="M322 302 H350 M322 310 H344" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <path d="M328 320 L344 336 M344 320 L328 336" stroke="#e03131" stroke-width="2.4"/>
+  <text x="44" y="276" font-size="19">5 of 6</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Sequence to sequence: an English sentence pours through the neck of an hourglass as a single vector and comes out the other side as French</title>
+  <path d="M90 40 L310 40 C 310 110, 230 150, 214 190 C 230 230, 310 270, 310 340 L90 340 C 90 270, 170 230, 186 190 C 170 150, 90 110, 90 40 Z" stroke-width="2.6" fill="#e9ecef" data-fill="hachure" data-gap="9"/>
+  <rect x="80" y="30" width="240" height="12" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="80" y="338" width="240" height="12" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="116" y="64" width="26" height="26" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="154" y="72" width="26" height="26" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="192" y="64" width="26" height="26" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="230" y="72" width="26" height="26" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="268" y="64" width="26" height="26" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="128" y="100" width="24" height="24" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="166" y="106" width="24" height="24" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="204" y="100" width="24" height="24" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="242" y="106" width="24" height="24" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <circle cx="200" cy="190" r="20" stroke-width="2.8" fill="#ffec99" data-fill="cross-hatch" data-gap="4"/>
+  <rect x="116" y="300" width="26" height="26" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="154" y="292" width="26" height="26" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="192" y="300" width="26" height="26" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="230" y="292" width="26" height="26" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="268" y="300" width="26" height="26" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="140" y="262" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="180" y="256" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="220" y="262" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <text x="44" y="120" font-size="24" text-anchor="middle" transform="rotate(-90 44 120)">English</text>
+  <text x="44" y="270" font-size="24" text-anchor="middle" transform="rotate(-90 44 270)">French</text>
+  <text x="250" y="196" font-size="20" text-anchor="start" fill="#1971c2">one vector</text>
+  <line x1="248" y1="190" x2="226" y2="190" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="232.9,186 226,190 232.9,194" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The start of Memory Lane: a street sign reading Memory Ln, est. 1943, at the head of a long road with signposts running off to the horizon</title>
+  <line x1="30" y1="190" x2="370" y2="190" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="150,400 236,190 244,190 384,400" stroke="none" fill="#e9ecef" data-fill="hachure" data-gap="9"/>
+  <line x1="154" y1="396" x2="236" y2="190"/>
+  <line x1="380" y1="396" x2="244" y2="190"/>
+  <line x1="266" y1="392" x2="262.7" y2="366.9" stroke="#868e96" stroke-width="2.9314285714285715" data-rough="0.5" data-strokes="1"/>
+  <line x1="258.9" y1="336.8" x2="256.5" y2="318" stroke="#868e96" stroke-width="2.458383673469388" data-rough="0.5" data-strokes="1"/>
+  <line x1="253.6" y1="295.5" x2="251.8" y2="281.4" stroke="#868e96" stroke-width="2.1042757784256554" data-rough="0.5" data-strokes="1"/>
+  <line x1="249.6" y1="264.6" x2="248.2" y2="254.1" stroke="#868e96" stroke-width="1.8392007255643477" data-rough="0.5" data-strokes="1"/>
+  <line x1="246.6" y1="241.4" x2="245.6" y2="233.5" stroke="#868e96" stroke-width="1.6407731145653117" data-rough="0.5" data-strokes="1"/>
+  <line x1="244.4" y1="224.1" x2="243.6" y2="218.2" stroke="#868e96" stroke-width="1.4922358743317474" data-rough="0.5" data-strokes="1"/>
+  <line x1="242.7" y1="211.1" x2="242.1" y2="206.7" stroke="#868e96" stroke-width="1.381045140214051" data-rough="0.5" data-strokes="1"/>
+  <line x1="241.5" y1="201.4" x2="241" y2="198.1" stroke="#868e96" stroke-width="1.297810933531661" data-rough="0.5" data-strokes="1"/>
+  <line x1="351" y1="347.5" x2="351" y2="295" stroke-width="1.7999999999999998" data-strokes="1"/>
+  <rect x="340.5" y="287.5" width="21" height="9" stroke-width="1.35" fill="#ffec99" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="325.8" y1="311.8" x2="325.8" y2="271.2" stroke-width="1.392" data-strokes="1"/>
+  <rect x="317.7" y="265.4" width="16.2" height="7" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="300.7" y1="276.1" x2="300.7" y2="247.4" stroke-width="1.2" data-strokes="1"/>
+  <rect x="294.9" y="243.3" width="11.5" height="4.9" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="275.5" y1="240.4" x2="275.5" y2="223.6" stroke-width="1.2" data-strokes="1"/>
+  <rect x="272.2" y="221.2" width="6.7" height="2.9" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <path d="M30 190 C 70 170, 110 168, 150 190" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M290 190 C 320 172, 350 174, 370 186" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="90" y1="392" x2="90" y2="118" stroke-width="3.4"/>
+  <circle cx="90" cy="112" r="7" stroke-width="1.8" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <rect x="30" y="122" width="210" height="58" stroke-width="2.6" fill="#b2f2bb" data-fill="solid"/>
+  <rect x="38" y="130" width="194" height="42" stroke="#1e1e1e" stroke-width="1.4" data-strokes="1"/>
+  <text x="135" y="163" font-size="34" text-anchor="middle">Memory Ln</text>
+  <rect x="30" y="196" width="120" height="34" stroke-width="2" fill="#ffec99" data-fill="solid"/>
+  <text x="90" y="220" font-size="20" text-anchor="middle">est. 1943</text>
+  <line x1="72" y1="392" x2="68" y2="376" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="76" y1="392" x2="80" y2="378" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="110" y1="394" x2="106" y2="378" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="114" y1="394" x2="118" y2="380" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="48" y1="398" x2="44" y2="382" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="52" y1="398" x2="56" y2="384" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+</svg>

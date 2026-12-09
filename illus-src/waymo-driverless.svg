@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Waymo goes driverless: a car with a spinning roof sensor, the driver seat empty and the wheel turning by itself, a passenger in the back waving</title>
+  <line x1="20" y1="318" x2="380" y2="318" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <path d="M24 284 C 24 252, 40 240, 76 234 L116 174 C 126 160, 142 154, 166 154 L270 154 C 292 154, 306 164, 320 184 L344 228 C 368 234, 380 248, 380 270 L380 290 L24 290 Z" stroke-width="2.6" fill="#a5d8ff" data-fill="hachure"/>
+  <polygon points="118,228 140,176 208,176 208,228" stroke-width="2.2" fill="#ffffff" data-fill="solid"/>
+  <polygon points="222,228 222,176 296,176 324,228" stroke-width="2.2" fill="#ffffff" data-fill="solid"/>
+  <path d="M240 228 L238 198 C 238 190, 250 188, 252 196 L254 228 Z" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <circle cx="290" cy="206" r="14" stroke-width="2.4"/>
+  <line x1="290" y1="206" x2="280" y2="216" stroke-width="1.8" data-strokes="1"/>
+  <line x1="290" y1="206" x2="302" y2="212" stroke-width="1.8" data-strokes="1"/>
+  <path d="M268 190 C 272 180, 282 176, 292 178" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <polyline points="285.7,181 292,178 286.3,174" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  <path d="M147.7 228 C 147.7 205.2, 152.6 199.5, 160 199.5 C 167.4 199.5, 172.3 205.2, 172.3 228 Z" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="160" cy="189" r="8.5" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="174" y1="202" x2="182" y2="184" stroke-width="3.4"/>
+  <path d="M188 180 C 192 176, 194 172, 192 168" stroke="#1e1e1e" stroke-width="1.4" data-strokes="1"/>
+  <path d="M194 188 C 200 186, 202 182, 202 178" stroke="#1e1e1e" stroke-width="1.4" data-strokes="1"/>
+  <rect x="196" y="134" width="40" height="20" stroke-width="2" fill="#e9ecef" data-fill="solid"/>
+  <path d="M188 128 C 200 118, 232 118, 244 128" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+  <line x1="22" y1="202" x2="32" y2="202" stroke="#868e96" stroke-width="2" data-strokes="1"/>
+  <line x1="22" y1="228" x2="32" y2="228" stroke="#868e96" stroke-width="2" data-strokes="1"/>
+  <line x1="22" y1="254" x2="32" y2="254" stroke="#868e96" stroke-width="2" data-strokes="1"/>
+  <ellipse cx="372" cy="252" rx="8" ry="6" stroke-width="1.6" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <circle cx="96" cy="292" r="30" stroke-width="2" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="96" cy="292" r="11" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <circle cx="306" cy="292" r="30" stroke-width="2" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="306" cy="292" r="11" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <text x="290" y="100" font-size="22" text-anchor="middle">nobody driving</text>
+  <path d="M290 108 C 292 130, 290 160, 290 182" stroke="#868e96" stroke-width="1.6"/>
+  <polyline points="286,175.1 290,182 294,175.1" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+</svg>

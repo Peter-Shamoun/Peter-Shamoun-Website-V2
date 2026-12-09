@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>LLaMA: a llama walking along with crates of model weights roped to its back, 7B on top and 65B at the bottom</title>
+  <g transform="translate(201,206) scale(1.15) translate(-201,-206)">
+  <line x1="56" y1="348" x2="344" y2="348" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="123" y="258" width="10" height="88" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
+  <rect x="145" y="258" width="10" height="88" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
+  <rect x="231" y="258" width="10" height="88" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
+  <rect x="251" y="258" width="10" height="88" fill="#ffd8a8" data-fill="solid" stroke-width="2"/>
+  <path d="M112 226 C 98 220, 92 236, 104 242" stroke-width="2"/>
+  <path d="M110 230 C 110 205, 140 198, 180 200 C 210 202, 232 204, 240 196 C 248 170, 250 130, 256 104 C 258 92, 270 82, 286 84 C 300 86, 320 94, 320 104 C 320 113, 306 117, 292 117 C 286 140, 282 180, 274 226 C 270 260, 240 274, 180 274 C 130 274, 110 258, 110 230 Z" fill="#ffd8a8" data-gap="6"/>
+  <polygon points="266,88 262,66 276,84" fill="#ffd8a8" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="278,85 284,64 290,86" fill="#ffd8a8" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <circle cx="296" cy="96" r="3" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <path d="M308 110 C 312 112, 316 110, 318 107" stroke-width="1.4" data-strokes="1"/>
+  <rect x="138" y="173" width="80" height="31" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="196" font-size="19" text-anchor="middle">65B</text>
+  <rect x="143" y="144" width="70" height="29" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="166" font-size="19" text-anchor="middle">33B</text>
+  <rect x="148" y="117" width="60" height="27" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="138" font-size="19" text-anchor="middle">13B</text>
+  <rect x="153" y="91" width="50" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <text x="178" y="111" font-size="19" text-anchor="middle">7B</text>
+  <path d="M140 204 C 150 230, 206 230, 216 204" stroke-width="1.6" data-strokes="1"/>
+  </g>
+</svg>

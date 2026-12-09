@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Forced Navier-Stokes, claimed: a fluid at rest, pushed by a smooth force, winds into a vortex that blows up in finite time</title>
+  <g transform="translate(0 26)">
+  <rect x="40" y="126" width="100" height="100" rx="10" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <rect x="150" y="126" width="100" height="100" rx="10" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <rect x="260" y="126" width="100" height="100" rx="10" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <path d="M54 160 C74 156 96 164 126 160 M54 180 C74 176 96 184 126 180 M54 200 C74 196 96 204 126 200" stroke="#a5d8ff" stroke-width="2.4" data-strokes="1"/>
+  <path d="M240.0 176.0 L233.6 195.4 L218.8 208.6 L200.0 212.5 L182.3 206.6 L170.4 193.1 L167.0 176.0 L172.4 160.1 L184.7 149.4 L200.0 146.5 L214.2 151.5 L223.5 162.4 L226.0 176.0 L221.5 188.4 L211.8 196.5 L200.0 198.5 L189.3 194.5 L182.5 186.1 L181.0 176.0 L184.6 167.1 L191.7 161.6 L200.0 160.5 L207.2 163.6 L211.4 169.4 L212.0 176.0 L209.4 181.4 L204.8 184.4 L200.0 184.5 L196.3 182.4 L194.7 179.1 L195.0 176.0" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <path d="M352.0 176.0 L345.7 196.6 L330.2 210.9 L310.0 215.5 L290.7 209.5 L277.2 194.9 L273.0 176.0 L278.7 157.9 L292.3 145.4 L310.0 141.5 L326.8 146.8 L338.4 159.6 L342.0 176.0 L337.0 191.6 L325.2 202.3 L310.0 205.5 L295.7 200.8 L285.9 189.9 L283.0 176.0 L287.3 162.9 L297.3 154.1 L310.0 151.5 L321.8 155.5 L329.8 164.6 L332.0 176.0 L328.3 186.6 L320.2 193.6 L310.0 195.5 L300.7 192.2 L294.6 184.9 L293.0 176.0 L296.0 167.9 L302.3 162.7 L310.0 161.5 L316.8 164.2 L321.1 169.6 L322.0 176.0 L319.7 181.6 L315.2 184.9 L310.0 185.5 L305.7 183.5 L303.2 179.9 L303.0 176.0 L304.7 172.9 L307.3 171.4 L310.0 171.5 L311.8 172.8 L312.5 174.6 L312.0 176.0" stroke="#1971c2" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <circle cx="310" cy="176" r="15" fill="#ffffff" data-fill="solid" stroke="none"/>
+  <path d="M319.0 176.0 L329.0 176.0 M316.4 182.4 L323.4 189.4 M310.0 185.0 L310.0 195.0 M303.6 182.4 L296.6 189.4 M301.0 176.0 L291.0 176.0 M303.6 169.6 L296.6 162.6 M310.0 167.0 L310.0 157.0 M316.4 169.6 L323.4 162.6" stroke="#e03131" stroke-width="2.4" data-strokes="1"/>
+  <circle cx="310" cy="176" r="5" fill="#e03131" data-fill="solid" stroke="none"/>
+  <path d="M141 176 H149" stroke-width="2.2" data-strokes="1"/>
+  <path d="M251 176 H259" stroke-width="2.2" data-strokes="1"/>
+  <path d="M40 262 H352 M342 254 L353 262 L342 270" stroke-width="2"/>
+  <text x="90" y="290" text-anchor="middle" font-size="20">at rest</text>
+  <text x="310" y="290" text-anchor="middle" font-size="20" fill="#e03131">blowup</text>
+  <polygon points="23.8,208.1 37.8,200.0 35.1,195.3 49.4,198.5 45.0,212.5 42.3,207.8 28.2,215.9" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
+  <polygon points="133.8,208.1 147.8,200.0 145.1,195.3 159.4,198.5 155.0,212.5 152.3,207.8 138.2,215.9" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
+  <polygon points="243.8,208.1 257.8,200.0 255.1,195.3 269.4,198.5 265.0,212.5 262.3,207.8 248.2,215.9" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
+  <polygon points="52.0,67.5 75.4,67.5 75.4,59.7 91.0,74.0 75.4,88.3 75.4,80.5 52.0,80.5" fill="#ffd8a8" data-fill="solid" stroke-width="1.6"/>
+  <text x="104" y="84" font-size="22">smooth force</text>
+  </g>
+</svg>

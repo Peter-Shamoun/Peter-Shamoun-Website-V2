@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: desk terminal</title>
+  <g opacity="0.7">
+  <rect x="24" y="104" width="112" height="6" stroke-width="1.4" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <line x1="30" y1="110" x2="30" y2="150" stroke-width="1.5"/>
+  <line x1="130" y1="110" x2="130" y2="150" stroke-width="1.5"/>
+  <rect x="56" y="62" width="48" height="40" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <rect x="62" y="68" width="36" height="26" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <line x1="66" y1="76" x2="82" y2="76" stroke-width="1.1" data-rough="0.3" data-strokes="1"/>
+  <line x1="66" y1="84" x2="76" y2="84" stroke-width="1.1" data-rough="0.3" data-strokes="1"/>
+  <rect x="52" y="100" width="56" height="6" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  </g>
+</svg>

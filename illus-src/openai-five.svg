@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>OpenAI Five: five tokens charge up the middle lane of a three-lane map towards the enemy towers, with an hourglass for 45,000 years of self-play</title>
+  <g transform="translate(20,40) scale(0.98) translate(-40,-40)">
+  <rect x="40" y="40" width="256" height="256" stroke-width="2.6" fill="#b2f2bb" data-fill="hachure" data-gap="10"/>
+  <path d="M66 270 L66 66 L270 66" stroke="#ffd8a8" stroke-width="12" data-rough="0.8"/>
+  <path d="M66 270 L270 270 L270 66" stroke="#ffd8a8" stroke-width="12" data-rough="0.8"/>
+  <path d="M70 266 L266 70" stroke="#ffd8a8" stroke-width="12" data-rough="0.8"/>
+  <rect x="120" y="198" width="16" height="20" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <polyline points="120,198 120,192 125,192 125,196 131,196 131,192 136,192 136,198" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="162" y="156" width="16" height="20" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <polyline points="162,156 162,150 167,150 167,154 173,154 173,150 178,150 178,156" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="206" y="112" width="16" height="20" stroke-width="1.6" fill="#ffc9c9" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <polyline points="206,112 206,106 211,106 211,110 217,110 217,106 222,106 222,112" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="232" y="86" width="16" height="20" stroke-width="1.6" fill="#ffc9c9" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <polyline points="232,86 232,80 237,80 237,84 243,84 243,80 248,80 248,86" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <rect x="46" y="246" width="44" height="44" stroke-width="2.2" fill="#a5d8ff" data-fill="solid"/>
+  <rect x="246" y="46" width="44" height="44" stroke-width="2.2" fill="#ffc9c9" data-fill="solid"/>
+  <circle cx="126" cy="200" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <circle cx="123" cy="187" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <circle cx="152" cy="174" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <circle cx="149" cy="161" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <circle cx="178" cy="148" r="7" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <line x1="170" y1="150" x2="200" y2="120" stroke="#1971c2" stroke-width="3"/>
+  <polyline points="196.9,131.6 200,120 188.4,123.1" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  </g>
+  <rect x="286" y="110" width="84" height="10" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="286" y="290" width="84" height="10" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <path d="M296 120 C 296 170, 322 190, 326 205 C 322 220, 296 240, 296 290 L360 290 C 360 240, 334 220, 330 205 C 334 190, 360 170, 360 120 Z" stroke-width="2.2" fill="#ffffff" data-fill="solid"/>
+  <polygon points="306,286 328,240 350,286" stroke-width="1.6" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <polygon points="310,134 346,134 330,160" stroke-width="1.4" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="328" y="330" font-size="26" text-anchor="middle">45,000</text>
+  <text x="328" y="358" font-size="24" text-anchor="middle">years</text>
+</svg>

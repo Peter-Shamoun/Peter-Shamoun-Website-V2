@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>TensorFlow: a dataflow graph with tensors travelling along its arrows as little blocks, next to an open padlock</title>
+  <line x1="81.5" y1="292.3" x2="107.7" y2="229.5" stroke="#1e1e1e" stroke-width="2.2"/>
+  <polyline points="109,239.5 107.7,229.5 99.7,235.6" stroke="#1e1e1e" stroke-width="2.2" data-strokes="1"/>
+  <rect x="82.6" y="248.9" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="82.6,248.9 89.6,241.9 113.6,241.9 106.6,248.9" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="106.6,248.9 113.6,241.9 113.6,265.9 106.6,272.9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="158.5" y1="292.3" x2="132.3" y2="229.5" stroke="#1e1e1e" stroke-width="2.2"/>
+  <polyline points="140.3,235.6 132.3,229.5 131,239.5" stroke="#1e1e1e" stroke-width="2.2" data-strokes="1"/>
+  <rect x="133.4" y="248.9" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="133.4,248.9 140.4,241.9 164.4,241.9 157.4,248.9" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="157.4,248.9 164.4,241.9 164.4,265.9 157.4,272.9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="141.2" y1="178.8" x2="177.4" y2="142.6" stroke="#1e1e1e" stroke-width="2.2"/>
+  <polyline points="174.8,152.3 177.4,142.6 167.7,145.2" stroke="#1e1e1e" stroke-width="2.2" data-strokes="1"/>
+  <rect x="147.3" y="148.7" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="147.3,148.7 154.3,141.7 178.3,141.7 171.3,148.7" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="171.3,148.7 178.3,141.7 178.3,165.7 171.3,172.7" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="255.8" y1="223.6" x2="215.2" y2="148.2" stroke="#1e1e1e" stroke-width="2.2"/>
+  <polyline points="223.7,153.4 215.2,148.2 214.9,158.2" stroke="#1e1e1e" stroke-width="2.2" data-strokes="1"/>
+  <rect x="223.5" y="173.9" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="223.5,173.9 230.5,166.9 254.5,166.9 247.5,173.9" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="247.5,173.9 254.5,166.9 254.5,190.9 247.5,197.9" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="200" y1="90" x2="200" y2="72" stroke="#1e1e1e" stroke-width="2.2"/>
+  <polyline points="205,80.7 200,72 195,80.7" stroke="#1e1e1e" stroke-width="2.2" data-strokes="1"/>
+  <rect x="188" y="69" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="188,69 195,62 219,62 212,69" stroke-width="1.6" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <polygon points="212,69 219,62 219,86 212,93" stroke-width="1.6" fill="#ffffff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="298" width="60" height="44" stroke-width="2.2" fill="#ffec99" data-fill="solid"/>
+  <rect x="140" y="298" width="60" height="44" stroke-width="2.2" fill="#ffec99" data-fill="solid"/>
+  <rect x="240" y="228" width="60" height="44" stroke-width="2.2" fill="#ffec99" data-fill="solid"/>
+  <circle cx="120" cy="200" r="28" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <circle cx="200" cy="120" r="28" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <circle cx="200" cy="40" r="28" stroke-width="2.4" fill="#ffffff" data-fill="solid"/>
+  <text x="70" y="330" font-size="28" text-anchor="middle">x</text>
+  <text x="170" y="330" font-size="28" text-anchor="middle">W</text>
+  <text x="270" y="260" font-size="28" text-anchor="middle">b</text>
+  <text x="120" y="210" font-size="28" text-anchor="middle">×</text>
+  <text x="200" y="130" font-size="28" text-anchor="middle">+</text>
+  <text x="200" y="50" font-size="28" text-anchor="middle">y</text>
+  <path d="M300 110 L300 84 C 300 58, 340 58, 340 84 L340 92" stroke-width="3.2"/>
+  <rect x="284" y="110" width="72" height="58" stroke-width="2.4" fill="#b2f2bb" data-fill="solid"/>
+  <circle cx="320" cy="132" r="6" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <line x1="320" y1="136" x2="320" y2="152" stroke-width="3" data-strokes="1"/>
+  <text x="330" y="214" font-size="24" text-anchor="middle">open</text>
+  <text x="330" y="240" font-size="24" text-anchor="middle">source</text>
+</svg>

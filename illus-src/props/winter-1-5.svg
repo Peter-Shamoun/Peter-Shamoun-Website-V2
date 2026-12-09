@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <title>Roadside prop: snowy fence</title>
+  <g opacity="0.7">
+  <line x1="20" y1="110" x2="300" y2="106" stroke-width="1.6"/>
+  <line x1="20" y1="128" x2="300" y2="124" stroke-width="1.6"/>
+  <line x1="30" y1="150" x2="30" y2="96" stroke-width="1.8"/>
+  <path d="M24 98 C 28 90, 34 90, 38 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="68" y1="150" x2="68" y2="96" stroke-width="1.8"/>
+  <path d="M62 98 C 66 90, 72 90, 76 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="106" y1="150" x2="106" y2="96" stroke-width="1.8"/>
+  <path d="M100 98 C 104 90, 110 90, 114 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="144" y1="150" x2="144" y2="96" stroke-width="1.8"/>
+  <path d="M138 98 C 142 90, 148 90, 152 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="182" y1="150" x2="182" y2="96" stroke-width="1.8"/>
+  <path d="M176 98 C 180 90, 186 90, 190 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="220" y1="150" x2="220" y2="96" stroke-width="1.8"/>
+  <path d="M214 98 C 218 90, 224 90, 228 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="258" y1="150" x2="258" y2="96" stroke-width="1.8"/>
+  <path d="M252 98 C 256 90, 262 90, 266 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="296" y1="150" x2="296" y2="96" stroke-width="1.8"/>
+  <path d="M290 98 C 294 90, 300 90, 304 98 Z" stroke="#868e96" stroke-width="1" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <path d="M10 150 C 70 140, 250 140, 310 150 Z" stroke="#868e96" stroke-width="1.2" fill="#ffffff" data-fill="solid"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: relay cabinet</title>
+  <g opacity="0.7">
+  <rect x="44" y="44" width="72" height="106" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <rect x="54" y="56" width="22" height="18" stroke-width="1.2" data-strokes="1"/>
+  <rect x="84" y="56" width="22" height="18" stroke-width="1.2" data-strokes="1"/>
+  <line x1="58" y1="65" x2="72" y2="65" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="88" y1="65" x2="102" y2="65" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <rect x="54" y="84" width="22" height="18" stroke-width="1.2" data-strokes="1"/>
+  <rect x="84" y="84" width="22" height="18" stroke-width="1.2" data-strokes="1"/>
+  <line x1="58" y1="93" x2="72" y2="93" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="88" y1="93" x2="102" y2="93" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <rect x="54" y="112" width="22" height="18" stroke-width="1.2" data-strokes="1"/>
+  <rect x="84" y="112" width="22" height="18" stroke-width="1.2" data-strokes="1"/>
+  <line x1="58" y1="121" x2="72" y2="121" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <line x1="88" y1="121" x2="102" y2="121" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <circle cx="108" cy="140" r="3" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The Transformer: an encoder stack and a decoder stack built from attention (everything looks at everything) and feed-forward layers</title>
+  <rect x="62" y="150" width="116" height="142" rx="10" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="74" y="232" width="92" height="46" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <g data-anim="pulse" data-anim-delay="0.0s">
+  <line x1="90" y1="268" x2="90" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="90" y1="268" x2="110" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="90" y1="268" x2="130" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="90" y1="268" x2="150" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="110" y1="268" x2="90" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="110" y1="268" x2="110" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="110" y1="268" x2="130" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="110" y1="268" x2="150" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="130" y1="268" x2="90" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="130" y1="268" x2="110" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="130" y1="268" x2="130" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="130" y1="268" x2="150" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="268" x2="90" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="268" x2="110" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="268" x2="130" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="150" y1="268" x2="150" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  </g>
+  <rect x="74" y="164" width="92" height="46" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <line x1="90" y1="200" x2="90" y2="174" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="86,179 90,173 94,179" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <line x1="110" y1="200" x2="110" y2="174" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="106,179 110,173 114,179" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <line x1="130" y1="200" x2="130" y2="174" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="126,179 130,173 134,179" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <line x1="150" y1="200" x2="150" y2="174" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="146,179 150,173 154,179" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <rect x="222" y="96" width="116" height="196" rx="10" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="234" y="232" width="92" height="46" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <g data-anim="pulse" data-anim-delay="0.8s">
+  <line x1="250" y1="268" x2="250" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="250" y1="268" x2="270" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="250" y1="268" x2="290" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="250" y1="268" x2="310" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="270" y1="268" x2="270" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="270" y1="268" x2="290" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="270" y1="268" x2="310" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="290" y1="268" x2="290" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="290" y1="268" x2="310" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="310" y1="268" x2="310" y2="242" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  </g>
+  <rect x="234" y="176" width="92" height="46" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <g data-anim="pulse" data-anim-delay="1.6s">
+  <line x1="250" y1="212" x2="250" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="250" y1="212" x2="270" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="250" y1="212" x2="290" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="250" y1="212" x2="310" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="270" y1="212" x2="250" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="270" y1="212" x2="270" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="270" y1="212" x2="290" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="270" y1="212" x2="310" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="290" y1="212" x2="250" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="290" y1="212" x2="270" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="290" y1="212" x2="290" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="290" y1="212" x2="310" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="310" y1="212" x2="250" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="310" y1="212" x2="270" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="310" y1="212" x2="290" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="310" y1="212" x2="310" y2="186" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  </g>
+  <rect x="234" y="110" width="92" height="46" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <line x1="250" y1="146" x2="250" y2="120" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="246,125 250,119 254,125" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <line x1="270" y1="146" x2="270" y2="120" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="266,125 270,119 274,125" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <line x1="290" y1="146" x2="290" y2="120" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="286,125 290,119 294,125" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <line x1="310" y1="146" x2="310" y2="120" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <polyline points="306,125 310,119 314,125" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+  <rect x="80" y="316" width="16" height="16" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <rect x="102" y="316" width="16" height="16" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <rect x="124" y="316" width="16" height="16" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <rect x="146" y="316" width="16" height="16" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <rect x="251" y="316" width="16" height="16" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <rect x="273" y="316" width="16" height="16" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <rect x="295" y="316" width="16" height="16" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="120" y1="312" x2="120" y2="296" stroke="#1971c2" data-strokes="1"/>
+  <polyline points="114,303 120,295 126,303" stroke="#1971c2" data-strokes="1"/>
+  <line x1="280" y1="312" x2="280" y2="296" stroke="#1971c2" data-strokes="1"/>
+  <polyline points="274,303 280,295 286,303" stroke="#1971c2" data-strokes="1"/>
+  <path d="M120 150 C 120 104, 184 108, 196 160 C 200 186, 206 198, 230 199" stroke="#1971c2"/>
+  <polyline points="220,191 231,199 220,207" stroke="#1971c2" data-strokes="1"/>
+  <line x1="280" y1="96" x2="280" y2="66" stroke="#1971c2"/>
+  <polyline points="274,74 280,64 286,74" stroke="#1971c2" data-strokes="1"/>
+  <rect x="270" y="34" width="20" height="20" fill="#b2f2bb" data-fill="solid" stroke-width="1.8" data-rough="0.5"/>
+  <text x="42" y="226" font-size="24" text-anchor="middle">N×</text>
+  <text x="358" y="200" font-size="24" text-anchor="middle">N×</text>
+  <text x="120" y="362" font-size="20" text-anchor="middle">encoder</text>
+  <text x="280" y="362" font-size="20" text-anchor="middle">decoder</text>
+</svg>

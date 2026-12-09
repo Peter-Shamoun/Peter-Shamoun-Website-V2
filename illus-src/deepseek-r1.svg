@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>DeepSeek-R1: a whale surfaces and spouts, and the stock chart beside it drops off a cliff</title>
+  <polyline points="180,44 180,186 356,186" stroke-width="2"/>
+  <polyline points="174,52 180,42 186,52" stroke-width="2" data-strokes="1"/>
+  <line x1="184" y1="76" x2="350" y2="76" stroke="#868e96" stroke-width="1.2" stroke-dasharray="4 6" data-strokes="1"/>
+  <line x1="184" y1="112" x2="350" y2="112" stroke="#868e96" stroke-width="1.2" stroke-dasharray="4 6" data-strokes="1"/>
+  <line x1="184" y1="148" x2="350" y2="148" stroke="#868e96" stroke-width="1.2" stroke-dasharray="4 6" data-strokes="1"/>
+  <polyline points="190,166 212,150 232,156 254,126 274,114 290,94 302,86" stroke-width="2.6"/>
+  <polyline points="302,86 316,166 344,172" stroke="#e03131" stroke-width="3"/>
+  <polyline points="334,164 345,172 334,180" stroke="#e03131" stroke-width="2.6" data-strokes="1"/>
+  <text x="356" y="60" font-size="24" text-anchor="end" fill="#e03131">−$589B</text>
+  <polygon points="84,296 62,270 40,258 48,276 38,296 62,294" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <path d="M78 300 C 84 264, 130 244, 180 248 C 222 252, 244 278, 238 304 C 232 326, 200 334, 158 334 C 120 334, 90 324, 78 300 Z" fill="#a5d8ff" data-gap="6"/>
+  <circle cx="210" cy="282" r="3.5" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+  <path d="M200 298 C 212 304, 226 304, 236 296" stroke-width="1.6" data-strokes="1"/>
+  <path d="M40 314 C 60 304, 80 324, 100 314 C 120 304, 140 324, 160 314 C 180 304, 200 324, 220 314 C 240 304, 260 324, 280 314 C 300 304, 320 324, 340 314 C 350 309, 356 312, 360 314 L360 372 L40 372 Z" fill="#ffffff" data-fill="solid" stroke="none"/>
+  <path d="M40 314 C 60 304, 80 324, 100 314 C 120 304, 140 324, 160 314 C 180 304, 200 324, 220 314 C 240 304, 260 324, 280 314 C 300 304, 320 324, 340 314 C 350 309, 356 312, 360 314" stroke="#1971c2" stroke-width="2.2"/>
+  <path d="M70 344 C 90 336, 110 350, 130 344 M200 350 C 220 342, 240 356, 260 350" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
+  <path d="M200 244 C 198 228, 188 216, 176 210" stroke="#1971c2" stroke-width="2"/>
+  <path d="M204 244 C 206 226, 218 214, 232 210" stroke="#1971c2" stroke-width="2"/>
+  <path d="M202 244 C 202 232, 202 222, 202 212" stroke="#1971c2" stroke-width="2"/>
+  <circle cx="170" cy="214" r="3" fill="#a5d8ff" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="238" cy="214" r="3" fill="#a5d8ff" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="186" cy="202" r="3" fill="#a5d8ff" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="218" cy="200" r="3" fill="#a5d8ff" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+</svg>

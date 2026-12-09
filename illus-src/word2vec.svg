@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>word2vec: the arrow from man to woman is the same arrow that takes king to queen</title>
+  <g transform="translate(0,-4)">
+  <polyline points="44,92 44,358 364,358" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polyline points="356,352 366,358 356,364" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <polyline points="38,100 44,90 50,100" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="82" cy="130" r="4" fill="#868e96" data-fill="solid" stroke="#868e96" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <circle cx="346" cy="318" r="4" fill="#868e96" data-fill="solid" stroke="#868e96" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <circle cx="212" cy="110" r="4" fill="#868e96" data-fill="solid" stroke="#868e96" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <circle cx="198" cy="338" r="4" fill="#868e96" data-fill="solid" stroke="#868e96" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <polyline points="124,298 131,297" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="138,296 145,295" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="152,294 159,294" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="166,293 173,292" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="180,291 186,290" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="193,289 200,288" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="207,287 214,286" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="221,285 228,285" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="235,284 242,283" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="249,282 256,281" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="164,184 171,183" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="178,182 185,181" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="192,180 199,180" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="206,179 213,178" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="220,177 226,176" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="233,175 240,174" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="247,173 254,172" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="261,171 268,171" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="275,170 282,169" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <polyline points="289,168 296,167" stroke="#868e96" stroke-width="1.6" data-strokes="1" data-rough="0.6"/>
+  <line x1="116" y1="284" x2="146" y2="204" stroke="#1971c2" stroke-width="3"/>
+  <polyline points="135,213 147,200 151,217" stroke="#1971c2" stroke-width="3"/>
+  <line x1="276" y1="264" x2="306" y2="184" stroke="#1971c2" stroke-width="3"/>
+  <polyline points="295,193 307,180 311,197" stroke="#1971c2" stroke-width="3"/>
+  <circle cx="110" cy="300" r="12" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="150" cy="186" r="12" fill="#ffc9c9" data-fill="solid" data-strokes="1"/>
+  <circle cx="270" cy="280" r="12" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <circle cx="310" cy="166" r="12" fill="#ffc9c9" data-fill="solid" data-strokes="1"/>
+  <polygon points="257,263 259,245 265,255 270,241 275,255 281,245 283,263" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  <polygon points="297,149 299,131 305,141 310,127 315,141 321,131 323,149" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  <text x="110" y="338" font-size="22" text-anchor="middle">man</text>
+  <text x="150" y="160" font-size="22" text-anchor="middle">woman</text>
+  <text x="270" y="318" font-size="22" text-anchor="middle">king</text>
+  <text x="336" y="200" font-size="22">queen</text>
+  </g>
+  <circle cx="110" cy="50" r="10" fill="#a5d8ff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="101,42 102,30 106,37 110,27 114,37 118,30 119,42" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="134" y1="50" x2="148" y2="50" stroke-width="2.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="172" cy="50" r="10" fill="#a5d8ff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <line x1="196" y1="50" x2="210" y2="50" stroke-width="2.2" data-rough="0.4" data-strokes="1"/>
+  <line x1="203" y1="43" x2="203" y2="57" stroke-width="2.2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="234" cy="50" r="10" fill="#ffc9c9" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M256 46 C 260 42, 264 42, 268 46 C 272 50, 276 50, 280 46" stroke-width="2" data-rough="0.4" data-strokes="1"/>
+  <path d="M256 55 C 260 51, 264 51, 268 55 C 272 59, 276 59, 280 55" stroke-width="2" data-rough="0.4" data-strokes="1"/>
+  <circle cx="302" cy="50" r="10" fill="#ffc9c9" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="293,42 294,30 298,37 302,27 306,37 310,30 311,42" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+</svg>

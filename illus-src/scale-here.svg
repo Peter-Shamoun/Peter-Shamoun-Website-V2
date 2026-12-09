@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
+  <title>You are here: a pin with a small flag</title>
+  <path d="M60 150 V30" stroke-width="3"/>
+  <polygon points="60,30 106,44 60,58" fill="#ffec99" data-fill="solid" stroke-width="2.2"/>
+  <ellipse cx="60" cy="150" rx="22" ry="6" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <path d="M52 146 L68 154 M68 146 L52 154" stroke="#e03131" stroke-width="2.6"/>
+  <circle cx="60" cy="26" r="6" fill="#e03131" data-fill="solid" stroke-width="1.8"/>
+</svg>

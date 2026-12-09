@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Tapestry: colleagues star the email they liked, and a filter lets through only what they starred, the first collaborative filtering</title>
+  <rect x="44" y="56" width="70" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M44 56 L79.0 81.3 L114 56" stroke-width="1.6" data-strokes="1"/>
+  <rect x="44" y="116" width="70" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M44 116 L79.0 141.3 L114 116" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="108.0,111.0 111.4,119.3 120.4,120.0 113.6,125.8 115.6,134.5 108.0,129.8 100.4,134.5 102.4,125.8 95.6,120.0 104.6,119.3" fill="#ffec99" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="44" y="176" width="70" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M44 176 L79.0 201.3 L114 176" stroke-width="1.6" data-strokes="1"/>
+  <rect x="44" y="236" width="70" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M44 236 L79.0 261.3 L114 236" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="108.0,231.0 111.4,239.3 120.4,240.0 113.6,245.8 115.6,254.5 108.0,249.8 100.4,254.5 102.4,245.8 95.6,240.0 104.6,239.3" fill="#ffec99" data-fill="solid" stroke="#e03131" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="44" y="296" width="70" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M44 296 L79.0 321.3 L114 296" stroke-width="1.6" data-strokes="1"/>
+  <path d="M150 120 H262 L222 200 V262 H190 V200 Z" fill="#e9ecef" data-fill="solid"/>
+  <path d="M128 150 H146 M138 142 L147 150 L138 158" stroke-width="2"/>
+  <path d="M206 270 V296 M198 288 L206 297 L214 288" stroke-width="2"/>
+  <rect x="240" y="276" width="70" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M240 276 L275.0 301.3 L310 276" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="304.0,272.0 307.2,279.6 315.4,280.3 309.1,285.7 311.1,293.7 304.0,289.4 296.9,293.7 298.9,285.7 292.6,280.3 300.8,279.6" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <rect x="254" y="308" width="70" height="46" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M254 308 L289.0 333.3 L324 308" stroke-width="1.6" data-strokes="1"/>
+  <polygon points="318.0,304.0 321.2,311.6 329.4,312.3 323.1,317.7 325.1,325.7 318.0,321.4 310.9,325.7 312.9,317.7 306.6,312.3 314.8,311.6" fill="#ffec99" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  <text x="206" y="100" text-anchor="middle" font-size="20">only starred</text>
+  <circle cx="306" cy="168" r="11" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M288 214 C288 194, 296 184, 306 184 C316 184, 324 194, 324 214 Z" fill="#1e1e1e" data-fill="solid"/>
+  <polygon points="306.0,227.0 308.4,232.7 314.6,233.2 309.9,237.3 311.3,243.3 306.0,240.1 300.7,243.3 302.1,237.3 297.4,233.2 303.6,232.7" fill="#ffec99" data-fill="solid" stroke="#1971c2" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <circle cx="346" cy="168" r="11" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M328 214 C328 194, 336 184, 346 184 C356 184, 364 194, 364 214 Z" fill="#1e1e1e" data-fill="solid"/>
+  <polygon points="346.0,227.0 348.4,232.7 354.6,233.2 349.9,237.3 351.3,243.3 346.0,240.1 340.7,243.3 342.1,237.3 337.4,233.2 343.6,232.7" fill="#ffec99" data-fill="solid" stroke="#e03131" stroke-width="1.2" data-rough="0.5" data-strokes="1"/>
+  <text x="326" y="146" text-anchor="middle" font-size="18">colleagues</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>AlexNet: the network was split across two GPUs, each half seeing the image and swapping notes at a few layers</title>
+  <rect x="36" y="166" width="60" height="60" fill="#ffffff" data-fill="solid"/>
+  <path d="M 49.8 194.5 L 53.5 174.5 L 62.2 184.5 Z" fill="#ffd8a8" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <path d="M 82.2 194.5 L 78.5 174.5 L 69.8 184.5 Z" fill="#ffd8a8" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <circle cx="66.0" cy="200.8" r="17.5" fill="#ffd8a8" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <path d="M59.8 197.0 l0.1 0" stroke-width="3.2" data-rough="0" data-strokes="1"/>
+  <path d="M72.2 197.0 l0.1 0" stroke-width="3.2" data-rough="0" data-strokes="1"/>
+  <path d="M 58.5 207.0 L 41.0 204.5 M 58.5 209.5 L 41.0 212.0 M 73.5 207.0 L 91.0 204.5 M 73.5 209.5 L 91.0 212.0" stroke-width="1.2" data-strokes="1"/>
+  <polygon points="116,89.0 150,65.2 158,65.2 124,89.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="124,89.0 158,65.2 158,135.2 124,159.0" fill="#a5d8ff" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="116" y="89.0" width="8" height="70" fill="#a5d8ff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="152,98.0 176,81.2 188,81.2 164,98.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="164,98.0 188,81.2 188,133.2 164,150.0" fill="#a5d8ff" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="152" y="98.0" width="12" height="52" fill="#a5d8ff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="196,106.0 212,94.8 228,94.8 212,106.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="212,106.0 228,94.8 228,130.8 212,142.0" fill="#a5d8ff" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="196" y="106.0" width="16" height="36" fill="#a5d8ff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="232,106.0 248,94.8 264,94.8 248,106.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="248,106.0 264,94.8 264,130.8 248,142.0" fill="#a5d8ff" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="232" y="106.0" width="16" height="36" fill="#a5d8ff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="268,108.0 282,98.2 294,98.2 280,108.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="280,108.0 294,98.2 294,130.2 280,140.0" fill="#a5d8ff" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="268" y="108.0" width="12" height="32" fill="#a5d8ff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="116,233.0 150,209.2 158,209.2 124,233.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="124,233.0 158,209.2 158,279.2 124,303.0" fill="#ffec99" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="116" y="233.0" width="8" height="70" fill="#ffec99" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="152,242.0 176,225.2 188,225.2 164,242.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="164,242.0 188,225.2 188,277.2 164,294.0" fill="#ffec99" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="152" y="242.0" width="12" height="52" fill="#ffec99" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="196,250.0 212,238.8 228,238.8 212,250.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="212,250.0 228,238.8 228,274.8 212,286.0" fill="#ffec99" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="196" y="250.0" width="16" height="36" fill="#ffec99" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="232,250.0 248,238.8 264,238.8 248,250.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="248,250.0 264,238.8 264,274.8 248,286.0" fill="#ffec99" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="232" y="250.0" width="16" height="36" fill="#ffec99" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="268,252.0 282,242.2 294,242.2 280,252.0" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <polygon points="280,252.0 294,242.2 294,274.2 280,284.0" fill="#ffec99" data-fill="hachure" data-gap="4" data-weight="1.4" stroke-width="1.8" data-strokes="1"/>
+  <rect x="268" y="252.0" width="12" height="32" fill="#ffec99" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M96 182 L116 144 M96 210 L116 248" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M141 124 L152 124 M220 124 L232 124 M256 124 L268 124 M141 268 L152 268 M220 268 L232 268 M256 268 L268 268" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M170 124 L196 124 M170 268 L196 268" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M170 130 L196 260 M170 262 L196 132" stroke="#e03131" stroke-width="1.6" data-strokes="1"/>
+  <rect x="300" y="96" width="9" height="56" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <rect x="300" y="240" width="9" height="56" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <rect x="320" y="96" width="9" height="56" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <rect x="320" y="240" width="9" height="56" fill="#ffec99" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <path d="M286 124 L300 124 M286 268 L300 268" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M286 130 L300 248 M286 262 L300 144 M309 144 L320 248 M309 248 L320 144" stroke="#e03131" stroke-width="1.6" data-strokes="1"/>
+  <rect x="348" y="166.0" width="9" height="60" fill="#b2f2bb" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+  <path d="M329 134 L348 180.0 M329 258 L348 212.0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M353 230 V292" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 4" data-strokes="1"/>
+  <text x="344" y="314" text-anchor="middle" font-size="22">1000</text>
+  <text x="226" y="62" text-anchor="middle" font-size="24">GPU 1</text>
+  <text x="226" y="334" text-anchor="middle" font-size="24">GPU 2</text>
+</svg>

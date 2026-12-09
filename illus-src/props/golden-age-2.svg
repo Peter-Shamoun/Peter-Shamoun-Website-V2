@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <title>Roadside prop: vintage car</title>
+  <g opacity="0.7">
+  <path d="M30 130 C 30 112, 50 108, 70 106 C 90 80, 110 70, 150 70 L190 70 C 220 70, 236 84, 250 104 C 280 106, 296 114, 296 132 L296 136 L30 136 Z" stroke-width="1.5" fill="#a5d8ff" data-fill="hachure" data-gap="7"/>
+  <polygon points="110,104 126,80 160,80 160,104" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polygon points="172,104 172,80 200,80 222,104" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <circle cx="84" cy="138" r="14" stroke-width="1.5" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="242" cy="138" r="14" stroke-width="1.5" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="84" cy="138" r="5" stroke-width="1" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <circle cx="242" cy="138" r="5" stroke-width="1" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <circle cx="288" cy="118" r="5" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <line x1="30" y1="126" x2="296" y2="126" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  </g>
+</svg>

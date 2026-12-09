@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Hebb's rule: when one cell keeps helping another fire, the connection between them grows stronger</title>
+  <g transform="translate(200 219) scale(1.1) translate(-200 -219)">
+  <path d="M146 110 C190 102, 210 118, 254 110" stroke="#868e96" stroke-width="1.4"/>
+  <path d="M96 98 C86 92 80 88 70 76 M80 87 C74 88 68 90 62 94 M96 122 C86 128 80 132 70 144 M80 133 C74 132 68 130 62 126 M94 110 L70 110" stroke-width="1.6"/>
+  <circle cx="120" cy="110" r="26" fill="#ffffff" data-fill="solid"/>
+  <path d="M304 98 C314 92 320 88 330 76 M320 87 C326 88 332 90 338 94 M304 122 C314 128 320 132 330 144 M320 133 C326 132 332 130 338 126 M306 110 L330 110" stroke-width="1.6"/>
+  <circle cx="280" cy="110" r="26" fill="#ffffff" data-fill="solid"/>
+  <text x="120" y="119" text-anchor="middle" font-size="24">A</text>
+  <text x="280" y="119" text-anchor="middle" font-size="24">B</text>
+  <path d="M200 146 V230 M190 218 L200 231 L210 218" stroke-width="2"/>
+  <text x="214" y="196" font-size="21">both fire</text>
+  <path d="M146 290 C190 282, 210 298, 254 290" stroke-width="7"/>
+  <path d="M96 278 C86 272 80 268 70 256 M80 267 C74 268 68 270 62 274 M96 302 C86 308 80 312 70 324 M80 313 C74 312 68 310 62 306 M94 290 L70 290" stroke-width="1.6"/>
+  <circle cx="120" cy="290" r="26" fill="#ffec99" data-fill="solid"/>
+  <path d="M304 278 C314 272 320 268 330 256 M320 267 C326 268 332 270 338 274 M304 302 C314 308 320 312 330 324 M320 313 C326 312 332 310 338 306 M306 290 L330 290" stroke-width="1.6"/>
+  <circle cx="280" cy="290" r="26" fill="#ffec99" data-fill="solid"/>
+  <path d="M88.1 278.4 L76.8 274.3 M103.0 260.6 L97.0 250.2 M120.0 256.0 L120.0 244.0 M137.0 260.6 L143.0 250.2 M149.4 273.0 L159.8 267.0 M149.4 307.0 L159.8 313.0 M137.0 319.4 L143.0 329.8 M120.0 324.0 L120.0 336.0 M103.0 319.4 L97.0 329.8" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <path d="M250.6 273.0 L240.2 267.0 M263.0 260.6 L257.0 250.2 M280.0 256.0 L280.0 244.0 M297.0 260.6 L303.0 250.2 M311.9 278.4 L323.2 274.3 M297.0 319.4 L303.0 329.8 M280.0 324.0 L280.0 336.0 M263.0 319.4 L257.0 329.8 M250.6 307.0 L240.2 313.0" stroke="#1e1e1e" stroke-width="1.8" data-strokes="1"/>
+  <text x="120" y="299" text-anchor="middle" font-size="24">A</text>
+  <text x="280" y="299" text-anchor="middle" font-size="24">B</text>
+  <text x="200" y="354" text-anchor="middle" font-size="22">stronger</text>
+  </g>
+</svg>

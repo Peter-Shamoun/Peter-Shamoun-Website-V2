@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: wind turbine</title>
+  <g opacity="0.7">
+  <polygon points="76,150 80,40 84,150" stroke-width="1.6" fill="#ffffff" data-fill="solid"/>
+  <circle cx="80" cy="40" r="4" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <polygon points="80,40 84.8,-5.7 91.1,-4.6" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polygon points="80,40 117.2,67 113.1,72" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <polygon points="80,40 38,58.7 35.8,52.7" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  </g>
+</svg>

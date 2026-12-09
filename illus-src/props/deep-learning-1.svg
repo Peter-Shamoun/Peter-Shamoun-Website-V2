@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: gpu box</title>
+  <g opacity="0.7">
+  <rect x="36" y="70" width="88" height="80" stroke-width="1.5" fill="#b2f2bb" data-fill="hachure" data-gap="6"/>
+  <rect x="44" y="86" width="72" height="30" stroke-width="1.4" fill="#e9ecef" data-fill="solid"/>
+  <circle cx="58" cy="101" r="9" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="80" cy="101" r="9" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="102" cy="101" r="9" stroke-width="1.2" data-strokes="1"/>
+  <line x1="48" y1="130" x2="112" y2="130" stroke="#868e96" stroke-width="1.1" data-strokes="1"/>
+  </g>
+</svg>

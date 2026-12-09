@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>ResNet: a tall stack of layers where every pair has a shortcut curving around it and added back in</title>
+  <line x1="190" y1="384" x2="190" y2="347"/>
+  <line x1="190" y1="330" x2="190" y2="319" data-strokes="1"/>
+  <line x1="190" y1="302" x2="190" y2="292" data-strokes="1"/>
+  <line x1="190" y1="272" x2="190" y2="243" data-strokes="1"/>
+  <line x1="190" y1="226" x2="190" y2="215" data-strokes="1"/>
+  <line x1="190" y1="198" x2="190" y2="188" data-strokes="1"/>
+  <line x1="190" y1="168" x2="190" y2="139" data-strokes="1"/>
+  <line x1="190" y1="122" x2="190" y2="111" data-strokes="1"/>
+  <line x1="190" y1="94" x2="190" y2="84" data-strokes="1"/>
+  <line x1="190" y1="64" x2="190" y2="42"/>
+  <polyline points="183,50 190,40 197,50"/>
+  <path d="M190 364 C 240 374, 308 366, 308 323 C 308 286, 250 282, 202 282" stroke="#1971c2" stroke-width="3"/>
+  <polyline points="214,274 202,282 214,290" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <rect x="130" y="330" width="120" height="17" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="130" y="302" width="120" height="17" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <circle cx="190" cy="282" r="10" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="185" y1="282" x2="195" y2="282" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="190" y1="277" x2="190" y2="287" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <path d="M190 260 C 240 270, 308 262, 308 219 C 308 182, 250 178, 202 178" stroke="#1971c2" stroke-width="3"/>
+  <polyline points="214,170 202,178 214,186" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <rect x="130" y="226" width="120" height="17" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="130" y="198" width="120" height="17" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <circle cx="190" cy="178" r="10" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="185" y1="178" x2="195" y2="178" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="190" y1="173" x2="190" y2="183" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <path d="M190 156 C 240 166, 308 158, 308 115 C 308 78, 250 74, 202 74" stroke="#1971c2" stroke-width="3"/>
+  <polyline points="214,66 202,74 214,82" stroke="#1971c2" stroke-width="3" data-strokes="1"/>
+  <rect x="130" y="122" width="120" height="17" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="130" y="94" width="120" height="17" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <circle cx="190" cy="74" r="10" fill="#ffffff" data-fill="solid" data-strokes="1"/>
+  <line x1="185" y1="74" x2="195" y2="74" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="190" y1="69" x2="190" y2="79" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <path d="M118 347 C 106 347, 110 228, 98 220 C 110 212, 106 94, 118 94" stroke="#868e96" stroke-width="1.6"/>
+  <text x="82" y="228" font-size="22" text-anchor="middle" transform="rotate(-90 82 228)">152 layers</text>
+</svg>

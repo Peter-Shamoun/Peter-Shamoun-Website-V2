@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>Veo 3: a frame of film showing a duck on a pond saying quack, with a sound waveform printed on the soundtrack beside the picture</title>
+<rect x="62" y="44" width="276" height="312" fill="#e9ecef" data-fill="solid" stroke-width="2.2"/>
+<rect x="70" y="58" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="88" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="118" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="148" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="178" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="208" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="238" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="268" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="298" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="70" y="328" width="14" height="16" fill="#ffffff" data-fill="solid" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+<rect x="94" y="62" width="196" height="276" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<rect x="298" y="62" width="32" height="276" fill="#ffffff" data-fill="solid" stroke-width="1.6" data-strokes="1"/>
+<polyline points="312.1,68.0 317.4,73.6 309.9,79.2 319.6,84.8 307.3,90.4 319.5,96.0 308.1,101.6 323.7,107.2 306.4,112.8 321.6,118.4 303.1,124.0 322.4,129.6 304.4,135.2 321.6,140.8 306.5,146.4 319.1,152.0 308.4,157.6 319.0,163.2 310.8,168.8 316.7,174.4 310.2,180.0 317.5,185.6 307.8,191.2 320.7,196.8 307.5,202.4 320.0,208.0 304.1,213.6 322.5,219.2 304.2,224.8 324.4,230.4 304.6,236.0 323.8,241.6 306.8,247.2 321.9,252.8 308.2,258.4 320.2,264.0 309.2,269.6 316.4,275.2 311.9,280.8 317.1,286.4 308.2,292.0 319.5,297.6 307.0,303.2 320.6,308.8 306.0,314.4 321.9,320.0 306.0,325.6" stroke="#1971c2" stroke-width="1.8" data-rough="0.6" data-strokes="1"/>
+<path d="M94 262 C 120 254, 140 270, 166 262 C 192 254, 212 270, 238 262 C 260 256, 276 266, 290 262 L290 338 L94 338 Z" fill="#a5d8ff" stroke="none" data-gap="8"/>
+<path d="M94 262 C 120 254, 140 270, 166 262 C 192 254, 212 270, 238 262 C 260 256, 276 266, 290 262" stroke-width="1.8"/>
+<path d="M118 252 C 116 226, 150 222, 172 230 C 186 236, 200 236, 206 228 C 214 244, 208 262, 186 266 L134 266 C 124 264, 118 260, 118 252 Z" fill="#ffec99" data-fill="solid" stroke-width="2.2"/>
+<circle cx="192" cy="206" r="19" fill="#ffec99" data-fill="solid" stroke-width="2.2"/>
+<path d="M140 244 C 154 236, 168 240, 176 248" stroke-width="1.6"/>
+<path d="M206 202 L228 196 L224 206 L206 210 Z" fill="#ffd8a8" data-fill="solid" stroke-width="1.8" data-rough="0.6"/>
+<path d="M196 200 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M150 84 L270 84 C 278 84, 282 88, 282 96 L282 140 C 282 148, 278 152, 270 152 L246 152 L234 186 L226 152 L150 152 C 142 152, 138 148, 138 140 L138 96 C 138 88, 142 84, 150 84 Z" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<text x="210" y="130" font-size="32" text-anchor="middle">quack!</text>
+</svg>

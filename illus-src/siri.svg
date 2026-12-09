@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Siri on the iPhone 4S: you ask out loud, the phone answers, and a voice assistant ships in a mass-market phone</title>
+  <rect x="134" y="50" width="132" height="270" rx="20" fill="#ffffff" data-fill="solid" stroke-width="2.6"/>
+  <rect x="146" y="80" width="108" height="200" rx="4" fill="#e9ecef" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="200" cy="300" r="10" stroke-width="2"/>
+  <circle cx="200" cy="244" r="22" fill="#a5d8ff" data-fill="solid" stroke-width="2"/>
+  <path d="M195 232 C195 226, 205 226, 205 232 V244 C205 250, 195 250, 195 244 Z M190 244 C190 256, 210 256, 210 244 M200 254 V260" stroke-width="1.8"/>
+  <path d="M56 120 H118 C126 120, 130 124, 130 132 V154 C130 162, 126 166, 118 166 H104 L112 182 L92 166 H56 C48 166, 44 162, 44 154 V132 C44 124, 48 120, 56 120 Z" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M54 143 c4 -10 8 10 12 0 c4 -12 8 12 12 0 c4 -8 8 8 12 0 c4 -12 8 12 12 0 c3 -6 6 6 8 0" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <path d="M100 196 C120 210, 160 230, 172 240 M160 236 L174 241 L166 228" stroke="#1971c2" stroke-width="2"/>
+  <path d="M282 196 H350 C358 196, 362 200, 362 208 V230 C362 238, 358 242, 350 242 H300 L290 258 L292 242 H282 C274 242, 270 238, 270 230 V208 C270 200, 274 196, 282 196 Z" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <text x="316" y="226" text-anchor="middle" font-size="20">sunny</text>
+  <text x="200" y="120" text-anchor="middle" font-size="19">weather?</text>
+  <text x="200" y="362" text-anchor="middle" font-size="20">just ask out loud</text>
+</svg>

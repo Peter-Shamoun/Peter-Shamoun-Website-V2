@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: chalkboard easel</title>
+  <g opacity="0.7">
+  <line x1="52" y1="150" x2="64" y2="60" stroke-width="1.8"/>
+  <line x1="108" y1="150" x2="96" y2="60" stroke-width="1.8"/>
+  <line x1="80" y1="52" x2="80" y2="144" stroke-width="1.4"/>
+  <rect x="40" y="64" width="80" height="56" stroke-width="1.5" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M50 84 C 60 76, 70 92, 80 82" stroke="#ffffff" stroke-width="1.4" data-strokes="1"/>
+  <path d="M50 102 L 96 100" stroke="#ffffff" stroke-width="1.4" data-strokes="1"/>
+  <path d="M88 80 L 108 90" stroke="#ffffff" stroke-width="1.4" data-strokes="1"/>
+  </g>
+</svg>

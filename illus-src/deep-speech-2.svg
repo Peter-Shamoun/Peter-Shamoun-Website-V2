@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Deep Speech 2: an English sound wave and a Mandarin one go into the same single network and come out as text in both languages</title>
+  <polyline points="28,110 34,103.8 40,127.7 46,120.6 52,110.3 58,125.2 64,98.3 70,120.4 76,112 82,98.4 88,90 94,107.4 100,113.6 106,96.5 112,93.3 118,119.5" stroke="#1971c2" stroke-width="2.2" data-rough="0.6"/>
+  <text x="70" y="72" font-size="22" text-anchor="middle">English</text>
+  <polyline points="28,290 34,303.7 40,298.5 46,279.9 52,291.3 58,276 64,276.3 70,281.8 76,287.7 82,299.8 88,310.1 94,301.7 100,292.5 106,296.7 112,299.6 118,297.1" stroke="#1971c2" stroke-width="2.2" data-rough="0.6"/>
+  <text x="70" y="252" font-size="22" text-anchor="middle">Mandarin</text>
+  <line x1="124" y1="110" x2="150" y2="170" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="141.2,163.4 150,170 151.3,159.1" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <line x1="124" y1="290" x2="150" y2="230" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="151.3,240.9 150,230 141.2,236.6" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="160" y="120" width="12" height="160" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="178" y="120" width="12" height="160" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="196" y="120" width="12" height="160" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <rect x="214" y="120" width="12" height="160" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  <rect x="232" y="120" width="12" height="160" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="200" y="312" font-size="20" text-anchor="middle">one network</text>
+  <line x1="254" y1="170" x2="280" y2="110" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="281.3,120.9 280,110 271.2,116.6" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <line x1="254" y1="230" x2="280" y2="290" stroke="#1e1e1e" stroke-width="2"/>
+  <polyline points="271.2,283.4 280,290 281.3,279.1" stroke="#1e1e1e" stroke-width="2" data-strokes="1"/>
+  <rect x="282" y="86" width="86" height="46" fill="#ffffff" data-fill="solid"/>
+  <text x="325" y="116" font-size="22" text-anchor="middle">hello</text>
+  <rect x="282" y="268" width="86" height="46" fill="#ffffff" data-fill="solid"/>
+  <text x="325" y="298" font-size="22" text-anchor="middle">ni hao</text>
+</svg>

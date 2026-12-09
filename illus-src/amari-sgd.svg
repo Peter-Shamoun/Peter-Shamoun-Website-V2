@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Amari, 1967: train a network with a hidden layer by taking small, noisy steps downhill on its loss</title>
+  <ellipse cx="190" cy="210" rx="150" ry="104" fill="#e9ecef" data-fill="solid" stroke-width="1.6" data-strokes="1" transform="rotate(-12 190 210)"/>
+  <ellipse cx="190" cy="210" rx="118" ry="80" fill="#e9ecef" data-fill="solid" stroke-width="1.6" data-strokes="1" transform="rotate(-12 190 210)"/>
+  <ellipse cx="190" cy="210" rx="86" ry="58" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-strokes="1" transform="rotate(-12 190 210)"/>
+  <ellipse cx="190" cy="210" rx="56" ry="38" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-strokes="1" transform="rotate(-12 190 210)"/>
+  <ellipse cx="190" cy="210" rx="28" ry="19" fill="#b2f2bb" data-fill="solid" stroke-width="1.6" data-strokes="1" transform="rotate(-12 190 210)"/>
+  <polyline points="66,168 98,232 118,178 150,236 160,196 182,224 186,206" stroke="#e03131" stroke-width="2.4"/>
+  <path d="M186 206 l0.1 0" stroke-width="7" data-rough="0" data-strokes="1"/>
+  <text x="200" y="352" text-anchor="middle" font-size="21">downhill, noisily</text>
+  <path d="M56 56 L96 46 M56 56 L96 74 M56 56 L96 102 M56 92 L96 46 M56 92 L96 74 M56 92 L96 102 M96 46 L136 74 M96 74 L136 74 M96 102 L136 74" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+  <circle cx="56" cy="56" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="56" cy="92" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="96" cy="46" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="96" cy="74" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="96" cy="102" r="7" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="136" cy="74" r="7" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <text x="152" y="82" font-size="20">hidden layer</text>
+</svg>

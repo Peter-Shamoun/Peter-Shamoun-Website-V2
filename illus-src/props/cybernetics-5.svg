@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: tape reel</title>
+  <g opacity="0.7">
+  <line x1="80" y1="150" x2="80" y2="78" stroke-width="2"/>
+  <line x1="60" y1="150" x2="100" y2="150" stroke-width="2"/>
+  <circle cx="80" cy="62" r="26" stroke-width="1.5" fill="#ffffff" data-fill="solid"/>
+  <circle cx="80" cy="62" r="7" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <path d="M104 70 C 116 96, 112 120, 124 146" stroke="#1e1e1e" stroke-width="1.2"/>
+  <circle cx="113" cy="88" r="1.6" stroke-width="0.8" fill="#1e1e1e" data-fill="solid" data-rough="0.2" data-strokes="1"/>
+  <circle cx="114.5" cy="102" r="1.6" stroke-width="0.8" fill="#1e1e1e" data-fill="solid" data-rough="0.2" data-strokes="1"/>
+  <circle cx="116" cy="116" r="1.6" stroke-width="0.8" fill="#1e1e1e" data-fill="solid" data-rough="0.2" data-strokes="1"/>
+  <circle cx="117.5" cy="130" r="1.6" stroke-width="0.8" fill="#1e1e1e" data-fill="solid" data-rough="0.2" data-strokes="1"/>
+  </g>
+</svg>

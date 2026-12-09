@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>1987: the market for expensive Lisp machines collapses as cheap desktop computers catch up</title>
+  <line x1="40" y1="340" x2="360" y2="340" stroke="#868e96" stroke-width="1.4"/>
+  <rect x="190" y="150" width="64" height="190" fill="#e9ecef"/>
+  <path d="M202 170 H242 M202 184 H242" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="222" cy="318" r="5" fill="#b2f2bb" data-fill="solid" data-rough="0.4"/>
+  <rect x="56" y="76" width="120" height="160" fill="#e9ecef" data-fill="solid"/>
+  <rect x="68" y="88" width="96" height="124" fill="#1e1e1e" data-fill="solid"/>
+  <text x="78" y="122" font-size="20" fill="#ffffff">(λ x)</text>
+  <path d="M84 146 H140 M84 164 H128 M84 182 H150" stroke="#ffffff" stroke-width="1.4" data-strokes="1"/>
+  <path d="M104 236 L98 262 H134 L128 236" fill="#e9ecef" data-fill="solid"/>
+  <path d="M54 300 L72 272 H170 L184 300 Z" fill="#e9ecef" data-fill="solid"/>
+  <path d="M80 282 H164 M70 291 H174" stroke-width="1.2" stroke-dasharray="5 4" data-strokes="1"/>
+  <path d="M276 60 L300 112 L290 140 L322 214 L312 236 L342 316" stroke="#e03131" stroke-width="2.6"/>
+  <path d="M326 306 L343 318 L348 297" stroke="#e03131" stroke-width="2.6"/>
+  <g transform="rotate(28 300 150)">
+  <path d="M276 128 H330 V176 H276 L258 152 Z" fill="#ffec99" data-fill="solid"/>
+  <circle cx="272" cy="152" r="4"/>
+  <text x="304" y="162" text-anchor="middle" font-size="26">$</text>
+  </g>
+</svg>

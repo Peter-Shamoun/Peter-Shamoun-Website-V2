@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: gaming tower</title>
+  <g opacity="0.7">
+  <rect x="56" y="56" width="48" height="94" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <circle cx="80" cy="84" r="14" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <line x1="70" y1="84" x2="90" y2="84" stroke-width="1.1" data-strokes="1"/>
+  <line x1="80" y1="74" x2="80" y2="94" stroke-width="1.1" data-strokes="1"/>
+  <circle cx="80" cy="120" r="14" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <line x1="70" y1="120" x2="90" y2="120" stroke-width="1.1" data-strokes="1"/>
+  <line x1="80" y1="110" x2="80" y2="130" stroke-width="1.1" data-strokes="1"/>
+  <line x1="60" y1="62" x2="100" y2="62" stroke="#1971c2" stroke-width="1.2" data-strokes="1"/>
+  </g>
+</svg>

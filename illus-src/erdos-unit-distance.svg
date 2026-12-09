@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Erdős's unit distance problem: points joined whenever they are exactly 1 apart; an AI found point sets with more such pairs than Erdős's 1946 guess allowed</title>
+  <path d="M60.0 70.0 L106.0 70.0 M60.0 70.0 L83.0 109.8 M106.0 70.0 L152.0 70.0 M106.0 70.0 L83.0 109.8 M106.0 70.0 L129.0 109.8 M152.0 70.0 L198.0 70.0 M152.0 70.0 L129.0 109.8 M152.0 70.0 L175.0 109.8 M198.0 70.0 L175.0 109.8 M83.0 109.8 L129.0 109.8 M83.0 109.8 L60.0 149.7 M83.0 109.8 L106.0 149.7 M129.0 109.8 L175.0 109.8 M129.0 109.8 L106.0 149.7 M129.0 109.8 L152.0 149.7 M175.0 109.8 L152.0 149.7 M175.0 109.8 L198.0 149.7 M60.0 149.7 L106.0 149.7 M60.0 149.7 L83.0 189.5 M106.0 149.7 L152.0 149.7 M106.0 149.7 L83.0 189.5 M106.0 149.7 L129.0 189.5 M152.0 149.7 L198.0 149.7 M152.0 149.7 L129.0 189.5 M152.0 149.7 L175.0 189.5 M198.0 149.7 L175.0 189.5 M83.0 189.5 L129.0 189.5 M129.0 189.5 L175.0 189.5" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <circle cx="60.0" cy="70.0" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="106.0" cy="70.0" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="152.0" cy="70.0" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="198.0" cy="70.0" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="83.0" cy="109.8" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="129.0" cy="109.8" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="175.0" cy="109.8" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="60.0" cy="149.7" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="106.0" cy="149.7" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="152.0" cy="149.7" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="198.0" cy="149.7" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="83.0" cy="189.5" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="129.0" cy="189.5" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="175.0" cy="189.5" r="6" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <text x="83" y="58" text-anchor="middle" font-size="20">1</text>
+  <path d="M196 232 V348 H346" stroke-width="2"/>
+  <text x="346" y="372" text-anchor="end" font-size="19">points</text>
+  <text x="188" y="240" text-anchor="end" font-size="19">pairs</text>
+  <path d="M200 344 C246 318, 296 300, 342 288" stroke="#868e96" stroke-width="2" stroke-dasharray="6 6" data-strokes="1"/>
+  <path d="M200 344 C246 312, 296 274, 342 240" stroke="#1971c2" stroke-width="3"/>
+  <text x="342" y="312" text-anchor="end" font-size="19" fill="#868e96">guess</text>
+  <text x="300" y="250" text-anchor="end" font-size="19" fill="#1971c2">found</text>
+</svg>

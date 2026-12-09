@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>Claude computer use: a form on a screen filling itself in, a dotted cursor trail from field to field ending in a click on submit, the keyboard untouched</title>
+<rect x="44" y="44" width="312" height="236" fill="#e9ecef" data-fill="solid" stroke-width="2.4"/>
+<rect x="58" y="58" width="284" height="208" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<rect x="180" y="280" width="40" height="34" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+<rect x="132" y="314" width="136" height="14" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+<text x="76" y="104" font-size="22">name</text>
+<rect x="140" y="84" width="184" height="28" stroke-width="1.6" data-rough="0.6"/>
+<polyline points="150,101 160,96 170,101 180,96 190,101 200,96 210,101 220,96 230,101 240,96 250,101 260,96 270,101" stroke="#1e1e1e" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<text x="76" y="150" font-size="22">date</text>
+<rect x="140" y="130" width="184" height="28" stroke-width="1.6" data-rough="0.6"/>
+<polyline points="150,147 160,142 170,147 180,142 190,147 200,142 210,147 220,142 230,147" stroke="#1e1e1e" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<rect x="78" y="172" width="22" height="22" stroke-width="1.6" data-rough="0.5"/>
+<path d="M82 182 L88 190 L98 174" stroke-width="2.4" data-strokes="1"/>
+<polyline points="110,185 120,180 130,185 140,180 150,185 160,180 170,185 180,180 190,185 200,180 210,185 220,180" stroke="#868e96" stroke-width="1.6" data-rough="0.6" data-strokes="1"/>
+<rect x="200" y="212" width="124" height="38" fill="#b2f2bb" data-fill="solid" stroke-width="2"/>
+<text x="262" y="238" font-size="22" text-anchor="middle">submit</text>
+<path d="M300 100 C 330 110, 330 140, 290 146 C 220 156, 110 150, 90 184 C 80 220, 170 262, 298 240" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 6" data-strokes="1"/>
+<circle cx="300" cy="100" r="5" fill="#a5d8ff" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+<circle cx="290" cy="146" r="5" fill="#a5d8ff" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+<circle cx="90" cy="184" r="5" fill="#a5d8ff" data-fill="solid" stroke="#1971c2" stroke-width="1.4" data-rough="0.3" data-strokes="1"/>
+<polygon points="300,236 300,272 309,263 316,278 323,275 316,260 328,260" fill="#ffffff" data-fill="solid" stroke-width="2" data-rough="0.5"/>
+<path d="M292 230 L284 222 M300 226 L300 216 M308 230 L316 222" stroke-width="1.8" data-strokes="1"/>
+<rect x="92" y="340" width="216" height="24" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<rect x="100" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="116" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="132" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="148" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="164" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="180" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="196" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="212" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="228" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="244" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="260" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="276" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+<rect x="292" y="346" width="11" height="12" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+</svg>

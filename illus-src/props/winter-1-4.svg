@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: snowy lamp</title>
+  <g opacity="0.7">
+  <line x1="80" y1="150" x2="80" y2="40" stroke-width="2.2"/>
+  <circle cx="80" cy="32" r="10" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <path d="M64 24 C 72 14, 88 14, 96 24 Z" stroke="#868e96" stroke-width="1.2" fill="#ffffff" data-fill="solid"/>
+  <path d="M60 150 C 68 142, 92 142, 100 150 Z" stroke="#868e96" stroke-width="1.2" fill="#ffffff" data-fill="solid"/>
+  <circle cx="97.2" cy="69.3" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="121.3" cy="85.4" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="113.6" cy="83.8" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="14.1" cy="47.2" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  </g>
+</svg>

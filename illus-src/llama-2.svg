@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Llama 2: a llama carrying crates of 7B, 13B and 70B weights past a road sign saying commercial use OK</title>
+  <line x1="40" y1="348" x2="360" y2="348" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <g transform="translate(-34,0) scale(1)">
+  <rect x="123" y="258" width="10" height="88" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="145" y="258" width="10" height="88" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="231" y="258" width="10" height="88" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="251" y="258" width="10" height="88" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <path d="M112 226 C 98 220, 92 236, 104 242" stroke-width="2"/>
+  <path d="M110 230 C 110 205, 140 198, 180 200 C 210 202, 232 204, 240 196 C 248 170, 250 130, 256 104 C 258 92, 270 82, 286 84 C 300 86, 320 94, 320 104 C 320 113, 306 117, 292 117 C 286 140, 282 180, 274 226 C 270 260, 240 274, 180 274 C 130 274, 110 258, 110 230 Z" fill="#ffd8a8" data-fill="hachure"/>
+  <polygon points="266,88 262,66 276,84" stroke-width="1.8" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <polygon points="278,85 284,64 290,86" stroke-width="1.8" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <circle cx="296" cy="96" r="3" stroke-width="1.2" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <path d="M308 110 C 312 112, 316 110, 318 107" stroke-width="1.4" data-strokes="1"/>
+  </g>
+  <rect x="80" y="166" width="72" height="38" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="83" y1="178.7" x2="149" y2="178.7" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="83" y1="191.3" x2="149" y2="191.3" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <rect x="152" y="170" width="62" height="34" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="155" y1="181.3" x2="211" y2="181.3" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="155" y1="192.7" x2="211" y2="192.7" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <rect x="112" y="132" width="56" height="34" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="115" y1="143.3" x2="165" y2="143.3" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <line x1="115" y1="154.7" x2="165" y2="154.7" stroke-width="1.4" data-rough="0.6" data-strokes="1"/>
+  <rect x="94" y="175" width="44" height="22" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="116" y="192" font-size="19" text-anchor="middle">70B</text>
+  <rect x="161" y="177" width="44" height="22" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="183" y="194" font-size="19" text-anchor="middle">13B</text>
+  <rect x="118" y="139" width="44" height="22" stroke-width="1.4" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <text x="140" y="156" font-size="19" text-anchor="middle">7B</text>
+  <line x1="326" y1="348" x2="326" y2="186" stroke-width="3"/>
+  <polygon points="240,144 344,144 358,170 344,196 240,196" fill="#b2f2bb" data-fill="solid"/>
+  <text x="294" y="166" font-size="19" text-anchor="middle">commercial</text>
+  <text x="294" y="188" font-size="19" text-anchor="middle">use OK</text>
+</svg>

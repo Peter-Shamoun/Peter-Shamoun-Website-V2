@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: tape-drive computer</title>
+  <g opacity="0.7">
+  <rect x="50" y="30" width="60" height="120" stroke-width="1.5" fill="#e9ecef" data-fill="solid"/>
+  <circle cx="80" cy="54" r="15" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <circle cx="80" cy="54" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <circle cx="80" cy="96" r="15" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <circle cx="80" cy="96" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <path d="M95 54 C 100 70, 100 80, 95 96" stroke-width="1.1" data-strokes="1"/>
+  <rect x="58" y="126" width="6" height="10" stroke-width="1" fill="#ffc9c9" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="67" y="126" width="6" height="10" stroke-width="1" fill="#ffec99" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="76" y="126" width="6" height="10" stroke-width="1" fill="#ffc9c9" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="85" y="126" width="6" height="10" stroke-width="1" fill="#ffec99" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="94" y="126" width="6" height="10" stroke-width="1" fill="#ffc9c9" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  </g>
+</svg>

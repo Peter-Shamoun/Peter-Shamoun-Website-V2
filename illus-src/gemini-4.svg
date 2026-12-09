@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>Gemini 4: a model box printing a fan-folded scroll of output that runs off the page, labelled 1M tokens, and an arrow handing it first to a defender's shield</title>
+<rect x="48" y="48" width="124" height="80" fill="#a5d8ff" data-gap="7"/>
+<rect x="76" y="118" width="72" height="10" fill="#1e1e1e" data-fill="solid" stroke-width="1.4" data-rough="0.5"/>
+<polygon points="80,126 144,126 190,156 126,156" fill="#e9ecef" data-fill="solid" stroke-width="1.8"/>
+<polygon points="126,156 190,156 156,184 92,184" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<polygon points="92,184 156,184 206,214 142,214" fill="#e9ecef" data-fill="solid" stroke-width="1.8"/>
+<polygon points="142,214 206,214 172,242 108,242" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<polygon points="108,242 172,242 224,272 160,272" fill="#e9ecef" data-fill="solid" stroke-width="1.8"/>
+<polygon points="160,272 224,272 194,300 130,300" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<polygon points="130,300 194,300 376,300 376,336 118,336" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<path d="M136 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M134 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M152 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M150 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M168 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M166 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M184 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M182 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M200 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M198 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M216 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M214 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M232 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M230 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M248 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M246 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M264 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M262 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M280 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M278 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M296 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M294 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M312 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M310 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M328 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M326 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M344 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M342 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M360 306 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<path d="M358 331 l0.1 0" stroke="#868e96" stroke-width="3.4" data-rough="0" data-strokes="1"/>
+<text x="250" y="328" font-size="24" text-anchor="middle">1M tokens</text>
+<path d="M296 82 L344 98 C 344 150, 330 178, 296 196 C 262 178, 248 150, 248 98 Z" fill="#b2f2bb" data-fill="solid" stroke-width="2.4"/>
+<path d="M278 136 L292 152 L316 118" stroke-width="3" data-strokes="1"/>
+<path d="M176 84 C 200 70, 220 80, 238 100" stroke="#1971c2" stroke-width="2.2" stroke-dasharray="7 6" data-strokes="1"/>
+<polyline points="226,98 240,104 238,90" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
+<text x="296" y="234" font-size="24" text-anchor="middle">defenders</text>
+<text x="296" y="262" font-size="24" text-anchor="middle">first</text>
+</svg>

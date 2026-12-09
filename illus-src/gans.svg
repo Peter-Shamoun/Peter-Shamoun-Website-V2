@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GANs: a forger and a detective pass the same painting back and forth until the detective can't tell</title>
+  <line x1="200" y1="240" x2="172" y2="330"/>
+  <line x1="200" y1="240" x2="228" y2="330"/>
+  <line x1="200" y1="240" x2="200" y2="320"/>
+  <rect x="146" y="166" width="108" height="84" stroke-width="3" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="157" y="177" width="86" height="62" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <circle cx="221" cy="195" r="9" stroke-width="1.4" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <path d="M158 236 C 176 208, 190 210, 204 226 C 214 216, 228 214, 242 228" stroke-width="1.8" data-strokes="1"/>
+  <path d="M44.1 330 C 44.1 274.8, 56.1 261, 74 261 C 91.9 261, 103.9 274.8, 103.9 330 Z" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="74" cy="235.7" r="20.7" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="100" y1="264" x2="150" y2="206" stroke-width="3"/>
+  <polygon points="146,210 156,196 158,212" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <path d="M296.1 330 C 296.1 274.8, 308.1 261, 326 261 C 343.9 261, 355.9 274.8, 355.9 330 Z" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="326" cy="235.7" r="20.7" stroke="#1e1e1e" stroke-width="1.4" fill="#1e1e1e" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="300" y1="262" x2="262" y2="210" stroke-width="3"/>
+  <line x1="262" y1="210" x2="236" y2="204" stroke-width="3"/>
+  <circle cx="220" cy="198" r="17" stroke-width="2.4" fill="#a5d8ff" data-fill="hachure" data-gap="4"/>
+  <g data-anim="pulse">
+  <path d="M104 104 C 150 50, 250 50, 296 104" stroke="#1971c2" stroke-width="2.2"/>
+  <polyline points="285.6,100.3 296,104 294,93.2" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
+  <text x="200" y="54" font-size="26" text-anchor="middle" fill="#1971c2">real!</text>
+  </g>
+  <g data-anim="pulse" data-anim-delay="-1.2s">
+  <path d="M292 366 C 250 392, 150 392, 108 366" stroke="#e03131" stroke-width="2.2"/>
+  <polyline points="119,366.3 108,366 113.2,375.7" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
+  <text x="200" y="354" font-size="26" text-anchor="middle" fill="#e03131">fake.</text>
+  </g>
+</svg>

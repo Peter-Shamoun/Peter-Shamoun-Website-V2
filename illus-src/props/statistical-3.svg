@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: floppy pile</title>
+  <g opacity="0.7">
+  <g transform="rotate(-8 80 142)">
+  <rect x="58" y="136" width="44" height="7" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-strokes="1"/>
+  </g>
+  <g transform="rotate(5 80 135)">
+  <rect x="58" y="129" width="44" height="7" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  </g>
+  <g transform="rotate(-3 80 128)">
+  <rect x="58" y="122" width="44" height="7" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  </g>
+  <g transform="rotate(9 80 121)">
+  <rect x="58" y="115" width="44" height="7" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>The Turing Award for deep learning: one shared podium with three equal steps, holding a convolution filter, a Boltzmann machine and a word vector</title>
+  <line x1="30" y1="332" x2="370" y2="332" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="40" y="236" width="104" height="96" stroke-width="2.4" fill="#ffd8a8" data-fill="hachure"/>
+  <rect x="148" y="236" width="104" height="96" stroke-width="2.4" fill="#ffec99" data-fill="hachure"/>
+  <rect x="256" y="236" width="104" height="96" stroke-width="2.4" fill="#ffd8a8" data-fill="hachure"/>
+  <rect x="80" y="40" width="240" height="48" stroke-width="2.4" fill="#ffec99" data-fill="solid"/>
+  <text x="200" y="72" font-size="28" text-anchor="middle">Turing Award</text>
+  <g transform="translate(0,10)">
+  <rect x="58" y="150" width="24" height="24" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="82" y="150" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="106" y="150" width="24" height="24" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="58" y="174" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="82" y="174" width="24" height="24" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="106" y="174" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="58" y="198" width="24" height="24" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="82" y="198" width="24" height="24" stroke-width="1.8" fill="#a5d8ff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <rect x="106" y="198" width="24" height="24" stroke-width="1.8" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="170" y1="150" x2="230" y2="150" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="170" y1="150" x2="200" y2="184" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="170" y1="150" x2="168" y2="214" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="170" y1="150" x2="232" y2="214" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="230" y1="150" x2="200" y2="184" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="230" y1="150" x2="168" y2="214" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="230" y1="150" x2="232" y2="214" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="200" y1="184" x2="168" y2="214" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="200" y1="184" x2="232" y2="214" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <line x1="168" y1="214" x2="232" y2="214" stroke-width="1.6" data-rough="0.4" data-strokes="1"/>
+  <circle cx="170" cy="150" r="9" stroke-width="2" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <circle cx="230" cy="150" r="9" stroke-width="2" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <circle cx="200" cy="184" r="9" stroke-width="2" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <circle cx="168" cy="214" r="9" stroke-width="2" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <circle cx="232" cy="214" r="9" stroke-width="2" fill="#ffffff" data-fill="solid" data-rough="0.5" data-strokes="1"/>
+  <line x1="272" y1="222" x2="336" y2="150" stroke="#1971c2" stroke-width="3.2"/>
+  <polyline points="333.2,163.7 336,150 322.7,154.4" stroke="#1971c2" stroke-width="3.2" data-strokes="1"/>
+  <circle cx="272" cy="222" r="5" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-strokes="1"/>
+  <line x1="268" y1="226" x2="340" y2="226" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="268" y1="226" x2="268" y2="140" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  </g>
+</svg>

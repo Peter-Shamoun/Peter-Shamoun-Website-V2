@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>AI finds weaknesses in internet cryptography: an old padlock with a red crack through it over a stream of bits, and a new lattice-patterned lock tagged 2027 beside it</title>
+<text x="200" y="66" font-size="22" text-anchor="middle" fill="#868e96">01101001 1100</text>
+<text x="200" y="356" font-size="22" text-anchor="middle" fill="#868e96">10010110 0011</text>
+<path d="M84 180 L84 140 C 84 96, 164 96, 164 140 L164 180" stroke-width="7" data-strokes="1"/>
+<rect x="60" y="176" width="128" height="120" rx="8" fill="#ffec99" data-fill="solid" stroke-width="2.6"/>
+<circle cx="124" cy="222" r="9" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3"/>
+<path d="M120 228 L118 252 L130 252 L128 228" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3"/>
+<polyline points="96,176 104,196 92,214 108,236 96,258 110,282 102,296" stroke="#e03131" stroke-width="2.6" data-rough="0.6" data-strokes="1"/>
+<path d="M240 180 L240 140 C 240 96, 320 96, 320 140 L320 180" stroke-width="7" data-strokes="1"/>
+<rect x="216" y="176" width="128" height="120" rx="8" fill="#b2f2bb" data-fill="solid" stroke-width="2.6"/>
+<path d="M234 194 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M245 222 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M234 250 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M245 278 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M257 194 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M268 222 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M257 250 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M268 278 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M280 194 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M291 222 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M280 250 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M291 278 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M303 194 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M314 222 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M303 250 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M314 278 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M326 194 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M337 222 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M326 250 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<path d="M337 278 l0.1 0" stroke-width="5" data-rough="0" data-strokes="1"/>
+<line x1="234" y1="194" x2="326" y2="194" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<line x1="234" y1="222" x2="326" y2="222" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<line x1="234" y1="250" x2="326" y2="250" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<line x1="234" y1="278" x2="326" y2="278" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<path d="M234 194 L245 222 L234 250 L245 278" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<path d="M257 194 L268 222 L257 250 L268 278" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<path d="M280 194 L291 222 L280 250 L291 278" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<path d="M303 194 L314 222 L303 250 L314 278" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<path d="M326 194 L337 222 L326 250 L337 278" stroke="#868e96" stroke-width="1.2" data-strokes="1"/>
+<line x1="320" y1="290" x2="332" y2="318" stroke-width="1.4" data-strokes="1"/>
+<g transform="rotate(12 340 324)"><rect x="306" y="312" width="64" height="30" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+<text x="338" y="334" font-size="20" text-anchor="middle">2027</text></g>
+</svg>

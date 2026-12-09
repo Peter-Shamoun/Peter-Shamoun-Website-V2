@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>BLOOM: a flower with petals labelled in many languages, growing out of a supercomputer rack</title>
+  <rect x="140" y="250" width="120" height="120" fill="#e9ecef" data-fill="solid"/>
+  <rect x="150" y="258" width="100" height="14" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="150" y="280" width="100" height="14" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="150" y="302" width="100" height="14" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="150" y="324" width="100" height="14" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <rect x="150" y="346" width="100" height="14" stroke-width="1.2" data-rough="0.4" data-strokes="1"/>
+  <path d="M200 250 C 196 220, 206 196, 200 170" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M200 220 C 180 210, 170 214, 164 224 C 180 230, 192 228, 200 220 Z" stroke-width="1.6" fill="#b2f2bb" data-fill="solid"/>
+  <circle cx="200" cy="54" r="27" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="200" y="61" font-size="20" text-anchor="middle">fr</text>
+  <circle cx="248.5" cy="82" r="27" stroke-width="1.8" fill="#ffc9c9" data-fill="solid" data-strokes="1"/>
+  <text x="248.5" y="89" font-size="20" text-anchor="middle">es</text>
+  <circle cx="248.5" cy="138" r="27" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="248.5" y="145" font-size="20" text-anchor="middle">ar</text>
+  <circle cx="200" cy="166" r="27" stroke-width="1.8" fill="#ffc9c9" data-fill="solid" data-strokes="1"/>
+  <text x="200" y="173" font-size="20" text-anchor="middle">hi</text>
+  <circle cx="151.5" cy="138" r="27" stroke-width="1.8" fill="#ffec99" data-fill="solid" data-strokes="1"/>
+  <text x="151.5" y="145" font-size="20" text-anchor="middle">sw</text>
+  <circle cx="151.5" cy="82" r="27" stroke-width="1.8" fill="#ffc9c9" data-fill="solid" data-strokes="1"/>
+  <text x="151.5" y="89" font-size="20" text-anchor="middle">zh</text>
+  <circle cx="200" cy="110" r="26" stroke-width="2" fill="#ffd8a8" data-fill="solid"/>
+  <text x="200" y="118" font-size="18" text-anchor="middle">176B</text>
+  <text x="320" y="330" font-size="24" text-anchor="middle">1,000+</text>
+  <text x="320" y="354" font-size="20" text-anchor="middle">people</text>
+</svg>

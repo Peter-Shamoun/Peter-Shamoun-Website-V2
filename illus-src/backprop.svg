@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Backpropagation: the error at the output flows backward through the network to adjust every weight</title>
+  <line x1="84" y1="120" x2="200" y2="120" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="120" x2="200" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="120" x2="200" y2="280" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="200" x2="200" y2="120" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="200" x2="200" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="200" x2="200" y2="280" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="280" x2="200" y2="120" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="280" x2="200" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="84" y1="280" x2="200" y2="280" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="200" y1="120" x2="316" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="200" y1="200" x2="316" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="200" y1="280" x2="316" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <g data-anim="move" data-anim-dur="1.6s" data-anim-path="9,0 -9,0 9,0">
+  <path d="M280.8 189.1 L222.8 149.1 M233.6 149.2 L222.8 149.1 L226.8 159.1" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
+  <path d="M287.0 211.0 L229.0 211.0 M238.0 205.0 L229.0 211.0 L238.0 217.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
+  <path d="M293.2 229.1 L235.2 269.1 M239.2 259.0 L235.2 269.1 L246.1 268.9" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
+  </g>
+  <g data-anim="move" data-anim-dur="1.6s" data-anim-delay="-0.8s" data-anim-path="9,0 -9,0 9,0">
+  <path d="M165.2 129.0 L118.8 129.0 M127.8 123.0 L118.8 129.0 L127.8 135.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
+  <path d="M165.2 209.0 L118.8 209.0 M127.8 203.0 L118.8 209.0 L127.8 215.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
+  <path d="M165.2 289.0 L118.8 289.0 M127.8 283.0 L118.8 289.0 L127.8 295.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
+  </g>
+  <circle cx="84" cy="120" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <circle cx="84" cy="200" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <circle cx="84" cy="280" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <circle cx="200" cy="120" r="20" fill="#ffffff" data-fill="solid"/>
+  <circle cx="200" cy="200" r="20" fill="#ffffff" data-fill="solid"/>
+  <circle cx="200" cy="280" r="20" fill="#ffffff" data-fill="solid"/>
+  <circle cx="316" cy="200" r="24" fill="#ffc9c9" data-fill="solid"/>
+  <text x="316" y="258" text-anchor="middle" font-size="24" fill="#e03131">error</text>
+  <text x="192" y="52" text-anchor="middle" font-size="21" fill="#1971c2">forward</text>
+  <path d="M84 68 H300 M288 60 L301 68 L288 76" stroke="#1971c2" stroke-width="2"/>
+  <text x="192" y="372" text-anchor="middle" font-size="21" fill="#e03131">backward</text>
+  <path d="M300 336 H84 M96 328 L83 336 L96 344" stroke="#e03131" stroke-width="2"/>
+</svg>

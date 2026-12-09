@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<title>NVIDIA Blackwell: a rack holding 72 GPUs equals one giant GPU, because the rack wires them into a single domain</title>
+<line x1="40" y1="350" x2="360" y2="350" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<rect x="44" y="70" width="128" height="280" fill="#e9ecef" data-fill="solid" stroke-width="2.6"/>
+<rect x="54" y="80.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="80.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="80.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="80.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="94.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="94.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="94.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="94.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="109.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="109.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="109.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="109.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="124.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="124.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="124.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="124.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="139.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="139.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="139.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="139.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="154.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="154.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="154.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="154.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="169.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="169.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="169.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="169.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="184.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="184.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="184.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="184.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="199.2" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="199.2" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="199.2" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="199.2" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="214.1" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="214.1" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="214.1" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="214.1" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="229.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="229.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="229.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="229.0" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="243.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="243.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="243.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="243.9" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="258.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="258.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="258.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="258.8" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="273.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="273.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="273.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="273.7" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="288.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="288.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="288.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="288.6" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="303.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="303.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="303.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="303.5" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="318.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="318.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="318.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="318.4" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="54" y="333.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="82" y="333.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="110" y="333.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<rect x="138" y="333.3" width="22" height="11" fill="#a5d8ff" data-fill="solid" stroke="none" data-rough="0.3"/>
+<text x="108" y="56" font-size="34" text-anchor="middle">72</text>
+<path d="M190 196 L222 196 M190 212 L222 212" stroke-width="3.2" data-strokes="1"/>
+<rect x="240" y="120" width="120" height="168" fill="#a5d8ff" data-gap="7" stroke-width="2.6"/>
+<rect x="264" y="150" width="72" height="72" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+<text x="300" y="200" font-size="40" text-anchor="middle">1</text>
+<line x1="250" y1="288" x2="250" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="262" y1="288" x2="262" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="274" y1="288" x2="274" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="286" y1="288" x2="286" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="298" y1="288" x2="298" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="310" y1="288" x2="310" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="322" y1="288" x2="322" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="334" y1="288" x2="334" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<line x1="346" y1="288" x2="346" y2="300" stroke-width="1.6" data-rough="0.3" data-strokes="1"/>
+<rect x="268" y="238" width="64" height="30" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="300" y="261" font-size="22" text-anchor="middle">GPU</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>XOR: two classes at opposite corners, and no single straight line can separate them</title>
+  <!-- axes -->
+  <path d="M84 52 V312 H352" stroke="#868e96" stroke-width="1.6"/>
+  <text x="140" y="340" text-anchor="middle" font-size="22" fill="#868e96">0</text>
+  <text x="280" y="340" text-anchor="middle" font-size="22" fill="#868e96">1</text>
+  <text x="64" y="248" text-anchor="middle" font-size="22" fill="#868e96">0</text>
+  <text x="64" y="118" text-anchor="middle" font-size="22" fill="#868e96">1</text>
+  <!-- failed attempts -->
+  <line x1="60" y1="60" x2="360" y2="300" stroke="#1e1e1e" stroke-width="1.6" stroke-dasharray="9 8" data-strokes="1"/>
+  <line x1="210" y1="40" x2="210" y2="310" stroke="#1e1e1e" stroke-width="1.6" stroke-dasharray="9 8" data-strokes="1"/>
+  <line x1="96" y1="176" x2="360" y2="150" stroke="#1e1e1e" stroke-width="1.6" stroke-dasharray="9 8" data-strokes="1"/>
+  <path d="M342 268 L360 286 M360 268 L342 286" stroke="#e03131" stroke-width="2.6"/>
+  <path d="M220 36 L238 54 M238 36 L220 54" stroke="#e03131" stroke-width="2.6"/>
+  <path d="M332 120 L350 138 M350 120 L332 138" stroke="#e03131" stroke-width="2.6"/>
+  <!-- the four points -->
+  <circle cx="140" cy="240" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <circle cx="280" cy="110" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <rect x="122" y="92" width="36" height="36" fill="#ffc9c9" data-fill="solid"/>
+  <rect x="262" y="222" width="36" height="36" fill="#ffc9c9" data-fill="solid"/>
+  <text x="200" y="378" text-anchor="middle" font-size="26">XOR</text>
+</svg>

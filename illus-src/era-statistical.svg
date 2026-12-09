@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <title>Statistical learning: a quiet library with full shelves, a reading lamp, and a scatter plot with a fitted line on the table</title>
+  <line x1="0" y1="206" x2="400" y2="206" stroke="#868e96" stroke-width="1.8"/>
+  <line x1="0" y1="236" x2="400" y2="236" stroke="#868e96" stroke-width="1.8"/>
+  <line x1="8" y1="221" x2="28" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="48" y1="221" x2="68" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="88" y1="221" x2="108" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="128" y1="221" x2="148" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="168" y1="221" x2="188" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="208" y1="221" x2="228" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="248" y1="221" x2="268" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="288" y1="221" x2="308" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="328" y1="221" x2="348" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <line x1="368" y1="221" x2="388" y2="221" stroke="#868e96" stroke-width="1.6" data-rough="0.5" data-strokes="1"/>
+  <g transform="translate(12,206) scale(0.828) translate(-12,-188)">
+  <rect x="14" y="54" width="126" height="132" stroke-width="2"/>
+  <line x1="14" y1="87" x2="140" y2="87" stroke-width="1.6" data-strokes="1"/>
+  <rect x="20" y="61" width="9" height="26" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="31" y="59" width="9" height="28" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="42" y="61" width="9" height="26" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="53" y="59" width="9" height="28" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="64" y="65" width="11" height="22" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="77" y="65" width="7" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="86" y="59" width="9" height="28" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="97" y="65" width="11" height="22" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="110" y="59" width="7" height="28" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="119" y="61" width="11" height="26" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="14" y1="120" x2="140" y2="120" stroke-width="1.6" data-strokes="1"/>
+  <rect x="20" y="92" width="7" height="28" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="29" y="98" width="9" height="22" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="94" width="9" height="26" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="51" y="98" width="9" height="22" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="62" y="98" width="9" height="22" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="73" y="92" width="9" height="28" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="94" width="11" height="26" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="97" y="98" width="11" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="110" y="94" width="7" height="26" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="119" y="98" width="7" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="128" y="98" width="11" height="22" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="14" y1="153" x2="140" y2="153" stroke-width="1.6" data-strokes="1"/>
+  <rect x="20" y="131" width="7" height="22" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="29" y="131" width="9" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="40" y="127" width="11" height="26" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="53" y="131" width="11" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="66" y="125" width="7" height="28" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="75" y="127" width="7" height="26" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="84" y="125" width="9" height="28" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="95" y="125" width="9" height="28" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="106" y="127" width="11" height="26" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="119" y="127" width="7" height="26" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="128" y="127" width="9" height="26" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <line x1="14" y1="186" x2="140" y2="186" stroke-width="1.6" data-strokes="1"/>
+  <rect x="20" y="158" width="7" height="28" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="29" y="160" width="7" height="26" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="38" y="158" width="9" height="28" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="49" y="158" width="7" height="28" stroke-width="1.2" fill="#a5d8ff" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="58" y="160" width="9" height="26" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="69" y="164" width="7" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="78" y="158" width="9" height="28" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="89" y="160" width="9" height="26" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="100" y="164" width="7" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="109" y="158" width="7" height="28" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="118" y="164" width="11" height="22" stroke-width="1.2" fill="#ffec99" data-fill="solid" data-rough="0.4" data-strokes="1"/>
+  <rect x="152" y="144" width="90" height="8" stroke-width="1.8" fill="#ffd8a8" data-fill="solid"/>
+  <line x1="158" y1="152" x2="158" y2="186" stroke-width="2"/>
+  <line x1="236" y1="152" x2="236" y2="186" stroke-width="2"/>
+  <line x1="162" y1="144" x2="170" y2="104" stroke-width="1.8"/>
+  <polygon points="160,104 184,98 176,84" stroke-width="1.6" fill="#ffec99" data-fill="solid"/>
+  <rect x="184" y="96" width="56" height="48" stroke-width="1.8" fill="#ffffff" data-fill="solid"/>
+  <circle cx="192" cy="134" r="2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="198" cy="128" r="2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="204" cy="130" r="2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="212" cy="118" r="2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="220" cy="116" r="2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="228" cy="108" r="2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="234" cy="104" r="2" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <line x1="188" y1="138" x2="238" y2="102" stroke="#1971c2" stroke-width="1.8" data-strokes="1"/>
+  </g>
+  <line x1="294" y1="208" x2="294" y2="140" stroke-width="3.2"/>
+  <polygon points="214,96 374,96 394,118 374,140 214,140" stroke-width="2.4" fill="#ffec99" data-fill="hachure" data-gap="5"/>
+  <text x="294" y="128" font-size="26" text-anchor="middle">Statistics</text>
+</svg>

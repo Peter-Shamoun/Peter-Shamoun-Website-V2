@@ -1,0 +1,13 @@
+{
+  "name": "llmemorylane-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for /llmemorylane/ (illustration roughener).",
+  "scripts": {
+    "illus": "node roughen.mjs"
+  },
+  "dependencies": {
+    "fontkit": "^3.0.0",
+    "linkedom": "^0.18.15"
+  }
+}

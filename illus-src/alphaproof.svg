@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>AlphaProof and AlphaGeometry 2 at IMO 2024: silver-medal score, 28 of 42, with every proof checked in Lean</title>
+  <g transform="translate(16 -14) scale(0.88)">
+  <circle cx="118" cy="124" r="66" stroke-width="2"/>
+  <polygon points="56,101 175,91 112,190" fill="#ffec99" data-fill="hachure" stroke-width="2"/>
+  <line x1="112" y1="190" x2="116" y2="96" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 5" data-strokes="1"/>
+  <circle cx="116" cy="96" r="4" fill="#1971c2" data-fill="solid" stroke="none"/>
+  <circle cx="56" cy="101" r="4" fill="#1e1e1e" data-fill="solid" stroke="none"/>
+  <circle cx="175" cy="91" r="4" fill="#1e1e1e" data-fill="solid" stroke="none"/>
+  <circle cx="112" cy="190" r="4" fill="#1e1e1e" data-fill="solid" stroke="none"/>
+  </g>
+  <rect x="222" y="140" width="132" height="150" fill="#ffffff" data-fill="solid"/>
+  <text x="236" y="170" font-size="21">Lean</text>
+  <path d="M236 192 H308" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <path d="M322 190 L328 196 L340 184" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  <path d="M236 214 H290" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <path d="M322 212 L328 218 L340 206" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  <path d="M236 236 H308" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <path d="M322 234 L328 240 L340 228" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  <path d="M236 258 H290" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <path d="M322 256 L328 262 L340 250" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+  <path d="M284 300 H316 M284 354 H316 M288 300 C288 320, 312 334, 312 354 M312 300 C312 320, 288 334, 288 354" stroke-width="2"/>
+  <polygon points="292,350 308,350 300,338" fill="#ffec99" data-fill="solid" stroke="none"/>
+  <text x="274" y="336" text-anchor="end" font-size="19">days</text>
+  <polygon points="70,200 92,200 112,264 96,268" fill="#a5d8ff" data-fill="solid" stroke-width="1.8"/>
+  <polygon points="150,200 128,200 108,264 124,268" fill="#ffc9c9" data-fill="solid" stroke-width="1.8"/>
+  <circle cx="110" cy="304" r="42" fill="#e9ecef" data-fill="solid" stroke-width="2.4"/>
+  <circle cx="110" cy="304" r="34" stroke-width="1.4"/>
+  <text x="110" y="311" text-anchor="middle" font-size="19">28/42</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Jelinek's statistical speech recognition: sound becomes a chain of hidden Markov states and a table of word probabilities, and the grammar book goes on the shelf</title>
+  <polyline points="40,90.0 42,96.2 44,87.9 46,94.2 48,97.3 50,82.0 52,82.1 54,84.7 56,77.2 58,90.5 60,104.3 62,99.5 64,104.0 66,100.3 68,78.3 70,75.1 72,77.4 74,73.4 76,91.2 78,106.8 80,101.9 82,105.2 84,99.8 86,78.4 88,77.5 90,81.1 92,76.6 94,91.5 96,101.8 98,93.4 100,97.4 102,96.4 104,82.5 106,88.4 108,93.1 110,84.4 112,91.1 114,92.1 116,79.4 118,85.9 120,92.2 122,88.1 124,101.1 126,105.9 128,91.8 130,90.3 132,83.6 134,68.3 136,78.0 138,89.8 140,91.7 142,107.9 144,111.4 146,94.3 148,90.0 150,81.5 152,67.1 154,78.6 156,90.2 158,90.7" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <path d="M170 90 H192 M184 82 L193 90 L184 98" stroke-width="2"/>
+  <path d="M212 70 C204 36, 240 36, 232 70 M226 60 L232 70 L238 60" stroke-width="1.8"/>
+  <path d="M244 90 H260 M252 83 L261 90 L252 97" stroke-width="1.8"/>
+  <circle cx="222" cy="90" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <path d="M272 70 C264 36, 300 36, 292 70 M286 60 L292 70 L298 60" stroke-width="1.8"/>
+  <path d="M304 90 H320 M312 83 L321 90 L312 97" stroke-width="1.8"/>
+  <circle cx="282" cy="90" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <path d="M332 70 C324 36, 360 36, 352 70 M346 60 L352 70 L358 60" stroke-width="1.8"/>
+  <circle cx="342" cy="90" r="20" fill="#a5d8ff" data-fill="solid"/>
+  <path d="M282 116 C282 150, 230 150, 220 176 M212 166 L220 178 L230 168" stroke-width="2"/>
+  <rect x="150" y="186" width="200" height="140" fill="#ffffff" data-fill="solid"/>
+  <path d="M150 232 H350 M150 278 H350 M260 186 V326" stroke-width="1.4" data-strokes="1"/>
+  <text x="168" y="216" font-size="22">the</text>
+  <text x="276" y="216" font-size="22">0.6</text>
+  <text x="168" y="262" font-size="22">a</text>
+  <text x="276" y="262" font-size="22">0.3</text>
+  <text x="168" y="308" font-size="22">thee</text>
+  <text x="276" y="308" font-size="22">0.1</text>
+  <g transform="rotate(-12 82 268)">
+  <rect x="50" y="230" width="66" height="84" fill="#ffd8a8" data-fill="solid"/>
+  <path d="M60 230 V314" stroke-width="1.6"/>
+  <path d="M70 254 H106 M70 266 H100" stroke-width="1.6" data-strokes="1"/>
+  </g>
+  <path d="M44 236 L124 312 M124 236 L44 312" stroke="#e03131" stroke-width="2.6"/>
+  <text x="86" y="350" text-anchor="middle" font-size="19">grammar</text>
+</svg>

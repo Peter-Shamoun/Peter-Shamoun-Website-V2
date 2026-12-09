@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <title>Roadside prop: snowdrift</title>
+  <g opacity="0.7">
+  <path d="M14 150 C 40 128, 80 118, 120 128 C 160 106, 210 112, 240 126 C 270 118, 296 128, 308 150 Z" stroke="#868e96" stroke-width="1.4" fill="#ffffff" data-fill="solid"/>
+  <circle cx="145.7" cy="54.8" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="287.3" cy="47.3" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="162.4" cy="57" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="65.4" cy="51" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="199" cy="73.4" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <circle cx="38.2" cy="34.3" r="1.8" stroke="#868e96" stroke-width="1" fill="#e9ecef" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Dactyl: a mechanical hand with jointed fingers and tendons turning a Rubik's Cube, trained in a simulation of shifting colours</title>
+  <rect x="262" y="30" width="112" height="96" stroke="#868e96" stroke-width="1.6" data-strokes="1" stroke-dasharray="6 6"/>
+  <rect x="270" y="38" width="48" height="40" stroke="none" fill="#a5d8ff" data-fill="hachure" data-gap="6"/>
+  <rect x="318" y="38" width="48" height="40" stroke="none" fill="#ffc9c9" data-fill="hachure" data-gap="6"/>
+  <rect x="270" y="82" width="48" height="40" stroke="none" fill="#ffec99" data-fill="hachure" data-gap="6"/>
+  <rect x="318" y="82" width="48" height="40" stroke="none" fill="#b2f2bb" data-fill="hachure" data-gap="6"/>
+  <text x="318" y="148" font-size="22" text-anchor="middle">sim</text>
+  <path d="M262 110 C 236 120, 220 132, 212 146" stroke="#868e96" stroke-width="1.6"/>
+  <polyline points="212,138 212,146 218.9,142" stroke="#868e96" stroke-width="1.6" data-strokes="1"/>
+  <rect x="132" y="290" width="80" height="84" stroke-width="2.2" fill="#e9ecef" data-fill="solid"/>
+  <line x1="148" y1="294" x2="148" y2="370" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="164" y1="294" x2="164" y2="370" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="180" y1="294" x2="180" y2="370" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="196" y1="294" x2="196" y2="370" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="110" y="190" width="124" height="104" rx="14" stroke-width="2.6" fill="#e9ecef" data-fill="solid"/>
+  <rect x="118" y="156" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="129" cy="184" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="118" y="126" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="129" cy="154" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="118" y="96" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="129" cy="124" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="147" y="156" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="158" cy="184" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="147" y="126" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="158" cy="154" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="147" y="96" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="158" cy="124" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="176" y="156" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="187" cy="184" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="176" y="126" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="187" cy="154" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="176" y="96" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="187" cy="124" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="205" y="156" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="216" cy="184" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="205" y="126" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="216" cy="154" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <rect x="205" y="96" width="22" height="28" stroke-width="2" fill="#e9ecef" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <circle cx="216" cy="124" r="4" stroke-width="1" fill="#1e1e1e" data-fill="solid" data-rough="0.3" data-strokes="1"/>
+  <polygon points="126,224 174.4,252 174.4,308 126,280" stroke-width="2.2" fill="#ffc9c9" data-fill="solid"/>
+  <polygon points="222.9,224 174.4,252 174.4,308 222.9,280" stroke-width="2.2" fill="#a5d8ff" data-fill="solid"/>
+  <polygon points="126,224 174.4,196 222.9,224 174.4,252" stroke-width="2.2" fill="#ffec99" data-fill="solid"/>
+  <line x1="142.1" y1="233.3" x2="190.6" y2="205.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="142.1" y1="214.7" x2="190.6" y2="242.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="126" y1="242.7" x2="174.4" y2="270.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="174.4" y1="270.7" x2="222.9" y2="242.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="142.1" y1="233.3" x2="142.1" y2="289.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="190.6" y1="242.7" x2="190.6" y2="298.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="158.3" y1="242.7" x2="206.7" y2="214.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="158.3" y1="205.3" x2="206.7" y2="233.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="126" y1="261.3" x2="174.4" y2="289.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="174.4" y1="289.3" x2="222.9" y2="261.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="158.3" y1="242.7" x2="158.3" y2="298.7" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="206.7" y1="233.3" x2="206.7" y2="289.3" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <path d="M242 240 C 262 226, 262 206, 246 196" stroke="#1971c2" stroke-width="2.4"/>
+  <polyline points="257,196.4 246,196 251.2,205.7" stroke="#1971c2" stroke-width="2.4" data-strokes="1"/>
+</svg>

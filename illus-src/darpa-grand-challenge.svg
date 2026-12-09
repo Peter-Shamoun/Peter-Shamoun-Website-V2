@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Stanley, a driverless VW Touareg with five lasers on its roof, finishes 132 miles of Mojave desert in 2005</title>
+  <line x1="40" y1="150" x2="360" y2="150" stroke="#868e96" stroke-width="1.4"/>
+  <path d="M52 150 L64 118 H112 L124 150" fill="#ffd8a8" data-fill="hachure" stroke-width="1.8"/>
+  <path d="M132 150 L140 130 H168 L176 150" fill="#ffd8a8" data-fill="hachure" stroke-width="1.8"/>
+  <circle cx="320" cy="84" r="20" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <path d="M150 288 C100 280, 70 250, 110 222 C150 196, 230 200, 230 176 C230 162, 200 156, 186 152" stroke="#1971c2" stroke-width="2.2" stroke-dasharray="3 8" data-strokes="1"/>
+  <text x="252" y="196" font-size="21">132 miles</text>
+  <path d="M40 318 C120 314, 260 322, 360 316" stroke="#868e96" stroke-width="1.4"/>
+  <path d="M150 296 L150 262 L174 258 L190 236 H258 L274 260 L290 266 L290 296 Z" fill="#a5d8ff" data-fill="solid"/>
+  <path d="M196 242 H222 V260 H186 Z M228 242 H254 L264 260 H228 Z" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <circle cx="182" cy="298" r="15" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="260" cy="298" r="15" fill="#1e1e1e" data-fill="solid"/>
+  <circle cx="182" cy="298" r="5" fill="#e9ecef" data-fill="solid" stroke="none"/>
+  <circle cx="260" cy="298" r="5" fill="#e9ecef" data-fill="solid" stroke="none"/>
+  <path d="M194 236 V226 H278 V244" stroke-width="2"/>
+  <rect x="196" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="212" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="228" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="244" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <rect x="260" y="214" width="13" height="12" fill="#ffd8a8" data-fill="solid" stroke-width="1.4" data-strokes="1"/>
+  <circle cx="280" cy="218" r="6" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <path d="M279 218 L320 206 M279 218 L322 228" stroke="#868e96" stroke-width="1.2" stroke-dasharray="3 4" data-strokes="1"/>
+  <circle cx="128" cy="300" r="12" stroke="#868e96" stroke-width="1.4"/>
+  <circle cx="108" cy="292" r="9" stroke="#868e96" stroke-width="1.4"/>
+  <circle cx="94" cy="302" r="7" stroke="#868e96" stroke-width="1.4"/>
+  <line x1="332" y1="208" x2="332" y2="318" stroke-width="2.4"/>
+  <rect x="332" y="208" width="30" height="22" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+  <rect x="332" y="208" width="10" height="11" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="342" y="219" width="10" height="11" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <rect x="352" y="208" width="10" height="11" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
+  <path d="M54 296 C46 296, 44 290, 44 282 V270 C44 264, 52 264, 52 270 V286" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <path d="M78 290 C86 290, 88 284, 88 276 V262 C88 256, 80 256, 80 262 V280" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+  <rect x="54" y="254" width="24" height="64" rx="12" fill="#b2f2bb" data-fill="solid" stroke-width="1.8"/>
+</svg>

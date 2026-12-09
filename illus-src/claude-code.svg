@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Claude Code: a terminal window with a request, a red and green code diff, and the tests passing</title>
+  <rect x="44" y="56" width="312" height="290" fill="#ffffff" data-fill="solid"/>
+  <rect x="44" y="56" width="312" height="30" fill="#e9ecef" data-fill="solid"/>
+  <circle cx="62" cy="71" r="6" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="82" cy="71" r="6" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <circle cx="102" cy="71" r="6" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <text x="64" y="124" font-size="24">&gt; fix the bug</text>
+  <rect x="62" y="142" width="276" height="112" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <polyline points="72,156 92,156" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="64" y="166" width="272" height="26" fill="#ffc9c9" data-fill="solid" stroke="none"/>
+  <text x="72" y="187" font-size="26">-</text>
+  <polyline points="100,180 114,176 128,181 142,177 156,180 170,176 184,180 198,177 212,181 226,177 240,180" stroke-width="1.6" data-rough="0.7" data-strokes="1"/>
+  <line x1="98" y1="178" x2="244" y2="178" stroke="#e03131" stroke-width="1.6" data-strokes="1"/>
+  <rect x="64" y="194" width="272" height="26" fill="#b2f2bb" data-fill="solid" stroke="none"/>
+  <text x="70" y="216" font-size="26">+</text>
+  <polyline points="100,208 114,204 128,209 142,205 156,208 170,204 184,208 198,205 212,209 226,205 240,208 254,204 268,208" stroke-width="1.6" data-rough="0.7" data-strokes="1"/>
+  <rect x="64" y="222" width="272" height="26" fill="#b2f2bb" data-fill="solid" stroke="none"/>
+  <text x="70" y="244" font-size="26">+</text>
+  <polyline points="112,236 126,232 140,237 154,233 168,236 182,232 196,236 210,233 224,237" stroke-width="1.6" data-rough="0.7" data-strokes="1"/>
+  <circle cx="82" cy="292" r="17" fill="#b2f2bb" data-fill="solid" stroke-width="1.6"/>
+  <path d="M73 292 L80 300 L92 282" stroke-width="2.8" data-strokes="1"/>
+  <text x="108" y="302" font-size="26">tests pass</text>
+  <rect x="66" y="318" width="14" height="20" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
+</svg>

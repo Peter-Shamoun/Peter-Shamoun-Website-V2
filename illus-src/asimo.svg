@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Honda's ASIMO, 2000: a small rounded humanoid with a backpack, climbing stairs one smooth step at a time</title>
+  <path d="M40 340 H150 V296 H226 V252 H302 V208 H360" stroke-width="2.4"/>
+  <polygon points="150,340 150,296 226,296 226,252 302,252 302,208 360,208 360,340" fill="#e9ecef" data-fill="hachure" data-gap="8" stroke="none"/>
+  <ellipse cx="56" cy="334" rx="9" ry="4" fill="#868e96" data-fill="solid" stroke="none"/>
+  <ellipse cx="84" cy="328" rx="9" ry="4" fill="#868e96" data-fill="solid" stroke="none"/>
+  <ellipse cx="112" cy="334" rx="9" ry="4" fill="#868e96" data-fill="solid" stroke="none"/>
+  <path d="M196 212 V250 C196 262, 192 276, 194 290" stroke-width="15" stroke="#1e1e1e" data-strokes="1"/>
+  <path d="M196 212 V250 C196 262, 192 276, 194 290" stroke-width="10" stroke="#ffffff" data-strokes="1" data-rough="0"/>
+  <path d="M230 212 C238 224, 244 232, 248 246" stroke-width="15" stroke="#1e1e1e" data-strokes="1"/>
+  <path d="M230 212 C238 224, 244 232, 248 246" stroke-width="10" stroke="#ffffff" data-strokes="1" data-rough="0"/>
+  <rect x="180" y="286" width="30" height="12" rx="4" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <rect x="236" y="242" width="30" height="12" rx="4" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <rect x="170" y="132" width="26" height="62" rx="8" fill="#e9ecef" data-fill="solid" stroke-width="2"/>
+  <rect x="188" y="128" width="56" height="88" rx="18" fill="#ffffff" data-fill="solid"/>
+  <path d="M238 142 C254 160, 258 176, 254 196" stroke-width="12" data-strokes="1"/>
+  <path d="M238 142 C254 160, 258 176, 254 196" stroke-width="7" stroke="#ffffff" data-strokes="1" data-rough="0"/>
+  <circle cx="218" cy="104" r="30" fill="#ffffff" data-fill="solid"/>
+  <path d="M220 92 H244 C250 104, 248 114, 242 120 H220 Z" fill="#1e1e1e" data-fill="solid"/>
+  <text x="300" y="150" text-anchor="middle" font-size="20">120 cm</text>
+</svg>

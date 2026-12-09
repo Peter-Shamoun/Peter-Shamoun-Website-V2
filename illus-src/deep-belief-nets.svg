@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Deep belief nets: stack restricted Boltzmann machines and train them one layer at a time</title>
+  <path d="M84 330 L84 240 M84 330 L138 240 M84 330 L192 240 M84 330 L246 240 M84 330 L300 240 M138 330 L84 240 M138 330 L138 240 M138 330 L192 240 M138 330 L246 240 M138 330 L300 240 M192 330 L84 240 M192 330 L138 240 M192 330 L192 240 M192 330 L246 240 M192 330 L300 240 M246 330 L84 240 M246 330 L138 240 M246 330 L192 240 M246 330 L246 240 M246 330 L300 240 M300 330 L84 240 M300 330 L138 240 M300 330 L192 240 M300 330 L246 240 M300 330 L300 240" stroke="#868e96" stroke-width="1" data-strokes="1" data-rough="0.5"/>
+  <path d="M84 240 L84 150 M84 240 L138 150 M84 240 L192 150 M84 240 L246 150 M84 240 L300 150 M138 240 L84 150 M138 240 L138 150 M138 240 L192 150 M138 240 L246 150 M138 240 L300 150 M192 240 L84 150 M192 240 L138 150 M192 240 L192 150 M192 240 L246 150 M192 240 L300 150 M246 240 L84 150 M246 240 L138 150 M246 240 L192 150 M246 240 L246 150 M246 240 L300 150 M300 240 L84 150 M300 240 L138 150 M300 240 L192 150 M300 240 L246 150 M300 240 L300 150" stroke="#868e96" stroke-width="1" data-strokes="1" data-rough="0.5"/>
+  <path d="M84 150 L84 60 M84 150 L138 60 M84 150 L192 60 M84 150 L246 60 M84 150 L300 60 M138 150 L84 60 M138 150 L138 60 M138 150 L192 60 M138 150 L246 60 M138 150 L300 60 M192 150 L84 60 M192 150 L138 60 M192 150 L192 60 M192 150 L246 60 M192 150 L300 60 M246 150 L84 60 M246 150 L138 60 M246 150 L192 60 M246 150 L246 60 M246 150 L300 60 M300 150 L84 60 M300 150 L138 60 M300 150 L192 60 M300 150 L246 60 M300 150 L300 60" stroke="#1971c2" stroke-width="1.4" data-strokes="1" data-rough="0.5"/>
+  <rect x="71" y="317" width="26" height="26" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
+  <rect x="125" y="317" width="26" height="26" fill="#ffffff" data-fill="solid" data-rough="0.6"/>
+  <rect x="179" y="317" width="26" height="26" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
+  <rect x="233" y="317" width="26" height="26" fill="#1e1e1e" data-fill="solid" data-rough="0.6"/>
+  <rect x="287" y="317" width="26" height="26" fill="#ffffff" data-fill="solid" data-rough="0.6"/>
+  <circle cx="84" cy="240" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="138" cy="240" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="192" cy="240" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="246" cy="240" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="300" cy="240" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="84" cy="150" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="138" cy="150" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="192" cy="150" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="246" cy="150" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="300" cy="150" r="14" fill="#ffffff" data-fill="solid"/>
+  <circle cx="84" cy="60" r="14" fill="#ffec99" data-fill="solid"/>
+  <circle cx="138" cy="60" r="14" fill="#ffec99" data-fill="solid"/>
+  <circle cx="192" cy="60" r="14" fill="#ffec99" data-fill="solid"/>
+  <circle cx="246" cy="60" r="14" fill="#ffec99" data-fill="solid"/>
+  <circle cx="300" cy="60" r="14" fill="#ffec99" data-fill="solid"/>
+  <path d="M330 246 C340 246, 338 277.0, 346 285.0 C338 293.0, 340 324, 330 324" stroke-width="1.6"/>
+  <circle cx="366" cy="285.0" r="15" fill="#b2f2bb" data-fill="solid" stroke-width="1.6"/>
+  <text x="366" y="291.0" text-anchor="middle" font-size="21">1</text>
+  <path d="M330 156 C340 156, 338 187.0, 346 195.0 C338 203.0, 340 234, 330 234" stroke-width="1.6"/>
+  <circle cx="366" cy="195.0" r="15" fill="#b2f2bb" data-fill="solid" stroke-width="1.6"/>
+  <text x="366" y="201.0" text-anchor="middle" font-size="21">2</text>
+  <path d="M330 66 C340 66, 338 97.0, 346 105.0 C338 113.0, 340 144, 330 144" stroke-width="1.6"/>
+  <circle cx="366" cy="105.0" r="15" fill="#ffec99" data-fill="solid" stroke-width="1.6"/>
+  <text x="366" y="111.0" text-anchor="middle" font-size="21">3</text>
+  <text x="56" y="370" font-size="21">pixels</text>
+</svg>

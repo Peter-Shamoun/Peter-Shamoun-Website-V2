@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>AlphaEvolve: a family tree of code snippets, most crossed out, one survivor leading to a 4 by 4 matrix product done in 48 multiplications instead of 49</title>
+  <line x1="200" y1="76" x2="98" y2="112" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="200" y1="76" x2="200" y2="112" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="200" y1="76" x2="302" y2="112" stroke-width="2" stroke="#1971c2"/>
+  <line x1="98" y1="146" x2="62" y2="184" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="98" y1="146" x2="142" y2="184" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <line x1="302" y1="146" x2="244" y2="184" stroke-width="2" stroke="#1971c2"/>
+  <line x1="302" y1="146" x2="334" y2="184" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="172" y="40" width="56" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M180 52 l30 0 M180 62 l22 0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="70" y="112" width="56" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M78 124 l30 0 M78 134 l38 0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="172" y="112" width="56" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M180 124 l36 0 M180 134 l20 0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M176 114 L224 146 M224 114 L176 146" stroke="#e03131" stroke-width="2.2"/>
+  <rect x="274" y="112" width="56" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M282 124 l28 0 M282 134 l36 0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="34" y="184" width="56" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M42 196 l30 0 M42 206 l24 0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M38 186 L86 218 M86 186 L38 218" stroke="#e03131" stroke-width="2.2"/>
+  <rect x="114" y="184" width="56" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M122 196 l34 0 M122 206 l20 0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M118 186 L166 218 M166 186 L118 218" stroke="#e03131" stroke-width="2.2"/>
+  <rect x="216" y="184" width="56" height="36" fill="#b2f2bb" data-fill="solid" stroke-width="2.4"/>
+  <path d="M224 196 l34 0 M224 206 l26 0" stroke-width="1.4" data-strokes="1"/>
+  <rect x="306" y="184" width="56" height="36" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
+  <path d="M314 196 l30 0 M314 206 l36 0" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M310 186 L358 218 M358 186 L310 218" stroke="#e03131" stroke-width="2.2"/>
+  <path d="M244 222 C 244 250, 200 252, 190 268" stroke="#1971c2" stroke-width="2"/>
+  <polyline points="186,256 189,270 202,264" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <rect x="80" y="276" width="80" height="80" fill="#a5d8ff" data-fill="hachure" stroke-width="2"/>
+  <path d="M100 276 L100 356 M120 276 L120 356 M140 276 L140 356 M80 296 L160 296 M80 316 L160 316 M80 336 L160 336" stroke-width="1.4" data-strokes="1"/>
+  <text x="184" y="330" font-size="34" text-anchor="start">49</text>
+  <line x1="180" y1="330" x2="226" y2="312" stroke="#e03131" stroke-width="3"/>
+  <ellipse cx="282" cy="318" rx="40" ry="28" fill="#b2f2bb" data-fill="solid" stroke-width="2.2"/>
+  <text x="282" y="331" font-size="38" text-anchor="middle">48</text>
+</svg>

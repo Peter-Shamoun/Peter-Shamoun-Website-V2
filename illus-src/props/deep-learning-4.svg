@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: garage shelf</title>
+  <g opacity="0.7">
+  <line x1="34" y1="40" x2="34" y2="150" stroke-width="1.8"/>
+  <line x1="126" y1="40" x2="126" y2="150" stroke-width="1.8"/>
+  <line x1="34" y1="80" x2="126" y2="80" stroke-width="1.6"/>
+  <line x1="34" y1="120" x2="126" y2="120" stroke-width="1.6"/>
+  <rect x="42" y="56" width="30" height="24" stroke-width="1.2" fill="#ffd8a8" data-fill="solid" data-strokes="1"/>
+  <rect x="80" y="62" width="36" height="18" stroke-width="1.2" fill="#e9ecef" data-fill="solid" data-strokes="1"/>
+  <rect x="44" y="96" width="40" height="24" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <circle cx="104" cy="110" r="9" stroke-width="1.2" data-strokes="1"/>
+  </g>
+</svg>

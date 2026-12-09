@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Roadside prop: potted plant</title>
+  <g opacity="0.7">
+  <polygon points="64,150 96,150 102,118 58,118" stroke-width="1.5" fill="#ffd8a8" data-fill="solid"/>
+  <path d="M80 118 C 70 96, 56 90, 50 80" stroke-width="1.4" data-strokes="1"/>
+  <path d="M80 118 C 86 92, 100 84, 108 72" stroke-width="1.4" data-strokes="1"/>
+  <path d="M80 118 C 80 96, 78 80, 82 64" stroke-width="1.4" data-strokes="1"/>
+  <ellipse cx="50" cy="78" rx="8" ry="4" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <ellipse cx="108" cy="70" rx="8" ry="4" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  <ellipse cx="82" cy="62" rx="4" ry="8" stroke-width="1.2" fill="#b2f2bb" data-fill="solid" data-strokes="1"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Watson on Jeopardy!: a stack of servers at the middle podium, finishing $77,147 to $24,000 and $21,600</title>
+  <rect x="44" y="60" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="44" y="92" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="97" y="60" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="97" y="92" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="150" y="60" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="150" y="92" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="203" y="60" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="203" y="92" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="256" y="60" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="256" y="92" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="309" y="60" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <rect x="309" y="92" width="47" height="26" fill="#a5d8ff" data-fill="solid" stroke-width="1.4" data-strokes="1" data-rough="0.6"/>
+  <path d="M58 73 H77 M111 73 H130 M111 105 H130 M164 105 H183 M217 73 H236 M270 73 H289 M270 105 H289 M323 105 H342" stroke="#ffec99" stroke-width="3" data-strokes="1"/>
+  <line x1="36" y1="352" x2="364" y2="352" stroke="#868e96" stroke-width="1.4"/>
+  <circle cx="96.0" cy="186" r="20" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M60.0 272 C60.0 228, 74.0 212, 96.0 212 C118.0 212, 132.0 228, 132.0 272 Z" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M48 270 H144 L136 352 H56 Z" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="52" y="278" width="88" height="32" fill="#1e1e1e" data-fill="solid" stroke-width="1.6"/>
+  <text x="96.0" y="301" text-anchor="middle" font-size="18" fill="#ffffff">$24,000</text>
+  <rect x="168" y="170" width="64" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8"/>
+  <path d="M178 185 l0.1 0 M188 185 l0.1 0" stroke="#1971c2" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <path d="M200 185 H222" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="168" y="204" width="64" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8"/>
+  <path d="M178 219 l0.1 0 M188 219 l0.1 0" stroke="#1971c2" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <path d="M200 219 H222" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <rect x="168" y="238" width="64" height="30" fill="#e9ecef" data-fill="solid" stroke-width="1.8"/>
+  <path d="M178 253 l0.1 0 M188 253 l0.1 0" stroke="#1971c2" stroke-width="4" data-rough="0" data-strokes="1"/>
+  <path d="M200 253 H222" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+  <path d="M152 270 H248 L240 352 H160 Z" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="156" y="278" width="88" height="32" fill="#1e1e1e" data-fill="solid" stroke-width="1.6"/>
+  <text x="200.0" y="301" text-anchor="middle" font-size="20" fill="#ffec99">$77,147</text>
+  <circle cx="304.0" cy="186" r="20" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M268.0 272 C268.0 228, 282.0 212, 304.0 212 C326.0 212, 340.0 228, 340.0 272 Z" fill="#1e1e1e" data-fill="solid"/>
+  <path d="M256 270 H352 L344 352 H264 Z" fill="#ffd8a8" data-fill="solid"/>
+  <rect x="260" y="278" width="88" height="32" fill="#1e1e1e" data-fill="solid" stroke-width="1.6"/>
+  <text x="304.0" y="301" text-anchor="middle" font-size="18" fill="#ffffff">$21,600</text>
+</svg>

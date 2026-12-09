@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>Japan's Fifth Generation project: a grid of parallel logic processors, a Prolog-style rule, and ten years from 1982 to 1992</title>
+  <rect x="54" y="134" width="212" height="212" fill="#e9ecef" data-fill="hachure" data-gap="8"/>
+  <path d="M87 167 H137 M87 167 V217 M87 217 H137 M87 217 V267 M87 267 H137 M87 267 V317 M87 317 H137 M137 167 H187 M137 167 V217 M137 217 H187 M137 217 V267 M137 267 H187 M137 267 V317 M137 317 H187 M187 167 H237 M187 167 V217 M187 217 H237 M187 217 V267 M187 267 H237 M187 267 V317 M187 317 H237 M237 167 V217 M237 217 V267 M237 267 V317" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
+  <rect x="70" y="150" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M78 176 l0.1 0" stroke="#e03131" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="70" y="200" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M78 226 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="70" y="250" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M78 276 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="70" y="300" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M78 326 l0.1 0" stroke="#e03131" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="120" y="150" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M128 176 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="120" y="200" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M128 226 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="120" y="250" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M128 276 l0.1 0" stroke="#e03131" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="120" y="300" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M128 326 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="170" y="150" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M178 176 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="170" y="200" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M178 226 l0.1 0" stroke="#e03131" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="170" y="250" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M178 276 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="170" y="300" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M178 326 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="220" y="150" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M228 176 l0.1 0" stroke="#e03131" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="220" y="200" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M228 226 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="220" y="250" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M228 276 l0.1 0" stroke="#b2f2bb" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <rect x="220" y="300" width="34" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
+  <path d="M228 326 l0.1 0" stroke="#e03131" stroke-width="5" data-rough="0" data-strokes="1"/>
+  <g transform="rotate(-4 150 96)">
+  <rect x="70" y="70" width="176" height="50" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+  <text x="158" y="103" text-anchor="middle" font-size="20">ai(X) :- fast(X)</text>
+  </g>
+  <rect x="286" y="150" width="70" height="66" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <rect x="286" y="150" width="70" height="16" fill="#ffc9c9" data-fill="solid" stroke-width="2"/>
+  <text x="321" y="200" text-anchor="middle" font-size="20">1982</text>
+  <path d="M321 226 V262 M313 254 L321 263 L329 254" stroke-width="2"/>
+  <rect x="286" y="272" width="70" height="66" fill="#ffffff" data-fill="solid" stroke-width="2"/>
+  <rect x="286" y="272" width="70" height="16" fill="#ffc9c9" data-fill="solid" stroke-width="2"/>
+  <text x="321" y="322" text-anchor="middle" font-size="20">1992</text>
+</svg>

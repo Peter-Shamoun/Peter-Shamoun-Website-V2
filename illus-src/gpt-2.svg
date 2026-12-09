@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <title>GPT-2: a newspaper clipping asking whether the model is too dangerous to release, with a padlock on the weights</title>
+  <g transform="rotate(-4 200 200)">
+  <polygon points="68,66 332,66 332,322 322,316 311,328 299,328 285,319 272,319 262,319 250,325 234,319 219,319 202,319 188,316 178,328 161,328 145,325 127,322 109,322 96,322 86,322 71,322 68,319 68,330" fill="#ffec99" data-fill="solid" data-rough="1"/>
+  <line x1="86" y1="84" x2="314" y2="84" stroke-width="2.6" data-strokes="1"/>
+  <line x1="86" y1="90" x2="314" y2="90" stroke-width="1.2" data-strokes="1"/>
+  <text x="314" y="79" font-size="18" text-anchor="end" fill="#868e96">Feb 2019</text>
+  <text x="200" y="126" font-size="32" text-anchor="middle">too dangerous</text>
+  <text x="200" y="162" font-size="32" text-anchor="middle">to release?</text>
+  <line x1="86" y1="178" x2="314" y2="178" stroke-width="1.4" data-strokes="1"/>
+  <line x1="88" y1="196" x2="200" y2="196" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <line x1="88" y1="210" x2="200" y2="210" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <line x1="88" y1="224" x2="200" y2="224" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <line x1="88" y1="238" x2="160" y2="238" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <line x1="88" y1="252" x2="200" y2="252" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <line x1="88" y1="266" x2="200" y2="266" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <line x1="88" y1="280" x2="200" y2="280" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <line x1="88" y1="294" x2="160" y2="294" stroke="#868e96" stroke-width="1.6" data-rough="1.4" data-strokes="1"/>
+  <rect x="214" y="188" width="100" height="112" stroke-width="1.6" data-strokes="1"/>
+  <path d="M246 236 L246 222 C 246 204, 282 204, 282 222 L282 236" stroke-width="3"/>
+  <rect x="236" y="234" width="56" height="46" fill="#ffd8a8" data-gap="5"/>
+  <circle cx="264" cy="252" r="5" fill="#1e1e1e" data-fill="solid" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
+  <line x1="264" y1="256" x2="264" y2="268" stroke-width="2.6" data-rough="0.4" data-strokes="1"/>
+  </g>
+  <rect x="44" y="48" width="64" height="24" fill="#e9ecef" data-fill="solid" stroke="#868e96" stroke-width="1.4" transform="rotate(-30 76 60)" data-strokes="1"/>
+  <rect x="294" y="42" width="64" height="24" fill="#e9ecef" data-fill="solid" stroke="#868e96" stroke-width="1.4" transform="rotate(24 326 54)" data-strokes="1"/>
+</svg>

@@ -25,7 +25,8 @@ export class Readout {
     this.cmpEl = root.querySelector(".compare");
     this.box = root.querySelector(".gauge-art");
     this.maxRange = Math.max(...stops.map((s) => s.range || 15));
-    this.last = { year: null, flop: null, near: -1, max: -1 };
+    // what the HTML already shows counts as written, so the first render doesn't repaint it
+    this.last = { year: this.yearEl.textContent, flop: null, near: -1, max: -1 };
     this.cur = { year: stops[0].year || 0, log: FLOP_MIN, max: stops[0].range || 15 };
     this.hold = null;
     this.tw = null;

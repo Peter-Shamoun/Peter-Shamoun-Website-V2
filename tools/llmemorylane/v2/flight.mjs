@@ -19,7 +19,7 @@ const Q = arg("query", "");
 mkdirSync(OUT, { recursive: true });
 
 const srv = await serve(0);
-const URL = srv.base + "v2/" + Q;
+const URL = srv.base + (process.env.LLML_PATH ?? "v2/") + Q;
 const browser = await pw.chromium.launch({ args: ["--enable-gpu-rasterization", "--ignore-gpu-blocklist"] });
 const results = [];
 

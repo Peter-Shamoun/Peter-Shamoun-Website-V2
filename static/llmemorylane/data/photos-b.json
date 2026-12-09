@@ -236,5 +236,22 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:RiemannPrim1859.djvu",
   "retrieved": "2026-12-09",
   "alt": "A printed German page from November 1859 introducing Riemann's note on the number of primes, ending with Euler's product formula."
+ },
+ {
+  "id": "bayes-nets",
+  "milestone": "bayes-nets",
+  "file": "bayes-nets-640.webp",
+  "file_1280": "bayes-nets.webp",
+  "w": 640,
+  "h": 458,
+  "w_1280": 1280,
+  "h_1280": 915,
+  "caption": "Judea Pearl explaining a graphical-models poster at NIPS 2013, 25 years after his book",
+  "author": "Better Than Bacon",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Judea_Pearl_at_NIPS_2013_(11781981594).jpg",
+  "retrieved": "2026-12-09",
+  "alt": "Judea Pearl, grey-haired in glasses and a striped tie, talks to a crowd in front of a UCLA poster titled Graphical Models for Inference with Missing Data."
  }
 ]

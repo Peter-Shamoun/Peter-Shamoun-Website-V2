@@ -351,3 +351,7 @@ body.free .resume { display: inline-block; }
 .r-cue { position: sticky; bottom: -18px; margin: 0 -24px -18px; padding: 26px 0 8px; text-align: center; font: 15px var(--hand); color: #c2410c; background: linear-gradient(rgba(251, 250, 246, 0), var(--paper) 55%); pointer-events: none; opacity: 0; transition: opacity .2s; }
 .reader.below .r-cue { margin: 0 -16px -14px; bottom: -14px; }
 .reader.more-below .r-cue { opacity: 1; }
+
+/* roadside props: quiet, behind the cards */
+.props { position: absolute; left: 0; top: 0; }
+.prop { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; max-width: none; pointer-events: none; opacity: .85; }

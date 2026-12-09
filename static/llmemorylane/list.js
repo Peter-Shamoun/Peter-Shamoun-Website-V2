@@ -4,7 +4,17 @@
 import { esc } from "./world.js";
 import { creditHTML } from "./photo.js";
 
-export function buildList(ol, stops, photos, { focus, blur }) {
+// Built just after the first paint (it is ~700 elements that nobody sees), unless a keyboard user
+// gets there first: the list's `current` remembers the stop until then.
+export function buildList(ol, stops, photos, handlers) {
+  let api = null, want = -1;
+  const make = () => { if (!api) { api = build(ol, stops, photos, handlers); if (want >= 0) api.current(want); } };
+  (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(make, { timeout: 1500 });
+  ol.closest("section").addEventListener("focusin", make, { once: true });
+  return { current(i) { want = i; if (api) api.current(i); }, build: make };
+}
+
+function build(ol, stops, photos, { focus, blur }) {
   const html = stops.map((s, i) => {
     const e = s.raw, p = photos.get(e.id);
     const text = e.text ?? (e.line && e.size === "small" ? e.line : e.blurb);

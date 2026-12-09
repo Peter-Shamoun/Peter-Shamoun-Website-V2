@@ -26,6 +26,10 @@ export class World {
     this.chunks = [];
     this.labels = [];
     this.drawGround();
+    this.propLayer = document.createElement("div");
+    this.propLayer.className = "props";
+    root.appendChild(this.propLayer);
+    this.props = [];
     this.layer = document.createElement("div");
     this.layer.className = "cards";
     root.appendChild(this.layer);
@@ -169,6 +173,7 @@ export class World {
       if (on !== ch.on) { ch.on = on; ch.el.style.display = on ? "" : "none"; }
     }
     this.eraLabels(view.z);
+    this.updateProps(view, vx0, vx1, vy0, vy1);
     for (const it of items) {
       const e = view.z * it.k;
       const vis = e >= LOD.show && Math.abs(it.x - view.x) < ex + it.R && Math.abs(it.y - view.y) < ey + it.R;
@@ -233,6 +238,79 @@ export class World {
       if (n < pieces.length) this.lightT = setTimeout(next, 1100 / 30);
     };
     this.lightT = setTimeout(next, 1500);
+  }
+
+  // ---------- roadside life: illus-2's era props scattered along the verge ----------
+  // Seeded, era-matched, clear of cards, labels and the title; shown only between 14 and 900 px tall
+  // on screen (level of detail) and built only near the viewport (virtualised).
+  setProps(meta) {
+    const list = (meta && Array.isArray(meta.props) ? meta.props : []).filter((p) => p && p.file && p.era && p.w && p.h);
+    if (!list.length) return;
+    const byEra = {};
+    for (const p of list) (byEra[p.era] = byEra[p.era] || []).push(p);
+    const { road, items, eras } = this.map;
+    const r = rng(1957);
+    const eraAt = (j) => { for (const e of eras) if (j >= e.from && j <= e.to) return e.id; return eras[eras.length - 1].id; };
+    const labels = [];
+    for (const lb of this.labels) { const L = lb.L, len = L.text.length * L.fs * 0.55; labels.push({ x: L.x + Math.cos(L.a) * len / 2, y: L.y + Math.sin(L.a) * len / 2, r: len / 2 + L.fs }); }
+    const tb = this.titleBox;
+    let acc = 0, side = 1;
+    const out = [];
+    for (let j = 1; j < road.length; j++) {
+      const p = road[j], q = road[j - 1];
+      acc += Math.hypot(p.x - q.x, p.y - q.y);
+      if (acc < p.u * 0.22) continue;
+      acc = r() * p.u * 0.12;
+      if (r() < 0.15) continue; // sparse
+      const pool = byEra[eraAt(j)];
+      if (!pool) continue;
+      const pr = pool[Math.floor(r() * pool.length)];
+      side = r() < 0.7 ? -side : side;
+      const hgt = p.u * (0.26 + r() * 0.1), sc = hgt / pr.h, wid = pr.w * sc;
+      const rad = Math.max(wid, hgt) * 0.6;
+      // try the verge first, then further out into the district
+      let spot = null;
+      for (const reach of [0.2, 0.42, 0.7, 0.95]) {
+        const off = p.u * (reach + r() * 0.08) + wid * 0.3;
+        const gx = p.x - Math.sin(p.th) * off * side, gy = p.y + Math.cos(p.th) * off * side; // ground point
+        const cx = gx, cy = gy - hgt * 0.5;
+        // clear of every card's actual sheet (landscape 1060 x 680 or portrait 440 x 960, plus a margin)
+        const hitsCard = items.some((it) => {
+          const dx = cx - it.x, dy = cy - it.y, c = Math.cos(it.rot), sn = Math.sin(it.rot);
+          const lx = Math.abs(c * dx + sn * dy) / it.k, ly = Math.abs(-sn * dx + c * dy) / it.k, m = (rad / it.k) + 12;
+          return (lx < 530 + m && ly < 380 + m) || (lx < 220 + m && ly < 480 + m);
+        });
+        if (hitsCard || labels.some((l) => Math.hypot(l.x - cx, l.y - cy) < l.r + rad)) continue;
+        if (tb && cx + rad > tb.x0 && cx - rad < tb.x1 && cy + rad > tb.y0 && cy - rad < tb.y1) continue;
+        let onRoad = false; // a bend may bring the road back near
+        for (let k = Math.max(0, j - 60); k < Math.min(road.length, j + 60) && !onRoad; k += 2) onRoad = Math.hypot(road[k].x - cx, road[k].y - cy) < road[k].u * 0.11 + rad * 0.7;
+        if (onRoad || out.some((o) => Math.hypot(o.cx - cx, o.cy - cy) < o.rad + rad)) continue;
+        spot = { gx, gy, cx, cy };
+        break;
+      }
+      if (!spot) continue;
+      const { gx, gy, cx, cy } = spot;
+      const ay = (pr.anchor_y || pr.h) * sc;
+      out.push({ file: pr.file, name: pr.name || "", x: gx - wid / 2, y: gy - ay, w: wid, h: pr.h * sc, cx, cy, rad, rot: (p.th + 0.36) * 0.42, el: null });
+    }
+    this.props = out;
+  }
+
+  updateProps(view, vx0, vx1, vy0, vy1) {
+    // far views (a 1943 card under 40 px) show no props at all: the map reads as a map
+    for (const p of this.props) {
+      const px = p.h * view.z;
+      const on = view.z * UNIT > 40 && px > 14 && px < 900 && p.cx + p.rad > vx0 && p.cx - p.rad < vx1 && p.cy + p.rad > vy0 && p.cy - p.rad < vy1;
+      if (on && !p.el) {
+        const im = new Image();
+        im.alt = ""; im.decoding = "async"; im.draggable = false;
+        im.className = "prop";
+        im.width = Math.round(p.w); im.height = Math.round(p.h);
+        im.style.transform = `translate(${f1(p.x)}px,${f1(p.y)}px) rotate(${p.rot.toFixed(3)}rad)`;
+        im.onerror = () => { im.remove(); p.el = null; p.dead = true; };
+        if (!p.dead) { im.src = ROOT + "illus/" + p.file; this.propLayer.appendChild(im); p.el = im; }
+      } else if (!on && p.el) { p.el.remove(); p.el = null; }
+    }
   }
 
   setBox(box) {

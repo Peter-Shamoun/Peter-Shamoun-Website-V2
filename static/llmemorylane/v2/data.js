@@ -59,7 +59,8 @@ export async function loadAll() {
   }
   const photos = new Map();
   for (const p of [...list(pa, "photos"), ...list(pb, "photos")]) {
-    if (p && p.id && p.file && !photos.has(p.id)) photos.set(p.id, p);
+    const key = p && (p.milestone || p.id); // a record may carry its own id and name the milestone
+    if (key && p.file && !photos.has(key)) photos.set(key, p);
   }
   return { events, eras: list(eras, "eras"), extent: extent && typeof extent === "object" ? extent : {}, photos };
 }

@@ -90,7 +90,7 @@ export class World {
         path(line(a.x, a.y, a.x + (dx / d) * reach, a.y + (dy / d) * reach, it.i + 3, { rough: 0.6, once: true }), { "stroke-width": 1.4, "stroke-dasharray": "4 5", "vector-effect": "non-scaling-stroke" }, g);
         el("circle", { cx: f1(a.x), cy: f1(a.y), r: f1(pu * 0.045), class: "stone" }, g);
         path(ellipse(a.x, a.y, pu * 0.09, pu * 0.09, it.i + 11, { once: true }), { "stroke-width": 1.6, "vector-effect": "non-scaling-stroke" }, g);
-        const t = el("text", { x: f1(a.x - (dx / d) * pu * 0.16), y: f1(a.y - (dy / d) * pu * 0.16 + pu * 0.03), "font-size": f1(pu * 0.085), "text-anchor": "middle", class: "post-year" }, g);
+        const t = el("text", { x: f1(a.x - (dx / d) * pu * 0.13), y: f1(a.y - (dy / d) * pu * 0.13 + pu * 0.018), "font-size": f1(pu * 0.05), "text-anchor": "middle", class: "post-year" }, g);
         t.textContent = st.year || "";
       }
     }
@@ -242,8 +242,10 @@ export class World {
 
   // A photograph in a pen-drawn frame, its caption and credit written underneath.
   photo(card, fig, p) {
-    const F = this.box.pic, capH = this.box.portrait ? 74 : 86;
-    const a = p.w && p.h ? p.w / p.h : 0.92;
+    const F = this.box.pic, a = p.w && p.h ? p.w / p.h : 0.92;
+    // room for the caption (Virgil, ~9.5 px a character) and the credit line under the photo
+    const capW = Math.max(F * 0.8, Math.min(F, (F - 120) * a));
+    const capH = 34 + Math.ceil(((p.caption || "").length * 9.5) / capW) * 25;
     let w = Math.min(F, (F - capH) * a), h = w / a;
     const x = (F - w) / 2, y = Math.max(0, (F - capH - h) / 2);
     fig.classList.add("is-photo");

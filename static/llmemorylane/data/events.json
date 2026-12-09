@@ -217,7 +217,7 @@
     "short": "Perceptrons",
     "kicker": "Marvin Minsky & Seymour Papert · MIT Press",
     "text": "Marvin Minsky and Seymour Papert proved what one-layer perceptrons can't do, like telling whether a shape is connected, and guessed that more layers would be \"sterile\". Money and students moved to symbolic AI. Rosenblatt died in a boating accident in 1971, on his 43rd birthday.",
-    "more": "XOR, the two-input case of parity, is the example everyone remembers. The theorems were correct and still are. What stung was the hunch near the end, where the authors call it an important problem to confirm or reject their \"intuitive judgment\" that the multilayer extension would be sterile. It wasn't. In Kyiv, Alexey Ivakhnenko had been growing deep networks one layer at a time since 1965, and Amari trained a multilayer one by gradient descent in 1967, but neither reached American labs, which took up backprop in 1986. Rosenblatt never answered at length. Whether the book caused the first AI winter, or just happened to be standing nearby, is still argued over.",
+    "more": "XOR, the two-input case of parity, is the example everyone remembers. The theorems were correct and still are. What stung was the hunch near the end, where the authors call it an important problem to confirm or reject their \"intuitive judgment\" that the multilayer extension would be sterile. It wasn't. In Kyiv, Alexey Ivakhnenko had been growing deep networks one layer at a time since 1965, and Amari's group trained a multilayer one by gradient descent in 1967, but neither caught on in American labs, which took up backprop in 1986. Rosenblatt never answered at length. Whether the book caused the first AI winter, or just happened to be standing nearby, is still argued over.",
     "why": "One book's proofs tipped funding and students toward symbolic AI for about fifteen years.",
     "era": "golden-age",
     "kind": "book",
@@ -377,7 +377,7 @@
     "short": "backprop",
     "kicker": "Rumelhart, Hinton & Williams · \"Learning representations by back-propagating errors\", Nature",
     "text": "Four pages in Nature showed how to train hidden layers. Run the network forward, measure the error, then use the chain rule to pass the blame back through every weight. Rumelhart, Hinton and Williams didn't invent the maths. They got people using it.",
-    "more": "Seppo Linnainmaa's 1970 master's thesis described reverse-mode automatic differentiation, the general algorithm, and Paul Werbos proposed applying it to neural networks in 1974. In 1967 Shun-ichi Amari used stochastic gradient descent, Herbert Robbins and Sutton Monro's 1951 idea, to train adaptive classifiers, including one with more than one learned layer. The paper's best demo was a family-tree network, 720 weights by Epoch AI's count, shown facts about two families, one English and one Italian. Nobody told it about nationality or generations, yet some hidden units came to encode exactly those. In 2024 Hinton shared the Nobel Prize in Physics with John Hopfield.",
+    "more": "Seppo Linnainmaa's 1970 master's thesis described reverse-mode automatic differentiation, the general algorithm, and Paul Werbos applied it to neural networks in 1982; whether his 1974 thesis already did is still argued. In 1967 Shun-ichi Amari proposed training multilayer classifiers with stochastic gradient descent, Herbert Robbins and Sutton Monro's 1951 idea, and his student Saito trained one with two learned layers. The paper's best demo was a family-tree network, 720 weights by Epoch AI's count, shown facts about two families, one English and one Italian. Nobody told it about nationality or generations, yet some hidden units came to encode exactly those. In 2024 Hinton shared the Nobel Prize in Physics with John Hopfield.",
     "why": "Nearly every network on the rest of this map trains with it.",
     "era": "expert-systems",
     "kind": "paper",
@@ -419,8 +419,8 @@
     "title": "Bayesian networks",
     "short": "Bayesian networks",
     "kicker": "Judea Pearl · Probabilistic Reasoning in Intelligent Systems, UCLA",
-    "text": "Expert systems broke on uncertainty: rules said yes or no, and the world said probably. Judea Pearl's 1988 book showed how to store a joint probability as a network of local dependencies, and how to update every belief when new evidence arrives.",
-    "more": "Pearl, at UCLA, called them Bayesian networks. Writing out the full distribution over 30 yes-or-no variables takes about a billion numbers; a sparse network of small local tables can need a few hundred. His belief propagation passes messages along the links, exactly on trees and approximately elsewhere, and it turned up again inside the turbo codes that phones use. Hidden Markov models, the engine of Jelinek's speech recognisers, are a special case. Probabilistic robotics, which steered Stanley across the desert, grew from the same maths. Pearl went on to build a mathematics of cause and effect, and won the 2011 Turing Award.",
+    "text": "Expert systems scored uncertainty ad hoc, as MYCIN's certainty factors did, and broke as clues piled up. Judea Pearl's 1988 book showed how to store a joint probability as a network of local dependencies, and how to update every belief when new evidence arrives.",
+    "more": "Pearl, at UCLA, called them Bayesian networks. Writing out the full distribution over 30 yes-or-no variables takes about a billion numbers; a sparse network of small local tables can need a few hundred. His belief propagation passes messages along the links, exactly on trees and approximately elsewhere, and it turned up again inside the turbo codes that 3G and 4G phones use. Hidden Markov models, the engine of Jelinek's speech recognisers, are a special case. Probabilistic robotics, which steered Stanley across the desert, grew from the same maths. Pearl went on to build a mathematics of cause and effect, and won the 2011 Turing Award.",
     "why": "AI learned to say \"probably\", and speech recognisers, spam filters and self-driving cars inherited the maths.",
     "era": "winter-2",
     "kind": "book",
@@ -506,7 +506,7 @@
     "short": "TD-Gammon",
     "kicker": "Gerald Tesauro · IBM Thomas J. Watson Research Center",
     "text": "Gerald Tesauro let a small network play backgammon against itself and learn from one signal: how much its guess about who was winning changed between moves. No expert rules went in. It came close to the best humans, then changed how they open.",
-    "more": "Arthur Samuel's checkers program had learned this way on an IBM 701 in 1959, nudging its board evaluation toward what it predicted a few moves later, and IBM credits his paper with the phrase \"machine learning\". TD-Gammon's network had 80 hidden units and about 25,000 weights, and version 2.1 trained on roughly 1.5 million games against itself. For opening rolls of 2-1, 4-1 and 5-1 it split its back checkers instead of making the textbook \"slot\", and experts now play it that way. Kit Woolsey, one of the strongest players around, said its positional judgment was better than his.",
+    "more": "Arthur Samuel's checkers program had learned this way on an IBM 704 from 1955, nudging its board evaluation toward what it predicted a few moves later, and IBM credits his 1959 paper with the phrase \"machine learning\". TD-Gammon's network had 80 hidden units and about 25,000 weights, and version 2.1 trained on roughly 1.5 million games against itself. For opening rolls of 2-1, 4-1 and 5-1 it split its back checkers instead of making the textbook \"slot\", and experts now play it that way. Kit Woolsey, one of the strongest players around, said its positional judgment was better than his.",
     "why": "AlphaGo added tree search and human games to the same two ingredients, self-play and a learned sense of who is winning, with roughly a hundred million times the compute.",
     "era": "winter-2",
     "kind": "model",
@@ -543,6 +543,10 @@
       {
         "label": "Samuel, \"Some Studies in Machine Learning Using the Game of Checkers\", IBM J. R&D (1959)",
         "url": "https://ieeexplore.ieee.org/document/5392560"
+      },
+      {
+        "label": "Samuel, \"Some Studies in Machine Learning Using the Game of Checkers\", IBM J. R&D (1959), PDF",
+        "url": "https://people.cs.umass.edu/~barto/courses/cs687/Samuel.pdf"
       }
     ]
   },
@@ -1077,7 +1081,7 @@
     "short": "ResNet",
     "kicker": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun · Microsoft Research Asia",
     "text": "Past a certain depth, adding layers made networks worse, even on their training data. Kaiming He's team at Microsoft Research Asia had each block learn a correction and add its input back on. Their 152-layer network won ImageNet 2015 with a top-5 error of 3.57%.",
-    "more": "It won best paper at CVPR 2016. Seven months earlier, Rupesh Srivastava, Klaus Greff and Jürgen Schmidhuber at IDSIA had trained networks hundreds of layers deep with highway networks, whose shortcuts open and close under learned gates. ResNet's shortcut is the same path with the gate taken off, and it proved simpler to scale. The authors also trained a 1,202-layer network on CIFAR-10, just to see. It trained fine and did slightly worse than a 110-layer one, probably from overfitting. In 2025 Nature ranked the paper the most-cited of the century, at somewhere between 100,000 and 250,000 citations depending on the database.",
+    "more": "It won best paper at CVPR 2016. Seven months earlier, Rupesh Srivastava, Klaus Greff and Jürgen Schmidhuber at IDSIA had trained highway networks, whose shortcuts open and close under learned gates, up to 100 layers deep in the paper's experiments. ResNet's shortcut is the same path with the gate taken off, and it proved simpler to scale. The authors also trained a 1,202-layer network on CIFAR-10, just to see. It trained fine and did slightly worse than a 110-layer one, probably from overfitting. In 2025 Nature ranked the paper the most-cited of the century, at somewhere between 100,000 and 250,000 citations depending on the database.",
     "why": "Every transformer block still adds its input back, exactly as ResNet did.",
     "era": "deep-learning",
     "kind": "paper",
@@ -1206,7 +1210,7 @@
     "short": "the transformer",
     "kicker": "Ashish Vaswani and seven co-authors · \"Attention Is All You Need\", Google",
     "text": "Eight Google researchers took the recurrent network out of translation. In self-attention, each word scores its match with every other word and takes a weighted mix of their vectors. Every position is computed at once, which keeps GPUs busy. It's the T in GPT.",
-    "more": "Each layer runs eight attention heads side by side, so different heads can track different relations, and the model adds sine-wave position signals because attention by itself ignores word order. The cost grows with the square of the input length, which is why long context is still expensive. The big model trained in 3.5 days on eight GPUs and set records in English–German and English–French. In 2020 Google's Vision Transformer cut images into 16-by-16-pixel patches and read them like words. All eight authors are listed as equal contributors, and every one left Google within a few years.",
+    "more": "Each layer runs several attention heads side by side (eight in the base model, 16 in the big one), so different heads can track different relations, and the model adds sine-wave position signals because attention by itself ignores word order. The cost grows with the square of the input length, which is why long context is still expensive. The big model trained in 3.5 days on eight GPUs and set records in English–German and English–French. In 2020 Google's Vision Transformer cut images into 16-by-16-pixel patches and read them like words. All eight authors are listed as equal contributors, and every one left Google within a few years.",
     "why": "It became the backbone of almost every language model after 2018, and by the mid-2020s of most image and video models too.",
     "era": "attention",
     "kind": "paper",

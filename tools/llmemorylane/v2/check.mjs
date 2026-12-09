@@ -14,7 +14,7 @@ let AXE = null;
 try { AXE = readFileSync(new URL("../tests/node_modules/axe-core/axe.min.js", import.meta.url), "utf8"); } catch { /* axe optional */ }
 
 const srv = await serve(0);
-const URL0 = srv.base + "v2/";
+const URL0 = srv.base + (process.env.LLML_PATH ?? "v2/"); // LLML_PATH= after the release swap
 const browser = await pw.chromium.launch();
 let failed = 0;
 const ok = (m) => console.log("  ok   " + m);
@@ -122,7 +122,7 @@ console.log("\ndesktop 1440x900");
   await page.evaluate(() => document.activeElement.blur());
   // animated drawings: the framed stop only
   const animId = await page.evaluate(async () => {
-    const list = await (await fetch("../illus/anim.json")).json();
+    const list = await (await fetch((location.pathname.includes("/v2/") ? "../" : "") + "illus/anim.json")).json();
     return window.LLMemoryLane.ids.find((id) => list.includes(id) && !window.LLMemoryLane.hasPhoto(id));
   });
   if (animId) {

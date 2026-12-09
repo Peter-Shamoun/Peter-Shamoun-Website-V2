@@ -8,7 +8,7 @@ import { extname, join, normalize, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const ROOT = resolve(here, "../../../static");
+export const ROOT = process.env.LLML_STATIC ? resolve(process.env.LLML_STATIC) : resolve(here, "../../../static");
 
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",

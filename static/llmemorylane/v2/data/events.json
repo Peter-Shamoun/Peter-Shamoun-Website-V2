@@ -1973,7 +1973,7 @@
     "title": "A claimed proof of the Riemann hypothesis",
     "short": "the Riemann claim",
     "kicker": "Levent Alpöge, working with Claude · Anthropic",
-    "text": "Levent Alpöge, a number theorist on leave from Harvard, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean, about 17 million lines; a 76,000-line rewrite followed five days later. No human-readable proof exists yet.",
+    "text": "Levent Alpöge, a Harvard number theorist, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" He released it only as Lean, about 17 million lines; a 76,000-line rewrite followed five days later. No human-readable proof exists yet.",
     "more": "Six weeks earlier an OpenAI model had claimed that every nontrivial zeta zero has real part between 1/8 and 7/8, a strip nobody had managed. Lean accepts that proof; no journal has reviewed it. The Lean FRO and the Mathlib Initiative certified Alpöge's proof on 21 November, and Rubinstein and Sutherland checked Luke Sernau's short version. The Clay Institute has declared nothing solved. OpenAI's Lean-formalised Navier–Stokes blow-up needs an outside force, and its Lean and written proofs disagree in places, though Zhen Lei and Xiao Ren have posted a simplified, self-contained proof of it. Alpöge and Tristan Buckmaster's no-force claim can't yet be fully checked. OpenAI's claimed 4D Poincaré disproof passes Lean's comparator check, Qiuyu Ren reports, but is unreviewed.",
     "why": "For the first time, the most famous open problem in mathematics has a proof that a machine accepts and people cannot yet follow.",
     "era": "scale",

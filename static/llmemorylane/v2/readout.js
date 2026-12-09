@@ -96,8 +96,7 @@ export class Readout {
     this.recG = el("g", { class: "record" }, s);
     path(line(0, by - 4, 0, by + bh + 2, 9, { rough: 0.4, once: true }), { "stroke-width": 1.4, "stroke-dasharray": "3 3" }, this.recG);
     this.recLab = el("text", { x: -4, y: by - 4, "text-anchor": "end", class: "rec-label" }, this.recG);
-    // what "record" means (record_basis), in small type under the bar
-    this.recBasis = el("text", { x: -4, y: by + bh + 11, "text-anchor": "end", class: "rec-basis" }, this.recG);
+
     // the needle
     this.needle = el("g", { class: "needle" }, s);
     path(line(0, by - 3, 0, by + bh + 3, 5, { rough: 0.5 }), { "stroke-width": 2.2 }, this.needle);
@@ -197,11 +196,21 @@ export class Readout {
     if (rec != null && N.type !== "intro") {
       const rx = Math.min(bx + bw, bx + ((rec - FLOP_MIN) / (max - FLOP_MIN)) * bw);
       this.recG.setAttribute("transform", `translate(${rx.toFixed(1)} 0)`);
+      // on a narrow gauge, drop the basis (and then "then") rather than run out of the box
+      if (this.fitRec) {
+        this.fitRec = false;
+        const room = Math.max(rx - bx, bx + bw - rx) - 6;
+        const tsp = this.recLab.querySelector(".rec-basis");
+        try {
+          if (tsp && this.recLab.getComputedTextLength() > room) { tsp.textContent = "· biggest known run"; if (this.recLab.getComputedTextLength() > room) tsp.remove(); }
+          if (this.recLab.getComputedTextLength() > room) this.recLab.firstChild.textContent = this.recLab.firstChild.textContent.replace("record then: ", "record: ");
+        } catch (err) { /* not laid out yet */ }
+      }
       // labels hang left of the mark, or right of it when it sits near the start of the bar
       const side = rx - bx < bw * 0.45 ? "start" : "end";
       if (side !== this.recSide) {
         this.recSide = side;
-        for (const t of [this.recLab, this.recBasis]) { t.setAttribute("text-anchor", side); t.setAttribute("x", side === "end" ? -4 : 4); }
+        this.recLab.setAttribute("text-anchor", side); this.recLab.setAttribute("x", side === "end" ? -4 : 4);
       }
       this.recG.style.opacity = rec - log > 0.15 ? 1 : 0;
     } else this.recG.style.opacity = 0;
@@ -219,12 +228,18 @@ export class Readout {
       this.last.near = nearKey;
       this.eraEl.textContent = this.pin ? this.pin.era : ERAS[D.era].name;
       this.root.classList.toggle("grey", D.estimated || D.undisclosed);
+      // "record then: GPT-4", and in small type what the record is: record_basis, shortened
       this.recLab.textContent = D.recName ? `record then: ${D.recName}${D.recGuess ? " (a guess)" : ""}` : "";
-      this.recBasis.textContent = D.recName && D.recBasis ? `record: ${D.recBasis.replace(/^largest/, "biggest")}` : "";
+      if (D.recName && D.recBasis) {
+        const basis = D.recBasis.replace(/^largest known neural-network training run/, "biggest known neural-net run");
+        el("tspan", { class: "rec-basis", dx: 5 }, this.recLab).textContent = `· ${basis}`;
+      }
+      this.fitRec = true;
       const v = D.gaugeLog == null ? FLOP_MIN : D.gaugeLog;
       this.box.setAttribute("aria-valuemax", String(D.range || 27));
       this.box.setAttribute("aria-valuenow", v.toFixed(1));
-      this.box.setAttribute("aria-valuetext", D.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${D.type === "event" && D.estimated ? ", held from the last model" : ""}`);
+      this.box.setAttribute("aria-valuetext", (D.undisclosed ? "not disclosed" : D.gaugeLog == null ? "nothing trained yet" : `${flopWords(v)}${D.estimated ? ", held from the last model" : ""}`) +
+        (D.recName && D.recLog != null ? `; record then: ${D.recName}, ${flopWords(D.recLog)}${D.recBasis ? ` (${D.recBasis})` : ""}` : ""));
       this.root.classList.toggle("frost", !!(ERAS[D.era] && ERAS[D.era].cold));
       this.cmpEl.textContent = this.pin ? this.pin.cmp || "" : this.comparison(D);
     }

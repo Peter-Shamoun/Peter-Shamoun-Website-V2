@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 let pw; try { pw = require("playwright"); } catch { pw = require("/opt/node-tools/node_modules/playwright"); }
 
 const srv = await serve(0);
-const url = srv.base + "v3/";
+const url = srv.base + (process.env.LLML_V3_PATH ?? "v3/");
 const browser = await pw.chromium.launch();
 let bad = 0;
 for (const [name, view, net] of [

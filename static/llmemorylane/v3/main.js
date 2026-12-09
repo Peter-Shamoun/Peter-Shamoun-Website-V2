@@ -7,16 +7,21 @@
 // the track eases gently onto it; ←/→ and Space step picture to picture.
 // Per frame we write one transform (the track), the year, and a class on the centred stop.
 //
-// Data: v3/data/events.json and v3/data/markers.json (each falls back to ../data/ if missing),
-// photos from ../data/photos-*.json, and an optional include.json list of ids.
+// Data: data/events.json and data/markers.json beside this page (events fall back to the shared
+// data/ if missing), photos from the shared data/photos-*.json, and an optional include.json.
 
-import { flopHTML, compare } from "../format.js";
+import { flopHTML, compare } from "./format.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const touchFirst = matchMedia("(hover: none) and (pointer: coarse)");
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// Where the shared files (illus/, photos/, data/photos-*.json) live, seen from this page, and
+// where to send a deep link to a stop this page doesn't have. release.sh rewrites both lines
+// when v3 moves up to /llmemorylane/ (SHARED becomes "", OLDER becomes "v2/").
+export const SHARED = "../";
+export const OLDER = null;
 const START = 1943;
 const MAT = 2 * (5 + 1.5); // the frame: 5 px white mat + 1.5 px ink border, each side // the title says "1943 to now"; the lead-in and the ending count from here
 
@@ -32,8 +37,8 @@ const dateText = (d) => {
 };
 // One short line: an explicit `line` if the data has one, else the first sentence of `text`.
 const lineOf = (e) => e.line || (e.text.match(/^.+?[.!?](?=\s|$)/) || [e.text])[0];
-const illusURL = (e) => { const f = e.illus || e.id; return /[/.]/.test(f) ? f : `../illus/${f}.svg`; };
-const photoURL = (f) => (f.includes("/") ? f : "../photos/" + f);
+const illusURL = (e) => { const f = e.illus || e.id; return /[/.]/.test(f) ? f : `${SHARED}illus/${f}.svg`; };
+const photoURL = (f) => (f.includes("/") ? f : SHARED + "photos/" + f);
 // Under the photo: caption_short if the data has one, else the caption up to its first clause
 // break ("Lee Sedol in May 2016, two months after..." -> "Lee Sedol in May 2016"). The full
 // caption is in the "more" sheet.
@@ -50,17 +55,17 @@ async function getJSON(f) {
   if (!r.ok) throw new Error(f + " " + r.status);
   return r.json();
 }
-const fromData = (name) => getJSON("data/" + name).catch(() => getJSON("../data/" + name));
+const fromData = (name) => getJSON("data/" + name).catch(() => (SHARED ? getJSON(SHARED + "data/" + name) : Promise.reject(new Error(name))));
 const [events, markerData, pa, pb, include, illusV3] = await Promise.all([
   fromData("events.json"),
   // markers.json: [{date|year, label, label_short?}], drawn as flags on the ground line
   getJSON("data/markers.json").catch(() => []),
-  getJSON("../data/photos-a.json").catch(() => []),
-  getJSON("../data/photos-b.json").catch(() => []),
+  getJSON(SHARED + "data/photos-a.json").catch(() => []),
+  getJSON(SHARED + "data/photos-b.json").catch(() => []),
   // include.json: an optional array of ids to show. Empty or missing means every entry.
   getJSON("include.json").catch(() => null),
   // ../illus/v3/index.json: the redrawn, self-framed drawings (ids, or {id, w, h}; default 480×360)
-  getJSON("../illus/v3/index.json").catch(() => []),
+  getJSON(SHARED + "illus/v3/index.json").catch(() => []),
 ]);
 const framed = {};
 for (const d of Array.isArray(illusV3) ? illusV3 : []) {
@@ -104,7 +109,7 @@ stops.forEach((s, i) => {
   a.style.setProperty("--tilt", `${((i * 37) % 7 - 3) * 0.25}deg`);
   const pic = photo
     ? `<img alt="" draggable="false" decoding="async" data-src="${esc(photoURL(photo.file))}" data-srcset="${esc(photoURL(photo.file))} ${photo.w || 640}w${photo.file_1280 ? `, ${esc(photoURL(photo.file_1280))} ${photo.w_1280 || 1280}w` : ""}" width="${photo.w || 640}" height="${photo.h || 480}">`
-    : fr ? `<img alt="" draggable="false" decoding="async" data-src="../illus/v3/${esc(e.id)}.svg" width="${fr.w}" height="${fr.h}">`
+    : fr ? `<img alt="" draggable="false" decoding="async" data-src="${SHARED}illus/v3/${esc(e.id)}.svg" width="${fr.w}" height="${fr.h}">`
     : `<img alt="" draggable="false" decoding="async" data-src="${esc(illusURL(e))}" width="400" height="400">`;
   // under a photo: what it actually shows, then who took it, so a stand-in never reads as the event
   const capText = photo ? shortCaption(photo) : "";
@@ -137,7 +142,7 @@ for (const r of markerData) {
   m.className = "era-mark";
   m.innerHTML = `<span>${esc(label)}</span>`;
   // a bare year marks the start of that year; a full date marks the day
-  markers.push({ el: m, label, short: r.label_short, t: /^\d{4}$/.test(String(d)) ? Number(d) + 0.001 : when(d) });
+  markers.push({ el: m, id: r.id, label, short: r.label_short, t: /^\d{4}$/.test(String(d)) ? Number(d) + 0.001 : when(d) });
   frag.appendChild(m);
 }
 
@@ -229,11 +234,11 @@ function layout() {
     }
     const hi = k >= 0 ? xs[k] - stops[k].w / 2 - 16 - w : Infinity;
     mx = Math.max(lo, Math.min(mx, hi));
-    flags.push({ el: m.el, t: m.t, lo, a: mx, w });
+    flags.push({ el: m.el, m, t: m.t, lo, a: mx, w });
   }
   flags.sort((p, q) => p.t - q.t);
   for (let i = flags.length - 2; i >= 0; i--) flags[i].a = Math.max(flags[i].lo, Math.min(flags[i].a, flags[i + 1].a - 10));
-  for (const f of flags) { f.b = f.a + f.w + 12; f.el.style.transform = `translate3d(${f.a}px,0,0)`; }
+  for (const f of flags) { f.b = f.a + f.w + 12; f.el.style.transform = `translate3d(${f.a}px,0,0)`; f.m.x = f.a; }
   flags.sort((p, q) => q.a - p.a);
   const rows = [];
   for (const f of flags) {
@@ -353,11 +358,11 @@ function neighbour(x, dir) {
 }
 // Settle: once nothing has moved for a moment, ease onto the nearest picture if it is close
 // enough (see `reach`). Further out, the paper stays where you left it.
-let settleT = 0, holding = false;
+let settleT = 0, holding = false, pinned = false; // pinned: opened on a flag by a deep link; stays put until you move
 function settleSoon(ms = 160) {
   clearTimeout(settleT);
   settleT = setTimeout(() => {
-    if (holding || gliding || document.body.classList.contains("sheet-open") || still.matches) return;
+    if (pinned || holding || gliding || document.body.classList.contains("sheet-open") || still.matches) return;
     const x = scrollY;
     let j = 0;
     for (let i = 1; i < rest.length; i++) if (Math.abs(rest[i] - x) < Math.abs(rest[j] - x)) j = i;
@@ -374,6 +379,7 @@ addEventListener("scroll", () => { if (!gliding) settleSoon(); }, { passive: tru
 
 // ---------- input ----------
 addEventListener("wheel", (ev) => {
+  pinned = false;
   stopGlide();
   if (ev.ctrlKey || document.body.classList.contains("sheet-open")) return;
   if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { ev.preventDefault(); scrollBy(0, ev.deltaX * (ev.deltaMode ? 30 : 1)); }
@@ -382,6 +388,7 @@ addEventListener("wheel", (ev) => {
 addEventListener("keydown", (ev) => {
   if (ev.target.closest && ev.target.closest("dialog, input, textarea")) return;
   if (ev.altKey || ev.metaKey || ev.ctrlKey) return;
+  pinned = false;
   const fwd = ev.key === "ArrowRight" || (ev.key === " " && !ev.shiftKey);
   const back = ev.key === "ArrowLeft" || (ev.key === " " && ev.shiftKey);
   if (fwd || back) {
@@ -402,6 +409,7 @@ let drag = null, moved = false;
 stage.addEventListener("dragstart", (ev) => ev.preventDefault());
 stage.addEventListener("pointerdown", (ev) => {
   if (ev.button) return;
+  pinned = false;
   stopGlide();
   holding = true;
   drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, last: 0, axis: ev.pointerType === "mouse" ? "x" : null, touch: ev.pointerType !== "mouse", samples: [] };
@@ -497,6 +505,7 @@ let hashT = 0;
 addEventListener("scroll", () => {
   clearTimeout(hashT);
   hashT = setTimeout(() => {
+    if (pinned) return;
     const id = near >= 0 ? stops[near].e.id : "";
     if ((location.hash || "") !== (id ? "#" + id : "")) history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
   }, 500);
@@ -505,8 +514,14 @@ addEventListener("scroll", () => {
 layout();
 // flag widths depend on Virgil; lay the flags out again once it has loaded
 document.fonts.ready.then(() => layout());
+// Deep links: #<stop id> opens on that picture, #<marker id> on that flag. Any other id belonged
+// to an older version's longer list, so it goes there (once v3 is the main page; see OLDER).
 const startId = decodeURIComponent(location.hash.slice(1));
 const si = stops.findIndex((s) => s.e.id === startId);
-if (si >= 0) goTo(si, true); else frame(true);
+const mk = markers.find((m) => m.id && m.id === startId);
+if (si >= 0) goTo(si, true);
+else if (mk) { pinned = true; scrollTo(0, mk.x); }
+else if (startId && OLDER) location.replace(OLDER + "#" + encodeURIComponent(startId));
+else frame(true);
 document.documentElement.classList.add("ready");
 window.__v3 = { stops, xs: () => xs, rest: () => rest, L: () => L, goTo, gliding: () => gliding };

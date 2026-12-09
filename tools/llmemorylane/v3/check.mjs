@@ -25,7 +25,7 @@ const contrast = (p, sel) => p.evaluate((sel) => {
 }, sel);
 
 const srv = await serve(0);
-const url = srv.base + "v3/";
+const url = srv.base + (process.env.LLML_V3_PATH ?? "v3/");
 const browser = await pw.chromium.launch();
 let fails = 0, stopsIdx = 0;
 const ok = (c, msg) => { console.log(`${c ? "ok  " : "FAIL"} ${msg}`); if (!c) fails++; };
@@ -216,6 +216,18 @@ const Y = (p) => p.evaluate(() => scrollY);
   await p.goto(url + "#alexnet", { waitUntil: "networkidle" });
   const centred = await p.evaluate(() => { const s = window.__v3.stops.find((s) => s.e.id === "alexnet"); return Math.abs(scrollY - s.x) < 2; });
   ok(centred, "#alexnet opens on AlexNet");
+  const flagLink = await p.evaluate(async () => {
+    const res = await fetch("data/markers.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    return (res.find((m) => m.id) || {}).id || null;
+  });
+  if (flagLink) {
+    const q = await ctx.newPage();
+    await q.goto(url + "#" + flagLink, { waitUntil: "networkidle" });
+    await q.waitForTimeout(1200);
+    const st = await q.evaluate(() => [location.hash, window.__v3.stops.some((s) => Math.abs(s.x - scrollY) < 2)]);
+    ok(st[0] === "#" + flagLink && !st[1], `#${flagLink} opens on its flag and stays there`);
+    await q.close();
+  }
   const y0 = await Y(p);
   await p.keyboard.press("ArrowRight");
   ok((await Y(p)) > y0 + 300, "reduced motion: → jumps at once");

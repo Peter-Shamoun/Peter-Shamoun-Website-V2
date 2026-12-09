@@ -4,7 +4,7 @@
     "title": "Cybernetics",
     "years": "1943–1955",
     "sign": "Cybernetics",
-    "caption": "Neurons become on/off switches on paper, and Turing asks how you would ever tell a thinking machine from a person."
+    "caption": "Neurons become on/off switches on paper, and the first learning machine gets built out of bomber parts."
   },
   {
     "id": "golden-age",
@@ -32,34 +32,34 @@
     "title": "The second AI winter",
     "years": "1987–1993",
     "sign": "AI winter",
-    "caption": "The rule boom goes bust and the special hardware stops selling, while a few labs quietly keep neural nets alive."
+    "caption": "The rule boom goes bust and the special hardware stops selling, while neural nets keep improving quietly in a few labs."
   },
   {
     "id": "statistical",
     "title": "Statistical learning",
     "years": "1994–2011",
     "sign": "Statistics",
-    "caption": "Fewer grand claims and a lot more data. The software works well enough that nobody bothers calling it AI."
+    "caption": "Fewer grand claims, more data, and software that works well enough that nobody bothers calling it AI."
   },
   {
     "id": "deep-learning",
     "title": "Deep learning",
     "years": "2012–2016",
     "sign": "Deep learning",
-    "caption": "Gaming GPUs meet big labelled datasets, old benchmarks fall over, and the compute meter finally starts to move."
+    "caption": "Gaming GPUs meet big labelled datasets, old benchmarks fall over, and the compute meter starts to move."
   },
   {
     "id": "attention",
     "title": "Attention",
     "years": "2017–2021",
     "sign": "Attention",
-    "caption": "One architecture turns out to be good at almost everything, as long as you keep making it bigger."
+    "caption": "One architecture turns out to be good at almost everything, provided you keep making it bigger."
   },
   {
     "id": "scale",
     "title": "Scale",
     "years": "2022–now",
     "sign": "Scale",
-    "caption": "Chatbots for hundreds of millions of people, training bills with nine or ten digits, and by 2026, proofs that no human has read."
+    "caption": "Chatbots for hundreds of millions of people, training bills with nine or ten digits, and a meter running out of room."
   }
 ]

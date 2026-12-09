@@ -61,7 +61,7 @@ export class Stage {
     sign.setAttribute("aria-hidden", "true");
     const frame = fig.appendChild(h("div", "frame drawn"));
     frame.appendChild(sign);
-    altArt(frame, `illus/era-${s.era}.svg`, 400, 240);
+    altArt(frame, `../illus/era-${s.era}.svg`, 400, 240);
     const cold = !!ERAS[s.era].cold;
     drawSign(sign, { main: s.info.sign, sub: s.info.years.replace(/^(\d{4})–(\d{2})(\d{2})$/, "$1–$3"), seed: 40 + i, snow: cold, forward: true });
     const text = h("div", "text", null, a);
@@ -89,7 +89,7 @@ export class Stage {
       img.alt = typeof e.alt === "string" ? e.alt : "";
       if (typeof e.alt !== "string") img.dataset.alt = "title"; // filled from the SVG's <title> once loaded
       img.decoding = "async";
-      img.dataset.src = `illus/${e.illus}.svg`;
+      img.dataset.src = `../illus/${e.illus}.svg`;
       this.fitInk(img, e.illus);
     } else frame.classList.add("missing");
     if (s.claimed) frame.appendChild(stamp(i));
@@ -182,7 +182,7 @@ export class Stage {
     sign.setAttribute("aria-hidden", "true");
     const frame = fig.appendChild(h("div", "frame drawn"));
     frame.appendChild(sign);
-    altArt(frame, "illus/outro.svg");
+    altArt(frame, "../illus/outro.svg");
     drawSign(sign, { main: "you are here", sub: "1943", seed: 9, flat: true });
 
     const text = h("div", "text", null, a);
@@ -357,7 +357,7 @@ export class Stage {
     const ref = h("div", "rung-ref", null, box);
     const img = h("img", null, null, ref);
     img.width = 400; img.height = 400; img.alt = "";
-    img.dataset.src = `illus/${r.illus}.svg`;
+    img.dataset.src = `../illus/${r.illus}.svg`;
     this.fitInk(img, r.illus);
     frame.parentNode.classList.add("has-rung");
     h("span", "rung-dot", null, box);

@@ -1,6 +1,6 @@
 // The page on a bad day: slow 3G (400 ms RTT, 400 kbit/s) with the CPU throttled 4x, on a phone.
 // Reports first paint, when the map is ready, and the frame rate of the first flight.
-//   LLML_PATH= node tools/llmemorylane/v2/stress.mjs
+//   node tools/llmemorylane/v2/stress.mjs   (LLML_PATH=<subpath> tests a page other than /llmemorylane/)
 // Budgets: first contentful paint under 4 s, map ready under 9 s, first flight over 30 fps.
 
 import { createRequire } from "node:module";
@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 let pw; try { pw = require("playwright"); } catch { pw = require("/opt/node-tools/node_modules/playwright"); }
 
 const srv = await serve(0);
-const url = srv.base + (process.env.LLML_PATH ?? "v2/");
+const url = srv.base + (process.env.LLML_PATH ?? "");
 const browser = await pw.chromium.launch();
 let bad = 0;
 for (const [name, view, net] of [

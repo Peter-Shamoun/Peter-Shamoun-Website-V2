@@ -51,23 +51,6 @@
     "alt": "Black-and-white photo of a man in shirt and tie at the Mark I Perceptron: a camera under two lamps faces a large letter C, with racks of wiring behind."
   },
   {
-    "id": "samuel-checkers",
-    "milestone": "samuel-checkers",
-    "file": "samuel-checkers-640.webp",
-    "file_1280": "samuel-checkers.webp",
-    "w": 640,
-    "h": 640,
-    "w_1280": 960,
-    "h_1280": 960,
-    "caption": "An IBM 701 console, the machine Samuel's program first ran on; photographed in 2009",
-    "author": "Dan (Flickr)",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
-    "source_url": "https://commons.wikimedia.org/wiki/File:IBM_701console.jpg",
-    "retrieved": "2026-12-09",
-    "alt": "Grey IBM 701 console panel with rows of register lights and a keyboard of entry switches."
-  },
-  {
     "id": "eliza",
     "milestone": "eliza",
     "file": "eliza-640.webp",
@@ -236,23 +219,6 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_8800_GTX_Board.jpg",
     "retrieved": "2026-12-09",
     "alt": "A green NVIDIA graphics card circuit board without its cooler, the large square G80 chip at the centre surrounded by memory chips."
-  },
-  {
-    "id": "lisp-crash",
-    "milestone": "lisp-crash",
-    "file": "lisp-crash-640.webp",
-    "file_1280": "lisp-crash.webp",
-    "w": 640,
-    "h": 478,
-    "w_1280": 1280,
-    "h_1280": 956,
-    "caption": "A Symbolics 3620 Lisp workstation (1983) in a museum; photographed in 2011",
-    "author": "Thomas Conté",
-    "licence": "CC BY-SA 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Symbolics_LISP_Workstation_(Computer_History_Museum).jpg",
-    "retrieved": "2026-12-09",
-    "alt": "A beige Symbolics workstation with a boxy monitor, a keyboard marked symbolics and a three-button mouse, behind a museum label."
   },
   {
     "id": "lstm",

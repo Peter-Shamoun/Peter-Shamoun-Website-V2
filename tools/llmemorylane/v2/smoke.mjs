@@ -20,7 +20,7 @@ if (process.env.FAKE_PHOTOS) await page.route("**/data/photos-b.json", (r) => r.
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("console:", m.text()); });
 page.on("pageerror", (e) => console.log("pageerror:", e.message));
 page.on("response", (r) => { if (r.status() >= 400) console.log(r.status(), r.url()); });
-await page.goto(srv.base + (process.env.LLML_PATH ?? "v2/") + (process.argv[5] || ""), { waitUntil: "networkidle" });
+await page.goto(srv.base + (process.env.LLML_PATH ?? "") + (process.argv[5] || ""), { waitUntil: "networkidle" });
 await page.waitForSelector("body.ready");
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(500);

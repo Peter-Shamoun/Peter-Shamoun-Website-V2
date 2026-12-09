@@ -1,5 +1,5 @@
 // Lighthouse on the local build, mobile and desktop presets (best of two runs for performance).
-//   node tools/llmemorylane/v2/lighthouse.mjs [--path ""]     (LLML_PATH= for the top-level page)
+//   node tools/llmemorylane/v2/lighthouse.mjs   (LLML_PATH=<subpath> tests a page other than /llmemorylane/)
 // Prints the four category scores and every audit that isn't passing; SEO is expected to lose
 // points for noindex (the page is unlisted on purpose). Reports go to /tmp/llml-lighthouse-*.json.
 

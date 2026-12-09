@@ -26,6 +26,7 @@ export class Reader {
     s.left = r.x0.toFixed(0) + "px"; s.top = r.y0.toFixed(0) + "px";
     s.width = (r.x1 - r.x0).toFixed(0) + "px"; s.maxHeight = (r.y1 - r.y0).toFixed(0) + "px";
     this.el.classList.toggle("below", !!r.below);
+    s.setProperty("--pic-max", Math.round((r.y1 - r.y0) * 0.35) + "px"); // a phone sheet's photo: at most 35% of it
   }
 
   show(i, mode = "card", note = "") {
@@ -36,22 +37,23 @@ export class Reader {
       const link = (x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`;
       const below = !!(this.r && this.r.below);
       const photoBlock = p ? `<p class="r-photo"><span class="cap">${esc(p.caption || "")}</span> <span class="credit">${creditHTML(p, esc, ' tabindex="-1"')}</span></p>` : "";
-      const photoTop = p ? `<figure class="r-pic"><img src="${esc(photoFiles(p).small)}" alt="" ${p.w && p.h ? `width="${p.w}" height="${p.h}"` : ""} decoding="async">${photoBlock}</figure>` : "";
+      // phones: date and title first, then the photo at no more than ~35% of the sheet, then the words;
+      // its caption and credit close the sheet (#100, after #62)
+      const photoTop = p ? `<figure class="r-pic"><img src="${esc(photoFiles(p).small)}" alt="" ${p.w && p.h ? `width="${p.w}" height="${p.h}"` : ""} decoding="async"></figure>` : "";
       const head = (note ? `<p class="r-note">${esc(note)}</p>` : "") + `<p class="r-date">${esc(s.dateLabel || s.year)}</p><h2 class="r-title">${esc(e.title)}</h2>`;
       if (mode === "more") {
         this.el.innerHTML = head + `<p class="r-kicker">more of the story</p>` +
           String(e.more || "").split(/\n\n+/).map((t) => `<p class="r-text">${esc(t)}</p>`).join("") +
           `<button type="button" class="r-less" tabindex="-1">↖ back</button>`;
       } else {
-        this.el.innerHTML = head +
-          (e.kicker ? `<p class="r-kicker">${esc(e.kicker)}</p>` : "") +
+        const kicker = e.kicker ? `<p class="r-kicker">${esc(e.kicker)}</p>` : "";
+        this.el.innerHTML = head + (p && below ? photoTop : "") + (below ? "" : kicker) +
           (e.status === "claimed" ? `<p class="claimed">claimed, not yet confirmed</p>` : "") +
-          `<p class="r-text">${esc(e.text ?? e.blurb ?? "")}</p>` +
+          `<p class="r-text">${esc(e.text ?? e.blurb ?? "")}</p>` + (below ? kicker : "") + // phones: who and where after the words
           (e.why ? `<p class="r-why"><span>why it's here</span> ${esc(e.why)}</p>` : "") +
           (e.more ? `<button type="button" class="r-more" tabindex="-1">read more ↘</button>` : "") +
           (all.length ? `<div class="r-src"><span>sources</span>${all.map(link).join("")}</div>` : "") +
-          (p && !below ? photoBlock : "");
-        if (p && below) this.el.innerHTML = photoTop + this.el.innerHTML; // phones: the photo leads the sheet, full width (#62)
+          photoBlock;
       }
       this.el.insertAdjacentHTML("beforeend", `<div class="r-cue" aria-hidden="true">more below ↓</div>`);
       this.el.scrollTop = 0;

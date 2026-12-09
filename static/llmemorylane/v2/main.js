@@ -23,8 +23,8 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
-  const { events, eras, extent, photos, frontier } = await loadAll();
-  const stops = buildStops(events, frontier);
+  const { events, eras, extent, photos } = await loadAll();
+  const stops = buildStops(events);
   const n = stops.length;
   if (!n) { $("#walk-label").textContent = "The map didn't load. Try reloading the page."; return; }
   const map = layoutMap(stops);

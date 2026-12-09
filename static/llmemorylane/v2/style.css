@@ -142,6 +142,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .gauge-svg .record path { stroke: var(--ink-soft); }
 .gauge-svg .record { transition: opacity .4s; }
 .gauge-svg .rec-label { font: 11px var(--hand); fill: var(--ink-soft); }
+.gauge-svg .rec-basis { font: 9.5px var(--sans); fill: var(--ink-soft); }
 .gauge-svg .fill { stroke: var(--heat); transition: stroke .8s; }
 .gauge-svg .outline, .gauge-svg .needle { stroke: var(--ink); transition: stroke .8s, opacity .4s; }
 .gauge-svg .tick-label { font: 12px var(--hand); fill: var(--ink-soft); transition: opacity .3s; }

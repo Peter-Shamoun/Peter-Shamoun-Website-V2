@@ -24,13 +24,13 @@ export class Reader {
     this.el.classList.toggle("below", !!r.below);
   }
 
-  show(i, mode = "card") {
-    if (i !== this.i || mode !== this.mode) {
+  show(i, mode = "card", note = "") {
+    if (i !== this.i || mode !== this.mode || note) {
       this.i = i; this.mode = mode;
       const e = this.stops[i].raw, s = this.stops[i], p = this.photos.get(e.id);
       const all = e.sources || [];
       const link = (x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`;
-      const head = `<p class="r-date">${esc(s.dateLabel || s.year)}</p><h2 class="r-title">${esc(e.title)}</h2>`;
+      const head = (note ? `<p class="r-note">${esc(note)}</p>` : "") + `<p class="r-date">${esc(s.dateLabel || s.year)}</p><h2 class="r-title">${esc(e.title)}</h2>`;
       if (mode === "more") {
         this.el.innerHTML = head + `<p class="r-kicker">more of the story</p>` +
           String(e.more || "").split(/\n\n+/).map((t) => `<p class="r-text">${esc(t)}</p>`).join("") +

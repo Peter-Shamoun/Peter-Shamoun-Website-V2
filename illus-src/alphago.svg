@@ -32,10 +32,14 @@
   <circle cx="300" cy="250" r="19" stroke-width="2" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
   <circle cx="116" cy="296" r="19" stroke-width="2" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
   <circle cx="208" cy="342" r="19" stroke-width="2" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
+  <g data-anim="drop">
   <circle cx="162" cy="158" r="19" stroke-width="2" fill="#1e1e1e" data-fill="solid" data-rough="0.6" data-strokes="1"/>
   <text x="162" y="167" font-size="24" text-anchor="middle" fill="#ffffff">37</text>
+  </g>
+  <g data-anim="pop" data-anim-delay="1.6s">
   <circle cx="162" cy="158" r="29" stroke="#e03131" stroke-width="2.6"/>
   <text x="128" y="132" font-size="34" text-anchor="end" fill="#e03131">?!</text>
+  </g>
   <text x="162" y="386" font-size="20" text-anchor="middle">5th line</text>
   <line x1="162" y1="366" x2="162" y2="356" stroke-width="1.6" data-strokes="1"/>
 </svg>

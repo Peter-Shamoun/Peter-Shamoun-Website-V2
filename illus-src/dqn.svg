@@ -70,7 +70,9 @@
   <polyline points="222,82 225,87" stroke="#1971c2" stroke-width="1.8" data-strokes="1" data-rough="0.6"/>
   <polyline points="228,95 231,100" stroke="#1971c2" stroke-width="1.8" data-strokes="1" data-rough="0.6"/>
   <polyline points="234,107 236,113" stroke="#1971c2" stroke-width="1.8" data-strokes="1" data-rough="0.6"/>
+  <g data-anim="move" data-anim-path="0,162 -160,106 -160,20 -108,-58 -66,-10 -24,-54 0,0" data-anim-dur="4s">
   <rect x="236" y="120" width="12" height="12" fill="#1e1e1e" data-fill="solid" stroke-width="1.4" data-rough="0.5" data-strokes="1"/>
+  </g>
   <rect x="208" y="284" width="58" height="10" fill="#a5d8ff" data-fill="solid" stroke-width="1.6" data-rough="0.6"/>
   <text x="150" y="248" font-size="20">dig a tunnel!</text>
   <path d="M144 238 C 120 236, 100 226, 92 206" stroke-width="1.6"/>

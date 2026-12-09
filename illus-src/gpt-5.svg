@@ -12,4 +12,10 @@
 <text x="236" y="356" font-size="26" text-anchor="middle">think</text>
 <circle cx="326" cy="182" r="28" fill="#b2f2bb" data-fill="solid" stroke-width="2.2"/>
 <path d="M312 182 L322 194 L340 168" stroke-width="3" data-strokes="1"/>
+<g data-anim="move" data-anim-dur="6s" data-anim-path="-154,8 -132,6 -100,-18 -60,-28 -25,-20 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0">
+<circle cx="300" cy="170" r="7" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4"/>
+</g>
+<g data-anim="move" data-anim-dur="6s" data-anim-path="-176,-22 -178,16 -182,48 -199,68 -181,99 -138,106 -107,81 -112,52 -136,53 -139,83 -106,107 -64,98 -48,66 -66,48 -85,64 -71,96 -30,107 5,84 3,54 8,36 0,0">
+<circle cx="330" cy="214" r="7" fill="#1e1e1e" data-fill="solid" stroke-width="1.2" data-rough="0.4"/>
+</g>
 </svg>

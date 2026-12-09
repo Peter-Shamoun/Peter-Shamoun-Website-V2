@@ -51,6 +51,7 @@
 <rect x="142" y="324" width="8" height="10" stroke="#868e96" stroke-width="1.2" data-rough="0.3" data-strokes="1"/>
 <circle cx="170" cy="326" r="4" stroke-width="1.4" data-rough="0.4" data-strokes="1"/>
 <path d="M170 330 L170 338 M170 338 L166 346 M170 338 L174 346 M165 334 L175 334" stroke-width="1.4" data-strokes="1"/>
+<g data-anim="grow">
 <rect x="200" y="54" width="84" height="292" fill="#ffec99" data-fill="solid" stroke="none"/>
 <line x1="200" y1="54" x2="200" y2="346" stroke-width="2.2"/>
 <line x1="284" y1="54" x2="284" y2="346" stroke-width="2.2"/>
@@ -79,10 +80,17 @@
 <path d="M200 330 C 220 338, 264 338, 284 330" stroke="#1e1e1e" stroke-width="1.2" data-strokes="1" data-rough="0.6"/>
 <ellipse cx="242.0" cy="54" rx="42.0" ry="10" fill="#ffec99" data-fill="solid" stroke-width="2.2"/>
 <ellipse cx="242.0" cy="54" rx="30.0" ry="5" stroke-width="1.2" data-strokes="1"/>
+</g>
+<g data-anim="pop" data-anim-delay="0.5s">
 <line x1="288" y1="288" x2="302" y2="288" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
 <text x="306" y="296" font-size="22">$1T</text>
+</g>
+<g data-anim="pop" data-anim-delay="1.3s">
 <line x1="288" y1="112" x2="302" y2="112" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
 <text x="306" y="120" font-size="22">$4T</text>
+</g>
+<g data-anim="pop" data-anim-delay="1.6s">
 <line x1="288" y1="54" x2="302" y2="54" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
 <text x="306" y="62" font-size="30">$5T</text>
+</g>
 </svg>

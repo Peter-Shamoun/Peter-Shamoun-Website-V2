@@ -46,10 +46,10 @@ export class Reader {
           String(e.more || "").split(/\n\n+/).map((t) => `<p class="r-text">${esc(t)}</p>`).join("") +
           `<button type="button" class="r-less" tabindex="-1">↖ back</button>`;
       } else {
-        this.el.innerHTML = head + (p && below ? photoTop : "") +
-          (e.kicker ? `<p class="r-kicker">${esc(e.kicker)}</p>` : "") +
+        const kicker = e.kicker ? `<p class="r-kicker">${esc(e.kicker)}</p>` : "";
+        this.el.innerHTML = head + (p && below ? photoTop : "") + (below ? "" : kicker) +
           (e.status === "claimed" ? `<p class="claimed">claimed, not yet confirmed</p>` : "") +
-          `<p class="r-text">${esc(e.text ?? e.blurb ?? "")}</p>` +
+          `<p class="r-text">${esc(e.text ?? e.blurb ?? "")}</p>` + (below ? kicker : "") + // phones: who and where after the words
           (e.why ? `<p class="r-why"><span>why it's here</span> ${esc(e.why)}</p>` : "") +
           (e.more ? `<button type="button" class="r-more" tabindex="-1">read more ↘</button>` : "") +
           (all.length ? `<div class="r-src"><span>sources</span>${all.map(link).join("")}</div>` : "") +

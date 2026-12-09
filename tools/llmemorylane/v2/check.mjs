@@ -355,6 +355,26 @@ for (const [what, pattern, status] of [["photos-a.json", "**/data/photos-a.json"
   await ctx.close();
 }
 
+// ---------- round 7: on phones the sheet shows date, title and the first line of text on arrival (#100) ----------
+for (const view of [PHONE, { ...PHONE, viewport: { width: 360, height: 740 } }]) {
+  const { ctx, page } = await open(view);
+  const ids = await page.evaluate(() => window.LLMemoryLane.ids);
+  const buried = [];
+  for (const id of ids) {
+    await page.evaluate((i) => window.LLMemoryLane.go(i, { cut: true }), ids.indexOf(id));
+    await page.waitForTimeout(150);
+    const m = await page.evaluate(() => {
+      const r = document.querySelector(".reader"); if (!r || r.hidden) return { hidden: true };
+      const b = r.getBoundingClientRect().bottom - 8;
+      const t = r.querySelector(".r-title").getBoundingClientRect(), d = r.querySelector(".r-date").getBoundingClientRect(), x = r.querySelector(".r-text").getBoundingClientRect();
+      return { ok: r.scrollTop === 0 && d.bottom <= b && t.bottom <= b && x.top + 22 <= b, title: t.bottom - b, text: x.top + 22 - b };
+    });
+    if (!m.ok) buried.push(`${id} ${JSON.stringify(m)}`);
+  }
+  expect(!buried.length, `${view.viewport.width}: every stop's date, title and first line of text show without scrolling${buried.length ? ": " + buried.slice(0, 4).join("; ") : ""}`);
+  await ctx.close();
+}
+
 // ---------- deep link ----------
 {
   const { ctx, page } = await open(DESK, "#alexnet");

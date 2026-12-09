@@ -33,6 +33,15 @@ const dateText = (d) => {
 const lineOf = (e) => e.line || (e.text.match(/^.+?[.!?](?=\s|$)/) || [e.text])[0];
 const illusURL = (e) => { const f = e.illus || e.id; return /[/.]/.test(f) ? f : `../illus/${f}.svg`; };
 const photoURL = (f) => (f.includes("/") ? f : "../photos/" + f);
+// Under the photo: caption_short if the data has one, else the caption up to its first clause
+// break ("Lee Sedol in May 2016, two months after..." -> "Lee Sedol in May 2016"). The full
+// caption is in the "more" sheet.
+function shortCaption(p) {
+  if (p.caption_short) return p.caption_short;
+  const c = p.caption || "";
+  const cut = c.split(/;\s|,\s|\s[–—]\s/)[0];
+  return cut.length >= 10 ? cut : c;
+}
 const bare = (s) => (s || "").replace(/\s*\(.*\)$/, "");
 
 async function getJSON(f) {
@@ -43,7 +52,7 @@ async function getJSON(f) {
 const fromData = (name) => getJSON("data/" + name).catch(() => getJSON("../data/" + name));
 const [events, markerData, pa, pb, include] = await Promise.all([
   fromData("events.json"),
-  // markers.json: [{date|year, label}], drawn as flags on the ground line
+  // markers.json: [{date|year, label, label_short?}], drawn as flags on the ground line
   getJSON("data/markers.json").catch(() => []),
   getJSON("../data/photos-a.json").catch(() => []),
   getJSON("../data/photos-b.json").catch(() => []),
@@ -87,8 +96,9 @@ stops.forEach((s, i) => {
     ? `<img alt="" draggable="false" decoding="async" data-src="${esc(photoURL(photo.file))}" data-srcset="${esc(photoURL(photo.file))} ${photo.w || 640}w${photo.file_1280 ? `, ${esc(photoURL(photo.file_1280))} ${photo.w_1280 || 1280}w` : ""}" width="${photo.w || 640}" height="${photo.h || 480}">`
     : `<img alt="" draggable="false" decoding="async" data-src="${esc(illusURL(e))}" width="400" height="400">`;
   // under a photo: what it actually shows, then who took it, so a stand-in never reads as the event
-  const capText = photo ? photo.caption_short || photo.caption || "" : "";
-  const cap = photo ? `<p class="caption">${esc(capText)}${capText ? " · " : ""}${esc([bare(photo.author), bare(photo.licence)].filter(Boolean).join(", "))}</p>` : `<p class="caption"></p>`;
+  const capText = photo ? shortCaption(photo) : "";
+  const who = photo ? [bare(photo.author), bare(photo.licence)].filter(Boolean).join(", ") : "";
+  const cap = photo ? `<p class="caption"><span class="what">${esc(capText)}</span>${capText && who ? '<span class="dot"> · </span>' : ""}<span class="who">${esc(who)}</span></p>` : `<p class="caption"></p>`;
   a.innerHTML = `<button class="pic" type="button" tabindex="-1" aria-hidden="true">${pic}</button>${cap}
     <h2 class="name">${esc(e.title)}</h2>
     <p class="line">${esc(lineOf(e))} <button class="more" type="button" tabindex="-1">more</button></p>`;
@@ -113,7 +123,7 @@ for (const r of markerData) {
   m.className = "era-mark";
   m.innerHTML = `<span>${esc(label)}</span>`;
   // a bare year marks the start of that year; a full date marks the day
-  markers.push({ el: m, t: /^\d{4}$/.test(String(d)) ? Number(d) + 0.001 : when(d) });
+  markers.push({ el: m, label, short: r.label_short, t: /^\d{4}$/.test(String(d)) ? Number(d) + 0.001 : when(d) });
   frag.appendChild(m);
 }
 
@@ -186,8 +196,16 @@ function layout() {
   for (const m of markers) {
     let mx = xAt(m.t);
     const k = xs.findIndex((x) => x > mx);
-    const w = m.el.firstChild.getBoundingClientRect().width || m.el.textContent.length * 9;
     const lo = k > 0 ? xs[k - 1] + stops[k - 1].w / 2 + 16 : W * 0.35;
+    const room = k >= 0 ? xs[k] - stops[k].w / 2 - 16 - lo : Infinity;
+    // a label too long for its stretch of paper uses label_short, then loses words from the end
+    const span = m.el.firstChild, tries = [m.label, m.short, ...m.label.split(" ").map((_, n, a) => a.slice(0, a.length - n).join(" "))].filter(Boolean);
+    let w = 0;
+    for (const t of tries) {
+      span.textContent = t;
+      w = span.getBoundingClientRect().width || t.length * 9;
+      if (w <= room) break;
+    }
     const hi = k >= 0 ? xs[k] - stops[k].w / 2 - 16 - w : Infinity;
     mx = Math.max(lo, Math.min(mx, hi));
     flags.push({ el: m.el, t: m.t, lo, a: mx, w });
@@ -308,7 +326,7 @@ function neighbour(x, dir) {
   return 0;
 }
 // Settle: once nothing has moved for a moment, ease onto the nearest picture if it is close
-// (within 35% of the gap on that side). Further out, the paper stays where you left it.
+// enough (see `reach`). Further out, the paper stays where you left it.
 let settleT = 0, holding = false;
 function settleSoon(ms = 160) {
   clearTimeout(settleT);
@@ -319,7 +337,11 @@ function settleSoon(ms = 160) {
     for (let i = 1; i < rest.length; i++) if (Math.abs(rest[i] - x) < Math.abs(rest[j] - x)) j = i;
     const r = rest[j], other = x > r ? rest[j + 1] : rest[j - 1];
     const gap = other == null ? Infinity : Math.abs(other - r);
-    if (Math.abs(x - r) > 1 && Math.abs(x - r) <= 0.35 * gap) glide(r, 260);
+    // Phones: always come to rest on the nearest picture, unless you're out in a quiet stretch
+    // wider than 1.5 screens. Desktop: within half a gap when the gap is under a screen wide,
+    // otherwise within 35%, so the long silences can still be looked at.
+    const reach = W < 640 ? (gap > W * 1.5 ? 0.35 : 0.5) : gap < W ? 0.5 : 0.35;
+    if (Math.abs(x - r) > 1 && Math.abs(x - r) <= reach * gap + 1) glide(r, 260);
   }, ms);
 }
 addEventListener("scroll", () => { if (!gliding) settleSoon(); }, { passive: true });

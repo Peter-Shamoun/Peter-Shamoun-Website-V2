@@ -7,10 +7,27 @@ const require = createRequire(import.meta.url);
 let pw;
 try { pw = require("playwright"); } catch { pw = require("/opt/node-tools/node_modules/playwright"); }
 
+
+// shared: is the track resting on a picture (or out in a stretch wider than `wide` px)?
+const restState = (p, wide) => p.evaluate((wide) => {
+  const st = window.__v3.stops, y = scrollY;
+  let j = 0; st.forEach((s, i) => { if (Math.abs(s.x - y) < Math.abs(st[j].x - y)) j = i; });
+  const k = y > st[j].x ? j + 1 : j - 1;
+  const gap = st[k] ? Math.abs(st[k].x - st[j].x) : Infinity;
+  return { on: Math.abs(st[j].x - y) < 2, off: Math.round(y - st[j].x), gap: Math.round(gap), free: gap > wide, id: st[j].e.id };
+}, wide);
+const contrast = (p, sel) => p.evaluate((sel) => {
+  const el = document.querySelector(sel);
+  const rgb = (c) => c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+  const lum = (c) => { const v = rgb(c).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const fg = lum(getComputedStyle(el).color), bg = lum(getComputedStyle(document.body).backgroundColor);
+  return { ratio: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05), px: parseFloat(getComputedStyle(el).fontSize) };
+}, sel);
+
 const srv = await serve(0);
 const url = srv.base + "v3/";
 const browser = await pw.chromium.launch();
-let fails = 0;
+let fails = 0, stopsIdx = 0;
 const ok = (c, msg) => { console.log(`${c ? "ok  " : "FAIL"} ${msg}`); if (!c) fails++; };
 const Y = (p) => p.evaluate(() => scrollY);
 
@@ -101,6 +118,29 @@ const Y = (p) => p.evaluate(() => scrollY);
   const big = sp.find((q) => q.dt > 15);
   ok(!big || big.g >= Math.max(...gs) - 1, "a 15+ year silence gets the longest stretch of paper");
 
+
+  // #09 captions are readable: short form under the photo, ≥ 4.5:1, ~0.8 rem
+  await park(stopsIdx = await p.evaluate(() => window.__v3.stops.findIndex((s) => s.e.id === "alphago")));
+  await p.waitForTimeout(600);
+  for (const part of [".stop.on .caption .what", ".stop.on .caption .who"]) {
+    const c = await contrast(p, part);
+    ok(c.ratio >= 4.5 && c.px >= 12, `${part.split(" ").pop()} readable: ${c.ratio.toFixed(2)}:1 at ${c.px}px`);
+  }
+  ok(/Lee Sedol, May 2016/.test(await p.textContent(".stop.on .caption")), "alphago shows its short caption");
+
+  // #10 the critic's settle cases at 1440
+  const wid = await p.evaluate(() => window.__v3.stops.findIndex((s) => s.e.id === "word2vec"));
+  await park(wid);
+  for (let k = 0; k < 3; k++) { await p.mouse.wheel(0, 100); await p.waitForTimeout(60); }
+  await p.waitForTimeout(1100);
+  let r = await restState(p, 1440);
+  ok(r.on || r.free, `3 wheel notches come to rest on a picture (${JSON.stringify(r)})`);
+  await park(wid);
+  await p.mouse.move(1000, 400); await p.mouse.down();
+  for (let k = 1; k <= 30; k++) { await p.mouse.move(1000 - k * 10, 400); await p.waitForTimeout(30); }
+  await p.waitForTimeout(150); await p.mouse.up(); await p.waitForTimeout(1000);
+  r = await restState(p, 1440);
+  ok(r.on || r.free, `a slow 300 px drag comes to rest on a picture (${JSON.stringify(r)})`);
   // #03–#07 the page itself
   const outroText = await p.textContent(".outro");
   ok(/1943 to 2026\. 83 years\./.test(outroText) && !/spaced|squeezed/.test(outroText), "ending: 1943 to 2026. 83 years., no layout explanation");
@@ -142,6 +182,23 @@ const Y = (p) => p.evaluate(() => scrollY);
   // images near the camera only
   const loaded = await p.evaluate(() => window.__v3.stops.filter((s) => s.loaded).length);
   ok(n < 12 || loaded < n, `pictures load lazily (${loaded}/${n} after visiting a few places)`);
+  await p.close();
+}
+// 1920: 750 px of sideways trackpad from several places always ends on a picture (or in a wide silence)
+{
+  const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  await p.goto(url, { waitUntil: "networkidle" });
+  await p.mouse.move(960, 500);
+  const n = await p.evaluate(() => window.__v3.stops.length);
+  let bad = [];
+  for (const i of [3, 12, 18, 24, n - 4]) {
+    await p.evaluate((i) => window.__v3.goTo(i, true), i); await p.waitForTimeout(250);
+    for (let k = 0; k < 30; k++) { await p.mouse.wheel(25, 0); await p.waitForTimeout(16); }
+    await p.waitForTimeout(1100);
+    const r = await restState(p, 1920);
+    if (!(r.on || r.free)) bad.push(r);
+  }
+  ok(bad.length === 0, `1920: sideways trackpad 750 px rests on a picture ${JSON.stringify(bad)}`);
   await p.close();
 }
 // deep link + reduced motion
@@ -194,6 +251,38 @@ const Y = (p) => p.evaluate(() => scrollY);
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await p.waitForTimeout(900);
   ok(await at(9), "phone: a slow short drag settles back on the picture");
+  // #10 a slow 200 px drag from anywhere comes to rest on a picture (outside long silences)
+  {
+    const bad = [];
+    for (const i of [4, 12, 20, 26]) {
+      await park(i);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 320, y: 400 }] });
+      for (let k = 1; k <= 25; k++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 320 - k * 8, y: 401 }] }); await p.waitForTimeout(40); }
+      await p.waitForTimeout(150);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await p.waitForTimeout(1000);
+      const r = await restState(p, 390 * 1.5);
+      if (!(r.on || r.free)) bad.push(r);
+    }
+    ok(bad.length === 0, `phone: slow 200 px drags rest on a picture ${JSON.stringify(bad)}`);
+  }
+  // #09 captions on the phone
+  await park(await p.evaluate(() => window.__v3.stops.findIndex((s) => s.e.id === "chatgpt")));
+  await p.waitForTimeout(500);
+  for (const part of [".stop.on .caption .what", ".stop.on .caption .who"]) {
+    const c = await contrast(p, part);
+    ok(c.ratio >= 4.5 && c.px >= 12, `phone: ${part.split(" ").pop()} readable: ${c.ratio.toFixed(2)}:1 at ${c.px}px`);
+  }
+  // #11 every flag label fits whole before the next picture
+  const clipped = await p.evaluate(() => {
+    const st = window.__v3.stops;
+    return [...document.querySelectorAll(".era-mark")].filter((m) => {
+      const x = new DOMMatrix(getComputedStyle(m).transform).m41, w = m.firstChild.getBoundingClientRect().width;
+      const next = st.find((s) => s.x > x);
+      return next && x + 8 + w > next.x - next.w / 2;
+    }).map((m) => m.textContent);
+  });
+  ok(clipped.length === 0, `phone: flag labels fit before the next picture ${clipped.join(", ")}`);
   const minGap = await p.evaluate(() => { const st = window.__v3.stops; return Math.min(...st.slice(1).map((s, i) => s.x - st[i].x)) / innerWidth; });
   ok(minGap >= 1, `phone: at least a screen per picture (${minGap.toFixed(2)})`);
   const hs = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);

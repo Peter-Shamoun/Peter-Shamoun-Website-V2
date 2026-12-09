@@ -8,6 +8,7 @@
   --ink: #1e1e1e;
   --soft: #5f5f68;
   --pencil: #9a9aa2;
+  --credit: #6b6b74; /* 5:1 on the paper */
   --blue: #1971c2;
   --paper: #fbfaf6;
   --bg: var(--paper);
@@ -55,7 +56,8 @@ main.sr-only { position: fixed; top: 0; left: 0; }
 .pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
 .has-photo .pic img { border: 1.5px solid var(--ink); padding: 5px; background: #fff; transform: rotate(var(--tilt)); }
 .has-drawing .pic img { height: 100%; width: auto; }
-.caption { margin: 12px 0 0; min-height: 2.5em; font: .7rem/1.25 var(--sans); color: var(--pencil); text-align: right; opacity: 0; transition: opacity .3s; }
+.caption { margin: 10px 0 0; min-height: 2.6em; font: .8rem/1.3 var(--sans); color: var(--soft); text-align: right; opacity: 0; transition: opacity .3s; }
+.caption .who { color: var(--credit); font-size: .75rem; }
 .name { margin: .5rem 0 0; font: 400 clamp(1.6rem, 4.2svh, 2.5rem)/1.15 var(--hand); }
 .line { position: relative; left: 50%; width: min(34em, 88vw); margin: .7rem 0 0 calc(min(34em, 88vw) / -2); font: .95rem/1.45 var(--sans); color: var(--soft); opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s; }
 .more { border: 0; background: none; padding: 0 0 0 .2em; font: .95rem var(--hand); color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -102,7 +104,9 @@ body.sheet-open { overflow: hidden; }
 @media (max-width: 639px) {
   :root { --top: clamp(104px, 15svh, 130px); }
   .line { font-size: .9rem; }
-  .caption { font-size: .68rem; margin-top: 8px; }
+  .caption { margin-top: 8px; text-align: left; }
+  .caption .dot { display: none; }
+  .caption .who { display: block; }
   .home { font-size: .8rem; top: auto; bottom: 46px; left: 12px; color: var(--soft); }
 }
 @media (prefers-reduced-motion: reduce) {

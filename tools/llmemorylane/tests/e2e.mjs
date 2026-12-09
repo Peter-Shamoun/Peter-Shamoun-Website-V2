@@ -79,7 +79,8 @@ const wheelCase = async (name, fn) => T.test(`wheel: ${name}`, async () => {
   } finally { await o.close(); }
 });
 await wheelCase("one short trackpad flick moves exactly one stop", async (p) => { await flick(p); return 1; });
-await wheelCase("one hard flick with a 2 s inertial tail moves exactly one stop", async (p) => { await flick(p, { peak: 140, decay: 0.965, tail: 140, gap: 12 }); return 1; });
+await wheelCase("one hard flick with a 2 s inertial tail moves exactly one stop", async (p) => { await flick(p, { peak: 140, decay: 0.965, tail: 140 }); return 1; });
+await wheelCase("one medium flick moves exactly one stop", async (p) => { await flick(p, { peak: 90, decay: 0.95, tail: 100 }); return 1; });
 await wheelCase("one gentle flick (small deltas) still moves one stop", async (p) => { await flick(p, { peak: 18, decay: 0.9, tail: 30 }); return 1; });
 await wheelCase("one horizontal (deltaX) flick moves exactly one stop", async (p) => { await flick(p, { dy: 0, dx: 1 }); return 1; });
 await wheelCase("two flicks with a pause between move two stops", async (p) => { await flick(p); await p.waitForTimeout(500); await flick(p); return 2; });

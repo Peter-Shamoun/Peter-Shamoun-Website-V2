@@ -97,9 +97,9 @@ export class Magnifier {
     let [sx, sy] = camera.toScreen(this.box.cx, this.box.cy);
     const r = (LR + 16) * u;
     sx = Math.max(r + 6, Math.min(W - r - 6, sx));
-    // the whole glass, handle included (it reaches 366,366 in the drawing), stays in the safe area
+    // the lens stays in the safe area; the handle may tuck under the walk bar
     sx = Math.min(W - (366 - LX) * u - 4, sx);
-    sy = Math.max(safeTop + r + 30, Math.min(safeBottom - (366 - LY) * u, sy));
+    sy = Math.max(safeTop + r + 30, Math.min(safeBottom - r, sy));
     this.el.style.width = this.el.style.height = S.toFixed(0) + "px";
     this.el.style.transform = `translate(${(sx - LX * u).toFixed(1)}px, ${(sy - LY * u).toFixed(1)}px)`;
   }

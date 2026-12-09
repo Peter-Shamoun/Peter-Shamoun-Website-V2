@@ -255,5 +255,5 @@ body.free .resume { display: inline-block; }
 .mag-era.cold { fill: #5f7f9f; }
 .mag-stop:hover .mag-card { stroke: #e8590c; stroke-width: 1.6; }
 .mag-year { font-family: var(--hand); fill: var(--ink-soft); }
-.mag-note { position: absolute; left: 4%; top: 4%; transform: translateY(-100%) rotate(-4deg); margin: 0; font: 1.05rem/1.2 var(--hand); color: #c2410c; white-space: nowrap; }
+.mag-note { position: absolute; left: 46%; top: 7%; transform: translateY(-100%) rotate(-4deg); margin: 0; font: 1.05rem/1.2 var(--hand); color: #c2410c; width: max-content; max-width: min(17rem, 48vw); }
 @media (prefers-reduced-motion: reduce) { .magnifier, .magnifier.on { transition: none; } }

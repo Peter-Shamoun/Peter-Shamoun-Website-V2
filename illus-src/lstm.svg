@@ -7,8 +7,10 @@
   <rect x="286" y="162" width="20" height="178" fill="#a5d8ff" data-fill="solid"/>
   <polygon points="96,133 112,151 96,169" fill="#ffffff" data-fill="solid"/>
   <polygon points="128,133 112,151 128,169" fill="#ffffff" data-fill="solid"/>
+  <g data-anim="move" data-anim-dur="3.2s" data-anim-path="0,0 0,-12 0,-12 0,0 0,0">
   <line x1="112" y1="151" x2="112" y2="117"/>
   <ellipse cx="112" cy="113" rx="18" ry="6" fill="#ffc9c9" data-fill="solid"/>
+  </g>
   <polygon points="182,224 200,240 218,224" fill="#ffffff" data-fill="solid"/>
   <polygon points="182,256 200,240 218,256" fill="#ffffff" data-fill="solid"/>
   <line x1="200" y1="240" x2="166" y2="240"/>

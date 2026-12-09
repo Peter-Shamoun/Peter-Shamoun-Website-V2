@@ -89,7 +89,15 @@ for (const view of VIEWS) {
   if (!view.hasTouch) {
     // one trackpad flick with a long inertial tail must move exactly one stop
     await page.mouse.move(700, 450);
-    for (let k = 0; k < 70; k++) { await page.mouse.wheel(0, Math.max(1, 60 * Math.pow(0.93, k))); await page.waitForTimeout(12); }
+    // dispatched in the page at 60 Hz: Playwright's mouse.wheel round-trips make the gaps irregular,
+    // so its big early deltas look like mouse-wheel notches (see the wheel section below)
+    await page.evaluate(() => new Promise((res) => {
+      let k = 0;
+      const t = setInterval(() => {
+        window.dispatchEvent(new WheelEvent("wheel", { deltaY: Math.max(0.5, 60 * Math.pow(0.93, k)), bubbles: true, cancelable: true }));
+        if (++k >= 70) { clearInterval(t); res(); }
+      }, 16);
+    }));
     await page.waitForTimeout(900);
     c = await current(page);
     if (c.i === 2) ok("trackpad flick with inertia moved one stop"); else fail(`trackpad flick moved to stop ${c.i}, wanted 2`);

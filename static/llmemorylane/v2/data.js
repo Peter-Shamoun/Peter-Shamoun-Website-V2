@@ -57,10 +57,12 @@ export async function loadAll() {
     const keep = new Set(ids);
     events = events.filter((e) => keep.has(e.id));
   }
+  // photo records the lead turned down (weak provenance); the drawing shows instead
+  const SKIP = new Set(["mcculloch-pitts"]);
   const photos = new Map();
   for (const p of [...list(pa, "photos"), ...list(pb, "photos")]) {
     const key = p && (p.milestone || p.id); // a record may carry its own id and name the milestone
-    if (key && p.file && !photos.has(key)) photos.set(key, p);
+    if (key && p.file && !photos.has(key) && !SKIP.has(p.id) && !SKIP.has(key)) photos.set(key, p);
   }
   return { events, eras: list(eras, "eras"), extent: extent && typeof extent === "object" ? extent : {}, photos };
 }

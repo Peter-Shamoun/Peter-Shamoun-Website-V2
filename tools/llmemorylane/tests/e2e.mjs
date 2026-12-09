@@ -305,6 +305,12 @@ await T.test("keyboard only: intro -> first milestone -> a sources link", async 
       f = await focused(); path.push(`${f.tag}${f.inStop === "current" ? "" : "(" + f.inStop + ")"} "${f.text}"`);
       assert(f.inStop !== "other", `focus went into a hidden stop: ${path.join(" > ")}`);
       if (f.inSources) { found = true; break; }
+      // sources may sit inside a "read more" disclosure: open it like a keyboard user would
+      if (f.tag === "SUMMARY" && f.inStop === "current" && !(await o.page.evaluate(() => document.activeElement.parentElement.open))) {
+        await o.page.keyboard.press("Enter");
+        path.push("[Enter]");
+        assert(await o.page.evaluate(() => document.activeElement.parentElement.open), "Enter on the summary did not open it");
+      }
     }
     assert(found, `no sources link within 12 Tabs; path: ${path.join(" > ")}`);
     assert(f.onScreen, `focused sources link is off screen: ${JSON.stringify(f)}`);

@@ -1,16 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <title>o1: a speech bubble crammed with scratch work, a crossed-out guess, a wait, and a boxed answer at the end</title>
   <path d="M70 42 L330 42 C 346 42, 356 52, 356 68 L356 278 C 356 294, 346 304, 330 304 L132 304 L86 352 L96 304 L70 304 C 54 304, 44 294, 44 278 L44 68 C 44 52, 54 42, 70 42 Z" fill="#ffffff" data-fill="solid"/>
+  <g data-anim="pop" data-anim-delay="0.3s">
   <text x="64" y="92" font-size="30">x = 3?</text>
   <line x1="58" y1="84" x2="158" y2="78" stroke="#e03131" stroke-width="2.6"/>
   <polyline points="178,88 184,87 190,81 196,77 202,81 208,85 214,83 220,77 226,75 232,81 238,86 244,84 250,78 256,79 262,85 268,89 274,85 280,79 286,80 292,85 298,87 304,81 310,76 316,78 322,84 328,84" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  </g>
+  <g data-anim="pop" data-anim-delay="0.9s">
   <polyline points="66,133 72,127 78,123 84,126 90,133 96,133 102,128 108,126 114,130 120,136 126,135 132,129 138,127 144,131 150,135 156,132 162,125 168,124 174,129 180,133 186,130 192,124 198,126 204,132 210,136 216,132 222,127 228,129 234,135 240,136 246,130 252,126 258,128 264,133 270,132 276,126 282,123 288,127 294,133 300,132 306,127 312,126 318,132" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  </g>
+  <g data-anim="pop" data-anim-delay="1.5s">
   <text x="64" y="186" font-size="30">wait…</text>
   <polyline points="170,176 176,172 182,174 188,180 194,183 200,178 206,173 212,175 218,181 224,180 230,174 236,170 242,173 248,178 254,178 260,172 266,170 272,175 278,181 284,180 290,174 296,173" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
+  </g>
+  <g data-anim="pop" data-anim-delay="2.1s">
   <polyline points="66,220 72,220 78,225 84,228 90,223 96,217 102,217 108,223 114,225 120,220 126,216 132,218 138,225 144,227 150,222 156,219 162,222 168,228 174,228 180,221 186,218 192,221 198,226 204,224 210,217 216,215 222,221 228,225 234,223 240,218 246,218 252,225 258,229 264,225 270,220 276,220 282,226 288,227 294,222 300,216" stroke="#868e96" stroke-width="1.6" data-rough="0.8" data-strokes="1"/>
   <line x1="180" y1="214" x2="296" y2="228" stroke="#e03131" stroke-width="2.4"/>
+  </g>
+  <g data-anim="pop" data-anim-delay="2.9s">
   <path d="M118 248 C 110 262, 116 274, 134 276" stroke="#1971c2" stroke-width="2"/>
   <polyline points="124,268 136,276 124,283" stroke="#1971c2" stroke-width="2" data-strokes="1"/>
   <rect x="146" y="250" width="110" height="46" fill="#b2f2bb" data-fill="solid" stroke-width="2.2"/>
   <text x="201" y="283" font-size="30" text-anchor="middle">x = 7</text>
+  </g>
 </svg>

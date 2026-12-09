@@ -16,10 +16,14 @@
   <line x1="300" y1="262" x2="262" y2="210" stroke-width="3"/>
   <line x1="262" y1="210" x2="236" y2="204" stroke-width="3"/>
   <circle cx="220" cy="198" r="17" stroke-width="2.4" fill="#a5d8ff" data-fill="hachure" data-gap="4"/>
+  <g data-anim="pulse">
   <path d="M104 104 C 150 50, 250 50, 296 104" stroke="#1971c2" stroke-width="2.2"/>
   <polyline points="285.6,100.3 296,104 294,93.2" stroke="#1971c2" stroke-width="2.2" data-strokes="1"/>
   <text x="200" y="54" font-size="26" text-anchor="middle" fill="#1971c2">real!</text>
+  </g>
+  <g data-anim="pulse" data-anim-delay="-1.2s">
   <path d="M292 366 C 250 392, 150 392, 108 366" stroke="#e03131" stroke-width="2.2"/>
   <polyline points="119,366.3 108,366 113.2,375.7" stroke="#e03131" stroke-width="2.2" data-strokes="1"/>
   <text x="200" y="354" font-size="26" text-anchor="middle" fill="#e03131">fake.</text>
+  </g>
 </svg>

@@ -110,7 +110,8 @@ export function buildStops(events, eras = []) {
       while (rung < RUNGS.length && log >= RUNGS[rung] && (!rec || rec.log < RUNGS[rung])) { rung++; crossed = true; }
       while (rung < RUNGS.length && rec && rec.log >= RUNGS[rung]) rung++;
       if (crossed && rungRef && me) s.rung = { ...rungRef, ratio: Math.pow(10, rungRef.log - log) };
-      if (me && (!rungRef || crossed)) rungRef = me;
+      // the first anchor is the first real learning machine (≥ 10^5 FLOP: the perceptron), not a relay mouse
+      if (me && log >= 5 && (!rungRef || crossed)) rungRef = me;
       if (!rec || log > rec.log) rec = { log, name };
     }
     s.recLog = rec ? rec.log : null;

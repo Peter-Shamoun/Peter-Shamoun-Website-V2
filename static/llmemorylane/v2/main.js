@@ -81,8 +81,9 @@ async function boot() {
 
   const logs = stops.filter((s) => s.log != null).map((s) => s.log);
   const span = logs.length > 1 ? `From ${power(Math.min(...logs))} to ${power(Math.max(...logs))} FLOP: ${bigNumber(Math.pow(10, Math.max(...logs) - Math.min(...logs)))} times more arithmetic` : "";
-  // ?layer=0 turns off the compositor hint during moves (for measuring); default on
-  const layerHint = !/[?&]layer=0/.test(location.search);
+  // ?layer=1 promotes the world to its own compositor layer while it moves. Off by default:
+  // measured in Chromium it costs frames (re-raster on promote) and blurs text mid-zoom.
+  const layerHint = /[?&]layer=1/.test(location.search);
   let wasMoving = false, restT = 0;
   function render(v, moving) {
     if (!ready) return;
@@ -96,7 +97,7 @@ async function boot() {
     world.update(v, W, H, moving);
     const s = safeArea();
     const [wx, wy] = camera.toWorld(W / 2 + s.cx, H / 2 + s.cy);
-    const far = v.z < overview().z * 1.7;
+    const far = v.z < overview().z * 1.7 && !camera.flying;
     const pos = walkPos(items, wx, wy);
     readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: "the whole map", cmp: span } : null;
     readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
@@ -226,6 +227,8 @@ async function boot() {
     get free() { return free; },
     get camera() { return camera.view; },
     get busy() { return camera.busy; },
+    get lastDur() { return camera.lastDur; },
+    get lastS() { return camera.lastS; },
     cards: () => world.cards.size,
   };
 

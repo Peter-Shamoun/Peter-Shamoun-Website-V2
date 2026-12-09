@@ -121,21 +121,20 @@ if (!has("fps-only")) {
     for (const s of seqs) {
       if (view.name === "phone" && s.name !== "arc-alexnet-to-gpt4") continue;
       const { ctx, page } = await open(view);
-      await page.clock.install();
-      await page.goto(URL, { waitUntil: "load" });
-      await page.clock.runFor(1500);
+      await page.goto(URL, { waitUntil: "networkidle" });
       await page.waitForSelector("body.ready");
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate((i) => window.LLMemoryLane.go(i, { cut: true }), s.from);
-      await page.clock.runFor(800);
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(600);
+      // hand-cranked clock: each shot is `dt` ms further into the flight
+      await page.evaluate(() => { window.__llmlT = 0; window.__llmlNow = () => window.__llmlT; });
       await page.evaluate((i) => window.LLMemoryLane.go(i), s.to);
       const dir = join(OUT, `${view.name}-${s.name}`);
       mkdirSync(dir, { recursive: true });
       for (let f = 0; f <= 9; f++) {
         await page.waitForTimeout(250); // let images decode in real time
         await page.screenshot({ path: join(dir, `${String(f).padStart(2, "0")}.png`) });
-        await page.clock.runFor(180);
+        await page.evaluate((dt) => { window.__llmlT += dt; }, +arg("dt", 150));
       }
       console.log(`shots: ${dir}`);
       await ctx.close();

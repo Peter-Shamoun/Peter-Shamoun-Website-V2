@@ -5,6 +5,8 @@
 // unit) and the rotation (radians). Flights follow van Wijk & Nuij's "smooth and efficient zooming
 // and panning" path, the one d3.interpolateZoom uses, so a long jump rises, travels and lands.
 
+// tests can drive time by hand (window.__llmlNow), so flight frames can be screenshotted evenly
+const clock = () => (window.__llmlNow ? window.__llmlNow() : performance.now());
 const RHO = 1.42, RHO2 = RHO * RHO, RHO4 = RHO2 * RHO2;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -94,8 +96,10 @@ export class Camera {
     const p = zoomPath([from.x, from.y, s / from.z], [to.x, to.y, s / to.z]);
     const dr = angleTo(from.r, to.r);
     const len = Math.max(Math.abs(p.S), Math.abs(dr) * 0.8);
-    const dur = Math.max(min, Math.min(max, 480 + len * 520));
-    this.flight = { from, to, p, dr, dur, t0: performance.now(), s };
+    // calibrated on the map: neighbours come out at S ≈ 1.7–2.2, the 1943 → 2026 jump at ≈ 5.5
+    const dur = Math.max(min, Math.min(max, 600 + ((len - 1.6) / 3.9) * 1000));
+    this.flight = { from, to, p, dr, dur, t0: clock(), s };
+    this.lastDur = dur; this.lastS = len;
     this.kick();
     return dur;
   }
@@ -143,10 +147,11 @@ export class Camera {
   }
 
   kick() {
-    if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); }
+    if (!this.raf) { this.last = clock(); this.raf = requestAnimationFrame(this.tick); }
   }
 
-  tick(now) {
+  tick() {
+    const now = clock();
     this.raf = 0;
     const dt = Math.min(64, now - this.last);
     this.last = now;

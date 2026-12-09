@@ -21,7 +21,7 @@ export class World {
     this.box = box;
     this.cards = new Map(); // i -> {el, lod}
     this.here = -1; this.focused = -1;
-    this.ground = el("svg", {}, null);
+    this.chunks = [];
     this.drawGround();
     this.layer = document.createElement("div");
     this.layer.className = "cards";
@@ -31,8 +31,6 @@ export class World {
   // ---------- the ground: districts, road, signposts, title ----------
   drawGround() {
     const { road, eras, items, bbox } = this.map;
-    const pad = UNIT * 4;
-    const X0 = bbox.x0 - pad, Y0 = bbox.y0 - pad, W = bbox.x1 - bbox.x0 + pad * 2, H = bbox.y1 - bbox.y0 + pad * 2;
     // one svg per district, so the browser can skip the ones off screen
     for (const e of eras) {
       const pts = road.slice(e.from, e.to + 1);
@@ -50,65 +48,63 @@ export class World {
       e.svg = sv;
       e.bbox = b;
     }
-    // the road on top, in one svg (it is long and thin; chunks would only add seams)
-    const rb = { x0: X0, y0: Y0, x1: X0 + W, y1: Y0 + H };
-    const sv = this.svgAt(rb, "road");
+    // the road on top, in short pieces: the browser only paints the pieces on screen
     const edges = [-1, 1].map((sd) => road.map((p) => [p.x - Math.sin(p.th) * p.u * 0.09 * sd, p.y + Math.cos(p.th) * p.u * 0.09 * sd]));
-    // the asphalt (paper-coloured) and its two pencil edges, in pieces so the line weight can grow
-    const N = road.length, step = 24;
-    let fill = "";
-    for (let i = 0; i < N - 1; i += step) {
-      const j = Math.min(N - 1, i + step);
-      const a = edges[0].slice(i, j + 1), c = edges[1].slice(i, j + 1).reverse();
-      fill += closed(a.concat(c));
-    }
-    el("path", { d: fill, class: "asphalt" }, sv);
-    for (let sd = 0; sd < 2; sd++) {
-      for (let i = 0; i < N - 1; i += step) {
-        const j = Math.min(N - 1, i + step + 1);
-        const seg = edges[sd].slice(i, j + 1);
-        const u = road[i].u;
-        path(roughOpen(seg, i * 7 + sd, u * 0.006), { class: "road-edge", "stroke-width": f1(u * 0.011) }, sv);
-      }
-    }
-    // centre dashes, in pieces so their weight grows with the road
-    let acc = 0, piece = "", pu = road[0].u;
-    for (let i = 1; i < N; i++) {
-      const p = road[i], q = road[i - 1];
-      acc += Math.hypot(p.x - q.x, p.y - q.y);
-      if (acc > p.u * 0.36) {
-        acc = 0;
-        const L = p.u * 0.14;
-        piece += `M${f1(p.x)} ${f1(p.y)}L${f1(p.x + Math.cos(p.th) * L)} ${f1(p.y + Math.sin(p.th) * L)}`;
-      }
-      if (i % step === 0 || i === N - 1) {
-        if (piece) path(piece, { class: "road-dash", "stroke-width": f1(pu * 0.012) }, sv);
-        piece = ""; pu = p.u;
-      }
-    }
-    // signposts: a dot on the road, a short spur toward the card, and the year
+    const N = road.length, step = 16;
+    const posts = new Map();
     for (const it of items) {
-      const s = this.stops[it.i], a = it.at, u = UNIT * it.k;
-      const g = el("g", { class: "post" }, sv);
-      const dx = it.x - a.x, dy = it.y - a.y, d = Math.hypot(dx, dy) || 1;
-      const reach = d - it.R * 0.72;
-      path(line(a.x, a.y, a.x + (dx / d) * reach, a.y + (dy / d) * reach, it.i + 3, { rough: 0.6, once: true }), { "stroke-width": f1(u * 0.008), "stroke-dasharray": `${f1(u * 0.02)} ${f1(u * 0.025)}` }, g);
-      el("circle", { cx: f1(a.x), cy: f1(a.y), r: f1(u * 0.045), class: "stone" }, g);
-      path(ellipse(a.x, a.y, u * 0.09, u * 0.09, it.i + 11, { once: true }), { "stroke-width": f1(u * 0.008) }, g);
-      const t = el("text", { x: f1(a.x - (dx / d) * u * 0.16), y: f1(a.y - (dy / d) * u * 0.16 + u * 0.03), "font-size": f1(u * 0.085), "text-anchor": "middle", class: "post-year" }, g);
-      t.textContent = s.year || "";
+      const k = Math.min(N - 2, Math.floor(it.roadIndex / step) * step);
+      if (!posts.has(k)) posts.set(k, []);
+      posts.get(k).push(it);
+    }
+    let acc = 0;
+    for (let i = 0; i < N - 1; i += step) {
+      const j = Math.min(N - 1, i + step + 1);
+      const u = road[i].u;
+      const mine = posts.get(i) || [];
+      const pts = edges[0].slice(i, j + 1).concat(edges[1].slice(i, j + 1));
+      for (const it of mine) pts.push([it.at.x - it.R, it.at.y - it.R], [it.at.x + it.R, it.at.y + it.R]);
+      const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), m = road[j].u * 0.2;
+      const sv = this.svgAt({ x0: Math.min(...xs) - m, y0: Math.min(...ys) - m, x1: Math.max(...xs) + m, y1: Math.max(...ys) + m }, "road");
+      el("path", { d: closed(edges[0].slice(i, j + 1).concat(edges[1].slice(i, j + 1).reverse())), class: "asphalt" }, sv);
+      for (let sd = 0; sd < 2; sd++) path(roughOpen(edges[sd].slice(i, j + 1), i * 7 + sd, u * 0.006), { class: "road-edge", "stroke-width": f1(u * 0.011) }, sv);
+      let dash = "";
+      for (let q = Math.max(1, i); q < j; q++) {
+        const p = road[q], o = road[q - 1];
+        acc += Math.hypot(p.x - o.x, p.y - o.y);
+        if (acc > p.u * 0.36) {
+          acc = 0;
+          const L = p.u * 0.14;
+          dash += `M${f1(p.x)} ${f1(p.y)}L${f1(p.x + Math.cos(p.th) * L)} ${f1(p.y + Math.sin(p.th) * L)}`;
+        }
+      }
+      if (dash) path(dash, { class: "road-dash", "stroke-width": f1(u * 0.012) }, sv);
+      // signposts: a stone on the road, a dotted spur toward the card, and the year
+      for (const it of mine) {
+        const st = this.stops[it.i], a = it.at, pu = UNIT * it.k;
+        const g = el("g", { class: "post" }, sv);
+        const dx = it.x - a.x, dy = it.y - a.y, d = Math.hypot(dx, dy) || 1;
+        const reach = d - it.R * 0.72;
+        path(line(a.x, a.y, a.x + (dx / d) * reach, a.y + (dy / d) * reach, it.i + 3, { rough: 0.6, once: true }), { "stroke-width": f1(pu * 0.008), "stroke-dasharray": `${f1(pu * 0.02)} ${f1(pu * 0.025)}` }, g);
+        el("circle", { cx: f1(a.x), cy: f1(a.y), r: f1(pu * 0.045), class: "stone" }, g);
+        path(ellipse(a.x, a.y, pu * 0.09, pu * 0.09, it.i + 11, { once: true }), { "stroke-width": f1(pu * 0.008) }, g);
+        const t = el("text", { x: f1(a.x - (dx / d) * pu * 0.16), y: f1(a.y - (dy / d) * pu * 0.16 + pu * 0.03), "font-size": f1(pu * 0.085), "text-anchor": "middle", class: "post-year" }, g);
+        t.textContent = st.year || "";
+      }
     }
     // era names lettered on the ground, near where each district starts
     placeEraNames(this.map, (id) => ERAS[id].name);
     for (const e of eras) {
       const L = e.label;
       if (!L) continue;
+      const len = L.text.length * L.fs * 0.6;
+      const sv = this.svgAt({ x0: L.x - len, y0: L.y - len, x1: L.x + len, y1: L.y + len }, "label");
       const t = el("text", { x: f1(L.x), y: f1(L.y), "font-size": f1(L.fs), class: "era-name" + (ERAS[e.id].cold ? " cold" : ""), transform: `rotate(${((L.a * 180) / Math.PI).toFixed(1)} ${f1(L.x)} ${f1(L.y)})` }, sv);
       t.textContent = L.text;
     }
     // the title, lettered large in the empty corner above the start, to be read from the whole-map view
     const T = placeTitle(this.map, 13), fs = T.fs;
-    const ttl = el("g", { class: "map-title" }, sv);
+    const ttl = el("g", { class: "map-title" }, this.svgAt({ x0: T.x - fs, y0: T.y - fs * 1.2, x1: T.x + fs * 8, y1: T.y + fs * 1.6 }, "label"));
     const tx = T.x, ty = T.y;
     el("text", { x: f1(tx), y: f1(ty), "font-size": f1(fs) }, ttl).textContent = "LLMemoryLane";
     path(line(tx, ty + fs * 0.16, tx + fs * 6.4, ty + fs * 0.12, 5, { rough: 1 }), { "stroke-width": f1(fs * 0.03), class: "underline" }, ttl);
@@ -118,7 +114,7 @@ export class World {
     sub2.textContent = "the more compute it took, the bigger it's drawn";
     // and a sign where the road begins
     const st = road[0], su = st.u;
-    const sg = el("g", { class: "map-title start" }, sv);
+    const sg = el("g", { class: "map-title start" }, this.svgAt({ x0: st.x - su, y0: st.y - su, x1: st.x + su, y1: st.y + su }, "label"));
     el("text", { x: f1(st.x - su * 0.2), y: f1(st.y + su * 0.5), "font-size": f1(su * 0.16), "text-anchor": "middle" }, sg).textContent = "start here";
   }
 
@@ -132,6 +128,7 @@ export class World {
     sv.setAttribute("aria-hidden", "true");
     sv.style.transform = `translate(${f1(b.x0)}px, ${f1(b.y0)}px)`;
     this.root.appendChild(sv);
+    this.chunks.push({ el: sv, b, on: true, size: Math.max(w, h) });
     return sv;
   }
 
@@ -159,6 +156,12 @@ export class World {
     const c = Math.cos(view.r), s = Math.sin(view.r);
     const hw = (W / 2 / view.z) * 1.35, hh = (H / 2 / view.z) * 1.35;
     const ex = Math.abs(c) * hw + Math.abs(s) * hh, ey = Math.abs(s) * hw + Math.abs(c) * hh;
+    const vx0 = view.x - ex, vx1 = view.x + ex, vy0 = view.y - ey, vy1 = view.y + ey;
+    for (const ch of this.chunks) {
+      const b = ch.b;
+      const on = b.x1 > vx0 && b.x0 < vx1 && b.y1 > vy0 && b.y0 < vy1 && ch.size * view.z > 3;
+      if (on !== ch.on) { ch.on = on; ch.el.style.display = on ? "" : "none"; }
+    }
     for (const it of items) {
       const e = view.z * it.k;
       const vis = e >= LOD.show && Math.abs(it.x - view.x) < ex + it.R && Math.abs(it.y - view.y) < ey + it.R;

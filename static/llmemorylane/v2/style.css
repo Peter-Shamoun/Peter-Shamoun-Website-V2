@@ -53,7 +53,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .d-deep-learning .land  { fill: #f6e6c8; }
 .d-attention .land      { fill: #dfeaea; }
 .d-scale .land          { fill: #f7e3d3; }
-.land-edge { stroke: #b9b2a2; stroke-dasharray: 1 0; opacity: .8; }
+.land-edge { stroke: #b9b2a2; opacity: .8; }
 .cold .land-edge { stroke: #9fb4c8; }
 .flakes { stroke: #8fa9c2; }
 .asphalt { fill: var(--paper); }

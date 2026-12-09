@@ -114,7 +114,6 @@
     "short": "SNARC",
     "kicker": "Marvin Minsky & Dean Edmonds · Harvard",
     "blurb": "Marvin Minsky, then a Princeton grad student, and physics student Dean Edmonds spent the summer of 1951 building a learning machine from vacuum tubes, motors, clutches and a surplus B-24 bomber autopilot. Its 40 artificial neurons simulated rats finding their way through a maze, and connections that paid off got reinforced. Minsky later lent it to students at Dartmouth. All of it went missing except one neuron.",
-    "line": "A learning machine built from vacuum tubes and a surplus B-24 bomber autopilot. Only one neuron survives.",
     "more": "SNARC stands for Stochastic Neural Analog Reinforcement Calculator. Each connection's strength was a knob turned by a motor through an electric clutch, so learning here meant machinery physically adjusting itself. Even the basic facts are fuzzy: Minsky's own recollections give the tube count as both 300 and 3,000, and accounts disagree on whether the Air Force or the Navy paid for it. Keep the builder in mind for later. Eighteen years after SNARC, Minsky co-wrote the book that made neural networks unfashionable for a generation.",
     "era": "cybernetics",
     "kind": "hardware",
@@ -122,7 +121,6 @@
     "params": 40,
     "estimate": "epoch-speculative",
     "compute_of": null,
-    "size": "small",
     "illus": "snarc",
     "sources": [
       {
@@ -267,7 +265,6 @@
     "short": "DENDRAL",
     "kicker": "Edward Feigenbaum, Joshua Lederberg, Bruce Buchanan & Carl Djerassi · Stanford",
     "blurb": "Joshua Lederberg had a Nobel Prize in genetics and a problem from chemistry. A mass spectrometer smashes a molecule and reports the weights of the pieces, and a good chemist can reason back to the structure. In 1965 he and Ed Feigenbaum set out to put that reasoning in a program, with Carl Djerassi's lab supplying the chemistry. What lasted was the chemists' rules of thumb, written down as code.",
-    "line": "A Nobel-winning geneticist wanted software that reads mass spectra like a chemist, so the chemists' rules of thumb became code.",
     "more": "The name is short for 'dendritic algorithm', Lederberg's method for listing every tree-shaped structure that fits a chemical formula. Listing them was the easy part, because there were far too many. Pruning the list needed what Djerassi's chemists knew about how molecules break apart. Feigenbaum took the lesson that knowledge mattered more than clever search, and he spent the next fifteen years selling it as expert systems. Lederberg had his own reasons for caring. He had been working on instruments for NASA's search for life on Mars, and mass spectrometry was one of the few ways to analyse soil from that far away.",
     "era": "golden-age",
     "kind": "system",
@@ -275,7 +272,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "dendral",
     "sources": [
       {
@@ -358,7 +354,6 @@
     "short": "Amari's gradient descent",
     "kicker": "Shun-ichi Amari · Japan",
     "blurb": "Nineteen years before the famous backprop paper, a Japanese mathematician published a way to train a classifier by nudging its weights downhill on its errors, one example at a time. That's stochastic gradient descent, the method nearly every network is still trained with. Shun-ichi Amari applied it to networks with a hidden layer, and in his student Saito's experiments a five-layer net learned internal representations of its own.",
-    "line": "Nineteen years before the famous backprop paper, Shun-ichi Amari was already training networks by stochastic gradient descent.",
     "more": "The paper, 'A Theory of Adaptive Pattern Classifiers', appeared in IEEE Transactions on Electronic Computers in June 1967. The Saito net had two trainable layers out of five, and it learned to separate classes that no single straight line could split. English-language histories of neural networks skipped all this for decades. Jürgen Schmidhuber has spent years writing it back in, and his surveys are where most readers outside Japan first meet it. Amari went on to found information geometry, which treats families of probability distributions as curved spaces, and in 1972 he described a recurrent associative memory a decade before John Hopfield's better-known version.",
     "era": "golden-age",
     "kind": "paper",
@@ -366,7 +361,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "amari-sgd",
     "sources": [
       {
@@ -650,7 +644,6 @@
     "short": "the Fifth Generation project",
     "kicker": "MITI & ICOT · Tokyo",
     "blurb": "In April 1982 Japan's trade ministry opened ICOT, an institute with a ten-year plan to build computers that reasoned in logic instead of crunching numbers, running Prolog-style programs on hundreds of processors at once. The West got nervous. Ed Feigenbaum, of DENDRAL, co-wrote a 1983 book calling it Japan's computer challenge to the world, and Britain and the US both started rival programmes.",
-    "line": "Japan spent about ¥54 billion on logic computers that scared the West, then found nobody needed them.",
     "more": "Britain's answer was the Alvey programme. In the US, DARPA launched its Strategic Computing initiative and a group of companies set up MCC in Austin. ICOT built what it promised: by 1992 there were parallel inference machines with up to 512 processors, running a logic language called KL1. The trouble was that nobody needed them. Ordinary workstations kept getting faster, and the expert-systems market they were meant to serve had fallen apart. The project closed in 1992 after spending about ¥54 billion. Two of its machines, PIM/p and PIM/m, are now museum pieces in Tokyo.",
     "era": "expert-systems",
     "kind": "event",
@@ -658,7 +651,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "fifth-generation",
     "sources": [
       {
@@ -737,7 +729,6 @@
     "short": "NETtalk",
     "kicker": "Terrence Sejnowski & Charles Rosenberg · Johns Hopkins & Princeton",
     "blurb": "NETtalk learned to read English aloud, and you could hear it learning. About 300 units looked at seven letters at a time and guessed the sound of the middle one, and a DECtalk speech synthesiser voiced the guesses. Early in training it babbled. Then came the rhythm of words, then most of the words. Sejnowski played the tape at talks, and it ended up on NBC's Today show.",
-    "line": "A network learned to read English aloud, and you could hear it go from babble to words.",
     "more": "One training set was a transcription of a child's informal speech, the other 1,000 common words from a 20,000-word dictionary. After about 12 hours of computer time on a DEC VAX it got around 95% of sounds right on its training text and about 80% on new text. Nobody gave it a single spelling rule. It had about 18,600 weights, trained with the backprop method published the year before, and when the authors looked inside, the hidden units had sorted vowels from consonants by themselves. For a lot of people outside the field, this was the first neural network they ever heard.",
     "era": "winter-2",
     "kind": "model",
@@ -745,7 +736,6 @@
     "params": 18629,
     "estimate": null,
     "compute_of": "NETtalk (transcription)",
-    "size": "small",
     "illus": "nettalk",
     "sources": [
       {
@@ -797,7 +787,6 @@
     "short": "ALVINN",
     "kicker": "Dean Pomerleau · Carnegie Mellon",
     "blurb": "ALVINN learned to drive before it ever saw a real road. Dean Pomerleau trained it on 1,200 computer-generated road images, then let it steer Carnegie Mellon's Navlab, a Chevy van full of computers. A 30-by-32 pixel camera image went in, 29 hidden units sat in the middle, and out came a direction to turn. First real trip: 400 metres through campus woods at half a metre a second.",
-    "line": "A neural net learned to steer a van from 1,200 fake road pictures, then drove 400 metres through real woods.",
     "more": "The paper calls it \"Autonomous Land Vehicle In a Neural Network\". Besides the camera it took a laser rangefinder image, and in tests on that wooded path it drove about as well as CMU's best hand-built vision system, which ran at twice the speed on much faster hardware. Pomerleau's later versions learned on the road by watching a person drive. When Nvidia published its own end-to-end driving network in 2016, the paper said it was inspired by ALVINN, and added that ALVINN's network was \"tiny by today's standard\".",
     "era": "winter-2",
     "kind": "model",
@@ -805,7 +794,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "alvinn",
     "sources": [
       {
@@ -888,7 +876,6 @@
     "short": "collaborative filtering",
     "kicker": "David Goldberg, David Nichols, Brian Oki & Douglas Terry · Xerox PARC",
     "blurb": "By 1992 Xerox PARC researchers were drowning in email and mailing lists. Their fix let people annotate messages they had read, and let everyone else filter on those reactions: show me what Smith endorsed, or anything about filtering with at least three endorsements. The paper called this 'collaborative filtering', coining the term. Amazon's version of the idea arrives eleven years further down this road.",
-    "line": "Swamped by email, Xerox PARC let colleagues' reactions filter it, and called the idea 'collaborative filtering'.",
     "more": "Filters were written in a query language, TQL, and ran continuously, so a saved query behaved like a standing order. One example picks out messages from Terry's 'Baseball' filter that mention the Dodgers. Another lets you read a newsgroup as if Smith were its moderator, by keeping only what Smith liked. It worked for researchers inside PARC who were happy writing queries. Later systems such as GroupLens dropped the query language and found like-minded people automatically.",
     "era": "winter-2",
     "kind": "paper",
@@ -896,7 +883,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "tapestry-cf",
     "sources": [
       {
@@ -1180,7 +1166,6 @@
     "short": "the Netflix Prize",
     "kicker": "Netflix · won by BellKor's Pragmatic Chaos",
     "blurb": "Netflix put up $1 million in October 2006 for anyone who could make its movie predictions 10% more accurate, and released about 100 million real ratings to practise on. Tens of thousands of people signed up. It took nearly three years. At the end, two teams had exactly the same final score, and BellKor's Pragmatic Chaos took the money because it had submitted 20 minutes earlier.",
-    "line": "Two teams tied for Netflix's $1 million. The winner had submitted 20 minutes earlier.",
     "more": "The winning entry blended hundreds of models, and Netflix later said the extra accuracy over simpler pieces didn't justify the engineering it would take to run in production. Two components from an earlier progress prize did go live. The data had a second life. Within weeks of the release, Arvind Narayanan and Vitaly Shmatikov showed that the 'anonymised' ratings could be tied to real people using a handful of public IMDb reviews. A planned sequel contest was cancelled in 2010 after a privacy lawsuit.",
     "era": "statistical",
     "kind": "event",
@@ -1188,7 +1173,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "netflix-prize",
     "sources": [
       {
@@ -1724,7 +1708,6 @@
     "short": "OpenAI's founding",
     "kicker": "Sam Altman, Elon Musk, Greg Brockman, Ilya Sutskever and others · San Francisco",
     "blurb": "OpenAI announced itself on December 11, 2015 as a non-profit research lab, \"unconstrained by a need to generate financial return\", with $1 billion committed by its backers. The billion was Elon Musk's idea; the founders had planned to raise $100 million. By OpenAI's own later account, the non-profit took in less than $45 million from Musk and more than $90 million from everyone else.",
-    "line": "OpenAI launched with $1 billion 'committed'. By its own account, less than $45 million of that came from Musk.",
     "more": "The launch post named Ilya Sutskever as research director and a small founding team that included Andrej Karpathy, Durk Kingma, John Schulman and Wojciech Zaremba. The pledges came from Sam Altman, Greg Brockman, Musk, Reid Hoffman, Jessica Livingston, Peter Thiel, Amazon Web Services, Infosys and YC Research. The non-profit plan ran into the cost of compute within a couple of years. By OpenAI's account, it and Musk agreed in late 2017 that a for-profit arm was needed, then fell out over who would control it, and Musk left in early 2018.",
     "era": "deep-learning",
     "kind": "event",
@@ -1732,7 +1715,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "openai-founded",
     "sources": [
       {
@@ -1904,7 +1886,6 @@
     "short": "Libratus",
     "kicker": "Noam Brown & Tuomas Sandholm · Carnegie Mellon",
     "blurb": "For 20 days in January 2017, four professionals played 120,000 hands of heads-up no-limit Texas hold'em against Libratus at the Rivers Casino in Pittsburgh. Poker hides half the information, so it can't be searched like chess, and bluffing has to be part of the plan. Libratus finished $1,766,250 ahead in chips. The pros still split a $200,000 purse, paid out by how badly each of them lost.",
-    "line": "Libratus won $1.77 million in chips from four poker pros, patching its own weak spots every night.",
     "more": "Every night, a part of Libratus went through the weaknesses the pros had found and exploited that day, picked the three that mattered most and patched them using the Pittsburgh Supercomputing Center's Bridges machine, about 600 of its 846 nodes. Sandholm pointed out that poker programs had usually tried to exploit their opponents; this one spent its nights fixing itself. During play it also solved each hand's endgame afresh. Noam Brown went on to build a six-player poker bot at Facebook, then joined OpenAI and worked on its o1 reasoning models.",
     "era": "attention",
     "kind": "event",
@@ -1912,7 +1893,6 @@
     "params": null,
     "estimate": "epoch-likely",
     "compute_of": "Libratus",
-    "size": "small",
     "illus": "libratus",
     "sources": [
       {
@@ -1991,7 +1971,6 @@
     "short": "China's AI plan",
     "kicker": "State Council of the People's Republic of China",
     "blurb": "In July 2017 China's State Council published a plan to make the country the world's main centre of AI innovation by 2030. It came with numbers: a core AI industry worth over 150 billion yuan by 2020, 400 billion by 2025 and a trillion by 2030. Two months earlier AlphaGo had beaten Ke Jie, then the world's top-ranked player, 3–0 in Wuzhen.",
-    "line": "Two months after AlphaGo beat the world's best Go player in China, Beijing set a target: lead AI by 2030.",
     "more": "The plan was more signal than budget. Provincial governments, banks and companies read it as a priority from the very top, and money followed into face recognition, chips, data centres and university courses. It framed AI as a contest with the United States, and Washington ended up seeing it the same way: from 2022, US export controls cut off China's access to Nvidia's best chips. The Chinese open-weight models further along this road, Qwen, DeepSeek and Kimi, came out of the industry this document set out to build, working around those controls.",
     "era": "attention",
     "kind": "event",
@@ -1999,7 +1978,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "china-ai-plan",
     "sources": [
       {
@@ -2173,6 +2151,7 @@
     "short": "OpenAI Five",
     "kicker": "OpenAI vs. team OG · San Francisco",
     "blurb": "Dota 2 matches run about 45 minutes, five players a side, and each team sees only the map near its own units. OpenAI's bots learned it by playing themselves for ten months, roughly 45,000 years of games. On April 13, 2019 they beat world champions OG 2–0. Then anyone could play them online for four days. They won 99.4% of 7,257 games, though 3,140 of those wins were humans quitting.",
+    "line": "OpenAI's bots learned Dota 2 from ten months of self-play, roughly 45,000 years of games, then beat the world champions.",
     "more": "The game was trimmed to fit: both sides picked from 17 of Dota's 117 heroes. The training run was messier than papers usually admit. Over ten months the team changed the network, its inputs and the game version more than twenty times, and rather than restart from zero they did what they called \"surgery\", carrying the trained skills into each new model. Restarting from scratch after each change would, they reckoned, have taken 40 months instead of 10. Epoch AI puts the main run at around 6.7×10^22 FLOP. In the public arena, 29 teams beat the bots at least once, 42 games in all.",
     "era": "attention",
     "kind": "event",
@@ -2180,6 +2159,7 @@
     "params": 159000000.0,
     "estimate": null,
     "compute_of": "OpenAI Five",
+    "size": "small",
     "illus": "openai-five",
     "sources": [
       {
@@ -2351,7 +2331,6 @@
     "short": "Waymo's driverless rides",
     "kicker": "Waymo · Phoenix, Arizona",
     "blurb": "The first members of the public to ride with nobody behind the wheel were Waymo One customers around Phoenix, from October 8, 2020. Waymo's announcement began with Steve Mahan, who is blind and who in 2015 had ridden alone through Austin in Waymo's little Firefly prototype, top speed 25 mph. By March 2026 Waymo said it was giving 500,000 paid rides a week across ten US cities.",
-    "line": "Waymo's announcement began with Steve Mahan, a blind man who had ridden alone in its prototype five years earlier.",
     "more": "Waymo said a small group of early riders had already been taking driverless rides for about a year. What changed was that ordinary customers could book one and bring friends along. Rides with a safety driver were to come back later, once barriers between the front and back seats were fitted. It was 2020, after all. The 2026 figure comes from a Waymo post on X, as reported by TechCrunch, which counted roughly tenfold growth in under two years.",
     "era": "attention",
     "kind": "event",
@@ -2359,7 +2338,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "waymo-driverless",
     "sources": [
       {
@@ -2500,7 +2478,6 @@
     "short": "the H100",
     "kicker": "Nvidia · Hopper architecture",
     "blurb": "Nvidia announced the H100 at its GTC conference on March 22, 2022: 80 billion transistors on TSMC's 4N process, and a \"Transformer Engine\" that drops to 8-bit floating point where precision can be spared. The SXM version is rated at about 989 trillion BF16 operations a second, twice that in FP8. Then ChatGPT came out, and for two years this was the chip everyone queued for.",
-    "line": "Meta found that when 16,000 of these paused at once, the data centre's power draw swung by tens of megawatts.",
     "more": "The architecture is named after the computer scientist Grace Hopper. Meta trained Llama 3 405B on up to 16,000 H100s at 700 watts each, and reported that when they all paused at once, say while a checkpoint was written, the data centre's power draw swung by tens of megawatts, \"stretching the limits of the power grid\". Hopper's successor, Blackwell, was announced two years later, and by 2026 the big runs had moved on to it.",
     "era": "scale",
     "kind": "hardware",
@@ -2508,7 +2485,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "h100",
     "sources": [
       {
@@ -2684,7 +2660,6 @@
     "short": "Whisper",
     "kicker": "Alec Radford and colleagues · OpenAI",
     "blurb": "OpenAI trained Whisper on 680,000 hours of audio from the web, with whatever transcripts came attached, messy and all, and released the weights free in September 2022. First the team had to throw out transcripts that other speech recognisers had written. One giveaway was capitalisation: real people rarely type a whole transcript in capitals, or entirely in lower case. Machines often did.",
-    "line": "Trained on 680,000 hours of web audio, Whisper transcribes well, and sometimes invents sentences nobody said.",
     "more": "The same model detects the language, timestamps the words and translates speech from dozens of languages into English. The largest version has about 1.55 billion parameters, and the smaller ones run on a laptop. It quickly became the default free transcriber. It also has a habit of filling pauses with sentences nobody said. In 2024 the Associated Press reported researchers finding invented text in transcripts, including a drug that doesn't exist, 'hyperactivated antibiotics', while a Whisper-based medical tool had already been used on about 7 million patient visits.",
     "era": "scale",
     "kind": "model",
@@ -2692,7 +2667,6 @@
     "params": 1550000000,
     "estimate": "epoch-likely",
     "compute_of": "Whisper large",
-    "size": "small",
     "illus": "whisper",
     "sources": [
       {
@@ -3052,7 +3026,6 @@
     "short": "GraphCast",
     "kicker": "Remi Lam and colleagues · Google DeepMind",
     "blurb": "The best weather forecasts come from physics: huge simulations on supercomputers. GraphCast learned forecasting from 39 years of past weather instead. On a single Google TPU it produces a ten-day global forecast in under a minute, where Europe's flagship HRES model needs about an hour on 11,664 processor cores. GraphCast was more accurate on 90% of the 1,380 quantities tested.",
-    "line": "A ten-day global weather forecast in under a minute on one chip, beating Europe's flagship model on 90% of targets.",
     "more": "It doesn't replace the physics entirely. Each forecast starts from the current state of the atmosphere, which still comes from the European Centre's physics-based data assimilation, and it learned from ERA5, a reconstruction of past weather built with physical models. The network is small, 36.7 million parameters, passing messages around a mesh of triangles covering the globe. The European Centre took the hint and started running machine-learning forecasts of its own next to the traditional ones.",
     "era": "scale",
     "kind": "model",
@@ -3060,7 +3033,6 @@
     "params": 36700000,
     "estimate": "epoch-speculative",
     "compute_of": "GraphCast",
-    "size": "small",
     "illus": "graphcast",
     "sources": [
       {
@@ -3112,7 +3084,6 @@
     "short": "Gemini 1.0",
     "kicker": "Google DeepMind",
     "blurb": "Google's answer to GPT-4 came in three sizes: Ultra for hard problems, Pro to run Bard, and Nano small enough for the Pixel 8 Pro phone. Gemini was trained from the start on text, images, audio and video together, rather than having vision bolted on later. Google said Ultra was the first model to beat human experts on the MMLU benchmark, at 90.0%. Only selected testers got Ultra at first.",
-    "line": "The real-time demo video had been put together from still frames and typed prompts, as Google's own developer blog showed.",
     "more": "The launch video, \"Hands-on with Gemini\", seemed to show the model chatting in real time about drawings and a game of rock, paper, scissors. A post on Google's developer blog the same day showed how those demos had really been prompted: still frames and typed text, not live video. The 90% MMLU score also came from a different prompting method, 32 samples with chain-of-thought reasoning, from the scores it was compared with. Epoch AI's estimate of 5×10^25 FLOP for Ultra's training is marked speculative.",
     "era": "scale",
     "kind": "model",
@@ -3120,7 +3091,6 @@
     "params": null,
     "estimate": "epoch-speculative",
     "compute_of": "Gemini 1.0 Ultra",
-    "size": "small",
     "illus": "gemini-1",
     "sources": [
       {
@@ -3176,7 +3146,6 @@
     "short": "Blackwell",
     "kicker": "Nvidia · GTC, San Jose",
     "blurb": "At GTC in March 2024 Nvidia showed a GPU made of two chips joined so tightly that software sees one: 208 billion transistors in all. The bigger news was the rack. A GB200 NVL72 wires 72 Blackwell GPUs and 36 Grace CPUs into a single NVLink domain, so a whole cabinet behaves like one enormous accelerator.",
-    "line": "Named after statistician David Blackwell: two chips acting as one, and racks of 72 acting as one giant GPU.",
     "more": "Its namesake, David Blackwell, was a statistician and game theorist and the first Black scholar elected to the US National Academy of Sciences. A design problem pushed volume shipments towards the end of 2024, and the dense racks needed liquid cooling, which data centres had to be rebuilt for. The labs wanted them anyway. The successor, named after Vera Rubin, the astronomer whose galaxy measurements made dark matter hard to deny, went into full production in May 2026: 72 GPUs per rack, each with 288 GB of HBM4 memory, and Nvidia's claim of up to ten times the tokens per megawatt.",
     "era": "scale",
     "kind": "hardware",
@@ -3184,7 +3153,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "blackwell",
     "sources": [
       {
@@ -3217,7 +3185,6 @@
     "short": "GPT-4o",
     "kicker": "OpenAI",
     "blurb": "ChatGPT's old voice mode was three models in a row: one transcribed you, GPT-4 wrote a reply, a third read it out, taking 5.4 seconds on average. GPT-4o, the o for \"omni\", took in sound and gave sound back from one network, answering in 320 milliseconds on average, about as fast as a person in conversation. It was also the first GPT-4-level model that free ChatGPT users got.",
-    "line": "Voice replies dropped from 5.4 seconds to 320 milliseconds, and Scarlett Johansson objected to one of the voices.",
     "more": "The demo voice laughed and flirted, and Sam Altman posted one word: \"her\", the 2013 film in which a man falls for his operating system. Scarlett Johansson, who voiced the AI in that film, then said Altman had asked her to be ChatGPT's voice the previous September, that she'd said no, and that he'd asked again two days before the demo. A week after launch OpenAI paused the voice, called Sky, saying it belonged to a different actor who was cast before anyone approached Johansson.",
     "era": "scale",
     "kind": "model",
@@ -3225,7 +3192,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "gpt-4o",
     "sources": [
       {
@@ -3393,7 +3359,6 @@
     "short": "π0",
     "kicker": "Physical Intelligence · San Francisco",
     "blurb": "Physical Intelligence wanted one model that could drive many kinds of robot. π0 is a 3-billion-parameter vision-language model, Google's PaliGemma, with a 300-million-parameter 'action expert' bolted on that streams motor commands up to 50 times a second. It learned from over 10,000 hours of robot data on seven robot types. Its showpiece takes laundry out of a dryer, carries the hamper to a table and folds it.",
-    "line": "One robot model for seven kinds of robot, trained on 10,000 hours of demonstrations. Its showpiece folds laundry.",
     "more": "Language models write one token at a time, but a robot arm needs smooth, continuous motion. π0 handles that with flow matching, a cousin of diffusion, producing a chunk of future movement at once. The 68 training tasks were humble: bussing tables, bagging groceries, putting eggs in a carton, folding a cardboard box. The company was founded in 2024 by researchers including Sergey Levine, Chelsea Finn and Karol Hausman, and days after π0 it announced $400 million in funding. In February 2025 it released π0's weights.",
     "era": "scale",
     "kind": "model",
@@ -3401,7 +3366,6 @@
     "params": 3300000000,
     "estimate": null,
     "compute_of": "π0",
-    "size": "small",
     "illus": "pi-zero",
     "sources": [
       {
@@ -3503,7 +3467,6 @@
     "short": "Stargate",
     "kicker": "OpenAI, SoftBank, Oracle & MGX",
     "blurb": "Stargate, announced by OpenAI the day after Donald Trump's second inauguration, was a new company meant to spend $500 billion over four years on AI data centres for OpenAI in the US, with $100 billion going in \"immediately\". SoftBank took financial responsibility and OpenAI operational, with Oracle and MGX also putting in equity, and SoftBank's Masayoshi Son as chairman. Building had already started in Texas.",
-    "line": "A new company backed by SoftBank, OpenAI and Oracle planned $500 billion of US data centres over four years.",
     "more": "The announcement didn't spell out where most of the money would come from, and that question followed Stargate around. The buildings were real, though. By September 2025 OpenAI was calling the Abilene, Texas campus its flagship and talking about nearly 7 gigawatts of planned capacity. The same post put the plan at more than $400 billion over the next three years, which went some way to answering the money question.",
     "era": "scale",
     "kind": "event",
@@ -3511,7 +3474,6 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "stargate",
     "sources": [
       {
@@ -3598,6 +3560,7 @@
     "short": "AlphaEvolve",
     "kicker": "Google DeepMind",
     "blurb": "AlphaEvolve pairs Gemini models with evolution: the models propose changes to a program, automatic tests score the results, and the best survive to be mutated again. One find was a way to multiply two 4×4 complex-valued matrices with 48 multiplications, one fewer than Strassen's 1969 method. Less glamorous and more lucrative, a scheduling rule it wrote for Google's data centres recovers about 0.7% of the company's worldwide compute.",
+    "line": "Gemini models plus evolution found a 4×4 matrix trick with 48 multiplications, one fewer than Strassen's 1969 method.",
     "more": "That scheduling rule had been running in production for more than a year before the announcement. Pointed at over 50 open maths problems, AlphaEvolve matched the best known answer in about 75% of them and beat it in about 20%. One was the kissing number in 11 dimensions, where it found an arrangement of 593 spheres all touching a central one. It also sped up a kernel in Gemini's architecture by 23%, cutting Gemini's training time by 1%. So an AI system helped train the AI system it runs on, by a small but real amount.",
     "era": "scale",
     "kind": "system",
@@ -3605,6 +3568,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "alphaevolve",
     "sources": [
       {
@@ -3875,7 +3839,6 @@
     "short": "DeepSeek-V4",
     "kicker": "DeepSeek · Hangzhou",
     "blurb": "DeepSeek's V4 arrived as a preview in April 2026 in two sizes: V4-Pro, with 1.6 trillion parameters and 49 billion active per token, and V4-Flash at 284 billion. Both read a million tokens of context, under the MIT licence. At that length, DeepSeek said, V4-Pro needs 27% of the computing power and 10% of the memory its previous model did. API prices started at $1.74 per million input tokens.",
-    "line": "A 1.6-trillion-parameter open model under the MIT licence, with API prices starting at $1.74 per million input tokens.",
     "more": "It was also DeepSeek's first model optimised for Chinese chips. Huawei said its Ascend 950 systems would run it, and DeepSeek said V4-Pro could get cheaper once those shipped in volume. How much of the training ran on Huawei hardware is less clear. The technical report talks about running the model on domestic chips, and an analyst quoted by MIT Technology Review thought training was probably still mostly on Nvidia. The expert weights ship in 4-bit FP4, which helps a 1.6-trillion-parameter model fit on fewer chips of any make.",
     "era": "scale",
     "kind": "model",
@@ -3883,7 +3846,6 @@
     "params": 1600000000000.0,
     "estimate": "epoch-likely",
     "compute_of": "DeepSeek-V4-Pro",
-    "size": "small",
     "illus": "deepseek-v4",
     "sources": [
       {
@@ -4225,6 +4187,7 @@
     "short": "Gemini 4 Argon",
     "kicker": "Google DeepMind",
     "blurb": "Gemini 4 Argon's first users were vetted cyber defenders, in what Google called the Fairwind Program, while Google took part in the US government's voluntary pre-release scheme. The practical change was length: Argon can write up to a million tokens in one reply, up from 64,000. The introductory API price was $2 per million tokens in and $10 out.",
+    "line": "Google gave its newest model to vetted cyber defenders first, and let it write a million tokens in one reply.",
     "more": "That undercut GPT-6 Astra, launched four weeks earlier at $10 and $50, by a factor of five, though Google said it would double once the introductory period ended. Its examples were long, grinding jobs. In one, Argon agents replaced 32,000 lines of hand-tuned SIMD code in a Rust port of Google's libgav1 video decoder with safe Rust, and the result ran 2.7 times faster than the port they started from. By the autumn of 2026, giving the newest model to cyber defenders first was what all three big US labs did.",
     "era": "scale",
     "kind": "model",
@@ -4232,6 +4195,7 @@
     "params": null,
     "estimate": null,
     "compute_of": null,
+    "size": "small",
     "illus": "gemini-4",
     "sources": [
       {
@@ -4280,7 +4244,6 @@
     "short": "MAI-Base-2",
     "kicker": "Microsoft AI",
     "blurb": "Microsoft spent years as OpenAI's biggest backer and its cloud. In October 2026 it said it had finished pre-training MAI-Base-2, a mixture-of-experts model with 2.8 trillion parameters, 80 billion active per token, trained on 50 trillion tokens using 16,000 Nvidia GB200s for 38 days in August and September. Microsoft claimed it was 4 to 12 times more efficient in pre-training than DeepSeek's strongest open base model.",
-    "line": "OpenAI's biggest backer trained its own 2.8-trillion-parameter model on 16,000 GB200s in 38 days.",
     "more": "The report gives numbers big labs usually keep to themselves: 21% average hardware utilisation, training making progress 89% of the time, the Muon optimiser, and a held-out coding test made from Microsoft AI's own codebase, which is unlikely to be in anyone else's training data. Microsoft stresses that its data is \"organic\", with no distillation from other companies' models, and says that lets it license the weights to trusted partners. It's a base checkpoint, not a product; post-training was still going on. Epoch AI's 2.4×10^25 FLOP comes straight from Microsoft's own figures.",
     "era": "scale",
     "kind": "model",
@@ -4288,7 +4251,6 @@
     "params": 2800000000000.0,
     "estimate": null,
     "compute_of": null,
-    "size": "small",
     "illus": "mai-base-2",
     "sources": [
       {

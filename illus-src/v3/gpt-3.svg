@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>GPT-3 learns from the prompt: two worked examples, cheese to fromage and otter to loutre, then giraffe, which the model completes as girafe in blue</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="328" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<g transform="rotate(-2 240 180)">
+<rect x="40" y="32" width="400" height="296" fill="#ffffff" data-fill="solid" stroke-width="2.6"/>
+<line x1="56" y1="104" x2="424" y2="104" stroke="#a5d8ff" stroke-width="1.4" data-strokes="1"/>
+<line x1="56" y1="170" x2="424" y2="170" stroke="#a5d8ff" stroke-width="1.4" data-strokes="1"/>
+<line x1="56" y1="236" x2="424" y2="236" stroke="#a5d8ff" stroke-width="1.4" data-strokes="1"/>
+<line x1="56" y1="302" x2="424" y2="302" stroke="#a5d8ff" stroke-width="1.4" data-strokes="1"/>
+<text x="70" y="94" font-size="34" text-anchor="start" fill="#1e1e1e">cheese</text>
+<path d="M216 83 L262 83" stroke-width="2.6"/><polyline points="253.2,87.8 262,83 253.2,78.2" stroke="#1e1e1e" stroke-width="2.6" data-strokes="1"/>
+<text x="282" y="94" font-size="34" text-anchor="start" fill="#1e1e1e">fromage</text>
+<text x="70" y="160" font-size="34" text-anchor="start" fill="#1e1e1e">otter</text>
+<path d="M216 149 L262 149" stroke-width="2.6"/><polyline points="253.2,153.8 262,149 253.2,144.2" stroke="#1e1e1e" stroke-width="2.6" data-strokes="1"/>
+<text x="282" y="160" font-size="34" text-anchor="start" fill="#1e1e1e">loutre</text>
+<text x="70" y="226" font-size="34" text-anchor="start" fill="#1e1e1e">giraffe</text>
+<path d="M216 215 L262 215" stroke-width="2.6"/><polyline points="253.2,219.8 262,215 253.2,210.2" stroke="#1e1e1e" stroke-width="2.6" data-strokes="1"/>
+<text x="282" y="226" font-size="34" text-anchor="start" fill="#1971c2">girafe</text>
+<rect x="390" y="200" width="6" height="34" fill="#a5d8ff" data-fill="solid" stroke="none"/>
+
+</g>
+<g transform="rotate(8 386 300)"><rect x="330" y="276" width="112" height="46" fill="#ffec99" data-fill="solid" stroke-width="2.2"/>
+<text x="386" y="308" font-size="26" text-anchor="middle" fill="#1e1e1e">175B</text></g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>BERT: a sentence, the ? barked, with arrows reaching into the hidden word from both sides; dog is guessed and cat is crossed out</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="328" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<rect x="28" y="176" width="424" height="92" fill="#ffec99" data-fill="solid" stroke-width="2.6"/>
+<text x="86" y="236" font-size="38" text-anchor="middle" fill="#1e1e1e">the</text>
+<rect x="148" y="190" width="130" height="64" fill="#ffffff" data-fill="solid" stroke-width="2.4" stroke-dasharray="9 7" data-strokes="1"/>
+<text x="213" y="236" font-size="40" text-anchor="middle" fill="#1e1e1e">?</text>
+<text x="366" y="236" font-size="38" text-anchor="middle" fill="#1e1e1e">barked</text>
+<path d="M86 180 C 96 124, 170 124, 194 184" stroke="#1971c2" stroke-width="3"/><polyline points="185.0,176.1 194,184 195.8,172.1" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+<path d="M366 180 C 356 124, 266 124, 234 184" stroke="#1971c2" stroke-width="3"/><polyline points="232.2,172.1 234,184 243.0,176.1" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+<rect x="156" y="36" width="114" height="56" rx="10" fill="#b2f2bb" data-fill="solid" stroke-width="2.6"/>
+<text x="213" y="76" font-size="36" text-anchor="middle" fill="#1e1e1e">dog</text>
+<path d="M213 94 L213 112" stroke-width="2" data-strokes="1"/>
+<text x="110" y="318" font-size="30" text-anchor="middle" fill="#868e96">cat</text>
+<path d="M84 308 L140 300" stroke="#e03131" stroke-width="3"/>
+<text x="452" y="318" font-size="22" text-anchor="end" fill="#1971c2">read from both sides</text>
+</svg>

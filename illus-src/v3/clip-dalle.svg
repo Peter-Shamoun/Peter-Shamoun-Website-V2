@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>DALL-E: an armchair shaped like a halved avocado stands in a room, the pit as its seat cushion, under a pinned note reading an avocado armchair</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="250" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<line x1="16" y1="266" x2="464" y2="266" stroke-width="2.4"/>
+<path d="M16 300 L120 266 M16 344 L220 266 M150 344 L330 266 M300 344 L440 266" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
+<g transform="translate(240 186) scale(1.02) translate(-200 -214)">
+<line x1="110" y1="282" x2="104" y2="330" stroke-width="3.4"/>
+<line x1="290" y1="282" x2="296" y2="330" stroke-width="3.4"/>
+<line x1="168" y1="318" x2="162" y2="354" stroke-width="3.4"/>
+<line x1="232" y1="318" x2="238" y2="354" stroke-width="3.4"/>
+<rect x="88" y="214" width="46" height="70" rx="20" fill="#b2f2bb" data-gap="5"/>
+<rect x="266" y="214" width="46" height="70" rx="20" fill="#b2f2bb" data-gap="5"/>
+<path d="M200 92 C 153.6 92, 142 132, 142 176 C 102 206, 102 326, 200 326 C 298 326, 298 206, 258 176 C 258 132, 246.4 92, 200 92 Z" fill="#b2f2bb" data-fill="cross-hatch" data-gap="7"/>
+<path d="M200 108 C 163.2 108, 154 148, 154 180 C 116 210, 116 310, 200 310 C 284 310, 284 210, 246 180 C 246 148, 236.8 108, 200 108 Z" fill="#ffec99" data-fill="solid" stroke-width="1.8"/>
+<ellipse cx="200" cy="250" rx="46" ry="40" fill="#ffd8a8" data-gap="5"/>
+<path d="M176 236 C 182 226, 192 222, 202 222" stroke-width="1.8" data-strokes="1"/>
+</g>
+<g transform="rotate(-4 110 60)"><rect x="34" y="34" width="150" height="62" fill="#ffffff" data-fill="solid" stroke-width="2.2"/>
+<text x="109" y="62" font-size="22" text-anchor="middle" fill="#1e1e1e">an avocado</text><text x="109" y="86" font-size="22" text-anchor="middle" fill="#1e1e1e">armchair</text></g>
+
+</svg>

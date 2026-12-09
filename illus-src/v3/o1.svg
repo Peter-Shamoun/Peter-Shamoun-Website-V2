@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>o1: a big thought cloud full of scratch work, a crossed-out guess and a wait, and only then a small green answer bubble: x = 7</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="328" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<path d="M60 70 C 50 34, 110 20, 140 42 C 170 18, 240 20, 254 48 C 290 26, 340 44, 336 80 C 372 92, 366 150, 332 158 C 350 196, 304 232, 270 214 C 250 246, 180 248, 160 222 C 120 246, 60 226, 64 192 C 26 186, 22 130, 52 120 C 30 100, 40 74, 60 70 Z" fill="#ffffff" data-fill="solid" stroke-width="2.8"/>
+<circle cx="76" cy="258" r="14" fill="#ffffff" data-fill="solid" stroke-width="2.4"/><circle cx="54" cy="296" r="9" fill="#ffffff" data-fill="solid" stroke-width="2.2"/>
+<text x="80" y="96" font-size="30" text-anchor="start" fill="#1e1e1e">x = 3?</text>
+<line x1="74" y1="88" x2="174" y2="80" stroke="#e03131" stroke-width="3"/>
+<polyline points="196,84 204,88 212,82 220,90 228,90 236,84 244,82 252,82 260,82 268,90 276,88 284,82 292,84 300,88 308,88" stroke="#868e96" stroke-width="2" data-rough="0.7" data-strokes="1"/>
+<polyline points="74,130 82,128 90,134 98,130 106,128 114,134 122,134 130,130 138,130 146,134 154,134 162,134 170,128 178,134 186,136 194,130 202,130 210,130 218,136 226,134 234,128 242,134 250,128 258,134 266,134 274,130 282,136 290,136 298,134 306,136" stroke="#868e96" stroke-width="2" data-rough="0.7" data-strokes="1"/>
+<text x="80" y="180" font-size="30" text-anchor="start" fill="#1e1e1e">wait…</text>
+<polyline points="180,176 188,170 196,170 204,174 212,174 220,168 228,168 236,168 244,176 252,174 260,176 268,174 276,170 284,170 292,168 300,176 308,170 316,176" stroke="#868e96" stroke-width="2" data-rough="0.7" data-strokes="1"/>
+<polyline points="90,214 98,210 106,214 114,216 122,214 130,210 138,214 146,208 154,208 162,210 170,214 178,210 186,208 194,214 202,210 210,214 218,216 226,208 234,208 242,214 250,208 258,214" stroke="#868e96" stroke-width="2" data-rough="0.7" data-strokes="1"/>
+<line x1="96" y1="206" x2="250" y2="218" stroke="#e03131" stroke-width="2.6"/>
+<path d="M330 236 L446 236 C 454 236, 458 240, 458 248 L458 300 C 458 308, 454 312, 446 312 L386 312 L370 336 L368 312 L330 312 C 322 312, 318 308, 318 300 L318 248 C 318 240, 322 236, 330 236 Z" fill="#b2f2bb" data-fill="solid" stroke-width="2.8"/>
+<text x="388" y="286" font-size="34" text-anchor="middle" fill="#1e1e1e">x = 7</text>
+<path d="M300 216 C 316 220, 324 226, 330 232" stroke="#1971c2" stroke-width="2.6"/><polyline points="318.8,227.6 330,232 327.6,220.2" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+</svg>

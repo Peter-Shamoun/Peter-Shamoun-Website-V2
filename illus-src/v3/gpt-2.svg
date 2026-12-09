@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" data-pen-width="2.8">
+<title>GPT-2: four crates of growing size climb a staircase, 124M in February to 1.5B in November, with an opened padlock at the bottom: held back, then released in stages</title>
+<rect x="6" y="6" width="468" height="348" fill="#ffffff" data-fill="solid" stroke-width="2.4" data-rough="0.7"/>
+<rect x="16" y="16" width="448" height="328" fill="#e9ecef" data-fill="solid" stroke="none"/>
+<polygon points="28,332 28,296 120,296 120,250 224,250 224,198 334,198 334,138 452,138 452,332" fill="#ffffff" data-fill="solid" stroke-width="2.6"/>
+<rect x="36" y="230" width="69" height="66" fill="#ffd8a8" data-fill="solid" stroke-width="2.6"/>
+<line x1="36" y1="276" x2="105" y2="276" stroke-width="1.6" data-strokes="1"/>
+<rect x="40" y="245" width="61" height="29" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="71" y="267" font-size="21" text-anchor="middle" fill="#1e1e1e">124M</text>
+<text x="71" y="322" font-size="22" text-anchor="middle" fill="#1e1e1e">Feb</text>
+<rect x="130" y="176" width="78" height="74" fill="#ffd8a8" data-fill="solid" stroke-width="2.6"/>
+<line x1="130" y1="228" x2="208" y2="228" stroke-width="1.6" data-strokes="1"/>
+<rect x="134" y="192" width="70" height="29" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="169" y="214" font-size="21" text-anchor="middle" fill="#1e1e1e">355M</text>
+<text x="169" y="276" font-size="22" text-anchor="middle" fill="#1e1e1e">May</text>
+<rect x="236" y="114" width="88" height="84" fill="#ffd8a8" data-fill="solid" stroke-width="2.6"/>
+<line x1="236" y1="173" x2="324" y2="173" stroke-width="1.6" data-strokes="1"/>
+<rect x="240" y="132" width="80" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="280" y="159" font-size="26" text-anchor="middle" fill="#1e1e1e">774M</text>
+<text x="280" y="224" font-size="22" text-anchor="middle" fill="#1e1e1e">Aug</text>
+<rect x="346" y="38" width="105" height="100" fill="#ffd8a8" data-fill="solid" stroke-width="2.6"/>
+<line x1="346" y1="108" x2="451" y2="108" stroke-width="1.6" data-strokes="1"/>
+<rect x="350" y="60" width="97" height="34" fill="#ffffff" data-fill="solid" stroke-width="1.6"/>
+<text x="398" y="87" font-size="26" text-anchor="middle" fill="#1e1e1e">1.5B</text>
+<text x="398" y="164" font-size="22" text-anchor="middle" fill="#1e1e1e">Nov</text>
+<path d="M60 150 L60 132 C 60 112, 90 112, 90 132 L90 140" stroke-width="3.4" data-strokes="1"/>
+<rect x="48" y="148" width="54" height="44" rx="5" fill="#ffec99" data-fill="solid" stroke-width="2.6"/>
+<circle cx="75" cy="166" r="5" fill="#1e1e1e" data-fill="solid" stroke-width="1" data-rough="0.3" data-strokes="1"/>
+<path d="M110 150 C 170 100, 260 70, 336 76" stroke="#1971c2" stroke-width="2.6" stroke-dasharray="7 6" data-strokes="1"/><polyline points="325.5,81.8 336,76 325.5,70.2" stroke="#1971c2" stroke-width="2.6" data-strokes="1"/>
+</svg>

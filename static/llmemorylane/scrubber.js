@@ -127,7 +127,7 @@ export class Scrubber {
     rail.addEventListener("pointerleave", () => this.tip.classList.remove("on"));
     this.handle.addEventListener("keydown", (e) => {
       const n = this.stops.length - 1, v = this.valueNow || 0;
-      const map = { ArrowRight: v + 1, ArrowUp: v + 1, ArrowLeft: v - 1, ArrowDown: v - 1, PageUp: v + 5, PageDown: v - 5, Home: 0, End: n };
+      const map = { ArrowRight: v + 1, ArrowUp: v + 1, ArrowLeft: v - 1, ArrowDown: v - 1, PageUp: v - 5, PageDown: v + 5, Home: 0, End: n };
       if (!(e.key in map)) return;
       e.preventDefault();
       e.stopPropagation();

@@ -9,12 +9,12 @@ from primary sources, and stop changes go through the canon test.
 The five most common commands, run from the repo root:
 
 ```bash
-LLML_PATH= node tools/llmemorylane/v2/check.mjs        # end-to-end checks (~4 min). LLML_PATH= is required since the release
-LLML_PATH= node tools/llmemorylane/v2/stress.mjs       # slow-network budgets; rerun once if only fps dips
-node tools/llmemorylane/v2/lighthouse.mjs              # perf / a11y / best practices must be >= 95
+node tools/llmemorylane/v2/datacheck.mjs               # data rules for events.json, photos, drawings (2 s)
+node tools/llmemorylane/v2/check.mjs                   # end-to-end checks of /llmemorylane/ (~4 min); also stress.mjs, lighthouse.mjs
+python3 -I tools/llmemorylane/v2/records.py /tmp/llml-epoch.csv [--write]   # recompute `record` from Epoch AI's all_ai_models.csv
 node tools/llmemorylane/roughen.mjs <id> [<id> ...]    # illus-src/<id>.svg -> static/llmemorylane/illus/<id>.svg
 node tools/llmemorylane/v2/aliases.mjs                 # regenerate aliases.json after a fold or cut in research/canon.md
 ```
 
-The runbook's tool kit adds a data check, the Epoch record refresh, photo conversion, og.png and a live check.
-`tests/` is v1-era. Only `tests/check-unlisted.mjs` still applies to v2.
+Also in `v2/`: `photo.py` (photo -> 1280/640 webp), `og.mjs` (regenerate og.png), `live.mjs` (check the live
+page in Chromium; curl gets Vercel's 403 bot challenge). `tests/` is v1-only, apart from `tests/check-unlisted.mjs`.

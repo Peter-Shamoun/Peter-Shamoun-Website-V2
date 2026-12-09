@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { serve } from "./serve.mjs";
 import { pw, runner, open, settle, RESULTS, HERE, assert } from "./lib.mjs";
 
-const BUDGET = { firstViewKB: 150, lhPerf: 95, lhA11y: 95, droppedPct: 10, heapMB: 30, domElements: 1500 };
+const BUDGET = { firstViewKB: 150, onLoadKB: 300, lhPerf: 95, lhA11y: 95, droppedPct: 10, heapMB: 30, domElements: 1500 };
 
 function chromePath() {
   if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
@@ -23,6 +23,8 @@ function chromePath() {
   }
   return pw.chromium.executablePath();
 }
+
+const r_weight = (lhr, id) => (lhr.categories.seo.auditRefs.find((r) => r.id === id) || {}).weight || 0;
 
 const srv = await serve();
 const BASE = process.env.BASE || srv.base;
@@ -61,27 +63,48 @@ for (const preset of process.env.SKIP_LH ? [] : ["mobile", "desktop"]) {
     if (m.failing.length) note(`audits below par: ${m.failing.join(", ")}`);
     assert(s.performance >= BUDGET.lhPerf, `performance ${s.performance} < ${BUDGET.lhPerf}`);
     assert(s.accessibility >= BUDGET.lhA11y, `accessibility ${s.accessibility} < ${BUDGET.lhA11y}`);
+    // unlisted until finalized (user decision): noindex must be the ONLY thing costing SEO points
+    const seoFails = best.categories.seo.auditRefs.map((r) => a[r.id]).filter((x) => x && x.score !== null && x.score < 1 && r_weight(best, x.id) > 0).map((x) => x.id);
+    assert(seoFails.every((id) => id === "is-crawlable"), `SEO audits failing besides the intended noindex: ${seoFails.filter((id) => id !== "is-crawlable").join(", ")}`);
+    if (seoFails.includes("is-crawlable")) note("SEO: only is-crawlable fails, as expected while the page is noindex");
   });
 }
 
 // ---------------------------------------------------------------- Playwright measurements
 const browser = await pw.chromium.launch();
 
-await T.test(`first view transfers < ${BUDGET.firstViewKB} KB before illustrations`, async ({ note }) => {
+// Budget decision (forum deploy thread, 2026-12-09): "first view" = the critical path, i.e. every
+// request that starts before first contentful paint, illustrations excluded. What loads right
+// after paint (data/events.json, the neighbours' drawings) is reported but has its own looser budget.
+await T.test(`first view (requests before first paint) < ${BUDGET.firstViewKB} KB before illustrations`, async ({ note }) => {
   const sizes = [];
   const o = await open(browser, BASE, {
     before: (p) => p.on("requestfinished", async (r) => { try { const s = await r.sizes(); sizes.push({ url: r.url(), bytes: s.responseBodySize + s.responseHeadersSize }); } catch {} }),
   });
   await o.page.waitForTimeout(500);
+  const timing = await o.page.evaluate(() => {
+    const fcp = (performance.getEntriesByName("first-contentful-paint")[0] || {}).startTime;
+    const fp = (performance.getEntriesByName("first-paint")[0] || {}).startTime;
+    const paint = fcp ?? fp ?? Infinity;
+    return { paint, before: performance.getEntriesByType("resource").filter((r) => r.startTime < paint).map((r) => r.name) };
+  });
   await o.close();
-  const first = sizes.filter((s) => !/\/illus\//.test(s.url));
-  const kb = first.reduce((t, s) => t + s.bytes, 0) / 1024;
+  const strip = (u) => u.replace(/^https?:\/\/[^/]+/, "");
+  const beforePaint = new Set([BASE, ...timing.before].map(strip));
+  const noIllus = sizes.filter((s) => !/\/illus\//.test(s.url));
+  const critical = noIllus.filter((s) => beforePaint.has(strip(s.url)));
+  const later = noIllus.filter((s) => !beforePaint.has(strip(s.url)));
+  const kb = critical.reduce((t, s) => t + s.bytes, 0) / 1024;
+  const allKB = noIllus.reduce((t, s) => t + s.bytes, 0) / 1024;
   const illus = sizes.filter((s) => /\/illus\//.test(s.url));
-  metrics.firstView = { kb: +kb.toFixed(1), requests: first.length, illusOnLoad: illus.length, illusKB: +(illus.reduce((t, s) => t + s.bytes, 0) / 1024).toFixed(1),
-    largest: first.sort((a, b) => b.bytes - a.bytes).slice(0, 5).map((s) => `${s.url.replace(/^https?:\/\/[^/]+/, "")} ${(s.bytes / 1024).toFixed(1)} KB`) };
-  note(`${kb.toFixed(1)} KB gzipped in ${first.length} requests; ${illus.length} illustrations fetched on load (${metrics.firstView.illusKB} KB)`);
-  note(`largest: ${metrics.firstView.largest.join(", ")}`);
-  assert(kb < BUDGET.firstViewKB, `${kb.toFixed(1)} KB`);
+  const top = (arr) => [...arr].sort((a, b) => b.bytes - a.bytes).slice(0, 5).map((s) => `${strip(s.url)} ${(s.bytes / 1024).toFixed(1)} KB`);
+  metrics.firstView = { kb: +kb.toFixed(1), requests: critical.length, firstPaintMs: Math.round(timing.paint), onLoadKB: +allKB.toFixed(1), afterPaint: top(later),
+    illusOnLoad: illus.length, illusKB: +(illus.reduce((t, s) => t + s.bytes, 0) / 1024).toFixed(1), largest: top(critical) };
+  note(`critical path ${kb.toFixed(1)} KB gzipped in ${critical.length} requests (first paint at ${Math.round(timing.paint)} ms); ${allKB.toFixed(1)} KB on load in all`);
+  note(`largest before paint: ${metrics.firstView.largest.join(", ")}`);
+  note(`after paint: ${metrics.firstView.afterPaint.join(", ") || "nothing"}; ${illus.length} illustrations (${metrics.firstView.illusKB} KB)`);
+  assert(kb < BUDGET.firstViewKB, `${kb.toFixed(1)} KB before first paint`);
+  assert(allKB < BUDGET.onLoadKB, `${allKB.toFixed(1)} KB on load (without illustrations) is over the ${BUDGET.onLoadKB} KB ceiling`);
 });
 
 await T.test(`20-stop walk: dropped frames < ${BUDGET.droppedPct}%, heap < ${BUDGET.heapMB} MB, DOM < ${BUDGET.domElements} elements`, async ({ note }) => {

@@ -16,7 +16,7 @@ export const KINDS = ["model", "paper", "event", "system", "dataset", "book", "h
 export const ESTIMATES = ["epoch-likely", "epoch-speculative", "leaked"]; // forum data-schema, lead-writer 2026-12-08
 const REQUIRED = ["id", "date", "title", "kicker", "blurb", "era", "kind", "illus", "sources"];
 const NULLABLE_NUM = ["compute_flop", "params"];
-const KNOWN = new Set([...REQUIRED, ...NULLABLE_NUM, "more", "alt", "status", "estimate", "compute_of", "short", "size"]);
+const KNOWN = new Set([...REQUIRED, ...NULLABLE_NUM, "more", "alt", "status", "estimate", "compute_of", "short", "size", "line"]);
 const ERA_FIELDS = ["id", "title", "years", "caption"];
 
 // spec.md "Writing rules"
@@ -75,6 +75,12 @@ export function checkEvents(events, { illusDir = join(SITE, "illus"), eras = nul
     if (e.era != null && !ERA_IDS.includes(e.era)) E(id, `unknown era "${e.era}"`);
     if (e.kind != null && !KINDS.includes(e.kind)) E(id, `unknown kind "${e.kind}"`);
     if (e.estimate != null && !ESTIMATES.includes(e.estimate)) E(id, `estimate must be null or one of ${ESTIMATES.join(", ")}, got ${JSON.stringify(e.estimate)}`);
+    // small stops carry a one-sentence `line` instead of the full blurb (lead-writer, forum 2026-12-09)
+    if (e.size === "small" && !(typeof e.line === "string" && e.line.trim())) E(id, "small stop has no `line`");
+    if (e.line != null && typeof e.line !== "string") E(id, "line must be a string");
+    if (typeof e.line === "string" && words(e.line) > 30) E(id, `line is ${words(e.line)} words (a one-sentence line, max 30)`);
+    else if (typeof e.line === "string" && words(e.line) > 20) W(id, `line is ${words(e.line)} words (writers' brief says 20 or fewer)`);
+    if (typeof e.line === "string" && e.size !== "small") W(id, "has a `line` but is not a small stop (the line is unused)");
     if (e.size != null && e.size !== "small") E(id, `size must be null or "small", got ${JSON.stringify(e.size)}`);
     if (e.status != null && e.status !== "claimed") W(id, `status "${e.status}" is not one the engine knows (only "claimed")`);
 
@@ -108,7 +114,7 @@ export function checkEvents(events, { illusDir = join(SITE, "illus"), eras = nul
     else if (e.sources != null) E(id, "sources must be an array");
 
     // prose
-    for (const f of ["title", "short", "kicker", "blurb", "more", "alt"]) {
+    for (const f of ["title", "short", "kicker", "blurb", "line", "more", "alt"]) {
       const t = e[f];
       if (typeof t !== "string") continue;
       const em = (t.match(/—/g) || []).length;

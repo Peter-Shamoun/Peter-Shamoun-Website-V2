@@ -432,6 +432,7 @@ async function boot() {
   // a handle for tests and QA scripts
   window.LLMemoryLane = {
     ids: stops.map((s) => s.id),
+    years: stops.map((s) => s.year),
     items: items.map((it) => ({ id: it.id, x: it.x, y: it.y, k: it.k, rot: it.rot })),
     go, step, overview: showOverview,
     get index() { return cur; },

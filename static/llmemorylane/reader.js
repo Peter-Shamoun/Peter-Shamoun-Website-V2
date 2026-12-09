@@ -4,12 +4,16 @@
 // The map's own copy of the card's words hides while the sheet shows. Screen readers use the list.
 
 import { esc } from "./world.js";
-import { creditHTML } from "./photo.js";
+import { creditHTML, photoFiles } from "./photo.js";
 
 export class Reader {
   constructor(el, stops, photos, { more, less }) {
     this.el = el; this.stops = stops; this.photos = photos;
     this.i = -1; this.mode = "";
+    // "more below ↓" while there is more to scroll to (#62)
+    const cue = () => this.el.classList.toggle("more-below", this.el.scrollTop + this.el.clientHeight < this.el.scrollHeight - 6);
+    el.addEventListener("scroll", cue, { passive: true });
+    this.cue = cue;
     el.addEventListener("click", (e) => {
       if (e.target.closest(".r-more")) more();
       else if (e.target.closest(".r-less")) less();
@@ -30,6 +34,9 @@ export class Reader {
       const e = this.stops[i].raw, s = this.stops[i], p = this.photos.get(e.id);
       const all = e.sources || [];
       const link = (x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`;
+      const below = !!(this.r && this.r.below);
+      const photoBlock = p ? `<p class="r-photo"><span class="cap">${esc(p.caption || "")}</span> <span class="credit">${creditHTML(p, esc, ' tabindex="-1"')}</span></p>` : "";
+      const photoTop = p ? `<figure class="r-pic"><img src="${esc(photoFiles(p).small)}" alt="" ${p.w && p.h ? `width="${p.w}" height="${p.h}"` : ""} decoding="async">${photoBlock}</figure>` : "";
       const head = (note ? `<p class="r-note">${esc(note)}</p>` : "") + `<p class="r-date">${esc(s.dateLabel || s.year)}</p><h2 class="r-title">${esc(e.title)}</h2>`;
       if (mode === "more") {
         this.el.innerHTML = head + `<p class="r-kicker">more of the story</p>` +
@@ -43,8 +50,10 @@ export class Reader {
           (e.why ? `<p class="r-why"><span>why it's here</span> ${esc(e.why)}</p>` : "") +
           (e.more ? `<button type="button" class="r-more" tabindex="-1">read more ↘</button>` : "") +
           (all.length ? `<div class="r-src"><span>sources</span>${all.map(link).join("")}</div>` : "") +
-          (p ? `<p class="r-photo"><span class="cap">${esc(p.caption || "")}</span> <span class="credit">${creditHTML(p, esc, ' tabindex="-1"')}</span></p>` : "");
+          (p && !below ? photoBlock : "");
+        if (p && below) this.el.innerHTML = photoTop + this.el.innerHTML; // phones: the photo leads the sheet, full width (#62)
       }
+      this.el.insertAdjacentHTML("beforeend", `<div class="r-cue" aria-hidden="true">more below ↓</div>`);
       this.el.scrollTop = 0;
     }
     this.el.hidden = false;
@@ -54,7 +63,8 @@ export class Reader {
       const h = Math.min(this.el.offsetHeight, r.y1 - r.y0);
       this.el.style.top = (r.y0 + (r.y1 - r.y0 - h) / 2).toFixed(0) + "px";
     }
-    requestAnimationFrame(() => this.el.classList.add("on"));
+    requestAnimationFrame(() => { this.el.classList.add("on"); this.cue(); });
+    this.el.querySelectorAll("img").forEach((im) => im.addEventListener("load", this.cue, { once: true }));
   }
 
   hide() {

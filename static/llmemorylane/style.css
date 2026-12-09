@@ -240,8 +240,10 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .rail .stop-ticks { stroke: var(--pencil); }
 .band { position: absolute; top: 4px; height: 24px; padding: 0 6px; display: flex; align-items: center; font: .8rem/1 var(--hand); color: var(--ink-soft); white-space: nowrap; border-left: 1.2px solid rgba(30, 30, 30, .22); --c: #e9ecef; background: repeating-linear-gradient(-49deg, var(--c) 0 1.4px, transparent 1.4px 6px); }
 .band span { overflow: hidden; text-overflow: ellipsis; padding: 1px 3px; background: var(--bg); transition: background-color 1.6s; }
-.yr { position: absolute; top: 46px; transform: translateX(-50%); font: .74rem/1 var(--hand); color: var(--ink-soft); white-space: nowrap; pointer-events: none; }
+.yr { position: absolute; top: 51px; margin-left: 2px; font: .74rem/1 var(--hand); color: var(--ink-soft); white-space: nowrap; pointer-events: none; }
 .band.tight span { display: none; }
+.band .flake { display: none; flex: none; color: var(--blue); opacity: .75; }
+.band.tight .flake { display: block; }
 .band[data-era="cybernetics"]    { --c: #e2d6bd; }
 .band[data-era="golden-age"]     { --c: #ffd8a8; }
 .band[data-era="winter-1"], .band[data-era="winter-2"] { --c: #a5d8ff; }
@@ -257,7 +259,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .dragging .handle { cursor: grabbing; color: var(--blue); }
 .tip { position: absolute; left: 0; bottom: calc(100% - 2px); padding: 2px 8px; font: .92rem var(--hand); white-space: nowrap; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .15s; }
 .tip.on { opacity: 1; }
-.dragging .tip { opacity: 0; }
+
 
 .nojs { position: fixed; inset: auto 0 40%; text-align: center; font: 1.2rem var(--hand); }
 
@@ -326,7 +328,9 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
   .nav svg { width: 30px; }
   .rail { height: 58px; }
   .band { height: 20px; font-size: .72rem; }
-  .yr { top: 41px; font-size: .68rem; }
+  .yr { top: 45px; font-size: .68rem; }
+  .band span { display: none; }
+  .band .flake { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {

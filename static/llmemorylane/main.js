@@ -7,6 +7,7 @@ import { Readout } from "./readout.js";
 import { Scrubber } from "./scrubber.js";
 import { Weather } from "./weather.js";
 import { bindInput } from "./input.js";
+import { createAnim } from "./anim.js";
 import { line, poly, path, svg } from "./sketch.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,6 +37,13 @@ async function boot() {
   const readout = new Readout($(".readout"), stops);
   const weather = new Weather($(".snow"));
   const live = $("#live");
+  // a few drawings have an animated twin (illus/anim.json); it plays only on the stop at rest
+  const anim = createAnim({ base: "illus/" });
+  const settle = (i) => {
+    stage.settle(i, still.matches);
+    anim.onActive(stage.els[i]);
+    if (stage.els[i + 1]) anim.preload(stage.els[i + 1]);
+  };
   const prev = $(".nav.prev"), next = $(".nav.next");
   drawArrow(prev, -1);
   drawArrow(next, 1);
@@ -64,6 +72,7 @@ async function boot() {
 
   function onTarget(fromUser, prevTarget) {
     const hadFocus = document.activeElement && document.activeElement.closest(".stop");
+    if (prevTarget !== target && stage.els[prevTarget]) anim.onInactive(stage.els[prevTarget]);
     stage.current(target);
     readout.arrive(target, prevTarget);
     stage.load(target, 0);
@@ -103,7 +112,7 @@ async function boot() {
         stageEl.classList.add("cut");
       }
     }
-    if (still.matches && !dragging) { pos = target; vel = 0; render(); stage.settle(target, true); return; }
+    if (still.matches && !dragging) { pos = target; vel = 0; render(); settle(target); return; }
     kick();
   }
   const step = (dir) => go(target + dir);
@@ -125,7 +134,7 @@ async function boot() {
         vel += (w * w * (target - pos) - 2 * w * vel) * h;
         pos += vel * h;
       }
-      if (Math.abs(target - pos) < 0.0006 && Math.abs(vel) < 0.02) { pos = target; vel = 0; stage.settle(target, still.matches); }
+      if (Math.abs(target - pos) < 0.0006 && Math.abs(vel) < 0.02) { pos = target; vel = 0; settle(target); }
     }
     render();
     if (dragging || pos !== target || readout.busy()) raf = requestAnimationFrame(tick);
@@ -178,7 +187,7 @@ async function boot() {
 
   onTarget(false, target);
   render();
-  stage.settle(target, still.matches);
+  settle(target);
   document.body.classList.add("ready");
 }
 

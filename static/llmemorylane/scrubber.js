@@ -49,20 +49,27 @@ export class Scrubber {
       band.setAttribute("aria-hidden", "true");
       band.style.left = left.toFixed(1) + "px";
       band.style.width = (right - left).toFixed(1) + "px";
+      // labels and years come from eras.json (via the era card), so they match the cards
+      const info = st[i].info || {};
+      const full = info.sign || ERAS[st[i].era].name.replace(/^the /, "");
       const name = document.createElement("span");
-      name.textContent = ERAS[st[i].era].name.replace(/^the /, "");
+      name.textContent = full;
       band.appendChild(name);
+      if (ERAS[st[i].era].cold) {
+        // narrow winter bands still say "winter": a pen snowflake
+        const flake = svg(14, 14, "flake", band);
+        path(line(7, 1, 7, 13, 61, { rough: 0.3, once: true }) + line(2, 4, 12, 10, 62, { rough: 0.3, once: true }) + line(2, 10, 12, 4, 63, { rough: 0.3, once: true }), { "stroke-width": 1.3 }, flake);
+      }
       this.rail.insertBefore(band, base.nextSibling);
       requestAnimationFrame(() => band.classList.toggle("tight", name.scrollWidth > right - left - 6));
       // the year under the band's first tick, unless it would collide with the last one
       const yr = document.createElement("span");
       yr.className = "yr";
       yr.setAttribute("aria-hidden", "true");
-      yr.textContent = st[i].year || "";
+      yr.textContent = (info.years && info.years.slice(0, 4)) || st[i].year || "";
       yr.style.left = left.toFixed(1) + "px";
-      const half = 17;
-      if (left - half < prevYearRight + 6) yr.hidden = true;
-      else prevYearRight = left + half;
+      if (left < prevYearRight + 6) yr.hidden = true;
+      else prevYearRight = left + 34;
       this.rail.appendChild(yr);
     });
     let ticks = "", tall = "";
@@ -114,7 +121,7 @@ export class Scrubber {
         this.handle.style.transform = `translate(${px.toFixed(1)}px, -50%)`;
         this.seek(i, true);
       }
-      if (e.pointerType === "mouse") this.showTip(i);
+      if (e.pointerType === "mouse" || this.dragging) this.showTip(i);
     });
     const end = () => {
       if (!this.dragging) return;
@@ -136,7 +143,10 @@ export class Scrubber {
   }
 
   showTip(i) {
-    this.tip.textContent = this.label(i);
+    const s = this.stops[i], era = ERAS[s.era];
+    const card = this.stops.find((x) => x.type === "era" && x.era === s.era);
+    const eraTxt = era ? ` · ${(card && card.info.title) || era.name}${card && card.info.years ? " " + card.info.years : ""}` : "";
+    this.tip.textContent = this.label(i) + eraTxt;
     const x = Math.max(70, Math.min(this.w - 70, this.x(i)));
     this.tip.style.transform = `translate(${x.toFixed(1)}px, 0) translateX(-50%)`;
     this.tip.classList.add("on");

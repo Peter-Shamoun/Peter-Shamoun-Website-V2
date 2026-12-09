@@ -25,7 +25,8 @@ export class Minimap {
   draw() {
     const { bbox, road, items } = this.map;
     this.root.querySelectorAll("svg").forEach((s) => s.remove());
-    const W = this.root.clientWidth || 200, H = this.root.clientHeight || 130, pad = 8;
+    const cs = getComputedStyle(this.root);
+    const W = parseFloat(cs.width) || 200, H = parseFloat(cs.height) || 130, pad = 6;
     const bw = bbox.x1 - bbox.x0, bh = bbox.y1 - bbox.y0;
     const s = Math.min((W - pad * 2) / bw, (H - pad * 2) / bh);
     this.s = s;

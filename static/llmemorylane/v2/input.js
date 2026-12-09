@@ -114,7 +114,7 @@ export function bindInput(el, h) {
 
   // ---- keys ----
   addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || document.querySelector("dialog[open]")) return;
     const t = e.target, tag = t && t.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
     const onButton = tag === "BUTTON" || tag === "A";

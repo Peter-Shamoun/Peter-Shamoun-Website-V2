@@ -52,6 +52,7 @@
   <button id="next" class="step next" type="button" aria-keyshortcuts="ArrowRight Space"><span class="lab">start the walk</span><span class="ico"></span></button>
   <button id="overview" class="chip" type="button" aria-keyshortcuts="O">whole map <kbd>O</kbd></button>
   <button id="resume" class="chip resume" type="button" aria-keyshortcuts="R">back to the walk</button>
+  <button id="credits-b" class="chip credits-b" type="button" aria-haspopup="dialog">credits</button>
 </nav>
 
 <section class="sr-only" aria-labelledby="list-h">
@@ -59,6 +60,13 @@
   <p>A hand-drawn map with a road through the history of machine learning. Each milestone below is a stop on the road. Moving through this list moves the map. The arrow keys walk the road, and O shows the whole map.</p>
   <ol id="stops"></ol>
 </section>
+<dialog id="credits" class="credits" aria-labelledby="credits-h">
+  <h2 id="credits-h">Credits</h2>
+  <p>Drawings by the LLMemoryLane team, in the house pen. Lettering in Virgil, the Excalidraw hand (SIL Open Font License). Every stop's sources are on its card and in the list for screen readers.</p>
+  <h3>Photographs</h3>
+  <ul id="photo-credits"></ul>
+  <form method="dialog"><button class="chip" type="submit">close</button></form>
+</dialog>
 <p id="live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 <noscript><p class="nojs">This page is a map you fly around, and it needs JavaScript to fly.</p></noscript>
 </body>

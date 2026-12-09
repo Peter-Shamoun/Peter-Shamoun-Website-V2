@@ -1,13 +1,23 @@
-// Photo records from data/photos-a.json and photos-b.json: where the files are, and the 2x file.
+// Photo records from data/photos-a.json and photos-b.json (shared with v1, one folder up for now):
+// {id, file, caption, author, licence, licence_url, source_url, retrieved, w?, h?}.
+// Files live in photos/: "<id>.webp" is the big one (up to 1280 wide), "<id>-640.webp" the small one.
 
 import { ROOT } from "./data.js";
 
 const resolve = (f) => (/^(https?:)?\/\//.test(f) || f.startsWith("/") ? f : ROOT + (f.startsWith("photos/") ? f : "photos/" + f));
 
-export function photoURL(p) { return resolve(p.file); }
+export function photoFiles(p) {
+  const f = p.file;
+  const small = p.file_640 || (/-640\.\w+$/.test(f) ? f : f.replace(/(\.\w+)$/, "-640$1"));
+  const big = p.file_1280 || (/-640\.\w+$/.test(f) ? f.replace(/-640(\.\w+)$/, "$1") : f);
+  return { small: resolve(small), big: resolve(big) };
+}
+export const photoURL = (p) => photoFiles(p).small;
 
-// "alphago.webp" -> "alphago@1280.webp" unless the record names its big file
-export function photoSrcset(p) {
-  const big = p.file_1280 || p.file1280 || p.file_2x;
-  return big ? `${resolve(p.file)} 640w, ${resolve(big)} 1280w` : "";
+// "Photo: Name, CC BY 2.0", with the licence and the source as links
+export function creditHTML(p, esc, tab = "") {
+  const lic = p.licence ? (p.licence_url ? `<a href="${esc(p.licence_url)}"${tab} target="_blank" rel="noopener">${esc(p.licence)}</a>` : esc(p.licence)) : "";
+  const who = p.author ? esc(p.author) : "";
+  const src = p.source_url ? ` · <a href="${esc(p.source_url)}"${tab} target="_blank" rel="noopener">source</a>` : "";
+  return `Photo: ${[who, lic].filter(Boolean).join(", ")}${src}`;
 }

@@ -12,6 +12,11 @@ const srv = await serve(0);
 const browser = await pw.chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, isMobile: W < 700, hasTouch: W < 700, deviceScaleFactor: W < 700 ? 2 : 1 });
 const page = await ctx.newPage();
+// FAKE_PHOTOS=1 stands in a photos-b.json with the alphago photo that is already on disk
+if (process.env.FAKE_PHOTOS) await page.route("**/data/photos-b.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify([
+  { id: "alphago", file: "alphago.webp", w: 640, h: 700, caption: "Lee Sedol at a press conference, Seoul, March 2016", author: "LG Electronics", licence: "CC BY 2.0", licence_url: "https://creativecommons.org/licenses/by/2.0/", source_url: "https://commons.wikimedia.org/", retrieved: "2026-12-09" },
+  { id: "alexnet", file: "missing.webp", caption: "falls back to the drawing", author: "x", licence: "CC0" },
+]) }));
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("console:", m.text()); });
 page.on("pageerror", (e) => console.log("pageerror:", e.message));
 page.on("response", (r) => { if (r.status() >= 400) console.log(r.status(), r.url()); });

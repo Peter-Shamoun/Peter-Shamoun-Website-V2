@@ -1,8 +1,9 @@
 // Loads milestones, eras, drawings' ink boxes and photo credits, and turns milestones into stops
 // for the readout (year, gauge, record). Derived from v1's data.js, without era/intro/outro cards.
 //
-// Shared files (data/, illus/, photos/) live next to v1 for now, so from v2/ they are one folder up.
-// When v2 moves into place the prefix drops out on its own.
+// v2's own data is in data/ next to this page (the editor's canon build). Shared files
+// (illus/, photos/, data/photos-*.json) live next to v1 for now, one folder up from v2/;
+// when v2 moves into place the prefix drops out on its own.
 
 export const ROOT = /\/v2\/(index\.html)?$/.test(location.pathname) ? "../" : "";
 
@@ -41,12 +42,17 @@ async function getJSON(url) {
 const list = (x, key) => (Array.isArray(x) ? x : x && Array.isArray(x[key]) ? x[key] : []);
 
 export async function loadAll() {
-  const [ev, eras, extent, pa, pb, canon] = await Promise.all([
-    getJSON(ROOT + "data/events.json"), getJSON(ROOT + "data/eras.json"), getJSON(ROOT + "illus/extent.json"),
-    getJSON(ROOT + "data/photos-a.json"), getJSON(ROOT + "data/photos-b.json"), getJSON("canon-ids.json"),
+  let [ev, eras, extent, pa, pb] = await Promise.all([
+    getJSON("data/events.json"), getJSON("data/eras.json"), getJSON(ROOT + "illus/extent.json"),
+    getJSON(ROOT + "data/photos-a.json"), getJSON(ROOT + "data/photos-b.json"),
   ]);
+  if (!list(ev, "events").length && ROOT) {
+    // no canon build yet: v1's file, cut down to the canon
+    [ev, eras] = await Promise.all([getJSON(ROOT + "data/events.json"), eras || getJSON(ROOT + "data/eras.json")]);
+  }
   let events = list(ev, "events").filter((e) => e && typeof e.id === "string" && e.title);
   if (events.length > CANON_MAX) {
+    const canon = await getJSON("canon-ids.json");
     const ids = Array.isArray(canon) && canon.length ? canon : PROTO_IDS;
     const keep = new Set(ids);
     events = events.filter((e) => keep.has(e.id));

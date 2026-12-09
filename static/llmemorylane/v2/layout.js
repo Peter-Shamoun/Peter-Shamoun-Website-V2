@@ -105,11 +105,30 @@ export function frameFor(it, box, safe) {
   return { x: it.x + c * dx - s * dy, y: it.y + s * dx + c * dy, z, r: it.rot };
 }
 
-// The whole map, upright.
-export function overviewFor(bbox, safe) {
-  const w = bbox.x1 - bbox.x0, h = bbox.y1 - bbox.y0;
-  const z = Math.min(safe.w / w, safe.h / h);
-  return { x: (bbox.x0 + bbox.x1) / 2 - safe.cx / z, y: (bbox.y0 + bbox.y1) / 2 - safe.cy / z, z, r: 0 };
+// The whole map. Upright on wide screens; on tall ones it may turn up to 40° if that lets it
+// fill more of the screen (the road runs corner to corner, so a phone gains a lot).
+export function overviewFor(map, safe, turn = false) {
+  const pts = [];
+  for (const it of map.items) pts.push([it.x - it.R, it.y - it.R], [it.x + it.R, it.y + it.R], [it.x - it.R, it.y + it.R], [it.x + it.R, it.y - it.R]);
+  for (let j = 0; j < map.road.length; j += 8) pts.push([map.road[j].x, map.road[j].y]);
+  const b0 = map.bbox;
+  pts.push([b0.x0, b0.y0], [b0.x1, b0.y0]); // the title's corner
+  let best = null;
+  for (let deg = turn ? -40 : 0; deg <= (turn ? 40 : 0); deg += 5) {
+    const r = (deg * Math.PI) / 180, c = Math.cos(r), sn = Math.sin(r);
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    // screen-aligned coordinates of each point when the camera is turned by r
+    for (const [x, y] of pts) {
+      const u = c * x + sn * y, v = -sn * x + c * y;
+      if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v;
+    }
+    const z = Math.min(safe.w / (x1 - x0), safe.h / (y1 - y0)) * (deg ? 0.97 : 1);
+    if (!best || z > best.z * 1.08) {
+      const u = (x0 + x1) / 2 - safe.cx / z, v = (y0 + y1) / 2 - safe.cy / z;
+      best = { x: c * u - sn * v, y: sn * u + c * v, z, r };
+    }
+  }
+  return best;
 }
 
 // Where along the walk is the point (wx, wy)? A fractional stop index, by projecting onto the

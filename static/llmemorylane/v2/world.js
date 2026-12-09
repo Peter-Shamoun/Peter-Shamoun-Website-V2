@@ -4,6 +4,7 @@
 
 import { ROOT, ERAS, UNIT } from "./data.js";
 import { placeEraNames, placeTitle } from "./layout.js";
+import { photoFiles, creditHTML } from "./photo.js";
 import { line, rect, ellipse, path, el, rng, NS } from "./sketch.js";
 
 const f1 = (n) => Math.round(n * 10) / 10;
@@ -21,6 +22,7 @@ export class World {
     this.box = box;
     this.cards = new Map(); // i -> {el, lod}
     this.here = -1; this.focused = -1;
+    this.badPhoto = new Set(); // ids whose photo failed to load: show the drawing
     this.chunks = [];
     this.drawGround();
     this.layer = document.createElement("div");
@@ -176,6 +178,7 @@ export class World {
         card.el.dataset.lod = card.lod = lod;
         if (lod !== "far") this.fill(card);
       }
+      if (lod === "near") this.sharpen(card, e);
       if (lod === "far") {
         // titles stay readable from far away: counter-scale them, within the card's width
         const fs = Math.min(150, 15 / e);
@@ -214,15 +217,13 @@ export class World {
   }
 
   picture(card) {
-    const s = this.stops[card.it.i], e = s.raw;
+    const e = this.stops[card.it.i].raw;
+    const p = this.photos.get(e.id);
     const fig = card.el.querySelector(".pic");
+    fig.textContent = "";
+    if (p && !this.badPhoto.has(e.id)) return this.photo(card, fig, p);
     const F = this.box.pic;
-    const svgF = document.createElementNS(NS, "svg");
-    svgF.setAttribute("class", "frame");
-    svgF.setAttribute("viewBox", `-10 -10 ${F + 20} ${F + 20}`);
-    svgF.setAttribute("aria-hidden", "true");
-    path(rect(0, 0, F, F, card.it.i + 5, { rough: 1.1 }), { "stroke-width": 2 }, svgF);
-    fig.appendChild(svgF);
+    this.frame(fig, 0, 0, F, F, card.it.i + 5);
     const img = new Image();
     img.decoding = "async";
     img.alt = "";
@@ -239,16 +240,68 @@ export class World {
     fig.appendChild(img);
   }
 
+  // A photograph in a pen-drawn frame, its caption and credit written underneath.
+  photo(card, fig, p) {
+    const F = this.box.pic, capH = this.box.portrait ? 74 : 86;
+    const a = p.w && p.h ? p.w / p.h : 0.92;
+    let w = Math.min(F, (F - capH) * a), h = w / a;
+    const x = (F - w) / 2, y = Math.max(0, (F - capH - h) / 2);
+    fig.classList.add("is-photo");
+    const files = photoFiles(p);
+    const img = new Image();
+    img.decoding = "async";
+    img.alt = "";
+    img.draggable = false;
+    img.width = Math.round(w); img.height = Math.round(h);
+    img.style.left = f1(x) + "px"; img.style.top = f1(y) + "px";
+    img.className = "photo";
+    let tries = 0;
+    img.onerror = () => {
+      // the small file may not exist: try the big one, then fall back to the drawing
+      if (tries++ === 0 && img.src !== new URL(files.big, location.href).href) img.src = files.big;
+      else { this.badPhoto.add(p.id); card.photo = null; fig.classList.remove("is-photo"); this.picture(card); }
+    };
+    img.src = files.small;
+    card.photo = { img, files, w };
+    fig.appendChild(img);
+    this.frame(fig, x, y, w, h, card.it.i + 5);
+    const cap = document.createElement("figcaption");
+    cap.style.top = f1(y + h + 16) + "px";
+    cap.style.left = f1(x) + "px";
+    cap.style.width = f1(Math.max(w, F * 0.8)) + "px";
+    cap.innerHTML = `<span class="cap">${esc(p.caption || "")}</span><span class="credit">${creditHTML(p, esc, ' tabindex="-1"')}</span>`;
+    fig.appendChild(cap);
+  }
+
+  frame(fig, x, y, w, h, seed) {
+    const svgF = document.createElementNS(NS, "svg");
+    svgF.setAttribute("class", "frame");
+    svgF.setAttribute("aria-hidden", "true");
+    svgF.setAttribute("viewBox", `-12 -12 ${f1(w + 24)} ${f1(h + 24)}`);
+    svgF.style.cssText = `left:${f1(x - 12)}px;top:${f1(y - 12)}px;width:${f1(w + 24)}px;height:${f1(h + 24)}px`;
+    path(rect(-6, -6, w + 12, h + 12, seed, { rough: 1.1 }), { "stroke-width": 2 }, svgF);
+    fig.appendChild(svgF);
+  }
+
+  // when a photo is shown big on a sharp screen, swap in the 1280 file
+  sharpen(card, e) {
+    const P = card.photo;
+    if (!P || P.big) return;
+    if (P.w * e * (devicePixelRatio || 1) > 700) { P.big = true; P.img.src = P.files.big; }
+  }
+
   fill(card) {
     if (card.filled) return;
     card.filled = true;
-    const s = this.stops[card.it.i], e = s.raw;
+    const e = this.stops[card.it.i].raw;
     const txt = card.el.querySelector(".txt");
     const extra = document.createElement("div");
     extra.className = "body";
-    const blurb = e.line && e.size === "small" ? e.line : e.blurb;
+    const text = e.text ?? (e.line && e.size === "small" ? e.line : e.blurb);
     const src = (e.sources || []).slice(0, 3).map((x) => `<a href="${esc(x.url)}" tabindex="-1" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("");
-    extra.innerHTML = `<p class="kicker">${esc(e.kicker || "")}</p><p class="blurb">${esc(blurb || "")}</p>${src ? `<p class="src"><span>sources</span>${src}</p>` : ""}`;
+    const claimed = e.status === "claimed" ? `<p class="claimed">claimed, not yet confirmed</p>` : "";
+    extra.innerHTML = `<p class="kicker">${esc(e.kicker || "")}</p>${claimed}<p class="blurb">${esc(text || "")}</p>` +
+      `${e.why ? `<p class="why"><span>why it's here</span> ${esc(e.why)}</p>` : ""}${src ? `<p class="src"><span>sources</span>${src}</p>` : ""}`;
     txt.appendChild(extra);
   }
 

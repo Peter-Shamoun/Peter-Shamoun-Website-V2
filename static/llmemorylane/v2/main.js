@@ -15,6 +15,8 @@ import { Minimap } from "./minimap.js";
 import { buildList } from "./list.js";
 import { line, poly, path, svg } from "./sketch.js";
 import { power, bigNumber } from "./format.js";
+import { esc } from "./world.js";
+import { creditHTML } from "./photo.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (s) => document.querySelector(s);
@@ -30,7 +32,7 @@ async function boot() {
   const mapEl = $("#map"), worldEl = $("#world");
   let W = innerWidth, H = innerHeight;
   const portrait = () => W / H < 0.82;
-  const boxFor = () => (portrait() ? { w: 440, h: 880, pic: 440, portrait: true } : { w: 1060, h: 600, pic: 500, portrait: false });
+  const boxFor = () => (portrait() ? { w: 440, h: 960, pic: 400, portrait: true } : { w: 1060, h: 600, pic: 500, portrait: false });
   let box = boxFor();
   document.body.classList.toggle("portrait", box.portrait);
 
@@ -45,6 +47,7 @@ async function boot() {
   // the part of the screen a framed card may use: below the readout, above the walk buttons
   function safeArea() {
     const top = $(".hud").getBoundingClientRect().bottom;
+    document.body.style.setProperty("--hud-h", top.toFixed(0) + "px");
     const bot = $(".walk").getBoundingClientRect().top;
     const side = portrait() ? 14 : Math.max(28, W * 0.05);
     const y0 = top + (portrait() ? 8 : 18), y1 = bot - (portrait() ? 8 : 18);
@@ -54,7 +57,7 @@ async function boot() {
   const frame = (i) => frameFor(items[i], box, safeArea());
   const overview = () => {
     const s = safeArea();
-    return overviewFor(map.bbox, { ...s, w: s.w * 0.96, h: s.h * 0.96 });
+    return overviewFor(map, { ...s, w: s.w * 0.96, h: s.h * 0.96 }, portrait());
   };
 
   let cur = -1;          // the walk's current stop, -1 before it starts
@@ -194,6 +197,12 @@ async function boot() {
   nextB.addEventListener("click", () => step(1));
   overB.addEventListener("click", showOverview);
   backB.addEventListener("click", () => go(Math.max(0, cur)));
+  const dlg = $("#credits");
+  $("#photo-credits").innerHTML = stops.filter((s) => photos.get(s.id)).map((s) => {
+    const p = photos.get(s.id);
+    return `<li><b>${esc(s.raw.title)}</b>: ${esc(p.caption || "")}. ${creditHTML(p, esc)}</li>`;
+  }).join("") || "<li>None yet: every stop shows a drawing.</li>";
+  $("#credits-b").addEventListener("click", () => (dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "")));
   mapEl.addEventListener("dblclick", (e) => { if (world.cardAt(e.target) < 0) { takeOver(); camera.zoomSmooth(2, e.clientX, e.clientY); } });
 
   const fromHash = () => {

@@ -17,9 +17,9 @@
   <path d="M194 188 C 200 186, 202 182, 202 178" stroke="#1e1e1e" stroke-width="1.4" data-strokes="1"/>
   <rect x="196" y="134" width="40" height="20" stroke-width="2" fill="#e9ecef" data-fill="solid"/>
   <path d="M188 128 C 200 118, 232 118, 244 128" stroke="#1971c2" stroke-width="1.6" data-strokes="1"/>
-  <line x1="14" y1="202" x2="26" y2="202" stroke="#868e96" stroke-width="2" data-strokes="1"/>
-  <line x1="14" y1="228" x2="26" y2="228" stroke="#868e96" stroke-width="2" data-strokes="1"/>
-  <line x1="14" y1="254" x2="26" y2="254" stroke="#868e96" stroke-width="2" data-strokes="1"/>
+  <line x1="22" y1="202" x2="32" y2="202" stroke="#868e96" stroke-width="2" data-strokes="1"/>
+  <line x1="22" y1="228" x2="32" y2="228" stroke="#868e96" stroke-width="2" data-strokes="1"/>
+  <line x1="22" y1="254" x2="32" y2="254" stroke="#868e96" stroke-width="2" data-strokes="1"/>
   <ellipse cx="372" cy="252" rx="8" ry="6" stroke-width="1.6" fill="#ffec99" data-fill="solid" data-strokes="1"/>
   <circle cx="96" cy="292" r="30" stroke-width="2" fill="#1e1e1e" data-fill="solid"/>
   <circle cx="96" cy="292" r="11" stroke-width="1.4" fill="#e9ecef" data-fill="solid" data-strokes="1"/>

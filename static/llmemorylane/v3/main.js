@@ -104,7 +104,7 @@ const markers = [];
 for (const r of eraStarts) {
   const m = document.createElement("div");
   m.className = "era-mark";
-  m.innerHTML = `<span>${esc(r.name.toLowerCase())}</span>`;
+  m.innerHTML = `<span>${esc(r.name)}</span>`;
   markers.push({ el: m, t: r.t + 0.001 });
   frag.appendChild(m);
 }

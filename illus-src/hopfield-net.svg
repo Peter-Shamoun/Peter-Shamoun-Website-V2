@@ -20,7 +20,6 @@
   <rect x="316" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
   <rect x="331" y="337" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
   <rect x="301" y="307" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
-  <g data-anim="move" data-anim-once="1" data-anim-delay="0.7s" data-anim-dur="2.2s" data-anim-path="0,0 8,2 18,14 30,44 42,82 50,104 55,111">
   <rect x="138" y="78" width="45" height="45" fill="#ffffff" data-fill="solid" stroke-width="1.8"/>
   <rect x="139" y="94" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
   <rect x="154" y="109" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
@@ -28,6 +27,7 @@
   <rect x="154" y="94" width="13" height="13" fill="#1e1e1e" data-fill="solid" stroke="none" data-rough="0.3"/>
   <rect x="169" y="79" width="13" height="13" fill="#e03131" data-fill="solid" stroke="none" data-rough="0.3"/>
   <path d="M160 128 V140" stroke-width="1.6"/>
+  <g data-anim="move" data-anim-once="1" data-anim-delay="0.7s" data-anim-dur="2.2s" data-anim-path="0,0 8,2 18,14 30,44 42,82 50,104 55,111">
   <circle cx="160" cy="158" r="13" fill="#a5d8ff" data-fill="solid"/>
   </g>
   <path d="M178 170 C192 186 198 236 206 258 M196 250 L207 261 L212 246" stroke="#1971c2" stroke-width="2.2"/>

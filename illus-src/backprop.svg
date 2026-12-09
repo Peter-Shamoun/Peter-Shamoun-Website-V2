@@ -12,12 +12,12 @@
   <line x1="200" y1="120" x2="316" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
   <line x1="200" y1="200" x2="316" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
   <line x1="200" y1="280" x2="316" y2="200" stroke="#868e96" stroke-width="1.4" data-strokes="1"/>
-  <g data-anim="move" data-anim-dur="1.6s" data-anim-path="6,0 -6,0 6,0">
+  <g data-anim="move" data-anim-dur="1.6s" data-anim-path="9,0 -9,0 9,0">
   <path d="M280.8 189.1 L222.8 149.1 M233.6 149.2 L222.8 149.1 L226.8 159.1" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
   <path d="M287.0 211.0 L229.0 211.0 M238.0 205.0 L229.0 211.0 L238.0 217.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
   <path d="M293.2 229.1 L235.2 269.1 M239.2 259.0 L235.2 269.1 L246.1 268.9" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
   </g>
-  <g data-anim="move" data-anim-dur="1.6s" data-anim-delay="-0.8s" data-anim-path="6,0 -6,0 6,0">
+  <g data-anim="move" data-anim-dur="1.6s" data-anim-delay="-0.8s" data-anim-path="9,0 -9,0 9,0">
   <path d="M165.2 129.0 L118.8 129.0 M127.8 123.0 L118.8 129.0 L127.8 135.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
   <path d="M165.2 209.0 L118.8 209.0 M127.8 203.0 L118.8 209.0 L127.8 215.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>
   <path d="M165.2 289.0 L118.8 289.0 M127.8 283.0 L118.8 289.0 L127.8 295.0" stroke="#e03131" stroke-width="2.2" data-rough="0.8"/>

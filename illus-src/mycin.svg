@@ -9,7 +9,7 @@
   <rect x="150" y="98" width="128" height="90" fill="#ffec99" data-fill="solid" stroke-width="1.8" data-strokes="1"/>
   <text x="162" y="128" font-size="19">IF germ</text>
   <text x="162" y="164" font-size="19">THEN drug</text>
-  <text x="214" y="228" text-anchor="middle" font-size="21">600 rules</text>
+  <text x="214" y="228" text-anchor="middle" font-size="21">~600 rules</text>
   <path d="M286 150 H310 M300 142 L311 150 L300 158" stroke-width="2"/>
   <rect x="318" y="118" width="44" height="72" rx="6" fill="#ffd8a8" data-fill="solid"/>
   <rect x="314" y="104" width="52" height="16" fill="#e9ecef" data-fill="solid" stroke-width="1.8" data-strokes="1"/>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <title>OpenAI's claim, not yet verified: an exotic smooth 4-sphere, shaped like the ordinary one but smoothly different, found with knot invariants</title>
+  <title>OpenAI's claim: an exotic smooth 4-sphere, shaped like the ordinary one but smoothly different; one route is checked in Lean, the knot-theory route is not yet checked</title>
   <circle cx="110" cy="190" r="66" fill="#a5d8ff" data-fill="hachure" data-gap="8" stroke-width="2.4"/>
   <ellipse cx="110" cy="190" rx="23" ry="66" stroke-width="1.4" data-strokes="1"/>
   <ellipse cx="110" cy="190" rx="50" ry="66" stroke-width="1.4" data-strokes="1"/>

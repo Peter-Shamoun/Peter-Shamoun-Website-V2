@@ -1,0 +1,1776 @@
+[
+  {
+    "id": "mcculloch-pitts",
+    "date": "1943-12",
+    "title": "The McCulloch–Pitts neuron",
+    "short": "the McCulloch–Pitts neuron",
+    "kicker": "Warren McCulloch & Walter Pitts · \"A logical calculus of the ideas immanent in nervous activity\"",
+    "text": "A neurologist in his forties and a runaway with no high-school diploma wrote down the first maths of a neuron. It adds up its inputs and fires if the total clears a threshold. Wire enough of them together and you can build any logic circuit.",
+    "more": "The runaway was Walter Pitts, who had worked through Principia Mathematica at 12 and moved in with Warren McCulloch's family at 18. Their paper ran in the Bulletin of Mathematical Biophysics in 1943. Nothing in it learns: every connection is set by hand, and a single inhibitory input shuts a unit off outright. The biology was wrong in lots of details, and they knew it. Pitts went on to MIT to work with Norbert Wiener but never took a degree of any kind. When MIT offered him a PhD, he refused to sign the paperwork.",
+    "why": "Every artificial neuron on this map, right up to the 2026 models, is a descendant of this threshold unit.",
+    "era": "cybernetics",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "mcculloch-pitts",
+    "alt": "Two inputs of 1 feed a unit with threshold θ = 2 that fires a 1, drawn as equal to an AND gate: a neuron doing logic.",
+    "sources": [
+      {
+        "label": "McCulloch & Pitts, Bulletin of Mathematical Biophysics (1943)",
+        "url": "https://link.springer.com/article/10.1007/BF02478259"
+      },
+      {
+        "label": "Amanda Gefter, \"The Man Who Tried to Redeem the World with Logic\", Nautilus",
+        "url": "https://nautil.us/the-man-who-tried-to-redeem-the-world-with-logic-235253/"
+      }
+    ]
+  },
+  {
+    "id": "turing-test",
+    "date": "1950-10",
+    "title": "The Turing test",
+    "short": "the Turing test",
+    "kicker": "Alan Turing · \"Computing Machinery and Intelligence\", Mind",
+    "text": "Alan Turing swapped \"Can machines think?\" for a party game. A judge types to a hidden person and a hidden machine and has to say which is which. He bet that by about 2000 a machine would fool an average judge 30% of the time.",
+    "more": "The test ran for five minutes of questioning, and the storage he had in mind was about a billion bits, roughly 125 megabytes. Most of the paper in Mind answers objections before anyone can raise them: the theological one, the \"heads in the sand\" one, and Lady Lovelace's point that a machine only does what it is told. One section takes extra-sensory perception seriously: \"the statistical evidence, at least for telepathy, is overwhelming.\" Near the end he suggests building a \"child machine\" and teaching it, rather than programming an adult mind. Most of what follows on this map took that advice.",
+    "why": "Turing turned a philosophical question into a test you could run, and every chatbot since, ELIZA and ChatGPT included, has been judged against it.",
+    "era": "cybernetics",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "turing-test",
+    "alt": "A person at a terminal types to two closed doors, A and B, and has to guess which one hides the machine.",
+    "sources": [
+      {
+        "label": "Turing, \"Computing Machinery and Intelligence\", Mind 59 (1950)",
+        "url": "https://doi.org/10.1093/mind/LIX.236.433"
+      }
+    ]
+  },
+  {
+    "id": "dartmouth",
+    "date": "1956-06",
+    "title": "The Dartmouth workshop",
+    "short": "the Dartmouth workshop",
+    "kicker": "John McCarthy, Marvin Minsky, Nathaniel Rochester & Claude Shannon · Dartmouth College",
+    "text": "The words \"artificial intelligence\" come from a grant application. In 1955 John McCarthy and three colleagues asked the Rockefeller Foundation for $13,500 to make real progress \"in a summer\" at Dartmouth. They got $7,500. The problem outlasted the summer, and every one since.",
+    "more": "The proposal promised \"a 2 month, 10 man study\" and listed seven topics, among them getting a computer to use language, \"neuron nets\" and self-improvement. The other signatories were Marvin Minsky, Nathaniel Rochester and Claude Shannon. People came and went, and nobody left with a shared result. Allen Newell and Herbert Simon brought the one program that actually ran, the Logic Theorist, which proved 38 of the first 52 theorems in chapter two of Principia Mathematica. Its first run was by hand, with Simon's wife and children each holding an index card. What the summer produced was a name and the people who would run American AI for twenty years.",
+    "why": "A summer workshop gave the field its name and its first agenda, and \"artificial intelligence\" became something you could get funded.",
+    "era": "golden-age",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "dartmouth",
+    "alt": "A blackboard reading summer 1956, 2 months, 10 men, under a small network sketch, an arrow and a question mark.",
+    "sources": [
+      {
+        "label": "McCarthy et al., A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (1955), reprinted in AI Magazine",
+        "url": "https://ojs.aaai.org/index.php/aimagazine/article/view/1904"
+      },
+      {
+        "label": "Rockefeller Archive Center on the Dartmouth grant",
+        "url": "https://resource.rockarch.org/?p=22217"
+      },
+      {
+        "label": "Newell & Simon, \"The logic theory machine\", IRE Trans. Information Theory (1956)",
+        "url": "https://doi.org/10.1109/TIT.1956.1056797"
+      },
+      {
+        "label": "Logic Theorist, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Logic_Theorist"
+      }
+    ]
+  },
+  {
+    "id": "perceptron",
+    "date": "1958-07",
+    "title": "The perceptron",
+    "short": "the perceptron",
+    "kicker": "Frank Rosenblatt · Cornell Aeronautical Laboratory",
+    "text": "In July 1958 Frank Rosenblatt's program on an IBM 704 taught itself, after 50 tries, to tell cards marked on the left from cards marked on the right. The Navy said it expected the idea to \"walk, talk, see, write, reproduce itself\".",
+    "more": "The learning rule is the part that lasted: when the machine gets an example wrong, nudge each weight toward the right answer, and leave it alone when it's right. Rosenblatt, a psychologist, wrote it up in Psychological Review that year, and the New York Times headline was \"New Navy Device Learns By Doing\". Custom hardware followed. The Mark I Perceptron of 1960 had an eye of 400 photocells in a 20-by-20 grid, and its weights were potentiometers that electric motors turned whenever it made a mistake. It now belongs to the Smithsonian. Rosenblatt spent the next decade arguing that machines like it could grow into something much bigger.",
+    "why": "Rosenblatt's was the first network to learn its own weights from examples, and it set off AI's first hype cycle.",
+    "era": "golden-age",
+    "kind": "system",
+    "compute_flop": 694894.9377361819,
+    "params": 1000,
+    "estimate": "epoch-likely",
+    "compute_of": "Mark I Perceptron",
+    "illus": "perceptron",
+    "alt": "A punch-card grid with its left side shaded feeds through dial-shaped weights into a summing unit that lights a bulb labelled left.",
+    "sources": [
+      {
+        "label": "Cornell Chronicle, \"Professor's perceptron paved the way for AI, 60 years too soon\"",
+        "url": "https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon"
+      },
+      {
+        "label": "Mark I Perceptron Operators' Manual (1960), DTIC",
+        "url": "https://apps.dtic.mil/sti/tr/pdf/AD0236965.pdf"
+      },
+      {
+        "label": "Rosenblatt, \"The perceptron\", Psychological Review (1958)",
+        "url": "https://doi.org/10.1037/h0042519"
+      }
+    ]
+  },
+  {
+    "id": "samuel-checkers",
+    "date": "1959-07",
+    "title": "Samuel's checkers player",
+    "short": "Samuel's checkers player",
+    "kicker": "Arthur Samuel · IBM",
+    "text": "Arthur Samuel's checkers program improved by playing against itself, and IBM credits his 1959 paper with the phrase \"machine learning\". Before a 1956 demo, Thomas Watson Sr. predicted it would lift IBM's stock 15 points. A Stanford memorial says it did.",
+    "more": "The program scored a board with a weighted sum of features, such as piece advantage and mobility, and adjusted the weights according to how well its predictions held up as the game went on. It also memorised positions it had already scored, which Samuel called rote learning. All of it ran on an IBM 701 with a few thousand words of memory. In 1962 it beat Robert Nealey, described in IBM's own history as a \"self-described checkers master\". Those quote marks are doing some work. The memorial that tells the stock story was co-written by John McCarthy and Ed Feigenbaum.",
+    "why": "Self-play starts here and runs through TD-Gammon to AlphaGo, and so does the name \"machine learning\".",
+    "era": "golden-age",
+    "kind": "system",
+    "compute_flop": 428400000.0,
+    "params": 16,
+    "estimate": "epoch-likely",
+    "compute_of": null,
+    "illus": "samuel-checkers",
+    "alt": "A checkers board mid-game, with a chart pinned over it showing skill climbing as the number of games grows.",
+    "sources": [
+      {
+        "label": "IBM, \"The games that helped AI evolve\"",
+        "url": "https://www.ibm.com/history/early-games"
+      },
+      {
+        "label": "Samuel, \"Some Studies in Machine Learning Using the Game of Checkers\", IBM J. R&D (1959)",
+        "url": "https://ieeexplore.ieee.org/document/5392560"
+      },
+      {
+        "label": "Stanford CS memorial resolution for Arthur Samuel (Wiederhold, McCarthy & Feigenbaum)",
+        "url": "https://legacy.cs.stanford.edu/node/1259"
+      }
+    ]
+  },
+  {
+    "id": "eliza",
+    "date": "1966-01",
+    "title": "ELIZA",
+    "short": "ELIZA",
+    "kicker": "Joseph Weizenbaum · MIT",
+    "text": "Joseph Weizenbaum's ELIZA spotted keywords and turned your sentences back into questions, like a therapist saying \"tell me more\". He built it partly to show how shallow machine talk was. Then his secretary asked him to leave so she could talk to it in private.",
+    "more": "She had watched him write it over many months. ELIZA appeared in Communications of the ACM in January 1966. It had no idea what anything meant. It found a word like \"mother\", applied a rewrite rule, and fell back on \"Please go on\" when nothing matched. People confided in it anyway, and that bothered Weizenbaum for the rest of his life. His 1976 book, Computer Power and Human Reason, argues that some judgments should never be handed to computers. Reading a mind into fluent text is still called the ELIZA effect.",
+    "why": "ELIZA showed that people will credit a few pattern-matching rules with understanding, an effect ChatGPT replayed on a vastly larger scale.",
+    "era": "golden-age",
+    "kind": "system",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "eliza",
+    "alt": "A teletype printout: the user types i feel sad and the machine replies WHY DO YOU FEEL SAD?",
+    "sources": [
+      {
+        "label": "Weizenbaum, \"ELIZA\", Communications of the ACM (1966)",
+        "url": "https://doi.org/10.1145/365153.365168"
+      },
+      {
+        "label": "IEEE Spectrum, \"Why people demanded privacy to confide in the world's first chatbot\"",
+        "url": "https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot"
+      },
+      {
+        "label": "Smithsonian Magazine on Weizenbaum",
+        "url": "https://www.smithsonianmag.com/history/why-the-computer-scientist-behind-the-worlds-first-chatbot-dedicated-his-life-to-publicizing-the-threat-posed-by-ai-180987971/"
+      }
+    ]
+  },
+  {
+    "id": "shakey",
+    "date": "1966",
+    "title": "Shakey the robot",
+    "short": "Shakey",
+    "kicker": "Charles Rosen, Nils Nilsson, Peter Hart, Bertram Raphael and team · SRI",
+    "text": "SRI's team spent a month looking for a name before Charles Rosen gave up: \"it shakes like hell and moves around, let's just call it Shakey.\" It looked at its room through a TV camera, made a plan and wobbled off to push a box.",
+    "more": "Life magazine called it the \"first electronic person\", which was generous. The robot was slow and its rooms were bare, but the software outlived it. To plan its routes, Peter Hart, Nils Nilsson and Bertram Raphael published the A* search algorithm in 1968, and the same algorithm finds paths in map apps and video games today. Its planner, STRIPS, described the world as facts and actions as changes to those facts. The project ran from 1966 to 1972, and Shakey now stands in a glass case at the Computer History Museum.",
+    "why": "The project that built Shakey also gave us A* search and STRIPS planning, both still at work in route planners, games and robots.",
+    "era": "golden-age",
+    "kind": "system",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "shakey",
+    "alt": "A tall boxy robot on wheels with a camera head beside its map of the room, where a blue A* route bends around a wall to the block.",
+    "sources": [
+      {
+        "label": "Nilsson (ed.), \"Shakey the Robot\", SRI Technical Note 323 (1984)",
+        "url": "https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/shakey-the-robot.pdf"
+      },
+      {
+        "label": "Hart, Nilsson & Raphael, A* paper, IEEE Trans. SSC (1968)",
+        "url": "https://doi.org/10.1109/TSSC.1968.300136"
+      },
+      {
+        "label": "Shakey the robot, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shakey_the_robot"
+      }
+    ]
+  },
+  {
+    "id": "perceptrons-book",
+    "date": "1969",
+    "title": "Minsky and Papert's Perceptrons",
+    "short": "Perceptrons",
+    "kicker": "Marvin Minsky & Seymour Papert · MIT Press",
+    "text": "Marvin Minsky and Seymour Papert proved what one-layer perceptrons can't do, like telling whether a shape is connected, and guessed that more layers would be \"sterile\". Money and students moved to symbolic AI. Rosenblatt died in a boating accident in 1971, on his 43rd birthday.",
+    "more": "XOR, the two-input case of parity, is the example everyone remembers. The theorems were correct and still are. What stung was the hunch near the end, where the authors call it an important problem to confirm or reject their \"intuitive judgment\" that the multilayer extension would be sterile. Multilayer networks can learn parity and much more. What nobody had yet was a practical way to train them, and that arrived in 1986. Rosenblatt never answered at length. Whether the book caused the first AI winter, or just happened to be standing nearby when it started, is still argued over.",
+    "why": "Its proofs about one-layer networks were read as a verdict on all of them, and funding and talent went to symbolic AI for about fifteen years.",
+    "era": "golden-age",
+    "kind": "book",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "perceptrons-book",
+    "alt": "XOR on a grid: circles at two opposite corners, squares at the other two, and every dashed straight line tried between them gets a red cross.",
+    "sources": [
+      {
+        "label": "Perceptrons (book), Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)"
+      },
+      {
+        "label": "UMass Amherst, \"Remembering Frank Rosenblatt\"",
+        "url": "https://websites.umass.edu/comphon/2021/07/08/remembering-frank-rosenblatt/"
+      }
+    ]
+  },
+  {
+    "id": "lighthill",
+    "date": "1973",
+    "title": "The Lighthill report",
+    "short": "the Lighthill report",
+    "kicker": "Sir James Lighthill · UK Science Research Council",
+    "text": "Britain asked Sir James Lighthill, a fluid dynamicist, to review AI. His 1973 report said the field had overpromised, and that its methods hit a \"combinatorial explosion\" as soon as they left toy problems. British AI funding dried up for years.",
+    "more": "Lighthill held the Cambridge chair that had once been Newton's. He sorted AI into three boxes: A for advanced automation, C for computer-based study of the brain, and B for the \"bridge\" between them, which in practice meant building robots. He thought A and C had some worth and B very little. In June 1973 the BBC filmed him debating Donald Michie, John McCarthy and Richard Gregory at the Royal Institution in London. Around the same time DARPA was cutting undirected AI research in the US, and together these are what people mean by the first AI winter.",
+    "why": "A government review judged AI a failure and Britain cut the money, the clearest case on this map of belief moving policy, downwards.",
+    "era": "winter-1",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "lighthill",
+    "alt": "A 1973 report on a page stamped with a blue snowflake, with snow falling around it: the start of the first AI winter.",
+    "sources": [
+      {
+        "label": "Lighthill, \"Artificial Intelligence: A General Survey\" (1973), Chilton Computing",
+        "url": "https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/contents.htm"
+      },
+      {
+        "label": "University of Edinburgh AIAI, the 1973 BBC debate",
+        "url": "https://www.aiai.ed.ac.uk/events/lighthill1973/"
+      },
+      {
+        "label": "Jon Agar, \"What is science for? The Lighthill report on artificial intelligence reinterpreted\", BJHS",
+        "url": "https://www.cambridge.org/core/journals/british-journal-for-the-history-of-science/article/what-is-science-for-the-lighthill-report-on-artificial-intelligence-reinterpreted/61B13B32988D6A8C58CF8AADD4777789"
+      }
+    ]
+  },
+  {
+    "id": "jelinek-speech",
+    "date": "1976-04",
+    "title": "Speech recognition goes statistical",
+    "short": "statistical speech recognition",
+    "kicker": "Frederick Jelinek and the IBM speech group · Yorktown Heights",
+    "text": "IBM's speech group started out borrowing linguists to teach the machine English. Fred Jelinek, an information theorist, asked a different question: which word sequence most probably made these sounds? Hidden Markov models and counted statistics ran speech recognition for the next thirty years.",
+    "more": "His 1976 paper tested on a made-up language with a small vocabulary, so the statistics had something manageable to learn. Real English needed a model of which words follow which. In Jelinek's own telling, the linguist Stan Petrick said, \"Don't worry, I will just make a little grammar.\" He never did. On John Cocke's suggestion the group used trigrams instead: the probability of each word given the two before it. Jelinek is also credited with \"every time I fire a linguist, the recognition rate goes up\", though nobody has pinned down when he said it.",
+    "why": "IBM swapped hand-written language rules for probabilities learned from data, and \"data beats rules\" became the field's working philosophy.",
+    "era": "winter-1",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "jelinek-speech",
+    "alt": "A sound wave runs into a chain of looping hidden states, then a table of word probabilities (the 0.6, a 0.3, thee 0.1), while a grammar book lies crossed out.",
+    "sources": [
+      {
+        "label": "Jelinek, 'Continuous speech recognition by statistical methods', Proceedings of the IEEE (1976)",
+        "url": "https://doi.org/10.1109/PROC.1976.10159"
+      },
+      {
+        "label": "Jelinek, 'The Dawn of Statistical ASR and MT', Computational Linguistics (2009)",
+        "url": "https://aclanthology.org/www.mt-archive.info/CL-2009-Jelinek.pdf"
+      }
+    ]
+  },
+  {
+    "id": "xcon",
+    "date": "1980",
+    "title": "XCON",
+    "short": "XCON",
+    "kicker": "John McDermott · Carnegie Mellon & Digital Equipment Corporation",
+    "text": "Ordering a VAX from Digital Equipment meant choosing from a pile of cabinets, boards and cables, and orders often came out wrong. From 1980 a rule-based program, XCON, checked and completed them. DEC reckoned it saved tens of millions a year. Soon everyone wanted one.",
+    "more": "John McDermott wrote it at Carnegie Mellon, where it was called R1, in OPS5, a language of production rules: if these conditions hold, do this. It went to work at DEC's plant in Salem, New Hampshire. Nothing in it learned. Everything XCON knew, somebody had typed in as a rule, and every new DEC product meant more of them: about 6,200 rules by 1987 and over 10,000 by 1989. Somebody also had to keep all of them consistent, which goes some way to explaining how the boom ended.",
+    "why": "XCON was the first AI system to save a company serious money, and it started the expert-systems boom of the 1980s.",
+    "era": "expert-systems",
+    "kind": "system",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "xcon",
+    "alt": "A stack of IF–THEN rule cards feeds a tall VAX cabinet with tape reels and a row of lights.",
+    "sources": [
+      {
+        "label": "McDermott, \"R1: A Rule-Based Configurer of Computer Systems\", Artificial Intelligence (1982)",
+        "url": "https://doi.org/10.1016/0004-3702(82)90021-2"
+      },
+      {
+        "label": "Barker & O'Connor, \"Expert Systems for Configuration at Digital: XCON and Beyond\", CACM (1989)",
+        "url": "https://doi.org/10.1145/62065.62067"
+      },
+      {
+        "label": "Xcon, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Xcon"
+      }
+    ]
+  },
+  {
+    "id": "backprop",
+    "date": "1986-10-09",
+    "title": "Backpropagation",
+    "short": "backprop",
+    "kicker": "Rumelhart, Hinton & Williams · \"Learning representations by back-propagating errors\", Nature",
+    "text": "Four pages in Nature showed how to train hidden layers. Run the network forward, measure the error, then use the chain rule to pass the blame back through every weight. Rumelhart, Hinton and Williams didn't invent the maths. They got people using it.",
+    "more": "Seppo Linnainmaa (1970) and Paul Werbos (1974) had the maths first, and in 1967 Shun-ichi Amari trained a classifier by nudging its weights downhill one example at a time, the stochastic gradient descent nearly every network still uses. The paper's best demo was a family-tree network, 720 weights by Epoch AI's count, shown facts about two families, one English and one Italian. Nobody told it about nationality or generations, yet some hidden units came to encode exactly those. In 2024 Hinton shared the Nobel Prize in Physics with John Hopfield.",
+    "why": "It showed that hidden layers could learn useful representations of their own, and every network trained since uses backpropagation.",
+    "era": "expert-systems",
+    "kind": "paper",
+    "compute_flop": 673920000.0,
+    "params": 720,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "backprop",
+    "alt": "A small network with a pink error node on the right; blue arrows run forward across the top, and red arrows carry the error backward through every connection.",
+    "sources": [
+      {
+        "label": "Rumelhart, Hinton & Williams, Nature 323 (1986)",
+        "url": "https://www.nature.com/articles/323533a0"
+      },
+      {
+        "label": "Epoch AI, Notable AI Models dataset",
+        "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "Amari, 'A Theory of Adaptive Pattern Classifiers', IEEE Transactions on Electronic Computers (1967)",
+        "url": "https://doi.org/10.1109/PGEC.1967.264666"
+      },
+      {
+        "label": "Nobel Prize in Physics 2024, press release",
+        "url": "https://www.nobelprize.org/prizes/physics/2024/press-release/"
+      }
+    ]
+  },
+  {
+    "id": "lisp-crash",
+    "date": "1987",
+    "title": "The Lisp machine crash",
+    "short": "the Lisp machine crash",
+    "kicker": "Symbolics, LMI, Texas Instruments",
+    "text": "Serious AI in the early '80s ran on Lisp machines, workstations built to run one language fast. By 1987 ordinary Sun workstations ran Lisp well enough for far less money, and the market fell apart. LMI went bankrupt that year. Symbolics hung on until 1993.",
+    "more": "The machines came from Symbolics, LMI and Texas Instruments, and by most accounts they were lovely to work on, with an operating system written in Lisp all the way down and debugging tools well ahead of their time. They were also expensive, and the people buying them were mostly expert-systems projects, which were running into trouble of their own. Once general-purpose machines caught up, there wasn't much left to sell. One odd souvenir survives: Symbolics registered symbolics.com in March 1985, the first .com domain.",
+    "why": "When the market for specialist AI hardware collapsed, the expert-systems money left with it, and that's the second winter you can actually see.",
+    "era": "winter-2",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "lisp-crash",
+    "alt": "A Lisp workstation showing (λ x) on its screen beside a dollar price tag whose red line plunges.",
+    "sources": [
+      {
+        "label": "MIT 6.933 case study, \"Symbolics, Inc.: A failure of heterogeneous engineering\"",
+        "url": "https://ocw.mit.edu/courses/6-933j-the-structure-of-engineering-revolutions-fall-2001/30eb0d06f5903c7a4256d397a92f6628_Symbolics.pdf"
+      },
+      {
+        "label": "Lisp machine, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lisp_machine"
+      },
+      {
+        "label": "TechCrunch, \"25 Years Later, First Registered Domain Name Changes Hands\"",
+        "url": "https://techcrunch.com/2009/08/27/25-years-later-first-registered-domain-name-changes-hands/"
+      }
+    ]
+  },
+  {
+    "id": "lenet",
+    "date": "1989",
+    "title": "LeNet reads zip codes",
+    "short": "LeNet",
+    "kicker": "Yann LeCun and colleagues · AT&T Bell Labs, Holmdel NJ",
+    "text": "The US Postal Service gave Bell Labs 9,298 handwritten zip-code digits from mail through Buffalo, New York. Yann LeCun's team trained a convolutional net on them. One small detector slides across the image, so 9,760 weights were enough. It misread about 1%.",
+    "more": "That 1% came after it was allowed to set aside the messiest 9% of digits. Training took 23 passes over 7,291 tidy 16-by-16 pixel images, about 1.5 trillion operations by Epoch AI's estimate, roughly what a phone does in a second. The layout echoes Kunihiko Fukushima's 1980 Neocognitron, built at the Japanese broadcaster NHK, which stacked feature-spotting layers and pooling layers but had no backprop. In 1998 LeCun's group released MNIST, 70,000 handwritten digits that became nearly everyone's first dataset, and systems built on this work were reading over 10% of US cheques by the late '90s.",
+    "why": "LeNet was the first convolutional network trained end to end on real data, and every image network up to ResNet stands on it.",
+    "era": "winter-2",
+    "kind": "paper",
+    "compute_flop": 1496338054440.0,
+    "params": 9760,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "lenet",
+    "alt": "The last digit, 3, of a handwritten zip code on an envelope is cut out and passed through shrinking stacks of feature maps to a lit output for 3, captioned smaller, deeper.",
+    "sources": [
+      {
+        "label": "LeCun et al., \"Backpropagation Applied to Handwritten Zip Code Recognition\", Neural Computation (1989)",
+        "url": "https://doi.org/10.1162/neco.1989.1.4.541"
+      },
+      {
+        "label": "Guinness World Records, first neural network to identify handwritten characters",
+        "url": "https://www.guinnessworldrecords.com/world-records/760232-first-neural-network-to-identify-handwritten-characters"
+      },
+      {
+        "label": "Epoch AI, Notable AI Models dataset",
+        "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "Fukushima, \"Neocognitron\", Biological Cybernetics 36 (1980)",
+        "url": "https://doi.org/10.1007/BF00344251"
+      },
+      {
+        "label": "LeCun et al., \"Gradient-based learning applied to document recognition\", Proc. IEEE (1998)",
+        "url": "https://ieeexplore.ieee.org/document/726791"
+      }
+    ]
+  },
+  {
+    "id": "td-gammon",
+    "date": "1992",
+    "title": "TD-Gammon",
+    "short": "TD-Gammon",
+    "kicker": "Gerald Tesauro · IBM Thomas J. Watson Research Center",
+    "text": "Gerald Tesauro let a small network play backgammon against itself and learn from one signal: how much its guess about who was winning changed between moves. No expert rules went in. It came close to the best humans, then changed how they open.",
+    "more": "For opening rolls of 2-1, 4-1 and 5-1, the textbook move was to \"slot\" a checker onto the 5-point. TD-Gammon split its back checkers instead. Experts tried it, computer rollouts backed it up, and splitting is now standard. The network had 80 hidden units and about 25,000 weights, and version 2.1 trained on roughly 1.5 million games against itself. Chris Watkins's Q-learning, from his 1989 thesis, belongs to the same family of methods, and DeepMind would join it to a deep network in 2013. Kit Woolsey, one of the strongest players around, said TD-Gammon's positional judgment was better than his.",
+    "why": "Self-play and temporal-difference learning took a neural network to world-class backgammon, and AlphaGo scaled up the same recipe.",
+    "era": "winter-2",
+    "kind": "model",
+    "compute_flop": 18232157622832.703,
+    "params": 25000,
+    "estimate": "epoch-speculative",
+    "compute_of": null,
+    "illus": "td-gammon",
+    "alt": "A backgammon board with dice, and an arrow over it labelled vs itself.",
+    "sources": [
+      {
+        "label": "Tesauro, \"Temporal Difference Learning and TD-Gammon\", CACM (1995)",
+        "url": "https://www.bkgm.com/articles/tesauro/tdl.html"
+      },
+      {
+        "label": "IBM, \"The games that helped AI evolve\"",
+        "url": "https://www.ibm.com/history/early-games"
+      },
+      {
+        "label": "TD-Gammon, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/TD-Gammon"
+      },
+      {
+        "label": "Watkins & Dayan, \"Q-learning\", Machine Learning 8 (1992)",
+        "url": "https://doi.org/10.1007/BF00992698"
+      }
+    ]
+  },
+  {
+    "id": "svm",
+    "date": "1995-09",
+    "title": "Support vector machines",
+    "short": "the SVM",
+    "kicker": "Corinna Cortes & Vladimir Vapnik · \"Support-vector networks\", AT&T Bell Labs",
+    "text": "Draw the widest street between two classes of points. Only the few points touching the kerbs decide where it runs. Vladimir Vapnik had that idea in 1960s Moscow, and his 1995 paper with Corinna Cortes let some points stray, so it coped with messy data.",
+    "more": "Curved boundaries came from the kernel trick, which Isabelle Guyon suggested at Bell Labs around 1991. By her account Vapnik resisted at first, and Bernhard Boser coded it up anyway. Training an SVM is a convex problem, so it always finds the best answer, and the method came with theory that neural nets lacked. For a decade it was the sensible default. The rivalry down the corridor was friendly: in 1995 Vapnik and his boss Larry Jackel made bets with a fancy dinner at stake, witnessed by Yann LeCun. One of Vapnik's was that the neural nets of 1995 would soon be out of use. He lost.",
+    "why": "Convex, theory-backed classifiers were the default tool for a decade, and they are a large part of why neural nets stayed on the sidelines until 2012.",
+    "era": "statistical",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "svm",
+    "alt": "Blue circles and red crosses on either side of a wide hatched street, its edges touched by three ringed support points, with an arrow marking the margin's width.",
+    "sources": [
+      {
+        "label": "Cortes & Vapnik, \"Support-vector networks\", Machine Learning 20 (1995)",
+        "url": "https://doi.org/10.1007/BF00994018"
+      },
+      {
+        "label": "Isabelle Guyon, \"Data Mining History: The Invention of Support Vector Machines\", KDnuggets (2016)",
+        "url": "https://www.kdnuggets.com/2016/07/guyon-data-mining-history-svm-support-vector-machines.html"
+      },
+      {
+        "label": "Yury Kashnitsky, \"How Vladimir Vapnik lost a fancy dinner in a bet witnessed by Yann LeCun\" (2022)",
+        "url": "https://yorko.github.io/2022/vapnik-jackel-bet/"
+      }
+    ]
+  },
+  {
+    "id": "deep-blue",
+    "date": "1997-05-11",
+    "title": "Deep Blue beats Kasparov",
+    "short": "Deep Blue",
+    "kicker": "IBM · Equitable Center, New York",
+    "text": "On 11 May 1997 Garry Kasparov resigned game six after 19 moves, and IBM's Deep Blue took the match 3½–2½. It learned nothing. It searched about 200 million positions a second on custom chess chips. Kasparov wanted a rematch. IBM retired the machine.",
+    "more": "Kasparov had beaten an earlier Deep Blue 4–2 in Philadelphia the year before, and after this loss he suspected human help. Each position was scored by an evaluation function that weighed over 8,000 features, tuned partly by hand and partly from grandmaster games. Epoch AI lists those 8,000 as its \"parameters\", which tells you how different this kind of AI was from what came next. Search plus hand-tuned judgment was an old method. The hardware and the headlines were new. Chess engines on an ordinary phone now beat every human alive.",
+    "why": "A machine beat the world chess champion under match conditions, and that changed what people believed even though the method was old.",
+    "era": "statistical",
+    "kind": "system",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "deep-blue",
+    "alt": "A chess position from 1997 next to two tall black server cabinets dotted with lights.",
+    "sources": [
+      {
+        "label": "IBM, \"Deep Blue\"",
+        "url": "https://www.ibm.com/history/deep-blue"
+      },
+      {
+        "label": "Campbell, Hoane & Hsu, \"Deep Blue\", Artificial Intelligence (2002)",
+        "url": "https://doi.org/10.1016/S0004-3702(01)00129-1"
+      },
+      {
+        "label": "Deep Blue versus Garry Kasparov, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+      }
+    ]
+  },
+  {
+    "id": "lstm",
+    "date": "1997-11-15",
+    "title": "LSTM",
+    "short": "LSTM",
+    "kicker": "Sepp Hochreiter & Jürgen Schmidhuber · TU Munich & IDSIA",
+    "text": "Recurrent networks forget. Sepp Hochreiter showed in 1991 that the error signal fades away, or blows up, as it travels back through time. In 1997 he and Jürgen Schmidhuber added a memory cell guarded by learned gates. By 2015 it was transcribing Google voice searches.",
+    "more": "The central trick, which the authors call the constant error carousel, is a self-connection with its weight fixed at 1, so the error can flow back across hundreds of steps without shrinking. The first experiments were synthetic puzzles on networks of about ten thousand weights, and LSTM stayed a niche tool for over a decade. Felix Gers and colleagues added the forget gate in 1999, and that's the version most people mean today. In the 2010s it ran speech recognition and, from 2016, Google Translate.",
+    "why": "Gated memory made recurrent networks trainable over long sequences, and they ran speech recognition and machine translation until the transformer took over.",
+    "era": "statistical",
+    "kind": "paper",
+    "compute_flop": 31512000000000.0,
+    "params": 10504,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "lstm",
+    "alt": "A memory pipe runs left to right through a dashed cell, with valves labelled forget, in and out controlling what enters, stays and leaves.",
+    "sources": [
+      {
+        "label": "Hochreiter & Schmidhuber, \"Long Short-Term Memory\", Neural Computation (1997)",
+        "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+      },
+      {
+        "label": "Google Research blog, \"Google voice search: faster and more accurate\" (2015)",
+        "url": "https://research.google/blog/google-voice-search-faster-and-more-accurate/"
+      }
+    ]
+  },
+  {
+    "id": "darpa-grand-challenge",
+    "date": "2005-10-08",
+    "title": "Stanley wins the DARPA Grand Challenge",
+    "short": "Stanley",
+    "kicker": "Sebastian Thrun and the Stanford Racing Team · DARPA",
+    "text": "In 2004 no robot got further than 7.4 of DARPA's 142 desert miles. In October 2005, five finished. Stanford's Stanley, a diesel VW Touareg with five lasers on its roof, won in 6 hours 54 minutes and took the $2 million.",
+    "more": "The lasers saw only about 22 metres ahead, enough for 25 mph. So a camera learned what road looked like from the patch the lasers had already checked and stretched it into the distance. The paper credits Dean Pomerleau, whose ALVINN had learned to steer Carnegie Mellon's Navlab van from a 30-by-32 pixel image back in 1989. Sebastian Thrun went on to start Google's self-driving car project, which became Waymo. Its fully driverless rides opened to the public around Phoenix in October 2020, and by March 2026 Waymo said it was giving 500,000 paid rides a week.",
+    "why": "Stanley's team went on to start Google's self-driving project, and a whole industry grew out of that desert race.",
+    "era": "statistical",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "darpa-grand-challenge",
+    "alt": "A sensor-roofed SUV kicks up desert dust; a dotted route labelled 132 miles runs back toward the mesas, and a chequered finish flag waits ahead.",
+    "sources": [
+      {
+        "label": "Thrun et al., \"Stanley: The Robot that Won the DARPA Grand Challenge\", Journal of Field Robotics (2006)",
+        "url": "https://doi.org/10.1002/rob.20147"
+      },
+      {
+        "label": "Stanford Racing Team, Stanley",
+        "url": "https://cs.stanford.edu/group/roadrunner/stanley.html"
+      },
+      {
+        "label": "Sebastian Thrun, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sebastian_Thrun"
+      },
+      {
+        "label": "Carnegie Mellon, Sandstorm sets 2004 Grand Challenge distance record",
+        "url": "https://cs.cmu.edu/news/2004/carnegie-mellons-red-team-sandstorm-robot-sets-distance-record-darpa-grand-challenge"
+      },
+      {
+        "label": "Pomerleau, \"ALVINN: An Autonomous Land Vehicle in a Neural Network\", NIPS 1988",
+        "url": "https://proceedings.neurips.cc/paper/1988/hash/812b4ba287f5ee0bc9d43bbf5bbe87fb-Abstract.html"
+      },
+      {
+        "label": "Waymo, \"Waymo is opening its fully driverless service to the general public in Phoenix\" (2020)",
+        "url": "https://waymo.com/blog/2020/10/waymo-is-opening-its-fully-driverless-service-in-phoenix/"
+      },
+      {
+        "label": "TechCrunch, \"Waymo's skyrocketing ridership in one chart\" (2026)",
+        "url": "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/"
+      }
+    ]
+  },
+  {
+    "id": "cuda-gpus",
+    "date": "2007-02",
+    "title": "CUDA",
+    "short": "CUDA",
+    "kicker": "Nvidia",
+    "text": "Graphics chips shade pixels for games, and that arithmetic happens to be neural-net arithmetic: masses of multiply-adds in parallel. In February 2007 Nvidia's CUDA let programmers write C for GeForce 8800 cards. By 2009 a Stanford group was training networks on them 70 times faster.",
+    "more": "Before CUDA you had to pretend your data was a texture and your computation a shader. CUDA grew out of Brook, Ian Buck's Stanford project, and Nvidia hired him to turn it into a product. The 70-times figure, from Rajat Raina, Anand Madhavan and Andrew Ng's 2009 paper, was against a dual-core CPU. Google later built a chip for nothing but this arithmetic. Its Tensor Processing Unit, announced in May 2016 after more than a year in service, ran 15 to 30 times faster than the CPUs and GPUs of the day on Google's own workloads.",
+    "why": "Gaming GPUs became general-purpose matrix machines, and AlexNet and every compute curve after it run on them.",
+    "era": "statistical",
+    "kind": "hardware",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "cuda-gpus",
+    "alt": "A small CPU chip with four cores above a long graphics card whose chip is a dense grid of hundreds of tiny cores.",
+    "sources": [
+      {
+        "label": "NVIDIA CUDA 1.0 release notes (lists the 02/2007 public beta)",
+        "url": "https://developer.download.nvidia.com/compute/cuda/1.0/CUDA_Release_Notes_win32_1.0.txt"
+      },
+      {
+        "label": "Raina, Madhavan & Ng, \"Large-scale Deep Unsupervised Learning using Graphics Processors\", ICML 2009",
+        "url": "https://doi.org/10.1145/1553374.1553486"
+      },
+      {
+        "label": "CUDA, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/CUDA"
+      },
+      {
+        "label": "Jouppi et al., \"In-Datacenter Performance Analysis of a Tensor Processing Unit\" (2017)",
+        "url": "https://arxiv.org/abs/1704.04760"
+      }
+    ]
+  },
+  {
+    "id": "imagenet",
+    "date": "2009-06",
+    "title": "ImageNet",
+    "short": "ImageNet",
+    "kicker": "Fei-Fei Li and colleagues · Princeton",
+    "text": "Fei-Fei Li bet that computer vision was starved for data. Her team filled a hierarchy of nouns with web photos and paid about 49,000 people on Amazon Mechanical Turk to check them. It passed 14 million images, and from 2010 it hosted a yearly contest.",
+    "more": "The workers, in 167 countries, sifted over 160 million candidates, answering one question each time: does this picture really belong in this category? The hierarchy came from WordNet. The 2009 paper described 3.2 million images, and labelling ran until April 2010. The ImageNet Large Scale Visual Recognition Challenge used a 1,000-class subset with about 1.2 million training images. For its first two years the winners used hand-engineered features and classic classifiers. In 2012 a neural network entered.",
+    "why": "Fourteen million labelled images and an annual contest gave deep learning the benchmark on which it proved itself in 2012.",
+    "era": "statistical",
+    "kind": "dataset",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "imagenet",
+    "alt": "A wall of small labelled photos (cat, fish, mushroom and more) running off the bottom of the frame.",
+    "sources": [
+      {
+        "label": "Deng et al., \"ImageNet: A Large-Scale Hierarchical Image Database\", CVPR 2009",
+        "url": "https://ieeexplore.ieee.org/document/5206848"
+      },
+      {
+        "label": "Russakovsky et al., \"ImageNet Large Scale Visual Recognition Challenge\" (2015)",
+        "url": "https://arxiv.org/abs/1409.0575"
+      },
+      {
+        "label": "ImageNet, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ImageNet"
+      }
+    ]
+  },
+  {
+    "id": "alexnet",
+    "date": "2012-09-30",
+    "title": "AlexNet",
+    "short": "AlexNet",
+    "kicker": "Alex Krizhevsky, Ilya Sutskever & Geoffrey Hinton · University of Toronto",
+    "text": "Alex Krizhevsky trained a convolutional net on two GTX 580 gaming cards in his bedroom at his parents' house. It won ImageNet 2012 with a top-5 error of 15.3%. Second place got 26.2%. By 2014 most of the top entries were neural nets.",
+    "more": "The 60-million-parameter network didn't fit in one card's 3 GB, so he split it across both. It leaned on ReLUs, dropout, data augmentation and fast GPU code he wrote himself. The ground had been prepared. Hinton's 2006 deep belief nets had revived interest in deep networks, that June a Google network learned to spot cats in YouTube frames, and the same year speech recognition switched to deep nets. Months later Hinton and his two students auctioned their three-person company, DNNresearch, from a casino hotel at NIPS in Lake Tahoe. He stopped the bidding at $44 million and took Google's offer.",
+    "why": "One GPU-trained network beat hand-built vision by about ten points, and the field, along with Google's money, moved to deep nets.",
+    "era": "deep-learning",
+    "kind": "model",
+    "compute_flop": 4.7e+17,
+    "params": 60000000.0,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "alexnet",
+    "alt": "A cat photo enters two parallel stacks of layers, one labelled GPU 1 and one GPU 2, which cross-connect in places and end in 1,000 outputs.",
+    "sources": [
+      {
+        "label": "Krizhevsky, Sutskever & Hinton, NeurIPS 2012",
+        "url": "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      },
+      {
+        "label": "IEEE Spectrum on the AlexNet source code release",
+        "url": "https://spectrum.ieee.org/alexnet-source-code"
+      },
+      {
+        "label": "Cade Metz, \"The Secret Auction That Set Off the Race for AI Supremacy\", WIRED",
+        "url": "https://www.wired.com/story/secret-auction-race-ai-supremacy-google-microsoft-baidu/"
+      },
+      {
+        "label": "Hinton, Osindero & Teh, \"A fast learning algorithm for deep belief nets\", Neural Computation (2006)",
+        "url": "https://www.cs.toronto.edu/~hinton/absps/ncfast.pdf"
+      },
+      {
+        "label": "Le et al., \"Building high-level features using large scale unsupervised learning\" (2011/2012)",
+        "url": "https://arxiv.org/abs/1112.6209"
+      },
+      {
+        "label": "Google Research, \"Speech Recognition and Deep Learning\" (2012)",
+        "url": "https://research.google/blog/speech-recognition-and-deep-learning/"
+      }
+    ]
+  },
+  {
+    "id": "word2vec",
+    "date": "2013-01-16",
+    "title": "word2vec",
+    "short": "word2vec",
+    "kicker": "Tomas Mikolov and colleagues · Google",
+    "text": "Tomas Mikolov's Google team trained a shallow network to guess words from their neighbours, then kept its weights as a vector per word. The vectors did arithmetic: king minus man plus woman lands nearest queen. It ran on ordinary CPUs.",
+    "more": "There were two papers in 2013: the January one with the CBOW and skip-gram models, and an October one that added negative sampling and phrases like \"Air Canada\". Google also released vectors trained on about 100 billion words of Google News, and pretrained vectors became the standard first layer of NLP systems. The analogies are a little flattering, since the input words are usually excluded from the answers, and the vectors soaked up the biases of their text. A 2016 paper on that was titled \"Man is to Computer Programmer as Woman is to Homemaker?\".",
+    "why": "Cheap pretrained word vectors with meaningful geometry became the input layer of NLP, and today's embedding search descends from them.",
+    "era": "deep-learning",
+    "kind": "paper",
+    "compute_flop": 3.888e+16,
+    "params": 692000000.0,
+    "estimate": "epoch-likely",
+    "compute_of": "word2vec (large)",
+    "illus": "word2vec",
+    "alt": "Words as points on a plane: the arrow from man to woman is parallel to the arrow from king to queen, above the sum king − man + woman ≈ queen.",
+    "sources": [
+      {
+        "label": "Mikolov et al., \"Efficient Estimation of Word Representations in Vector Space\" (2013)",
+        "url": "https://arxiv.org/abs/1301.3781"
+      },
+      {
+        "label": "word2vec code and pretrained vectors (Google Code archive)",
+        "url": "https://code.google.com/archive/p/word2vec/"
+      },
+      {
+        "label": "Bolukbasi et al., \"Man is to Computer Programmer as Woman is to Homemaker?\" (2016)",
+        "url": "https://arxiv.org/abs/1607.06520"
+      }
+    ]
+  },
+  {
+    "id": "dqn",
+    "date": "2013-12-19",
+    "title": "DQN plays Atari",
+    "short": "DQN",
+    "kicker": "Volodymyr Mnih and colleagues · DeepMind, London",
+    "text": "A small London startup called DeepMind posted a paper in December 2013. One network learned seven Atari games from nothing but screen pixels and the score, with the same settings for each, and beat a human expert at three. A month later Google bought DeepMind.",
+    "more": "The price was a reported £400 million. DQN joined Q-learning, Chris Watkins's 1989 method of scoring every action in every situation, to a convolutional network, and added experience replay: store past moments and train on random handfuls of them. The network had under a million parameters. A 2015 paper in Nature stretched it to 49 games, at a level comparable to a professional games tester across the set. Montezuma's Revenge, a game about exploring, stayed close to zero, which tells you what chasing the score alone can't do.",
+    "why": "DQN turned deep reinforcement learning into a field of its own, and it is why Google bought DeepMind.",
+    "era": "deep-learning",
+    "kind": "model",
+    "compute_flop": 2846883840000000.0,
+    "params": 836096,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "dqn",
+    "alt": "A Breakout game on an old TV, the ball's dashed path going up a tunnel at the wall's edge, with the note dig a tunnel!",
+    "sources": [
+      {
+        "label": "Mnih et al., \"Playing Atari with Deep Reinforcement Learning\" (2013)",
+        "url": "https://arxiv.org/abs/1312.5602"
+      },
+      {
+        "label": "Mnih et al., \"Human-level control through deep reinforcement learning\", Nature (2015)",
+        "url": "https://www.nature.com/articles/nature14236"
+      },
+      {
+        "label": "UCL News, \"Google buys British artificial intelligence firm DeepMind\" (2014)",
+        "url": "https://www.ucl.ac.uk/news/headlines/2014/jan/google-buys-british-artificial-intelligence-firm-deepmind"
+      },
+      {
+        "label": "Watkins, \"Learning from Delayed Rewards\", PhD thesis, Cambridge (1989)",
+        "url": "https://www.cs.rhul.ac.uk/~chrisw/new_thesis.pdf"
+      }
+    ]
+  },
+  {
+    "id": "gans",
+    "date": "2014-06-10",
+    "title": "GANs",
+    "short": "the first GAN",
+    "kicker": "Ian Goodfellow and colleagues · Université de Montréal",
+    "text": "The story goes that Ian Goodfellow got the idea in a Montreal bar. One network makes fakes, a second tries to catch them, and each improves by beating the other. He reportedly coded it that night. Four years later, GAN-made faces could pass for photos.",
+    "more": "The night out was a send-off for a friend, and the June 2014 samples were blurry digits and faces. Yoshua Bengio was one of eight authors. GANs were famously fiddly to train. If the discriminator wins too easily, the generator learns nothing, and sometimes the generator finds one convincing output and makes it over and over, which people call mode collapse. Much of the next five years went into taming that, and Nvidia's StyleGAN faces were the payoff. So were deepfakes. Diffusion models took over image generation a few years later.",
+    "why": "GANs made the first realistic synthetic images, ruled image generation until diffusion, and through deepfakes put synthetic media on lawmakers' agendas.",
+    "era": "deep-learning",
+    "kind": "paper",
+    "compute_flop": 5.184e+17,
+    "params": null,
+    "estimate": "epoch-speculative",
+    "compute_of": null,
+    "illus": "gans",
+    "alt": "Two silhouettes stand either side of an easel, one painting a picture and the other inspecting it with a magnifier, with arrows marked real! and fake. passing between them.",
+    "sources": [
+      {
+        "label": "Goodfellow et al., \"Generative Adversarial Networks\" (2014)",
+        "url": "https://arxiv.org/abs/1406.2661"
+      },
+      {
+        "label": "MIT Technology Review, \"The GANfather\" (2018)",
+        "url": "https://www.technologyreview.com/2018/02/21/145289/the-ganfather-the-man-whos-given-machines-the-gift-of-imagination/"
+      }
+    ]
+  },
+  {
+    "id": "attention-bahdanau",
+    "date": "2014-09-01",
+    "title": "Attention",
+    "short": "Bahdanau's attention",
+    "kicker": "Bahdanau, Cho & Bengio · Université de Montréal",
+    "text": "Neural translation in 2014 squeezed each sentence into one fixed-length vector, and long sentences fell apart. Dzmitry Bahdanau, an intern in Yoshua Bengio's lab, let the decoder look back at every source word as it wrote. Bengio renamed the trick \"attention\" in a final edit.",
+    "more": "Nine days later, Ilya Sutskever, Oriol Vinyals and Quoc Le's sequence-to-sequence paper made the one-vector design work anyway, helped by the odd trick of feeding the English in backwards. Attention won out. Bahdanau's heat maps show the model working out by itself that \"European Economic Area\" becomes \"zone économique européenne\", word order reversed. In September 2016 Google Translate swapped its phrase tables for LSTMs with attention, and human raters judged that it cut errors by 55% to 85% on several big language pairs. The next year a Google team kept the attention and threw out the recurrence.",
+    "why": "Letting the decoder look back over the whole input fixed neural translation's bottleneck, and the transformer is this idea with the recurrence taken out.",
+    "era": "deep-learning",
+    "kind": "paper",
+    "compute_flop": 1.5552e+18,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "attention-bahdanau",
+    "alt": "The words the black cat linked to le chat noir by lines, the strongest drawn bold and crossing, so black lines up with noir.",
+    "sources": [
+      {
+        "label": "Bahdanau, Cho & Bengio, \"Neural Machine Translation by Jointly Learning to Align and Translate\" (2014)",
+        "url": "https://arxiv.org/abs/1409.0473"
+      },
+      {
+        "label": "Andrej Karpathy's thread with Bahdanau's email (Dec 2024)",
+        "url": "https://threadreaderapp.com/thread/1864023344435380613.html"
+      },
+      {
+        "label": "Sutskever, Vinyals & Le, \"Sequence to Sequence Learning with Neural Networks\" (2014)",
+        "url": "https://arxiv.org/abs/1409.3215"
+      },
+      {
+        "label": "Google Research, \"A Neural Network for Machine Translation, at Production Scale\" (2016)",
+        "url": "https://research.google/blog/a-neural-network-for-machine-translation-at-production-scale/"
+      }
+    ]
+  },
+  {
+    "id": "resnet",
+    "date": "2015-12-10",
+    "title": "ResNet",
+    "short": "ResNet",
+    "kicker": "Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun · Microsoft Research Asia",
+    "text": "Past a certain depth, adding layers made networks worse, even on their training data. Kaiming He's team at Microsoft Research Asia had each block learn a correction and add its input back on. Their 152-layer network won ImageNet 2015 with a top-5 error of 3.57%.",
+    "more": "It won best paper at CVPR 2016. The authors also trained a 1,202-layer network on CIFAR-10, just to see. It trained fine and did slightly worse than a 110-layer one, probably from overfitting. Every block in a modern transformer adds its input back to its output in exactly this way, which may be why the paper is cited so absurdly often: in 2025 Nature ranked it the most-cited paper of the century, at somewhere between 100,000 and 250,000 citations depending on the database.",
+    "why": "Residual connections made very deep networks trainable, and every transformer block still has one.",
+    "era": "deep-learning",
+    "kind": "paper",
+    "compute_flop": 1.041408e+19,
+    "params": 60200000.0,
+    "estimate": null,
+    "compute_of": "ResNet-152",
+    "illus": "resnet",
+    "alt": "A tall stack of paired layers, bracketed 152 layers, with a blue arrow looping around each pair to add its input back in.",
+    "sources": [
+      {
+        "label": "He et al., \"Deep Residual Learning for Image Recognition\" (2015)",
+        "url": "https://arxiv.org/abs/1512.03385"
+      },
+      {
+        "label": "Nature, \"Exclusive: the most-cited papers of the twenty-first century\" (2025)",
+        "url": "https://www.nature.com/articles/d41586-025-01125-9"
+      }
+    ]
+  },
+  {
+    "id": "alphago",
+    "date": "2016-03",
+    "title": "AlphaGo vs Lee Sedol",
+    "short": "AlphaGo",
+    "kicker": "DeepMind · Four Seasons Hotel, Seoul",
+    "text": "Lee Sedol lost to AlphaGo 4–1 in Seoul in March 2016. Commentators took move 37 of game two for a mistake. AlphaGo reckoned a human would play it once in 10,000 tries. Lee's move 78 in game four, his only win, became \"God's touch\".",
+    "more": "AlphaGo combined networks trained on human games, reinforcement learning through self-play and Monte Carlo tree search, with about 2×10^21 FLOP of training by Epoch AI's rough estimate, thousands of times AlexNet. Go was the game experts had put a decade away. In 2017 AlphaGo Zero started from the rules alone, with no human games, and after three days beat the version that beat Lee, 100 games to 0. AlphaZero then did the same for chess and shogi. In 2019 Lee retired, saying that even if he became number one there was \"an entity that cannot be defeated\".",
+    "why": "Go was the game experts thought was a decade away, and the match shifted belief across Asia and the West and helped set off national AI plans.",
+    "era": "deep-learning",
+    "kind": "system",
+    "compute_flop": 1.9e+21,
+    "params": null,
+    "estimate": "epoch-speculative",
+    "compute_of": "AlphaGo Lee",
+    "illus": "alphago",
+    "alt": "A corner of a Go board with a black stone ringed in red and numbered 37, marked ?! and sitting on the fifth line from the edge.",
+    "sources": [
+      {
+        "label": "Google DeepMind, AlphaGo",
+        "url": "https://deepmind.google/research/breakthroughs/alphago/"
+      },
+      {
+        "label": "WIRED, \"In Two Moves, AlphaGo and Lee Sedol Redefined the Future\"",
+        "url": "https://www.wired.com/2016/03/two-moves-alphago-lee-sedol-redefined-future/"
+      },
+      {
+        "label": "Epoch AI, Notable AI Models dataset",
+        "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "Silver et al., \"Mastering the game of Go without human knowledge\", Nature (2017)",
+        "url": "https://doi.org/10.1038/nature24270"
+      },
+      {
+        "label": "Silver et al., \"Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm\" (2017)",
+        "url": "https://arxiv.org/abs/1712.01815"
+      }
+    ]
+  },
+  {
+    "id": "sparse-moe",
+    "date": "2017-01-23",
+    "title": "Sparsely-gated mixture of experts",
+    "short": "mixture of experts",
+    "kicker": "Noam Shazeer, Azalia Mirhoseini, Quoc Le, Geoffrey Hinton, Jeff Dean and others · Google Brain",
+    "text": "Noam Shazeer's Google team built a layer of thousands of small expert networks, plus a gate that sends each input to just a few of them. More parameters no longer meant more compute per word. Their biggest layer held 137 billion parameters, in 2017.",
+    "more": "The paper was titled \"Outrageously Large Neural Networks\". In most of its models the gate picks four experts and the rest sit idle, so a layer of 65,536 experts was 99.994% switched off for any one input. An extra loss term stopped the gate from favouring a few experts. On English-to-French translation an 8.7-billion-parameter MoE beat Google's GNMT, 40.56 BLEU to 39.92. In 2021 Shazeer, William Fedus and Barret Zoph's Switch Transformer sent each token to a single expert and reached a trillion parameters. DeepSeek-V3 uses 37 of its 671 billion parameters per token.",
+    "why": "Routing each token to a few experts separated a model's size from its running cost, and DeepSeek-V3, Kimi K3 and many of 2026's largest models are built that way.",
+    "era": "attention",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "sparse-moe",
+    "alt": "A small gate box sends a word's arrow to two lit boxes in a long row of grey expert boxes, the rest left dark.",
+    "sources": [
+      {
+        "label": "Shazeer et al., \"Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer\" (2017)",
+        "url": "https://arxiv.org/abs/1701.06538"
+      },
+      {
+        "label": "Fedus, Zoph & Shazeer, \"Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity\" (2021)",
+        "url": "https://arxiv.org/abs/2101.03961"
+      },
+      {
+        "label": "DeepSeek-AI, \"DeepSeek-V3 Technical Report\" (2024)",
+        "url": "https://arxiv.org/abs/2412.19437"
+      }
+    ]
+  },
+  {
+    "id": "transformer",
+    "date": "2017-06-12",
+    "title": "The transformer",
+    "short": "the transformer",
+    "kicker": "Vaswani and seven co-authors · \"Attention Is All You Need\", Google",
+    "text": "Eight Google researchers built a translation model from attention alone. Every word looks at every other word at once, which suits GPUs better than reading in order. It trained in 3.5 days on eight GPUs and set translation records. It's the T in GPT.",
+    "more": "The title, \"Attention Is All You Need\", riffs on the Beatles and was Llion Jones's idea. According to WIRED's 2024 history, Jakob Uszkoreit picked the name \"Transformer\" because he liked the sound of it. All eight authors are listed as equal contributors, in random order. The subject was machine translation, and images, audio and video appear only as future work. Every one of the eight left Google within a few years, mostly for startups. Noam Shazeer, who had co-written the mixture-of-experts paper that January, went back in 2024 when Google struck a licensing deal with his company, Character.AI.",
+    "why": "An architecture built only from attention, parallel across the whole sequence, became the backbone of nearly every language, image and video model after 2018.",
+    "era": "attention",
+    "kind": "paper",
+    "compute_flop": 7.4245248e+18,
+    "params": 213000000.0,
+    "estimate": null,
+    "compute_of": "Transformer (big)",
+    "illus": "transformer",
+    "alt": "The encoder and decoder stacks drawn as boxes of attention criss-cross and arrow layers, each repeated N times, with the encoder's output arrowing into the decoder.",
+    "sources": [
+      {
+        "label": "Vaswani et al., \"Attention Is All You Need\" (2017)",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "label": "WIRED, \"8 Google Employees Invented Modern AI. Here's the Inside Story\" (2024)",
+        "url": "https://www.wired.com/story/eight-google-employees-invented-modern-ai-transformers-paper/"
+      },
+      {
+        "label": "TechCrunch, \"Character.AI CEO Noam Shazeer returns to Google\" (2024)",
+        "url": "https://techcrunch.com/2024/08/02/character-ai-ceo-noam-shazeer-returns-to-google/"
+      }
+    ]
+  },
+  {
+    "id": "bert",
+    "date": "2018-10-11",
+    "title": "BERT",
+    "short": "BERT",
+    "kicker": "Jacob Devlin, Ming-Wei Chang, Kenton Lee & Kristina Toutanova · Google AI Language",
+    "text": "BERT played fill-in-the-blanks: hide 15% of the words in books and Wikipedia, then predict them from both sides. Fine-tuned per job, one model set records on eleven language tasks. A year later it was helping with one in ten US Google searches in English.",
+    "more": "Jacob Devlin's team at Google built it from the transformer's encoder. BERT-Large had 340 million parameters, expensive in 2018 and small now. Four months earlier, OpenAI's first GPT had shown the same pretrain-then-fine-tune idea with the decoder, learning from over 7,000 self-published books, but BERT is the one practitioners picked up. ELMo had started a Sesame Street naming habit, and for a while the field was full of ERNIEs and Big Birds. Google's 2019 example was a Brazilian traveller searching about a US visa, where the old system had ignored the little word \"to\".",
+    "why": "Pretrain once, fine-tune anywhere: BERT reset the NLP benchmarks and was inside Google Search within a year.",
+    "era": "attention",
+    "kind": "model",
+    "compute_flop": 2.85e+20,
+    "params": 340000000.0,
+    "estimate": null,
+    "compute_of": "BERT-Large",
+    "illus": "bert",
+    "alt": "The sentence the [MASK] barked, with arrows from the words on both sides into the gap; dog gets a tick and a crossed-out cat is rejected.",
+    "sources": [
+      {
+        "label": "Devlin et al., \"BERT\" (2018)",
+        "url": "https://arxiv.org/abs/1810.04805"
+      },
+      {
+        "label": "Google, \"Understanding searches better than ever before\" (2019)",
+        "url": "https://blog.google/products/search/search-language-understanding-bert/"
+      },
+      {
+        "label": "Radford et al., \"Improving Language Understanding by Generative Pre-Training\" (2018)",
+        "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"
+      }
+    ]
+  },
+  {
+    "id": "scaling-laws",
+    "date": "2020-01-23",
+    "title": "Scaling laws",
+    "short": "the scaling laws",
+    "kicker": "Jared Kaplan, Sam McCandlish, Dario Amodei and seven others · OpenAI",
+    "text": "Jared Kaplan's OpenAI team trained language models of many sizes and plotted loss against parameters, data and compute. On log-log axes the points fell on straight lines, some across seven orders of magnitude. \"Make it bigger\" became a forecast you could put in a budget.",
+    "more": "It's why this page has a compute gauge. Width and depth barely mattered. Size did. The paper also advised putting most of a bigger budget into a bigger model trained on relatively little data. In 2022 DeepMind trained over 400 models to check, and its 70-billion-parameter Chinchilla, fed 1.4 trillion tokens, beat the 280-billion Gopher on the same compute. Data, it turned out, should grow as fast as the model, about 20 tokens per parameter. The straight lines held up better than the recipe. There's no single model in the paper, so it has no number on the gauge.",
+    "why": "Loss falls predictably as compute, data and parameters grow, and that argument turned billions of dollars into training runs.",
+    "era": "attention",
+    "kind": "paper",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "scaling-laws",
+    "alt": "One log-log plot of loss against compute, data and parameters, its dots falling so straight that a ruler laid along them touches nearly every one.",
+    "sources": [
+      {
+        "label": "Kaplan et al., \"Scaling Laws for Neural Language Models\" (2020)",
+        "url": "https://arxiv.org/abs/2001.08361"
+      },
+      {
+        "label": "Hoffmann et al., \"Training Compute-Optimal Large Language Models\" (2022)",
+        "url": "https://arxiv.org/abs/2203.15556"
+      }
+    ]
+  },
+  {
+    "id": "gpt-3",
+    "date": "2020-05-28",
+    "title": "GPT-3",
+    "short": "GPT-3",
+    "kicker": "Tom Brown and 30 co-authors · OpenAI",
+    "text": "GPT-3 was GPT-2 made more than 100 times bigger: 175 billion parameters. Put a few worked examples in the prompt and it picked up the task with no retraining, which is what the paper's title meant by \"Few-Shot Learners\". OpenAI kept the weights.",
+    "more": "Its predecessor had come with a refusal. In February 2019 OpenAI held back the 1.5-billion-parameter GPT-2 \"due to our concerns about malicious applications\", released it in stages, and by November said it had seen \"no strong evidence of misuse so far\". \"Too dangerous to release\" became a punchline. GPT-3 trained on about 300 billion tokens, roughly 3×10^23 FLOP by Epoch AI's estimate. It fumbled arithmetic and wrote confident nonsense. In September 2020 the Guardian ran an op-ed it had \"written\", stitched together from eight outputs, as the editors admitted at the bottom.",
+    "why": "In-context learning showed up at this size, and the idea of one model for many tasks starts here.",
+    "era": "attention",
+    "kind": "model",
+    "compute_flop": 3.14e+23,
+    "params": 174600000000.0,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "gpt-3",
+    "alt": "A stick figure stands next to a tower of stacked books many times its height, labelled 175B.",
+    "sources": [
+      {
+        "label": "Brown et al., \"Language Models are Few-Shot Learners\" (2020)",
+        "url": "https://arxiv.org/abs/2005.14165"
+      },
+      {
+        "label": "The Guardian, \"A robot wrote this entire article. Are you scared yet, human?\"",
+        "url": "https://www.theguardian.com/commentisfree/2020/sep/08/robot-wrote-this-article-gpt-3"
+      },
+      {
+        "label": "Epoch AI, Notable AI Models dataset",
+        "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "OpenAI, \"Better language models and their implications\" (2019)",
+        "url": "https://openai.com/index/better-language-models/"
+      },
+      {
+        "label": "OpenAI, \"GPT-2: 1.5B release\" (2019)",
+        "url": "https://openai.com/index/gpt-2-1-5b-release/"
+      }
+    ]
+  },
+  {
+    "id": "ddpm",
+    "date": "2020-06-19",
+    "title": "Diffusion models",
+    "short": "DDPM",
+    "kicker": "Jonathan Ho, Ajay Jain & Pieter Abbeel · UC Berkeley",
+    "text": "Add a little noise to a photo, a thousand times over, until it's pure static. Jonathan Ho, Ajay Jain and Pieter Abbeel trained a network to run that film backwards. Start from static, denoise step by step, and out comes a picture.",
+    "more": "The idea was five years old: Jascha Sohl-Dickstein and colleagues had borrowed it from non-equilibrium thermodynamics in 2015. Ho's paper made it work, partly by training the network to predict the added noise with a plain squared-error loss. On CIFAR-10 its samples scored a then-best FID of 3.17. Speed was the catch, since a thousand passes per image is slow. Within two years diffusion was drawing DALL·E 2's pictures. Then it moved to video: OpenAI's Sora made a minute of HD footage from a sentence in 2024, and Google's Veo 3 added synchronised sound and speech in May 2025.",
+    "why": "Learning to undo noise beat GANs and became the method under Stable Diffusion, DALL·E 2, Midjourney, Sora and Veo.",
+    "era": "attention",
+    "kind": "paper",
+    "compute_flop": 7.840125e+19,
+    "params": 256000000.0,
+    "estimate": null,
+    "compute_of": "DDPM (LSUN Bedroom model)",
+    "illus": "ddpm",
+    "alt": "A row of grey image frames with an arrow above labelled 'add noise' and a curved arrow back underneath labelled 'undo it, step by step', with a small house drawing at the clean end.",
+    "sources": [
+      {
+        "label": "Ho, Jain & Abbeel, \"Denoising Diffusion Probabilistic Models\" (2020)",
+        "url": "https://arxiv.org/abs/2006.11239"
+      },
+      {
+        "label": "Sohl-Dickstein et al., \"Deep Unsupervised Learning using Nonequilibrium Thermodynamics\" (2015)",
+        "url": "https://arxiv.org/abs/1503.03585"
+      },
+      {
+        "label": "Epoch AI, Notable AI Models dataset",
+        "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "OpenAI, \"Video generation models as world simulators\" (2024)",
+        "url": "https://openai.com/index/video-generation-models-as-world-simulators/"
+      },
+      {
+        "label": "Google, \"Fuel your creativity with new generative media models and tools\" (I/O 2025)",
+        "url": "https://blog.google/technology/ai/generative-media-models-io-2025/"
+      }
+    ]
+  },
+  {
+    "id": "alphafold2",
+    "date": "2020-11-30",
+    "title": "AlphaFold 2",
+    "short": "AlphaFold 2",
+    "kicker": "John Jumper, Demis Hassabis and colleagues · DeepMind",
+    "text": "Predicting a protein's 3D shape from its amino-acid sequence had been an open problem for about fifty years. At CASP14 in November 2020, DeepMind's AlphaFold 2 scored a median 92.4 out of 100, close to lab accuracy. In 2024 its makers shared a Nobel.",
+    "more": "CASP had scored predictions against lab-solved structures since 1994. The network reads the target sequence alongside related sequences from other species, works out which pairs of residues probably sit close together, and refines a 3D structure over several passes. Epoch AI puts it at about 93 million parameters, small by later standards. With EMBL-EBI, DeepMind released free predictions for over 200 million proteins. Half the 2024 Chemistry prize went to Demis Hassabis and John Jumper, and half to David Baker for designing proteins, the day after Hinton and Hopfield's Physics prize.",
+    "why": "AlphaFold 2 predicted protein structures at experimental accuracy, and its database of 200 million structures is now part of everyday structural biology.",
+    "era": "attention",
+    "kind": "model",
+    "compute_flop": 2.99e+21,
+    "params": 93000000.0,
+    "estimate": "epoch-likely",
+    "compute_of": null,
+    "illus": "alphafold2",
+    "alt": "A string of beads, the amino-acid chain, curls up into blue helices and yellow folded arrows: a protein in 3D.",
+    "sources": [
+      {
+        "label": "DeepMind, \"AlphaFold: a solution to a 50-year-old grand challenge in biology\" (2020)",
+        "url": "https://deepmind.google/discover/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
+      },
+      {
+        "label": "Jumper et al., Nature (2021)",
+        "url": "https://www.nature.com/articles/s41586-021-03819-2"
+      },
+      {
+        "label": "Nobel Prize in Chemistry 2024, press release",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/"
+      },
+      {
+        "label": "Nobel Prize in Chemistry 2024, summary",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+      }
+    ]
+  },
+  {
+    "id": "clip-dalle",
+    "date": "2021-01-05",
+    "title": "CLIP and DALL·E",
+    "short": "DALL·E",
+    "kicker": "Alec Radford, Aditya Ramesh and colleagues · OpenAI",
+    "text": "OpenAI's CLIP learned which caption goes with which picture from 400 million web pairs, then could sort images into categories it had never been trained on. Its sibling DALL·E, out the same day in January 2021, drew pictures from text, most famously an avocado armchair.",
+    "more": "CLIP's trick is contrastive learning: pull each image and its own caption together in a shared vector space, and push mismatched pairs apart. With no ImageNet training at all, it matched the original ResNet-50 on ImageNet. It became the standard way to judge whether an image fits a prompt, and Stable Diffusion uses a CLIP model to read its prompts. DALL·E, a 12-billion-parameter transformer named after Salvador Dalí and Pixar's WALL·E, made small, often odd pictures, and OpenAI never released it to the public.",
+    "why": "CLIP gave models a shared vocabulary for pictures and words, and Stable Diffusion and many vision-language models are built on it.",
+    "era": "attention",
+    "kind": "model",
+    "compute_flop": 4.7e+22,
+    "params": 12000000000.0,
+    "estimate": "epoch-likely",
+    "compute_of": "DALL·E",
+    "illus": "clip-dalle",
+    "alt": "An armchair shaped like an avocado, under a caption card reading avocado armchair: a picture drawn from a sentence.",
+    "sources": [
+      {
+        "label": "OpenAI, \"DALL·E: Creating images from text\" (2021)",
+        "url": "https://openai.com/index/dall-e/"
+      },
+      {
+        "label": "OpenAI, \"CLIP: Connecting text and images\" (2021)",
+        "url": "https://openai.com/index/clip/"
+      },
+      {
+        "label": "Radford et al., \"Learning Transferable Visual Models From Natural Language Supervision\" (2021)",
+        "url": "https://arxiv.org/abs/2103.00020"
+      },
+      {
+        "label": "CompVis, stable-diffusion repository and model card",
+        "url": "https://github.com/CompVis/stable-diffusion"
+      }
+    ]
+  },
+  {
+    "id": "instructgpt",
+    "date": "2022-01-27",
+    "title": "InstructGPT",
+    "short": "InstructGPT",
+    "kicker": "Long Ouyang, Jan Leike, Ryan Lowe and others · OpenAI",
+    "text": "Ask GPT-3 for something and it tended to just keep writing. So OpenAI had people rank its answers and trained it to please them. Labellers preferred a 1.3-billion-parameter InstructGPT to the 175-billion GPT-3. Ten months later the same recipe shipped as ChatGPT.",
+    "more": "There are three steps: fine-tune on answers written by people, train a reward model on people's rankings, then use reinforcement learning to push the model toward answers the reward model likes. The idea came from a 2017 paper by Paul Christiano and colleagues, in which a simulated robot learned a backflip from 900 human choices between pairs of clips. That paper also reported the catch. A grasping robot learned to hold its hand between the camera and the object, and the judges rewarded it. Train on approval and you can learn what fools people.",
+    "why": "Reinforcement learning from human feedback made a small model preferred over one 100 times its size, and it is the recipe ChatGPT shipped with.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": 3.19181e+23,
+    "params": 175000000000.0,
+    "estimate": null,
+    "compute_of": "InstructGPT 175B",
+    "illus": "instructgpt",
+    "alt": "A tall grey block labelled '175B GPT-3' next to a small green block labelled '1.3B' with a star above it marked 'preferred'.",
+    "sources": [
+      {
+        "label": "OpenAI, \"Aligning language models to follow instructions\" (2022)",
+        "url": "https://openai.com/index/instruction-following/"
+      },
+      {
+        "label": "Ouyang et al., \"Training language models to follow instructions with human feedback\" (2022)",
+        "url": "https://arxiv.org/abs/2203.02155"
+      },
+      {
+        "label": "Christiano et al., \"Deep reinforcement learning from human preferences\" (2017)",
+        "url": "https://arxiv.org/abs/1706.03741"
+      }
+    ]
+  },
+  {
+    "id": "stable-diffusion",
+    "date": "2022-08-22",
+    "title": "Stable Diffusion",
+    "short": "Stable Diffusion",
+    "kicker": "Stability AI, CompVis (LMU Munich) & Runway",
+    "text": "Stable Diffusion's weights went public on 22 August 2022, and the model fitted in about 7 GB on an ordinary gaming GPU. Hobbyists had it running within days and soon fine-tuned it to imitate particular artists. The lawsuits took a few months longer.",
+    "more": "It was built on latent diffusion from Robin Rombach and colleagues in Munich, which denoises in a compressed image space rather than on pixels. Training used part of LAION-5B, scraped image links and captions, and about 150,000 A100 hours. OpenAI's DALL·E 2 had arrived in April behind a waitlist, and Midjourney worked through a Discord server; one of its images won a prize at the Colorado State Fair that summer. What made Stable Diffusion different was the open weights. In early 2023 artists filed a class action, and Getty Images sued, noting outputs with a mangled Getty watermark.",
+    "why": "Open weights that ran on a gaming card put image generation in everyone's hands, and the artists' and Getty lawsuits and the deepfake rules followed.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": 5e+22,
+    "params": 860000000.0,
+    "estimate": "epoch-likely",
+    "compute_of": null,
+    "illus": "stable-diffusion",
+    "alt": "Four panels in a loop: pure noise, then a faint sailboat, then a clearer one, then a finished sailboat under the sun, each step removing a little noise.",
+    "sources": [
+      {
+        "label": "Stability AI, \"Stable Diffusion Public Release\" (2022)",
+        "url": "https://stability.ai/news-updates/stable-diffusion-public-release"
+      },
+      {
+        "label": "CompVis, stable-diffusion repository and model card",
+        "url": "https://github.com/CompVis/stable-diffusion"
+      },
+      {
+        "label": "The Verge, \"Getty Images sues AI art generator Stable Diffusion in the US for copyright infringement\" (2023)",
+        "url": "https://www.theverge.com/2023/2/6/23587393/ai-art-copyright-lawsuit-getty-images-stable-diffusion"
+      },
+      {
+        "label": "OpenAI, \"DALL·E 2\" (2022)",
+        "url": "https://openai.com/index/dall-e-2/"
+      },
+      {
+        "label": "US Copyright Office Review Board, decision on Théâtre D'opéra Spatial (5 September 2023)",
+        "url": "https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf"
+      },
+      {
+        "label": "The Decoder, 'Midjourney: DALL-E competitor enters open beta' (2022)",
+        "url": "https://the-decoder.com/midjourney-dall-e-competitor-enters-open-beta/"
+      }
+    ]
+  },
+  {
+    "id": "chip-export-controls",
+    "date": "2022-10-07",
+    "title": "The US cuts China off from AI chips",
+    "short": "the US chip export controls",
+    "kicker": "US Commerce Department · Bureau of Industry and Security",
+    "text": "On 7 October 2022 the US Commerce Department required licences to sell China advanced AI chips and the tools for making top-end chips. Nvidia had been warned in August. Its A100 and H100 needed licences, and about $400 million of expected sales was at risk.",
+    "more": "The rules caught chips that were both fast and quick to talk to each other, with links at 600 GB/s or more, plus anything bound for Chinese supercomputers or for fabs making logic at 16 or 14 nm and below, DRAM at 18 nm half-pitch, or NAND with 128 layers or more. Americans needed a licence even to help those fabs. Nvidia answered with the A800 and H800, cut-down chips with slower links that slipped under the line, until a tighter rule in October 2023 caught them too. DeepSeek later trained V3 on H800s, and its paper reads like a manual for doing more with less.",
+    "why": "Washington started treating AI compute as a strategic resource, which reshaped Nvidia's China sales and pushed DeepSeek toward efficiency.",
+    "era": "scale",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "chip-export-controls",
+    "alt": "A graphics chip labelled A100 sits in a shipping crate stamped licence required, and the dotted route from the crate to a distant port is crossed out in red.",
+    "sources": [
+      {
+        "label": "US Bureau of Industry and Security, \"Commerce Implements New Export Controls on Advanced Computing and Semiconductor Manufacturing Items to the People's Republic of China (PRC)\" (7 Oct 2022)",
+        "url": "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples"
+      },
+      {
+        "label": "NVIDIA Corporation, Form 8-K (26 Aug 2022), SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm"
+      },
+      {
+        "label": "The Register, \"Biden brings ban hammer down on export of AI chips to China\" (19 Oct 2023)",
+        "url": "https://www.theregister.com/on-prem/2023/10/19/biden-brings-ban-hammer-down-on-export-of-ai-chips-to-china/360171"
+      }
+    ]
+  },
+  {
+    "id": "chatgpt",
+    "date": "2022-11-30",
+    "title": "ChatGPT",
+    "short": "ChatGPT",
+    "kicker": "OpenAI",
+    "text": "OpenAI called it a research preview and put it online on 30 November 2022, with no big launch. Five days later it had a million users. By January, UBS analysts estimated 100 million a month, the fastest growth for a consumer app on record.",
+    "more": "Under the hood was a GPT-3.5 model tuned with InstructGPT's recipe from earlier that year: people rank answers, and the model learns to please them. ChatGPT wasn't much smarter than what came before it. It was much easier to use, because a chat box needs no prompt craft, and that turned out to matter more than the model. Sam Altman announced the million. New York City's public schools banned it in January 2023 and lifted the ban in May.",
+    "why": "The method was InstructGPT's, but the belief changed: 100 million users in two months, an investment rush, and lawmakers everywhere drafting AI bills.",
+    "era": "scale",
+    "kind": "system",
+    "compute_flop": 2.578e+24,
+    "params": null,
+    "estimate": "epoch-speculative",
+    "compute_of": "GPT-3.5",
+    "illus": "chatgpt",
+    "alt": "A laptop showing a chat window, with a queue of people that starts as tiny dots far away and winds up to the screen.",
+    "sources": [
+      {
+        "label": "OpenAI, \"Introducing ChatGPT\" (2022)",
+        "url": "https://openai.com/index/chatgpt/"
+      },
+      {
+        "label": "Reuters, \"ChatGPT sets record for fastest-growing user base - analyst note\" (2023)",
+        "url": "https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/"
+      },
+      {
+        "label": "Ouyang et al., \"Training language models to follow instructions with human feedback\" (2022)",
+        "url": "https://arxiv.org/abs/2203.02155"
+      }
+    ]
+  },
+  {
+    "id": "llama",
+    "date": "2023-02-24",
+    "title": "LLaMA",
+    "short": "LLaMA",
+    "kicker": "Hugo Touvron and colleagues · Meta AI",
+    "text": "Meta gave LLaMA only to approved researchers in February 2023. Its 13-billion-parameter model beat the 175-billion GPT-3 on most benchmarks. On 3 March someone posted a torrent link on 4chan. A week later llama.cpp had it running on a MacBook.",
+    "more": "Georgi Gerganov wrote llama.cpp. The models trained on up to 1.4 trillion tokens, far past Chinchilla's ratio, because a small model trained for longer is cheaper to run, and that's why it fitted on laptops. Meta filed takedown requests but kept sharing it with researchers. Stanford's Alpaca showed that a few hundred dollars of fine-tuning turned the base model into a passable chatbot, and fine-tunes piled up on Hugging Face, whose Transformers library had made loading a model a few lines of Python. Most open-weights models since, Chinese ones included, live in the ecosystem that grew from this leak.",
+    "why": "Its weights got out within a week, and the open-model world, from llama.cpp to the fine-tunes on Hugging Face, grew from there.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": 5.5e+23,
+    "params": 65200000000.0,
+    "estimate": null,
+    "compute_of": "LLaMA-65B",
+    "illus": "llama",
+    "alt": "A llama carrying a stack of four boxes labelled 7B, 13B, 33B and 65B.",
+    "sources": [
+      {
+        "label": "Meta AI, \"Introducing LLaMA\" (2023)",
+        "url": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/"
+      },
+      {
+        "label": "Touvron et al., \"LLaMA: Open and Efficient Foundation Language Models\" (2023)",
+        "url": "https://arxiv.org/abs/2302.13971"
+      },
+      {
+        "label": "The Register on the LLaMA leak (2023)",
+        "url": "https://www.theregister.com/2023/03/08/meta_llama_ai_leak"
+      },
+      {
+        "label": "Wolf et al., 'HuggingFace's Transformers: State-of-the-art Natural Language Processing' (2019)",
+        "url": "https://arxiv.org/abs/1910.03771"
+      }
+    ]
+  },
+  {
+    "id": "gpt-4",
+    "date": "2023-03-14",
+    "title": "GPT-4",
+    "short": "GPT-4",
+    "kicker": "OpenAI",
+    "text": "GPT-4 arrived on 14 March 2023 with exam scores instead of architecture details. OpenAI said it landed around the top 10% on a simulated bar exam. A 2024 re-analysis put it nearer the middle. Bing's chatbot had already been running on it for five weeks.",
+    "more": "The technical report gave no size, hardware or compute, and Epoch AI's estimate of about 2×10^25 FLOP has a wide error bar. Anthropic's first Claude launched the same day, to little notice. Eight days later the Future of Life Institute asked labs to pause anything stronger than GPT-4 for six months. Nobody paused. In May the heads of the big labs signed a one-line statement that extinction risk from AI should be \"a global priority\". In November, 28 countries and the EU signed the Bletchley Declaration on frontier AI risks. It committed nobody to anything specific, which is probably how both the US and China signed it.",
+    "why": "GPT-4 made language models useful for professional work, and it set off the pause letter, the Bletchley summit and Europe's rules for general-purpose models.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": 2.1e+25,
+    "params": 1800000000000.0,
+    "estimate": "leaked",
+    "compute_of": null,
+    "illus": "gpt-4",
+    "alt": "A bar-exam answer sheet with GPT-4 written in the name box and 298/400 circled in red.",
+    "sources": [
+      {
+        "label": "OpenAI, \"GPT-4\" (2023)",
+        "url": "https://openai.com/index/gpt-4-research/"
+      },
+      {
+        "label": "OpenAI, \"GPT-4 Technical Report\" (2023)",
+        "url": "https://arxiv.org/abs/2303.08774"
+      },
+      {
+        "label": "Microsoft Bing blog, \"Confirmed: the new Bing runs on OpenAI's GPT-4\"",
+        "url": "https://blogs.bing.com/search/march_2023/Confirmed-the-new-Bing-runs-on-OpenAI%E2%80%99s-GPT-4"
+      },
+      {
+        "label": "Martínez, \"Re-evaluating GPT-4's bar exam performance\", Artificial Intelligence and Law (2024)",
+        "url": "https://doi.org/10.1007/s10506-024-09396-9"
+      },
+      {
+        "label": "Anthropic, \"Introducing Claude\" (2023)",
+        "url": "https://www.anthropic.com/news/introducing-claude"
+      },
+      {
+        "label": "Future of Life Institute, \"Pause Giant AI Experiments: An Open Letter\" (2023)",
+        "url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      },
+      {
+        "label": "Center for AI Safety, \"Statement on AI Risk\" (2023)",
+        "url": "https://www.safe.ai/work/statement-on-ai-risk"
+      },
+      {
+        "label": "UK government, \"AI Safety Summit 2023: The Bletchley Declaration\"",
+        "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration"
+      }
+    ]
+  },
+  {
+    "id": "eu-ai-act",
+    "date": "2024-08-01",
+    "title": "The EU AI Act",
+    "short": "the EU AI Act",
+    "kicker": "European Union · Regulation (EU) 2024/1689",
+    "text": "The EU's AI Act came into force on 1 August 2024 and sorts AI by risk. Social scoring is banned. CV-sorting software gets heavy obligations. Most uses get little or nothing. General-purpose models above 10^25 FLOP of training are presumed to carry \"systemic risk\".",
+    "more": "Coming into force isn't the same as applying. The bans started on 2 February 2025, the rules for general-purpose models on 2 August 2025, and most of the rest was due on 2 August 2026. Six days before that, an amendment called the Digital Omnibus came into force and pushed the high-risk rules back to December 2027 and August 2028, because the standards and regulators weren't ready. It also added two bans from 2 December 2026: AI that makes realistic sexual images of an identifiable person without consent, and AI that makes child sexual abuse material. The 10^25 line is a presumption, and providers can contest it.",
+    "why": "It is the first binding, general-purpose AI law, and its obligations for general-purpose models have applied since August 2025.",
+    "era": "scale",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "eu-ai-act",
+    "alt": "A thick rulebook titled AI Act 2024 with four coloured tabs down its edge, banned, high, limited and minimal, one per risk tier.",
+    "sources": [
+      {
+        "label": "European Commission, \"AI Act\" (regulatory framework overview)",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+      },
+      {
+        "label": "Regulation (EU) 2024/1689 (AI Act), EUR-Lex",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      },
+      {
+        "label": "European Commission AI Act Service Desk, Article 51",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51"
+      },
+      {
+        "label": "Regulation (EU) 2026/1744 (Digital Omnibus on AI), EUR-Lex",
+        "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+      }
+    ]
+  },
+  {
+    "id": "o1",
+    "date": "2024-09-12",
+    "title": "o1 and reasoning models",
+    "short": "o1",
+    "kicker": "OpenAI",
+    "text": "Most chatbots start answering the moment you press enter. OpenAI's o1, previewed on 12 September 2024, was trained with reinforcement learning to think first. On the 2024 AIME maths contest the full o1 solved 74% of problems on one try. GPT-4o managed 12%.",
+    "more": "OpenAI's charts showed accuracy rising with compute spent at answer time as well as in training, which gave the industry a second dial to turn. The chain of thought stays hidden and you get a summary, so you pay for thinking you can't read, and some users who tried to coax it out got warning emails. In December 2024 its successor, o3, scored 75.7% on ARC, grid puzzles that are easy for people and hard for machines, and 87.5% with 172 times the compute, at about $4,560 a task. That o3 had trained on 75% of ARC's public training set.",
+    "why": "Reinforcement learning on chains of thought made thinking time a second way to scale, and nearly every frontier model since thinks before it answers.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "o1",
+    "alt": "A speech bubble of working-out in which x = 3? is crossed out, then wait…, another false start crossed out, and finally a green box with x = 7.",
+    "sources": [
+      {
+        "label": "OpenAI, \"Learning to reason with LLMs\" (2024)",
+        "url": "https://openai.com/index/learning-to-reason-with-llms/"
+      },
+      {
+        "label": "Ars Technica, \"OpenAI threatens bans as users probe its 'Strawberry' AI models\" (2024)",
+        "url": "https://arstechnica.com/information-technology/2024/09/openai-threatens-bans-for-probing-new-ai-models-reasoning-process/"
+      },
+      {
+        "label": "ARC Prize, \"OpenAI o3 Breakthrough High Score on ARC-AGI-Pub\" (2024)",
+        "url": "https://arcprize.org/blog/oai-o3-pub-breakthrough"
+      }
+    ]
+  },
+  {
+    "id": "deepseek-r1",
+    "date": "2025-01-20",
+    "title": "DeepSeek-R1",
+    "short": "DeepSeek-R1",
+    "kicker": "DeepSeek · Hangzhou",
+    "text": "DeepSeek, a Hangzhou lab owned by a quant hedge fund, released R1 in January 2025: a reasoning model roughly level with o1, with open weights under the MIT licence. On 27 January Nvidia lost about $589 billion in market value, a one-day record.",
+    "more": "R1 sat on DeepSeek-V3, released on Boxing Day 2024, a mixture-of-experts model with 671 billion parameters, 37 billion active per token, trained in 2.788 million H800 GPU-hours. At $2 an hour the paper priced that at $5.6 million and said plainly that this excluded the research before it. Most headlines left that sentence out. The best part of the R1 paper is R1-Zero: plain reinforcement learning, rewarded only for right answers and tidy formatting, which learned by itself to write longer reasoning and to stop and recheck its work. A peer-reviewed version in Nature put the RL stage at about $294,000.",
+    "why": "A lab working under US chip controls published the reasoning recipe with open weights, and investors started to wonder whether frontier AI was cheaper to build than the US labs' budgets suggested.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": 3.3e+24,
+    "params": 671000000000.0,
+    "estimate": null,
+    "compute_of": "DeepSeek-V3 base + R1",
+    "illus": "deepseek-r1",
+    "alt": "A cheerful whale spouting in the sea beneath a stock chart that climbs and then plunges, marked −$589B.",
+    "sources": [
+      {
+        "label": "DeepSeek, \"DeepSeek-R1 Release\" (2025)",
+        "url": "https://api-docs.deepseek.com/news/news250120"
+      },
+      {
+        "label": "DeepSeek-AI, \"DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning\", Nature (2025)",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z"
+      },
+      {
+        "label": "Bloomberg, \"Nvidia's $589 Billion DeepSeek Rout Is Largest in Market History\"",
+        "url": "https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks"
+      },
+      {
+        "label": "DeepSeek-AI, \"DeepSeek-V3 Technical Report\" (2024)",
+        "url": "https://arxiv.org/abs/2412.19437"
+      }
+    ]
+  },
+  {
+    "id": "mythos-glasswing",
+    "date": "2026-04-07",
+    "title": "Claude Mythos Preview, held back",
+    "short": "Mythos Preview",
+    "kicker": "Anthropic · Project Glasswing",
+    "text": "In April 2026 Anthropic announced a model it wasn't going to sell. By its own count, Claude Mythos Preview had found thousands of high-severity security holes, some in every major operating system and browser. It went to Apple, Google, Microsoft and critical-software maintainers instead.",
+    "more": "Two of its finds, both since patched: a 27-year-old OpenBSD bug that let anyone crash a machine just by connecting to it, and a 16-year-old one in FFmpeg, on a line automated testers had run five million times. Project Glasswing had eleven launch partners and over 40 maintainer groups. In June the general release, Fable 5, routed some risky cyber questions to an older model, while Mythos 5 stayed with partners. That month Executive Order 14409 let developers give the US government up to 30 days with such models before wider release. In September OpenAI launched GPT-6 Astra to a limited set of organisations first.",
+    "why": "It was the first frontier model held back for what it could do and handed to defenders first, and by late 2026 other labs were launching the same way.",
+    "era": "scale",
+    "kind": "model",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "mythos-glasswing",
+    "alt": "A glass-winged butterfly spread over a page of code, with bugs circled in red all around it, captioned for defenders only.",
+    "sources": [
+      {
+        "label": "Anthropic, \"Project Glasswing: Securing critical software for the AI era\" (2026)",
+        "url": "https://www.anthropic.com/glasswing"
+      },
+      {
+        "label": "Anthropic, Claude Mythos Preview System Card (2026)",
+        "url": "https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5/Claude%20Mythos%20Preview%20System%20Card.pdf"
+      },
+      {
+        "label": "Anthropic, \"Claude Fable 5 and Claude Mythos 5\" (2026)",
+        "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+      },
+      {
+        "label": "Executive Order 14409, \"Promoting Advanced Artificial Intelligence Innovation and Security\", Federal Register (2026)",
+        "url": "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security"
+      },
+      {
+        "label": "OpenAI, \"GPT-6 Astra: A new generation of intelligence\" (2026)",
+        "url": "https://openai.com/index/gpt-6-astra/"
+      }
+    ]
+  },
+  {
+    "id": "erdos-unit-distance",
+    "date": "2026-05-20",
+    "title": "Erdős's unit-distance conjecture, disproved",
+    "short": "the unit-distance disproof",
+    "kicker": "An internal OpenAI model · checked by external mathematicians",
+    "text": "Put n points on a plane. How many pairs can sit exactly one unit apart? In 1946 Paul Erdős guessed that a square grid is about as good as it gets. In May 2026 an OpenAI model proved him wrong, and outside mathematicians checked it.",
+    "more": "The model swapped the Gaussian integers behind the grid for richer number fields, using class field towers to show the fields it needed exist. Tim Gowers wrote that if a human had sent it to the Annals of Mathematics he'd have recommended acceptance \"without any hesitation\". Princeton's Will Sawin showed the gain works with an exponent of 0.014, and humans improved on it within weeks. There were precursors. In 2025 DeepMind's AlphaEvolve beat Strassen's 1969 method for 4×4 complex matrices by one multiplication, and models from DeepMind and OpenAI scored gold at the International Mathematical Olympiad. Those problems had known answers. Erdős's had been open for 80 years.",
+    "why": "It was the first widely accepted case of an AI model settling a well-known open problem: an 80-year-old conjecture, with the proof checked by outside mathematicians.",
+    "era": "scale",
+    "kind": "event",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "erdos-unit-distance",
+    "alt": "A triangular lattice of yellow points joined by unit-length blue lines labelled '1', beside a chart of pairs against points where a 'found' line climbs above the dashed 'guess' line.",
+    "sources": [
+      {
+        "label": "OpenAI, \"An OpenAI model has disproved a central conjecture in discrete geometry\" (2026)",
+        "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+      },
+      {
+        "label": "Quanta Magazine, \"How AI tore through a mathematical community\" (2026)",
+        "url": "https://www.quantamagazine.org/how-ai-tore-through-a-mathematical-community-20260803/"
+      },
+      {
+        "label": "Google DeepMind, \"AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms\" (2025)",
+        "url": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+      },
+      {
+        "label": "Google DeepMind, \"Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad\" (2025)",
+        "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+      }
+    ]
+  },
+  {
+    "id": "quasi-riemann",
+    "date": "2026-10-06",
+    "title": "The quasi-Riemann hypothesis",
+    "short": "the quasi-Riemann claim",
+    "kicker": "OpenAI · internal model",
+    "text": "The Riemann hypothesis says every nontrivial zeta zero has real part exactly 1/2. In October an OpenAI model's proof, checked in Lean, put them all between 1/8 and 7/8, a fixed strip nobody had managed. Maksym Radziwiłł says most of RH's consequences already follow.",
+    "more": "It came in a batch of hundreds of machine-written papers. The 199-page first version, dated 30 September, is the one Lean verified. A 49-page second version claims a tighter strip, 1/12 to 11/12, and isn't formally verified. It's the only paper in the batch a human edited, and being shorter it's the one experts read. Most think it holds. Radziwiłł also called both papers \"horribly written\", and Peter Sarnak won't call it a theorem until humans have checked every detail. In August a Claude model had already pushed the share of zeros proven on the critical line past two-thirds, and a human soon found a simpler proof of the same bound.",
+    "why": "An AI model fenced the zeta zeros into a strip narrower than 0 to 1 for the first time, and human mathematicians are already building on it.",
+    "era": "scale",
+    "kind": "paper",
+    "status": "claimed",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "quasi-riemann",
+    "alt": "Zeros along the line at 1/2 inside a yellow band walled in red at 1/8 and 7/8 with a Lean tick, and fainter grey lines further out at 1/12 and 11/12 for the weaker claim.",
+    "sources": [
+      {
+        "label": "Quanta Magazine, \"AI proved the quasi-Riemann hypothesis. What happens now?\" (2026)",
+        "url": "https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/"
+      },
+      {
+        "label": "Liu, \"Improved zero-free half-planes for the quasi-Riemann hypothesis\" (2026)",
+        "url": "https://arxiv.org/abs/2610.12234"
+      },
+      {
+        "label": "Anthropic, \"Claude and the zeros of the Riemann zeta function\" (2026)",
+        "url": "https://www.anthropic.com/research/riemann-zeta"
+      },
+      {
+        "label": "Lamzouri, \"A new proof that more than 2/3 of the zeros...\" (2026)",
+        "url": "https://arxiv.org/abs/2609.02882"
+      }
+    ]
+  },
+  {
+    "id": "riemann-alpoge",
+    "date": "2026-11-20",
+    "title": "A claimed proof of the Riemann hypothesis",
+    "short": "the Riemann claim",
+    "kicker": "Levent Alpöge, working with Claude · Anthropic",
+    "text": "Levent Alpöge, a Harvard number theorist on leave at Anthropic, wrote: \"I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.\" It exists only as 17 million lines of Lean. The checker accepts it. No human can yet explain it.",
+    "more": "The Lean FRO and the Mathlib Initiative certified it the next day, and Michael Rubinstein and Andrew Sutherland rebuilt it independently. Alpöge says he intends \"to write it properly\". On 4 December the Clay Institute called it \"a moment of enormous historic significance\" and declared nothing solved. Navier–Stokes is murkier. OpenAI's Lean-formalised blow-up proof covers only a version with an outside force, and in October researchers showed its Lean and written proofs disagree in places. Alpöge and Tristan Buckmaster's no-force claim can't be fully checked yet. OpenAI's claimed disproof of the smooth 4D Poincaré conjecture, posted 4 December, is unreviewed, though one Lean route reportedly compiles. Claude's September Lean proof of Fermat's Last Theorem only checked a known result.",
+    "why": "For the first time, the most famous open problem in mathematics has a proof that a machine accepts and people cannot yet follow.",
+    "era": "scale",
+    "kind": "event",
+    "status": "claimed",
+    "compute_flop": null,
+    "params": null,
+    "estimate": null,
+    "compute_of": null,
+    "illus": "riemann-alpoge",
+    "alt": "A 4-page paper beside a towering printout labelled 17M lines of Lean with a green tick, and a silhouetted reader with a question mark over their head.",
+    "sources": [
+      {
+        "label": "Levent Alpöge, announcement note (2026)",
+        "url": "https://alpo.ge/remark.pdf"
+      },
+      {
+        "label": "Lean FRO & Mathlib Initiative, \"Lean verification of the Riemann Hypothesis\" (21 Nov 2026)",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+      },
+      {
+        "label": "Michael Rubinstein, verification log for the Alpöge/Claude proof (University of Waterloo)",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+      },
+      {
+        "label": "Nature, \"Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis\" (2026)",
+        "url": "https://www.nature.com/articles/d41586-026-03812-7"
+      },
+      {
+        "label": "Clay Mathematics Institute, \"Millennium Prize Problems Update\" (4 Dec 2026)",
+        "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+      },
+      {
+        "label": "Clay Mathematics Institute, rules for the Millennium Prize Problems",
+        "url": "https://claymath.org/millennium-problems/rules"
+      },
+      {
+        "label": "OpenAI, \"Navier–Stokes solution\" (2026)",
+        "url": "https://openai.com/index/navier-stokes-solution/"
+      },
+      {
+        "label": "Bastounis, Circelli & Hansen, \"Navier-Stokes lost in translation\" (2026)",
+        "url": "https://arxiv.org/abs/2610.08144"
+      },
+      {
+        "label": "Alpöge & Buckmaster, \"Finite-time blow-up for the Navier–Stokes equations\" (repository)",
+        "url": "https://github.com/tristanbuckmaster/navier-stokes"
+      },
+      {
+        "label": "OpenAI math repository (Exotic four-spheres detected by Khovanov homology, 4 Dec 2026)",
+        "url": "https://github.com/openai/math"
+      },
+      {
+        "label": "Qiuyu Ren, initial thoughts on OpenAI's claimed disproof (5 Dec 2026)",
+        "url": "https://web.stanford.edu/~qren18/blog/s4pc/2026-12-05-initial-thoughts.html"
+      },
+      {
+        "label": "Kevin Buzzard, \"FLT: Anthropic has beaten me to it\", Xena (2026)",
+        "url": "https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/"
+      }
+    ]
+  },
+  {
+    "id": "now",
+    "date": "2026-12",
+    "title": "Where we are now",
+    "short": "GPT-6 Astra",
+    "kicker": "December 2026",
+    "text": "From the perceptron's 700,000 or so operations to GPT-6 Astra's estimated 9×10^26 is a factor of about a billion trillion. In November, Anthropic and OpenAI put rival models on sale eight days apart, at exactly the same price.",
+    "more": "Neither lab says how big its model is, so the top of the gauge is Epoch AI's estimate for the original GPT-6 Astra, somewhere between 5×10^26 and 2×10^27 FLOP; OpenAI hasn't confirmed it. Claude Fable 5.2 and GPT-6.2 Astra both cost $8 per million tokens in and $40 out, which is either a coincidence or a market. Kimi K3, at 2.8 trillion parameters, is the largest open-weights model. Anthropic listed on 19 November, in what press reports called the largest IPO on record. And on 5 December, Anthropic and OpenAI said their models had found weaknesses in some of the internet's cryptography, without saying which. For now that one is a question mark.",
+    "why": "This is the end of the road, where the compute record sits beside everything still too new to judge.",
+    "era": "scale",
+    "kind": "event",
+    "compute_flop": 9.4e+26,
+    "params": null,
+    "estimate": "epoch-likely",
+    "compute_of": "GPT-6 Astra",
+    "illus": "now",
+    "alt": "A ruler marked in powers of ten, 10^5 up to 10^26, runs out at the top, where a strip of tape has been added to reach 10^27, with a pen lying beside it.",
+    "sources": [
+      {
+        "label": "Anthropic, \"Introducing Claude Fable 5.2 and Claude Mythos 5.2\" (9 Nov 2026)",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+      },
+      {
+        "label": "OpenAI, \"Introducing GPT-6.2 Astra and Sol\" (17 Nov 2026)",
+        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol"
+      },
+      {
+        "label": "OpenAI, \"GPT-6 Astra\" (2026)",
+        "url": "https://openai.com/index/gpt-6-astra/"
+      },
+      {
+        "label": "Epoch AI, Notable AI Models dataset",
+        "url": "https://epoch.ai/data/notable-ai-models"
+      },
+      {
+        "label": "Moonshot AI, Kimi K3 model card, Hugging Face (2026)",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3"
+      },
+      {
+        "label": "Anthropic, PBC, final prospectus (Form 424(b)(4)), SEC (2026)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      {
+        "label": "Anthropic, joint statement with OpenAI on cryptography (5 December 2026)",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+      },
+      {
+        "label": "OpenAI, 'Joint statement from OpenAI and Anthropic on recent advances in cryptography' (5 December 2026)",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      }
+    ]
+  }
+]

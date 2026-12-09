@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cybernetics",
+    "title": "Cybernetics",
+    "years": "1943–1955",
+    "sign": "Cybernetics",
+    "caption": "Neurons become on/off switches on paper, and Turing asks how you would ever tell a thinking machine from a person."
+  },
+  {
+    "id": "golden-age",
+    "title": "The golden age",
+    "years": "1956–1973",
+    "sign": "Golden age",
+    "caption": "A summer workshop names the field, and its founders reckon a thinking machine is about a generation away."
+  },
+  {
+    "id": "winter-1",
+    "title": "The first AI winter",
+    "years": "1974–1980",
+    "sign": "AI winter",
+    "caption": "The bills for those promises arrive, and Britain and the US stop paying for open-ended AI research."
+  },
+  {
+    "id": "expert-systems",
+    "title": "Expert systems",
+    "years": "1980–1986",
+    "sign": "Experts",
+    "caption": "AI gets a day job: thousands of hand-typed if-then rules, a few of which actually save money."
+  },
+  {
+    "id": "winter-2",
+    "title": "The second AI winter",
+    "years": "1987–1993",
+    "sign": "AI winter",
+    "caption": "The rule boom goes bust and the special hardware stops selling, while a few labs quietly keep neural nets alive."
+  },
+  {
+    "id": "statistical",
+    "title": "Statistical learning",
+    "years": "1994–2011",
+    "sign": "Statistics",
+    "caption": "Fewer grand claims and a lot more data. The software works well enough that nobody bothers calling it AI."
+  },
+  {
+    "id": "deep-learning",
+    "title": "Deep learning",
+    "years": "2012–2016",
+    "sign": "Deep learning",
+    "caption": "Gaming GPUs meet big labelled datasets, old benchmarks fall over, and the compute meter finally starts to move."
+  },
+  {
+    "id": "attention",
+    "title": "Attention",
+    "years": "2017–2021",
+    "sign": "Attention",
+    "caption": "One architecture turns out to be good at almost everything, as long as you keep making it bigger."
+  },
+  {
+    "id": "scale",
+    "title": "Scale",
+    "years": "2022–now",
+    "sign": "Scale",
+    "caption": "Chatbots for hundreds of millions of people, training bills with nine or ten digits, and by 2026, proofs that no human has read."
+  }
+]

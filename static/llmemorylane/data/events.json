@@ -3560,7 +3560,7 @@
     "short": "AlphaEvolve",
     "kicker": "Google DeepMind",
     "blurb": "AlphaEvolve pairs Gemini models with evolution: the models propose changes to a program, automatic tests score the results, and the best survive to be mutated again. One find was a way to multiply two 4×4 complex-valued matrices with 48 multiplications, one fewer than Strassen's 1969 method. Less glamorous and more lucrative, a scheduling rule it wrote for Google's data centres recovers about 0.7% of the company's worldwide compute.",
-    "line": "Gemini models plus evolution multiplied 4×4 complex-valued matrices in 48 steps, one fewer than Strassen's 1969 method.",
+    "line": "Gemini models plus evolution multiplied 4×4 complex-valued matrices with 48 multiplications, one fewer than Strassen's 1969 method.",
     "more": "That scheduling rule had been running in production for more than a year before the announcement. Pointed at over 50 open maths problems, AlphaEvolve matched the best known answer in about 75% of them and beat it in about 20%. One was the kissing number in 11 dimensions, where it found an arrangement of 593 spheres all touching a central one. It also sped up a kernel in Gemini's architecture by 23%, cutting Gemini's training time by 1%. So an AI system helped train the AI system it runs on, by a small but real amount.",
     "era": "scale",
     "kind": "system",

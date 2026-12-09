@@ -113,25 +113,26 @@ if (!has("shots-only")) {
 // screenshot sequences, on a fake clock
 if (!has("fps-only")) {
   const seqs = [
-    { name: "arc-alexnet-to-gpt4", from: 21, to: 41 },
-    { name: "step-perceptron-to-samuel", from: 3, to: 4 },
-    { name: "arc-gpt4-to-backprop", from: 41, to: 11 },
+    { name: "step-alexnet-to-word2vec", from: "alexnet", to: "word2vec" },
+    { name: "step-llama-to-gpt4", from: "llama", to: "gpt-4" },
+    { name: "arc-alexnet-to-gpt4", from: "alexnet", to: "gpt-4" },
   ];
+
   for (const view of [{ name: "desktop", viewport: { width: 1440, height: 900 } }, { name: "phone", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]) {
     for (const s of seqs) {
-      if (view.name === "phone" && s.name !== "arc-alexnet-to-gpt4") continue;
+      if (view.name === "phone" && s.name !== "step-llama-to-gpt4") continue;
       const { ctx, page } = await open(view);
       await page.goto(URL, { waitUntil: "networkidle" });
       await page.waitForSelector("body.ready");
       await page.evaluate(() => document.fonts.ready);
-      await page.evaluate((i) => window.LLMemoryLane.go(i, { cut: true }), s.from);
+      await page.evaluate((id) => window.LLMemoryLane.go(window.LLMemoryLane.ids.indexOf(id), { cut: true }), s.from);
       await page.waitForTimeout(600);
       // hand-cranked clock: each shot is `dt` ms further into the flight
       await page.evaluate(() => { window.__llmlT = 0; window.__llmlNow = () => window.__llmlT; });
-      await page.evaluate((i) => window.LLMemoryLane.go(i), s.to);
+      await page.evaluate((id) => window.LLMemoryLane.go(window.LLMemoryLane.ids.indexOf(id)), s.to);
       const dir = join(OUT, `${view.name}-${s.name}`);
       mkdirSync(dir, { recursive: true });
-      for (let f = 0; f <= 9; f++) {
+      for (let f = 0; f <= 13; f++) {
         await page.waitForTimeout(250); // let images decode in real time
         await page.screenshot({ path: join(dir, `${String(f).padStart(2, "0")}.png`) });
         await page.evaluate((dt) => { window.__llmlT += dt; }, +arg("dt", 150));

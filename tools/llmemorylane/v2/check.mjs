@@ -275,6 +275,38 @@ for (const [view, body, credit] of [[DESK, 17, 11], [{ viewport: { width: 1920, 
   await ctx.close();
 }
 
+// ---------- round 5: the year at rest is the stop's own (#60); old v1 links (#61) ----------
+console.log("\nround 5");
+for (const view of [DESK, { ...PHONE, viewport: { width: 360, height: 740 } }]) {
+  const { ctx, page } = await open(view);
+  const { ids, years } = await page.evaluate(() => ({ ids: window.LLMemoryLane.ids, years: window.LLMemoryLane.years }));
+  const wrong = [];
+  await page.keyboard.press("ArrowRight"); await idle(page);
+  for (let i = 0; i < 18; i++) {
+    const y = await page.evaluate(() => document.querySelector(".readout .year").textContent);
+    if (y !== String(years[i])) wrong.push(`${ids[i]}: ${y} vs ${years[i]}`);
+    await page.keyboard.press("ArrowRight"); await idle(page);
+  }
+  expect(!wrong.length, `${view.viewport.width}: walking the first 18 stops, the year at rest is each stop's own${wrong.length ? " (" + wrong.join(", ") + ")" : ""}`);
+  await ctx.close();
+}
+{
+  let r = await open(DESK, "#alphazero");
+  await idle(r.page);
+  const a = await L(r.page);
+  const ids = await r.page.evaluate(() => window.LLMemoryLane.ids);
+  const sheet = await r.page.textContent(".reader");
+  expect(a.i === ids.indexOf("alphago") && /old link/.test(sheet) && /more of the story/.test(sheet), "#alphazero (folded) opens AlphaGo's longer story with a note");
+  await r.ctx.close();
+  r = await open(DESK, "#bogus-id");
+  expect((await L(r.page)).i === -1, "#bogus-id stays on the whole map");
+  await r.ctx.close();
+  const ctx = await browser.newContext(DESK), page = await ctx.newPage();
+  await page.goto(URL0 + "#gpt-oss");
+  await page.waitForURL(/\/v1\/#gpt-oss$/, { timeout: 6000 }).then(() => ok("#gpt-oss (cut) goes to /llmemorylane/v1/#gpt-oss after a note"), () => bad(`#gpt-oss didn't go to v1 (at ${page.url()})`));
+  await ctx.close();
+}
+
 // ---------- deep link ----------
 {
   const { ctx, page } = await open(DESK, "#alexnet");

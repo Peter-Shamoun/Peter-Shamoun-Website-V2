@@ -51,7 +51,13 @@ async function boot() {
       t0 = null;
     }, { passive: true });
   }
-  function read(i) { reader.place(areas().sheet); reader.show(i); world.reading(i); }
+  function read(i) {
+    reader.place(areas().sheet);
+    const note = oldNote && oldNote.i === i ? oldNote.text : "";
+    oldNote = null;
+    reader.show(i, note && stops[i].raw.more ? "more" : "card", note);
+    world.reading(i);
+  }
   function unread() { reader.hide(); world.reading(-1); }
   const weather = new Weather($(".snow"));
   const live = $("#live");
@@ -86,13 +92,15 @@ async function boot() {
     return { pic: { w: s.w - P - gap, h: s.h, cx: s.cx - (P + gap) / 2, cy: s.cy }, sheet: { x0: left + s.w - P, y0: top, x1: left + s.w, y1: top + s.h } };
   }
   // the picture's centre on the card, in card px (see .card / .pic in style.css)
+  // the 1943-to-scale stamp under big landscape cards is framed with the picture (#63)
+  const stampH = (it) => (!box.portrait && it.k >= 6 ? 18 + 680 / it.k + 26 : 0);
   const picSpot = (i) => {
-    const it = items[i], lx = box.portrait ? 0 : -530 + 250, ly = box.portrait ? -480 + 200 : 0;
+    const it = items[i], lx = box.portrait ? 0 : -530 + 250, ly = box.portrait ? -480 + 200 : stampH(it) / 2;
     const c = Math.cos(it.rot), sn = Math.sin(it.rot);
     return { x: it.x + it.k * (c * lx - sn * ly), y: it.y + it.k * (sn * lx + c * ly), k: it.k, rot: it.rot, R: it.R };
   };
   const frame = (i, zoom = 1) => {
-    const f = frameFor(picSpot(i), { w: box.pic, h: box.pic }, areas().pic, fillFor(items[i].k) * zoom);
+    const f = frameFor(picSpot(i), { w: box.pic, h: box.pic + stampH(items[i]) }, areas().pic, fillFor(items[i].k) * zoom);
     return f;
   };
   const overview = () => {
@@ -154,7 +162,7 @@ async function boot() {
     if (camera.flying && flightTo >= 0) {
       const p = camera.progress, from = flightFrom >= 0 ? flightFrom : flightTo;
       readout.fix = { i: p < 0.9 ? from : flightTo, year: stops[from].year + (stops[flightTo].year - stops[from].year) * p };
-    } else readout.fix = !free && cur >= 0 && !ended ? { i: cur, year: null } : null;
+    } else readout.fix = !free && cur >= 0 && !ended ? { i: cur, year: stops[cur].year } : null; // at rest: the stop's own year (#60)
     readout.pin = far ? { year: `${stops[0].year}–${stops[n - 1].year}`, era: box.portrait ? "LLMemoryLane, the whole map" : "the whole map", cmp: span } : null;
     readout.render(far ? n - 1 : pos, cur < 0 ? 0 : cur, !camera.busy);
     document.body.classList.toggle("far", far);
@@ -374,7 +382,36 @@ async function boot() {
     const id = decodeURIComponent(location.hash.slice(1));
     return id ? stops.findIndex((s) => s.id === id) : -1;
   };
-  addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && (i !== cur || free)) go(i); });
+  // Old v1 links (#61): an id that was folded into a stop opens that stop's longer story with a
+  // note; an id that was cut goes to the longer v1 walk, after a short note. Unknown ids: the map.
+  let aliases = null;
+  const toast = document.createElement("p");
+  toast.className = "toast"; toast.setAttribute("role", "status");
+  document.body.appendChild(toast);
+  async function oldLink(id, { cut = false } = {}) {
+    if (!id) return false;
+    if (!aliases) aliases = await fetch("aliases.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    const to = aliases[id];
+    if (!to) return false;
+    const name = id.replace(/-/g, " ");
+    if (to === "v1") {
+      toast.innerHTML = `“${esc(name)}” is in the longer v1 walk. <a href="v1/#${encodeURIComponent(id)}">Taking you there</a>…`;
+      toast.classList.add("on");
+      setTimeout(() => location.replace("v1/#" + encodeURIComponent(id)), still.matches ? 2500 : 1800);
+      return true;
+    }
+    const i = stops.findIndex((s) => s.id === to);
+    if (i < 0) return false;
+    oldNote = { i, text: `You followed an old link to “${name}”. It's part of this stop's story now.` };
+    go(i, { cut });
+    return true;
+  }
+  let oldNote = null;
+  addEventListener("hashchange", () => {
+    const i = fromHash();
+    if (i >= 0) { if (i !== cur || free) go(i); }
+    else oldLink(decodeURIComponent(location.hash.slice(1)));
+  });
 
   let rt = 0;
   addEventListener("resize", () => {
@@ -395,6 +432,7 @@ async function boot() {
   // a handle for tests and QA scripts
   window.LLMemoryLane = {
     ids: stops.map((s) => s.id),
+    years: stops.map((s) => s.year),
     items: items.map((it) => ({ id: it.id, x: it.x, y: it.y, k: it.k, rot: it.rot })),
     go, step, overview: showOverview,
     get index() { return cur; },
@@ -413,6 +451,7 @@ async function boot() {
   const h0 = fromHash();
   camera.cut(overview());
   if (h0 >= 0) go(h0, { cut: true });
+  else oldLink(decodeURIComponent(location.hash.slice(1)), { cut: true });
   document.body.classList.add("ready");
   if (document.fonts) document.fonts.ready.then(() => { readout.draw(); render(camera.view, false); });
 }

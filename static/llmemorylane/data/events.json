@@ -23,7 +23,8 @@
         "label": "Amanda Gefter, \"The Man Who Tried to Redeem the World with Logic\", Nautilus",
         "url": "https://nautil.us/the-man-who-tried-to-redeem-the-world-with-logic-235253/"
       }
-    ]
+    ],
+    "alt": "Two inputs of 1 feed a unit with threshold θ = 2 that fires a 1, drawn as equal to an AND gate: a neuron doing logic."
   },
   {
     "id": "hebb-rule",
@@ -50,7 +51,7 @@
         "url": "https://en.wikipedia.org/wiki/Donald_O._Hebb"
       }
     ],
-    "alt": "Two cells labelled A and B joined by a thin line; underneath, both light up at once and the line between them is drawn thicker, labelled stronger."
+    "alt": "Cells A and B joined by a thin line; once both fire, the line between them is drawn thick and labelled stronger."
   },
   {
     "id": "theseus",
@@ -81,7 +82,7 @@
         "url": "https://epoch.ai/data/notable-ai-models"
       }
     ],
-    "alt": "A mouse at the start of a square maze, a dashed blue path winding to a red flag in the far corner, and a row of relay switches drawn underneath."
+    "alt": "A mouse at the corner of a walled maze, a dashed path to the red flag, and a row of relays underneath that hold the route it has learned."
   },
   {
     "id": "turing-test",
@@ -103,7 +104,8 @@
         "label": "Turing, \"Computing Machinery and Intelligence\", Mind 59 (1950)",
         "url": "https://doi.org/10.1093/mind/LIX.236.433"
       }
-    ]
+    ],
+    "alt": "A person at a terminal types to two closed doors, A and B, and has to guess which one hides the machine."
   },
   {
     "id": "snarc",
@@ -133,7 +135,8 @@
         "label": "Minsky's SNARC, cyberneticzoo.com",
         "url": "https://cyberneticzoo.com/?p=1053"
       }
-    ]
+    ],
+    "alt": "A rack of glowing vacuum tubes wired to a small maze in which a mouse follows a dashed path toward the exit."
   },
   {
     "id": "logic-theorist",
@@ -190,7 +193,8 @@
         "label": "Rockefeller Archive Center on the Dartmouth grant",
         "url": "https://resource.rockarch.org/?p=22217"
       }
-    ]
+    ],
+    "alt": "A blackboard reading summer 1956, 2 months, 10 men, under a small network sketch, an arrow and a question mark."
   },
   {
     "id": "perceptron",
@@ -220,7 +224,8 @@
         "label": "Rosenblatt, \"The perceptron\", Psychological Review (1958)",
         "url": "https://doi.org/10.1037/h0042519"
       }
-    ]
+    ],
+    "alt": "A punch-card grid with its left side shaded feeds through dial-shaped weights into a summing unit that lights a bulb labelled left."
   },
   {
     "id": "samuel-checkers",
@@ -250,7 +255,8 @@
         "label": "Stanford CS memorial resolution for Arthur Samuel (Wiederhold, McCarthy & Feigenbaum)",
         "url": "https://legacy.cs.stanford.edu/node/1259"
       }
-    ]
+    ],
+    "alt": "A checkers board mid-game, with a chart pinned over it showing skill climbing as the number of games grows."
   },
   {
     "id": "dendral",
@@ -308,7 +314,7 @@
         "url": "https://en.wikipedia.org/wiki/Shakey_the_robot"
       }
     ],
-    "alt": "A tall boxy robot on wheels with a camera head, next to a floor plan on which a blue A* route bends around a wall to a box."
+    "alt": "A tall boxy robot on wheels with a camera head beside its map of the room, where a blue A* route bends around a wall to the block."
   },
   {
     "id": "eliza",
@@ -338,7 +344,8 @@
         "label": "Smithsonian Magazine on Weizenbaum",
         "url": "https://www.smithsonianmag.com/history/why-the-computer-scientist-behind-the-worlds-first-chatbot-dedicated-his-life-to-publicizing-the-threat-posed-by-ai-180987971/"
       }
-    ]
+    ],
+    "alt": "A teletype printout: the user types i feel sad and the machine replies WHY DO YOU FEEL SAD?"
   },
   {
     "id": "amari-sgd",
@@ -365,7 +372,7 @@
         "url": "https://arxiv.org/abs/2212.11279"
       }
     ],
-    "alt": "A small network with one hidden layer beside a bumpy loss curve, with a ball taking small, noisy steps downhill."
+    "alt": "A zigzag red path steps down a contour map of the loss into the green minimum, captioned downhill, noisily, with a small one-hidden-layer net above."
   },
   {
     "id": "perceptrons-book",
@@ -391,7 +398,8 @@
         "label": "UMass Amherst, \"Remembering Frank Rosenblatt\"",
         "url": "https://websites.umass.edu/comphon/2021/07/08/remembering-frank-rosenblatt/"
       }
-    ]
+    ],
+    "alt": "XOR on a grid: circles at two opposite corners, squares at the other two, and every dashed straight line tried between them gets a red cross."
   },
   {
     "id": "gmdh-deep-nets",
@@ -475,7 +483,8 @@
         "label": "Jon Agar, \"What is science for? The Lighthill report on artificial intelligence reinterpreted\", BJHS",
         "url": "https://www.cambridge.org/core/journals/british-journal-for-the-history-of-science/article/what-is-science-for-the-lighthill-report-on-artificial-intelligence-reinterpreted/61B13B32988D6A8C58CF8AADD4777789"
       }
-    ]
+    ],
+    "alt": "A 1973 report on a page stamped with a blue snowflake, with snow falling around it: the start of the first AI winter."
   },
   {
     "id": "mycin",
@@ -502,7 +511,7 @@
         "url": "https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-31.pdf"
       }
     ],
-    "alt": "A stack of 'IF germ, THEN drug' rule cards labelled '600 rules' feeding a box marked MYCIN, with a group of doctors on the other side."
+    "alt": "A blood-test tube passes through an IF germ THEN drug card, one of 600 rules, to a pill bottle; below, MYCIN's bar matches the doctors' bar."
   },
   {
     "id": "jelinek-speech",
@@ -529,7 +538,7 @@
         "url": "https://aclanthology.org/www.mt-archive.info/CL-2009-Jelinek.pdf"
       }
     ],
-    "alt": "Sound turning into a chain of hidden states, a small table giving 'the' 0.6, 'a' 0.3 and 'thee' 0.1, and a grammar book put away on a shelf."
+    "alt": "A sound wave runs into a chain of looping hidden states, then a table of word probabilities (the 0.6, a 0.3, thee 0.1), while a grammar book lies crossed out."
   },
   {
     "id": "xcon",
@@ -559,7 +568,8 @@
         "label": "Xcon, Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Xcon"
       }
-    ]
+    ],
+    "alt": "A stack of IF–THEN rule cards feeds a tall VAX cabinet with tape reels and a row of lights."
   },
   {
     "id": "neocognitron",
@@ -586,7 +596,7 @@
         "url": "https://epoch.ai/data/notable-ai-models"
       }
     ],
-    "alt": "An eye looks at a pixel digit 2, which passes through alternating S and C layers, drawn as feature planes and blurred blobs, until one output cell labelled 2 lights up; caption: spot, blur, spot, blur."
+    "alt": "An eye looks at a pixel digit 2, which passes through shrinking S and C layers to a lit output cell for 2, captioned spot, blur, spot, blur."
   },
   {
     "id": "hopfield-net",
@@ -617,7 +627,7 @@
         "url": "https://epoch.ai/data/notable-ai-models"
       }
     ],
-    "alt": "A marble rolls down a bumpy energy curve into a valley, small pixel patterns sit under the valleys, and a little fully connected four-node network is drawn in the corner."
+    "alt": "A ball carrying a noisy pattern rolls down an energy curve into a valley; clean remembered patterns sit under the valleys, with a small fully connected net in the corner."
   },
   {
     "id": "fifth-generation",
@@ -670,7 +680,8 @@
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
       }
-    ]
+    ],
+    "alt": "A small network with a pink error node on the right; blue arrows run forward across the top, and red arrows carry the error backward through every connection."
   },
   {
     "id": "lisp-crash",
@@ -700,7 +711,8 @@
         "label": "TechCrunch, \"25 Years Later, First Registered Domain Name Changes Hands\"",
         "url": "https://techcrunch.com/2009/08/27/25-years-later-first-registered-domain-name-changes-hands/"
       }
-    ]
+    ],
+    "alt": "A Lisp workstation showing (λ x) on its screen beside a dollar price tag whose red line plunges."
   },
   {
     "id": "nettalk",
@@ -757,7 +769,8 @@
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
       }
-    ]
+    ],
+    "alt": "The last digit, 3, of a handwritten zip code on an envelope is cut out and passed through shrinking stacks of feature maps to a lit output for 3, captioned smaller, deeper."
   },
   {
     "id": "alvinn",
@@ -784,7 +797,7 @@
         "url": "https://arxiv.org/abs/1604.07316"
       }
     ],
-    "alt": "The Navlab van seen from behind on a curving road; a 30×32 pixel road image feeds a small three-layer net whose lit output turns a steering wheel, labelled steer."
+    "alt": "The Navlab van seen from behind on a curving road; a 30×32 pixel road image feeds a small network whose lit output turns a steering wheel."
   },
   {
     "id": "q-learning",
@@ -815,7 +828,7 @@
         "url": "https://www.cs.rhul.ac.uk/~chrisw/"
       }
     ],
-    "alt": "A 4-by-4 grid world with grey walls and a +1 reward square; each cell has arrows whose length shows how good each move is, captioned longer = better move."
+    "alt": "A 4-by-4 grid world with grey walls and a cheese square worth +1; each cell's arrow points to its best move, captioned longer = better move."
   },
   {
     "id": "td-gammon",
@@ -845,7 +858,8 @@
         "label": "TD-Gammon, Wikipedia",
         "url": "https://en.wikipedia.org/wiki/TD-Gammon"
       }
-    ]
+    ],
+    "alt": "A backgammon board with dice, and an arrow over it labelled vs itself."
   },
   {
     "id": "tapestry-cf",
@@ -903,7 +917,7 @@
         "url": "https://yorko.github.io/2022/vapnik-jackel-bet/"
       }
     ],
-    "alt": "Circles and crosses on either side of a wide yellow street, with the three points touching its edges ringed in black."
+    "alt": "Blue circles and red crosses on either side of a wide hatched street, its edges touched by three ringed support points, with an arrow marking the margin's width."
   },
   {
     "id": "deep-blue",
@@ -933,7 +947,8 @@
         "label": "Deep Blue versus Garry Kasparov, Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
       }
-    ]
+    ],
+    "alt": "A chess position from 1997 next to two tall black server cabinets dotted with lights."
   },
   {
     "id": "lstm",
@@ -959,7 +974,8 @@
         "label": "Google Research blog, \"Google voice search: faster and more accurate\" (2015)",
         "url": "https://research.google/blog/google-voice-search-faster-and-more-accurate/"
       }
-    ]
+    ],
+    "alt": "A memory pipe runs left to right through a dashed cell, with valves labelled forget, in and out controlling what enters, stays and leaves."
   },
   {
     "id": "mnist",
@@ -985,7 +1001,8 @@
         "label": "LeCun, Kavukcuoglu & Farabet, \"Convolutional networks and applications in vision\" (2010)",
         "url": "https://ieeexplore.ieee.org/document/5537907"
       }
-    ]
+    ],
+    "alt": "A grid of 25 handwritten digits with one 3 highlighted, captioned × 70,000."
   },
   {
     "id": "asimo",
@@ -1097,7 +1114,7 @@
         "url": "https://cs.cmu.edu/news/2004/carnegie-mellons-red-team-sandstorm-robot-sets-distance-record-darpa-grand-challenge"
       }
     ],
-    "alt": "A sensor-roofed SUV kicks up desert dust; a dotted route labelled 132 miles runs back toward the mesas and a chequered finish flag waits ahead."
+    "alt": "A sensor-roofed SUV kicks up desert dust; a dotted route labelled 132 miles runs back toward the mesas, and a chequered finish flag waits ahead."
   },
   {
     "id": "deep-belief-nets",
@@ -1123,7 +1140,8 @@
         "label": "Hinton & Salakhutdinov, \"Reducing the Dimensionality of Data with Neural Networks\", Science (2006)",
         "url": "https://doi.org/10.1126/science.1127647"
       }
-    ]
+    ],
+    "alt": "A network rising from a row of pixels through three layers of units, each layer bracketed and numbered 1, 2, 3 in the order it is trained."
   },
   {
     "id": "netflix-prize",
@@ -1184,7 +1202,8 @@
         "label": "CUDA, Wikipedia",
         "url": "https://en.wikipedia.org/wiki/CUDA"
       }
-    ]
+    ],
+    "alt": "A small CPU chip with four cores above a long graphics card whose chip is a dense grid of hundreds of tiny cores."
   },
   {
     "id": "imagenet",
@@ -1214,7 +1233,8 @@
         "label": "ImageNet, Wikipedia",
         "url": "https://en.wikipedia.org/wiki/ImageNet"
       }
-    ]
+    ],
+    "alt": "A wall of small labelled photos (cat, fish, mushroom and more) running off the bottom of the frame."
   },
   {
     "id": "watson-jeopardy",
@@ -1245,7 +1265,7 @@
         "url": "https://spectrum.ieee.org/watson-ai-crushes-humans-in-second-round-of-jeopardy"
       }
     ],
-    "alt": "Three contestant podiums under a Jeopardy-style clue board: two silhouettes, and a server stack in the middle podium, with scores $24,000, $77,147 and $21,600."
+    "alt": "Three podiums under a Jeopardy-style clue board: two silhouetted players and, in the middle, a stack of servers, with scores of $24,000, $77,147 and $21,600."
   },
   {
     "id": "scikit-learn",
@@ -1364,7 +1384,8 @@
         "label": "Cade Metz, \"The Secret Auction That Set Off the Race for AI Supremacy\", WIRED",
         "url": "https://www.wired.com/story/secret-auction-race-ai-supremacy-google-microsoft-baidu/"
       }
-    ]
+    ],
+    "alt": "A cat photo enters two parallel stacks of layers, one labelled GPU 1 and one GPU 2, which cross-connect in places and end in 1,000 outputs."
   },
   {
     "id": "speech-dnn",
@@ -1395,7 +1416,7 @@
         "url": "https://www.microsoft.com/en-us/research/video/speech-recognition-breakthrough-for-the-spoken-translated-word/"
       }
     ],
-    "alt": "A sound wave goes into a stack of yellow and blue layers and comes out as the words call mom; below, a bumpy curve labelled GMM is crossed out in red."
+    "alt": "A microphone's sound wave goes through a deep stack of layers and comes out as the words call mom, while the old bell-curve model below is crossed out."
   },
   {
     "id": "word2vec",
@@ -1425,7 +1446,8 @@
         "label": "Bolukbasi et al., \"Man is to Computer Programmer as Woman is to Homemaker?\" (2016)",
         "url": "https://arxiv.org/abs/1607.06520"
       }
-    ]
+    ],
+    "alt": "Words as points on a plane: the arrow from man to woman is parallel to the arrow from king to queen, above the sum king − man + woman ≈ queen."
   },
   {
     "id": "dqn",
@@ -1455,7 +1477,8 @@
         "label": "UCL News, \"Google buys British artificial intelligence firm DeepMind\" (2014)",
         "url": "https://www.ucl.ac.uk/news/headlines/2014/jan/google-buys-british-artificial-intelligence-firm-deepmind"
       }
-    ]
+    ],
+    "alt": "A Breakout game on an old TV, the ball's dashed path going up a tunnel at the wall's edge, with the note dig a tunnel!"
   },
   {
     "id": "gans",
@@ -1481,7 +1504,8 @@
         "label": "MIT Technology Review, \"The GANfather\" (2018)",
         "url": "https://www.technologyreview.com/2018/02/21/145289/the-ganfather-the-man-whos-given-machines-the-gift-of-imagination/"
       }
-    ]
+    ],
+    "alt": "Two silhouettes stand either side of an easel, one painting a picture and the other inspecting it with a magnifier, with arrows marked real! and fake. passing between them."
   },
   {
     "id": "attention-bahdanau",
@@ -1507,7 +1531,8 @@
         "label": "Andrej Karpathy's thread with Bahdanau's email (Dec 2024)",
         "url": "https://threadreaderapp.com/thread/1864023344435380613.html"
       }
-    ]
+    ],
+    "alt": "The words the black cat linked to le chat noir by lines, the strongest drawn bold and crossing, so black lines up with noir."
   },
   {
     "id": "seq2seq",
@@ -1534,7 +1559,7 @@
         "url": "https://epoch.ai/data/notable-ai-models"
       }
     ],
-    "alt": "A chain of yellow boxes reads English words into a single circle, and a chain of blue boxes unrolls it into French words."
+    "alt": "An hourglass: English word cards at the top squeeze through a single bead marked one vector and come out as French word cards at the bottom."
   },
   {
     "id": "chainer",
@@ -1565,7 +1590,7 @@
         "url": "https://pytorch.org/blog/pytorch-adds-new-tools-and-libraries-welcomes-preferred-networks-to-its-community/"
       }
     ],
-    "alt": "A few lines of Python with a loop and an if-statement, and beside them a network graph drawing itself, loop and branch included, labelled 'built as it runs'."
+    "alt": "A few lines of Python loop code beside a graph that a pencil is still drawing, node by node, as the code runs, captioned define by run."
   },
   {
     "id": "tensorflow",
@@ -1645,7 +1670,8 @@
         "label": "Nature, \"Exclusive: the most-cited papers of the twenty-first century\" (2025)",
         "url": "https://www.nature.com/articles/d41586-025-01125-9"
       }
-    ]
+    ],
+    "alt": "A tall stack of paired layers, bracketed 152 layers, with a blue arrow looping around each pair to add its input back in."
   },
   {
     "id": "openai-founded",
@@ -1672,7 +1698,7 @@
         "url": "https://openai.com/index/openai-elon-musk/"
       }
     ],
-    "alt": "An open notebook headed Dec 2015 with blank lines and a question mark, and a green cheque with a dollar sign tucked beside it."
+    "alt": "An open notebook headed Dec 2015 with two lines of plan on its ruled page, and a sticky note reading pledged $ pinned opposite."
   },
   {
     "id": "alphago",
@@ -1702,7 +1728,8 @@
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
       }
-    ]
+    ],
+    "alt": "A corner of a Go board with a black stone ringed in red and numbered 37, marked ?! and sitting on the fifth line from the edge."
   },
   {
     "id": "tpu",
@@ -1729,7 +1756,7 @@
         "url": "https://arxiv.org/abs/1704.04760"
       }
     ],
-    "alt": "A chip drawn as a 256 × 256 checkerboard of multipliers, with blue arrows of data flowing in from the top and the left side."
+    "alt": "A chip drawn as a 256 × 256 grid of multipliers, with blue arrows of data streaming in from the top and the left."
   },
   {
     "id": "wavenet",
@@ -1818,7 +1845,7 @@
         "url": "https://www.nytimes.com/2016/12/14/magazine/the-great-ai-awakening.html"
       }
     ],
-    "alt": "A crossed-out book labelled phrase table lies beside two stacks of eight layers joined by a crisscross of blue attention lines, captioned 8 layers."
+    "alt": "A big machine labelled 8 layers takes in a card of Chinese characters marked zh and puts out good day marked en, while an old phrase book goes in a bin labelled old way."
   },
   {
     "id": "libratus",
@@ -1875,7 +1902,8 @@
         "label": "TechCrunch, \"Character.AI CEO Noam Shazeer returns to Google\" (2024)",
         "url": "https://techcrunch.com/2024/08/02/character-ai-ceo-noam-shazeer-returns-to-google/"
       }
-    ]
+    ],
+    "alt": "The encoder and decoder stacks drawn as boxes of attention criss-cross and arrow layers, each repeated N times, with the encoder's output arrowing into the decoder."
   },
   {
     "id": "rlhf",
@@ -1902,7 +1930,7 @@
         "url": "https://openai.com/index/learning-from-human-preferences/"
       }
     ],
-    "alt": "Two strips, A and B, show a robot's jump; A gets a red cross, B a green tick, and an arrow carries the tick down to a reward dial."
+    "alt": "Two strips of a stick robot trying a backflip: strip A gets a red cross, strip B a green tick, and the tick feeds a reward dial."
   },
   {
     "id": "china-ai-plan",
@@ -1960,7 +1988,7 @@
         "url": "https://deepmind.google/blog/alphago-zero-starting-from-scratch/"
       }
     ],
-    "alt": "A loop of three blue arrows labelled self-play circles the word rules, with a Go stone, a chess pawn and a shogi piece sitting on the loop."
+    "alt": "A loop of arrows labelled self-play circles an open rulebook, passing a shogi piece, a Go board corner and a chess pawn."
   },
   {
     "id": "gpt-1",
@@ -1991,7 +2019,7 @@
         "url": "https://arxiv.org/abs/2105.05241"
       }
     ],
-    "alt": "A stack of books flows into a big blue transformer block, which writes the missing word after the cat sat on the."
+    "alt": "A stack of books feeds a transformer block, which fills the dashed blank in the cat sat on the ___ with mat."
   },
   {
     "id": "bert",
@@ -2017,7 +2045,8 @@
         "label": "Google, \"Understanding searches better than ever before\" (2019)",
         "url": "https://blog.google/products/search/search-language-understanding-bert/"
       }
-    ]
+    ],
+    "alt": "The sentence the [MASK] barked, with arrows from the words on both sides into the gap; dog gets a tick and a crossed-out cat is rejected."
   },
   {
     "id": "gpt-2",
@@ -2047,7 +2076,8 @@
         "label": "Radford et al., \"Language Models are Unsupervised Multitask Learners\"",
         "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
       }
-    ]
+    ],
+    "alt": "A newspaper clipping dated Feb 2019 with the headline too dangerous to release? above a picture of a padlock."
   },
   {
     "id": "turing-award-deep-learning",
@@ -2078,7 +2108,7 @@
         "url": "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
       }
     ],
-    "alt": "Three pedestals under a Turing Award banner, holding a small checkerboard filter, a dotted network graph and an arrow."
+    "alt": "Three equal plinths under a Turing Award banner, holding a convolution filter, a small network graph and a vector arrow."
   },
   {
     "id": "openai-five",
@@ -2109,7 +2139,7 @@
         "url": "https://epoch.ai/data/notable-ai-models"
       }
     ],
-    "alt": "A top-down square game map with a grey diagonal lane between two corner bases, blue arrows pushing up it, captioned 45,000 years of play."
+    "alt": "A square game map with a diagonal lane between two bases, five tokens pushing up it toward the enemy corner, beside an hourglass marked 45,000 years."
   },
   {
     "id": "hf-transformers",
@@ -2163,7 +2193,7 @@
         "url": "https://openai.com/index/solving-rubiks-cube/"
       }
     ],
-    "alt": "A mechanical hand turning a Rubik's Cube, with its simulated twin behind it in a room of randomised colours, labelled 'trained in sim'."
+    "alt": "A jointed mechanical hand turns one face of a Rubik's Cube, linked to a dashed inset of shifting colours labelled sim where it learned."
   },
   {
     "id": "scaling-laws",
@@ -2190,7 +2220,7 @@
         "url": "https://arxiv.org/abs/2203.15556"
       }
     ],
-    "alt": "Three steep falling lines side by side, labelled compute, data and params, each with dots along a straight slope under a 'loss' axis."
+    "alt": "One log-log plot of loss against compute, data and parameters, its dots falling so straight that a ruler laid along them touches nearly every one."
   },
   {
     "id": "gpt-3",
@@ -2220,7 +2250,8 @@
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
       }
-    ]
+    ],
+    "alt": "A stick figure stands next to a tower of stacked books many times its height, labelled 175B."
   },
   {
     "id": "ddpm",
@@ -2308,7 +2339,8 @@
         "label": "Nobel Prize in Chemistry 2024, press release",
         "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/"
       }
-    ]
+    ],
+    "alt": "A string of beads, the amino-acid chain, curls up into blue helices and yellow folded arrows: a protein in 3D."
   },
   {
     "id": "clip-dalle",
@@ -2338,7 +2370,8 @@
         "label": "Radford et al., \"Learning Transferable Visual Models From Natural Language Supervision\" (2021)",
         "url": "https://arxiv.org/abs/2103.00020"
       }
-    ]
+    ],
+    "alt": "An armchair shaped like an avocado, under a caption card reading avocado armchair: a picture drawn from a sentence."
   },
   {
     "id": "copilot",
@@ -2573,7 +2606,8 @@
         "label": "The Verge, \"Getty Images sues AI art generator Stable Diffusion in the US for copyright infringement\" (2023)",
         "url": "https://www.theverge.com/2023/2/6/23587393/ai-art-copyright-lawsuit-getty-images-stable-diffusion"
       }
-    ]
+    ],
+    "alt": "Four panels in a loop: pure noise, then a faint sailboat, then a clearer one, then a finished sailboat under the sun, each step removing a little noise."
   },
   {
     "id": "whisper",
@@ -2634,7 +2668,8 @@
         "label": "Ouyang et al., \"Training language models to follow instructions with human feedback\" (2022)",
         "url": "https://arxiv.org/abs/2203.02155"
       }
-    ]
+    ],
+    "alt": "A laptop showing a chat window, with a queue of people that starts as tiny dots far away and winds up to the screen."
   },
   {
     "id": "llama",
@@ -2664,7 +2699,8 @@
         "label": "The Register on the LLaMA leak (2023)",
         "url": "https://www.theregister.com/2023/03/08/meta_llama_ai_leak"
       }
-    ]
+    ],
+    "alt": "A llama carrying a stack of four boxes labelled 7B, 13B, 33B and 65B."
   },
   {
     "id": "gpt-4",
@@ -2698,7 +2734,8 @@
         "label": "Martínez, \"Re-evaluating GPT-4's bar exam performance\", Artificial Intelligence and Law (2024)",
         "url": "https://doi.org/10.1007/s10506-024-09396-9"
       }
-    ]
+    ],
+    "alt": "A bar-exam answer sheet with GPT-4 written in the name box and 298/400 circled in red."
   },
   {
     "id": "claude",
@@ -2918,7 +2955,7 @@
         "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023"
       }
     ],
-    "alt": "A row of black house silhouettes over a long oval table ringed with small coloured flags, captioned '28 countries + EU'."
+    "alt": "The outline of a country house above an oval table ringed with small coloured flags, captioned 28 countries + EU."
   },
   {
     "id": "graphcast",
@@ -3038,7 +3075,7 @@
         "url": "https://npr.org/2026/03/25/g-s1-115055/openai-pulls-the-plug-on-sora-the-viral-ai-video-app-that-sparked-deepfake-concerns"
       }
     ],
-    "alt": "A prompt card with an arrow into a column of film frames, which an arrow turns into a blue cube labelled 'spacetime patches', with a 'time' arrow alongside."
+    "alt": "A film strip made from the prompt a glass tips over: the glass tips, the water floats off with a question mark, and the last frame melts off the strip as the physics goes wrong."
   },
   {
     "id": "blackwell",
@@ -3096,7 +3133,7 @@
         "url": "https://www.nbcnews.com/tech/tech-news/scarlett-johansson-shocked-angered-openai-voice-rcna153180"
       }
     ],
-    "alt": "Two speech bubbles with sound waves bouncing between a phone outline and a listener, captioned '0.32 s'."
+    "alt": "An ear, an eye and a mouth sit on one loop around a box labelled one model, with a reply time of about 320 ms."
   },
   {
     "id": "llama-3-1-405b",
@@ -3154,7 +3191,7 @@
         "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51"
       }
     ],
-    "alt": "A pyramid of risk tiers labelled minimal, limited, high and, at the crossed-out red tip, banned."
+    "alt": "A thick rulebook titled AI Act 2024 with four coloured tabs down its edge, banned, high, limited and minimal, one per risk tier."
   },
   {
     "id": "o1",
@@ -3180,7 +3217,8 @@
         "label": "Ars Technica, \"OpenAI threatens bans as users probe its 'Strawberry' AI models\" (2024)",
         "url": "https://arstechnica.com/information-technology/2024/09/openai-threatens-bans-for-probing-new-ai-models-reasoning-process/"
       }
-    ]
+    ],
+    "alt": "A speech bubble of working-out in which x = 3? is crossed out, then wait…, another false start crossed out, and finally a green box with x = 7."
   },
   {
     "id": "nobel-2024",
@@ -3211,7 +3249,7 @@
         "url": "https://www.nobelprize.org/prizes/physics/2024/hinton/interview/"
       }
     ],
-    "alt": "Two medals hanging from blue and pink ribbons, labelled Physics and Chemistry, one showing a dot network and the other a folded protein squiggle."
+    "alt": "Two medals on blue and pink ribbons: physics shows a ball rolling into an energy valley, chemistry a protein helix and folded strand."
   },
   {
     "id": "computer-use",
@@ -3238,7 +3276,7 @@
         "url": "https://www.anthropic.com/news/developing-computer-use"
       }
     ],
-    "alt": "A computer monitor showing a spreadsheet and a document, with a cursor arrow moving across by itself between them."
+    "alt": "A monitor showing a form with name and date fields, the cursor filling them in and moving to click submit with nobody at the keyboard."
   },
   {
     "id": "pi-zero",
@@ -3345,7 +3383,8 @@
         "label": "Bloomberg, \"Nvidia's $589 Billion DeepSeek Rout Is Largest in Market History\"",
         "url": "https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks"
       }
-    ]
+    ],
+    "alt": "A cheerful whale spouting in the sea beneath a stock chart that climbs and then plunges, marked −$589B."
   },
   {
     "id": "stargate",
@@ -3693,7 +3732,7 @@
         "url": "https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5/Claude%20Mythos%20Preview%20System%20Card.pdf"
       }
     ],
-    "alt": "A large butterfly with dark, glass-veined wings, captioned 'for defenders only'."
+    "alt": "A glass-winged butterfly spread over a page of code, with bugs circled in red all around it, captioned for defenders only."
   },
   {
     "id": "deepseek-v4",
@@ -3894,7 +3933,7 @@
         "url": "https://epoch.ai/data/notable-ai-models"
       }
     ],
-    "alt": "An enormous open cardboard box labelled '2.8T', with a tiny dot beside it for scale."
+    "alt": "An enormous cardboard box labelled 2.8T, with a stick figure at its foot for scale."
   },
   {
     "id": "zeta-zeros-two-thirds",
@@ -3924,7 +3963,8 @@
         "label": "Lamzouri, \"A new proof that more than 2/3 of the zeros...\" (2026)",
         "url": "https://arxiv.org/abs/2609.02882"
       }
-    ]
+    ],
+    "alt": "Zeros stacked along the critical line at 1/2 between 0 and 1, most of them filled in, beside a bar showing the share proved on the line jumping from 41.7% to 67.2%."
   },
   {
     "id": "gpt-6",
@@ -4021,7 +4061,8 @@
         "label": "Lei & Ren, \"A Simplified Proof of Finite-time Blowup of Navier-Stokes with Smooth Forcing\" (2026)",
         "url": "https://arxiv.org/abs/2611.41379"
       }
-    ]
+    ],
+    "alt": "Three frames of fluid pushed by a smooth force: calm flow at rest, a swirl, then a vortex with a red point at its centre where the speed blows up."
   },
   {
     "id": "super-intelligence-eo",
@@ -4106,7 +4147,8 @@
         "label": "Liu, \"Improved zero-free half-planes for the quasi-Riemann hypothesis\" (2026)",
         "url": "https://arxiv.org/abs/2610.12234"
       }
-    ]
+    ],
+    "alt": "Zeros along the line at 1/2 inside a yellow band walled in red at 1/8 and 7/8 with a Lean tick, and fainter grey lines further out at 1/12 and 11/12 for the weaker claim."
   },
   {
     "id": "mai-base-2",
@@ -4230,7 +4272,8 @@
         "label": "Nature, \"Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis\" (2026)",
         "url": "https://www.nature.com/articles/d41586-026-03812-7"
       }
-    ]
+    ],
+    "alt": "A 4-page paper beside a towering printout labelled 17M lines of Lean with a green tick, and a silhouetted reader with a question mark over their head."
   },
   {
     "id": "ns-unforced-claim",
@@ -4257,7 +4300,8 @@
         "label": "Alpöge, Buckmaster & Coiculescu, \"Finite-Time Singularity Formation for the Three-Dimensional Euler Equations\" (2026)",
         "url": "https://arxiv.org/abs/2611.26772"
       }
-    ]
+    ],
+    "alt": "The same three frames with the force crossed out: the swirl tightens toward a red question mark labelled blowup?, and the Lean box beside the paper has a dashed, missing piece."
   },
   {
     "id": "clay-statement",
@@ -4283,7 +4327,8 @@
         "label": "Clay Mathematics Institute, rules for the Millennium Prize Problems",
         "url": "https://claymath.org/millennium-problems/rules"
       }
-    ]
+    ],
+    "alt": "A $1M prize locked in a display case under a calendar reading 2+ years, beside a clipboard where checked is ticked and understood is still a question mark."
   },
   {
     "id": "poincare-4d-claim",
@@ -4384,6 +4429,7 @@
         "label": "Epoch AI, Notable AI Models dataset",
         "url": "https://epoch.ai/data/notable-ai-models"
       }
-    ]
+    ],
+    "alt": "A ruler marked in powers of ten, 10^5 up to 10^26, runs out at the top, where a strip of tape has been added to reach 10^27, with a pen lying beside it."
   }
 ]

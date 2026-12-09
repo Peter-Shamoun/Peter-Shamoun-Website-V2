@@ -16,7 +16,7 @@ export const KINDS = ["model", "paper", "event", "system", "dataset", "book", "h
 export const ESTIMATES = ["epoch-likely", "epoch-speculative", "leaked"]; // forum data-schema, lead-writer 2026-12-08
 const REQUIRED = ["id", "date", "title", "kicker", "blurb", "era", "kind", "illus", "sources"];
 const NULLABLE_NUM = ["compute_flop", "params"];
-const KNOWN = new Set([...REQUIRED, ...NULLABLE_NUM, "more", "alt", "status", "estimate", "compute_of", "short"]);
+const KNOWN = new Set([...REQUIRED, ...NULLABLE_NUM, "more", "alt", "status", "estimate", "compute_of", "short", "size"]);
 const ERA_FIELDS = ["id", "title", "years", "caption"];
 
 // spec.md "Writing rules"
@@ -75,6 +75,7 @@ export function checkEvents(events, { illusDir = join(SITE, "illus"), eras = nul
     if (e.era != null && !ERA_IDS.includes(e.era)) E(id, `unknown era "${e.era}"`);
     if (e.kind != null && !KINDS.includes(e.kind)) E(id, `unknown kind "${e.kind}"`);
     if (e.estimate != null && !ESTIMATES.includes(e.estimate)) E(id, `estimate must be null or one of ${ESTIMATES.join(", ")}, got ${JSON.stringify(e.estimate)}`);
+    if (e.size != null && e.size !== "small") E(id, `size must be null or "small", got ${JSON.stringify(e.size)}`);
     if (e.status != null && e.status !== "claimed") W(id, `status "${e.status}" is not one the engine knows (only "claimed")`);
 
     const d = parseDate(e.date);

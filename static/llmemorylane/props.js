@@ -66,7 +66,7 @@ export function createProps(container, opts = {}) {
   }
 
   // which props stand by stop i, and where (fraction of the stop's span, in parallax space)
-  function layout(i) {
+  function layout(i, avoid) {
     const s = stops[i];
     if (!s || !manifest) return [];
     const era = s.era in ERA_ALIAS ? ERA_ALIAS[s.era] : s.era;
@@ -74,7 +74,7 @@ export function createProps(container, opts = {}) {
     if (!pool || !pool.length) return [];
     const r = rng(hash((s.id || "stop") + ":" + i));
     const n = s.type === "era" ? o.perStop + 1 : o.perStop;
-    const out = [], used = new Set();
+    const out = [], used = new Set(avoid === false ? [] : layout(i - 1, false).map((x) => x.p.file));
     for (let k = 0; k < n; k++) {
       let p = pool[Math.floor(r() * pool.length)];
       for (let t = 0; t < 4 && used.has(p.file); t++) p = pool[Math.floor(r() * pool.length)];
@@ -86,18 +86,19 @@ export function createProps(container, opts = {}) {
   }
 
   function build(i) {
-    const k = H / 160; // the manifest's widths are for a 160px band
+    // every prop was drawn to scale in a 160-tall box, so map that box to the band height
+    const k = (H * 0.92) / 160;
     const els = layout(i).map(({ p, frac }) => {
       const img = document.createElement("img");
       img.alt = "";
       img.decoding = "async";
       img.className = "pending";
       img.onload = () => img.classList.remove("pending");
-      const w = Math.round(p.width * k);
-      const h = Math.round(w * (p.h / p.w));
+      const w = Math.round(p.w * k);
+      const h = Math.round(p.h * k);
       img.width = w; img.height = h;
       // stand the prop's ground line (anchor_y) on the road's top edge
-      img.style.bottom = Math.round(H * 0.25 * 0.75 - h * (1 - p.anchor_y / p.h)) + "px";
+      img.style.bottom = Math.round(H * 0.25 * 0.75 - h * (1 - p.anchor_y / p.h)) + "px"; // ground line on the road edge
       img.src = o.base + p.file.replace(/^props\//, "");
       band.appendChild(img);
       return { img, x: frac, w };
@@ -114,8 +115,9 @@ export function createProps(container, opts = {}) {
     if (!W) return;
     const span = W * o.ratio;                  // one stop's width of ground
     const shift = pos * span;                  // how far the ground has scrolled
+    if (still.matches) { road.style.transform = `translate3d(${-tileW}px,0,0)`; return; } // a static band
     road.style.transform = `translate3d(${-(((shift % tileW) + tileW) % tileW) - tileW}px,0,0)`;
-    if (still.matches || !manifest) return;
+    if (!manifest) return;
     // stops whose span overlaps the viewport, plus a margin
     const lo = Math.max(0, Math.floor(pos - (W / 2) / span) - 1);
     const hi = Math.min(stops.length - 1, Math.ceil(pos + (W / 2) / span) + 1);

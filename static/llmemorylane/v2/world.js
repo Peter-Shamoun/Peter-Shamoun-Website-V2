@@ -3,6 +3,7 @@
 // change level of detail with their size on screen: a dot, a title, a picture, the full card.
 
 import { ROOT, ERAS, UNIT } from "./data.js";
+import { placeEraNames, placeTitle } from "./layout.js";
 import { line, rect, ellipse, path, el, rng, NS } from "./sketch.js";
 
 const f1 = (n) => Math.round(n * 10) / 10;
@@ -98,26 +99,27 @@ export class World {
       t.textContent = s.year || "";
     }
     // era names lettered on the ground, near where each district starts
+    placeEraNames(this.map, (id) => ERAS[id].name);
     for (const e of eras) {
-      const p = road[Math.min(road.length - 1, e.from + Math.round((e.to - e.from) * 0.08) + 4)];
-      const ang = (p.th * 180) / Math.PI;
-      const off = p.u * 0.55;
-      const sideIt = e.items[0];
-      const sd = sideIt ? -sideIt.side : 1;
-      const tx = p.x - Math.sin(p.th) * off * sd, ty = p.y + Math.cos(p.th) * off * sd;
-      const t = el("text", { x: f1(tx), y: f1(ty), "font-size": f1(p.u * 0.3), "text-anchor": "start", class: "era-name" + (ERAS[e.id].cold ? " cold" : ""), transform: `rotate(${ang.toFixed(1)} ${f1(tx)} ${f1(ty)})` }, sv);
-      t.textContent = ERAS[e.id].name;
+      const L = e.label;
+      if (!L) continue;
+      const t = el("text", { x: f1(L.x), y: f1(L.y), "font-size": f1(L.fs), class: "era-name" + (ERAS[e.id].cold ? " cold" : ""), transform: `rotate(${((L.a * 180) / Math.PI).toFixed(1)} ${f1(L.x)} ${f1(L.y)})` }, sv);
+      t.textContent = L.text;
     }
-    // the title, lettered on the map below the start of the road
-    const st = road[0];
-    const tu = UNIT * 2.2;
+    // the title, lettered large in the empty corner above the start, to be read from the whole-map view
+    const T = placeTitle(this.map, 13), fs = T.fs;
     const ttl = el("g", { class: "map-title" }, sv);
-    const tx = st.x - tu * 0.2, ty = st.y + tu * 1.25;
-    const t1 = el("text", { x: f1(tx), y: f1(ty), "font-size": f1(tu * 0.5) }, ttl);
-    t1.textContent = "LLMemoryLane";
-    const t2 = el("text", { x: f1(tx + tu * 0.02), y: f1(ty + tu * 0.3), "font-size": f1(tu * 0.13), class: "sub" }, ttl);
-    t2.textContent = "machine learning, 1943 to now. Start bottom left.";
-    path(line(tx, ty + tu * 0.07, tx + tu * 3.25, ty + tu * 0.05, 5, { rough: 1 }), { "stroke-width": f1(tu * 0.012), class: "underline" }, ttl);
+    const tx = T.x, ty = T.y;
+    el("text", { x: f1(tx), y: f1(ty), "font-size": f1(fs) }, ttl).textContent = "LLMemoryLane";
+    path(line(tx, ty + fs * 0.16, tx + fs * 6.4, ty + fs * 0.12, 5, { rough: 1 }), { "stroke-width": f1(fs * 0.03), class: "underline" }, ttl);
+    const sub = el("text", { x: f1(tx + fs * 0.04), y: f1(ty + fs * 0.62), "font-size": f1(fs * 0.3), class: "sub" }, ttl);
+    sub.textContent = "a map of machine learning, 1943 to now";
+    const sub2 = el("text", { x: f1(tx + fs * 0.04), y: f1(ty + fs * 1.04), "font-size": f1(fs * 0.22), class: "sub" }, ttl);
+    sub2.textContent = "the more compute it took, the bigger it's drawn";
+    // and a sign where the road begins
+    const st = road[0], su = st.u;
+    const sg = el("g", { class: "map-title start" }, sv);
+    el("text", { x: f1(st.x - su * 0.2), y: f1(st.y + su * 0.5), "font-size": f1(su * 0.16), "text-anchor": "middle" }, sg).textContent = "start here";
   }
 
   svgAt(b, cls) {

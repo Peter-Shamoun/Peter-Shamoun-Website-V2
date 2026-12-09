@@ -81,8 +81,18 @@ async function boot() {
 
   const logs = stops.filter((s) => s.log != null).map((s) => s.log);
   const span = logs.length > 1 ? `From ${power(Math.min(...logs))} to ${power(Math.max(...logs))} FLOP: ${bigNumber(Math.pow(10, Math.max(...logs) - Math.min(...logs)))} times more arithmetic` : "";
+  // ?layer=0 turns off the compositor hint during moves (for measuring); default on
+  const layerHint = !/[?&]layer=0/.test(location.search);
+  let wasMoving = false, restT = 0;
   function render(v, moving) {
     if (!ready) return;
+    if (layerHint && moving !== wasMoving) {
+      wasMoving = moving;
+      clearTimeout(restT);
+      // promote the world to its own layer while it moves; drop it at rest so text re-rasters sharp
+      if (moving) worldEl.classList.add("moving");
+      else restT = setTimeout(() => worldEl.classList.remove("moving"), 120);
+    }
     world.update(v, W, H, moving);
     const s = safeArea();
     const [wx, wy] = camera.toWorld(W / 2 + s.cx, H / 2 + s.cy);

@@ -7,9 +7,9 @@ import { rng } from "./sketch.js";
 
 const TH0 = -0.36;          // general heading: right and a little up (y grows downward)
 const BEND = 0.62;          // how far the road swings either side of that heading
-// Each card is boxed in a circle: the landscape card is 960 x 600 (half-diagonal 566),
+// Each card is boxed in a circle: the landscape card is 1060 x 600 (half-diagonal 609),
 // the portrait (phone) card 440 x 880 (half-diagonal 492).
-const RAD = 0.6;
+const RAD = 0.64;
 
 export function layoutMap(stops) {
   const r = rng(1943);
@@ -126,4 +126,59 @@ export function walkPos(items, wx, wy) {
   }
   if (items.length === 1) best = 0;
   return best;
+}
+
+// Is a run of text, from (x, y) along angle `a`, `len` long and `fs` tall, clear of every card
+// and of the road? Checked as a chain of circles along the baseline.
+function clear(map, x, y, a, len, fs) {
+  const c = Math.cos(a), s = Math.sin(a), nx = Math.sin(a), ny = -Math.cos(a);
+  for (let d = 0; d <= len; d += fs * 0.5) {
+    const px = x + c * d + nx * fs * 0.35, py = y + s * d + ny * fs * 0.35;
+    for (const it of map.items) if (Math.hypot(it.x - px, it.y - py) < it.R * 0.98 + fs * 0.5) return false;
+    for (let j = 0; j < map.road.length; j += 2) {
+      const p = map.road[j];
+      if (Math.abs(p.x - px) < p.u && Math.abs(p.y - py) < p.u && Math.hypot(p.x - px, p.y - py) < p.u * 0.16 + fs * 0.5) return false;
+    }
+  }
+  return true;
+}
+
+// Era names: along the road near where each district starts, on whichever side is free.
+export function placeEraNames(map, name) {
+  for (const e of map.eras) {
+    const label = name(e.id);
+    e.label = null;
+    for (let t = 0.04; t < 0.9 && !e.label; t += 0.04) {
+      const j = Math.min(map.road.length - 1, Math.round(e.from + (e.to - e.from) * t));
+      const p = map.road[j];
+      for (const fsK of [0.3, 0.22, 0.16]) {
+        const fs = p.u * fsK, len = label.length * fs * 0.52;
+        for (const off of [0.32, 0.55, 0.8, 1.05]) {
+          for (const sd of [1, -1]) {
+            const x = p.x - Math.sin(p.th) * p.u * off * sd - Math.cos(p.th) * len * 0.2;
+            const y = p.y + Math.cos(p.th) * p.u * off * sd - Math.sin(p.th) * len * 0.2 + (sd > 0 ? fs * 0.8 : 0);
+            if (clear(map, x, y, p.th, len, fs)) { e.label = { x, y, a: p.th, fs, text: label }; break; }
+          }
+          if (e.label) break;
+        }
+        if (e.label) break;
+      }
+    }
+  }
+}
+
+// The map's title: as big as fits in an empty stretch of the map, preferring the top left.
+export function placeTitle(map, chars) {
+  const { bbox } = map;
+  const bw = bbox.x1 - bbox.x0, bh = bbox.y1 - bbox.y0;
+  for (let fs = Math.min(bw * 0.08, bh * 0.18); fs > bw * 0.015; fs *= 0.88) {
+    const len = chars * fs * 0.52, tall = fs * 2.3;
+    for (let gy = 0; gy <= 1; gy += 0.05) {
+      for (let gx = 0; gx <= 1; gx += 0.05) {
+        const x = bbox.x0 + gx * Math.max(0, bw - len), y = bbox.y0 + fs + gy * Math.max(0, bh - tall);
+        if (clear(map, x, y, 0, len, fs) && clear(map, x, y + fs * 0.7, 0, len, fs * 0.4) && clear(map, x, y + fs * 1.15, 0, len, fs * 0.35)) return { x, y, fs };
+      }
+    }
+  }
+  return { x: bbox.x0, y: bbox.y0 - bw * 0.03, fs: bw * 0.03 };
 }

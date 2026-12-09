@@ -107,7 +107,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; margin-left: .04e
 .hud > * { pointer-events: auto; }
 .readout { display: grid; grid-template-columns: auto minmax(0, 30rem); column-gap: clamp(18px, 3vw, 40px); align-items: end; padding: 10px 18px 8px; background: var(--bg); border-radius: 3px; position: relative; transition: background-color 1.4s ease; }
 .readout::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; pointer-events: none; opacity: .85; }
-.home { position: fixed; right: clamp(16px, 2.4vw, 36px); top: 18px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font: 1rem var(--hand); color: var(--ink-soft); text-decoration: none; background: var(--bg); }
+.home { position: fixed; left: clamp(12px, 1.6vw, 28px); bottom: max(10px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font: 1rem var(--hand); color: var(--ink-soft); text-decoration: none; background: var(--bg); }
 .home::before { content: "\2190\00a0"; }
 .home:hover { color: var(--ink); }
 .when { margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; min-width: 9rem; }
@@ -168,7 +168,7 @@ body:not(.started) .next { color: #c2410c; animation: nudge 2.4s ease-in-out inf
 body.free .resume { display: inline-block; }
 
 /* ---------- minimap ---------- */
-.minimap { position: fixed; right: clamp(16px, 2.4vw, 36px); bottom: max(14px, env(safe-area-inset-bottom)); width: 210px; height: 140px; background: var(--bg); cursor: pointer; transition: background-color 1.4s ease; }
+.minimap { position: fixed; right: clamp(16px, 2.4vw, 36px); top: 16px; width: 200px; height: 128px; background: var(--bg); cursor: pointer; transition: background-color 1.4s ease; }
 .mm { display: block; overflow: visible; }
 .mm-box { stroke: var(--ink); }
 .mm-road { stroke: #868e96; }
@@ -179,7 +179,7 @@ body.free .resume { display: inline-block; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1100px) {
-  .walk { left: 16px; transform: none; }
+  .home { display: none; }
 }
 @media (max-width: 760px), (max-height: 520px) {
   .home { display: none; }
@@ -209,3 +209,5 @@ body.free .resume { display: inline-block; }
   body:not(.started) .next { animation: none; }
 }
 .nojs { position: fixed; inset: 40% 10% auto; font: 1.4rem var(--hand); text-align: center; }
+.far .mm-view { display: none; }
+.world.moving { will-change: transform; }

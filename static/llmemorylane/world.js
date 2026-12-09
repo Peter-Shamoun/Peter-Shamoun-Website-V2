@@ -297,9 +297,10 @@ export class World {
   }
 
   updateProps(view, vx0, vx1, vy0, vy1) {
+    // far views (a 1943 card under 40 px) show no props at all: the map reads as a map
     for (const p of this.props) {
       const px = p.h * view.z;
-      const on = px > 14 && px < 900 && p.cx + p.rad > vx0 && p.cx - p.rad < vx1 && p.cy + p.rad > vy0 && p.cy - p.rad < vy1;
+      const on = view.z * UNIT > 40 && px > 14 && px < 900 && p.cx + p.rad > vx0 && p.cx - p.rad < vx1 && p.cy + p.rad > vy0 && p.cy - p.rad < vy1;
       if (on && !p.el) {
         const im = new Image();
         im.alt = ""; im.decoding = "async"; im.draggable = false;

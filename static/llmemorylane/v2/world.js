@@ -21,7 +21,7 @@ export class World {
     this.photos = photos;
     this.box = box;
     this.cards = new Map(); // i -> {el, lod}
-    this.here = -1; this.focused = -1;
+    this.here = -1; this.focused = -1; this.animI = -1; this.animIds = null; this.animN = 0;
     this.badPhoto = new Set(); // ids whose photo failed to load: show the drawing
     this.chunks = [];
     this.drawGround();
@@ -194,6 +194,36 @@ export class World {
   }
 
   current(i) { this.mark("here", this.here, i); this.here = i; }
+
+  // Animated drawings (illus/anim.json lists the ids with an <id>.anim.svg twin): only on the
+  // framed stop at rest, only where the drawing is shown (not a photo), never with reduced motion.
+  animate(i) {
+    const prev = this.animI;
+    this.animI = i;
+    if (prev >= 0 && prev !== i) this.still(this.cards.get(prev));
+    if (i < 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!this.animIds) {
+      this.animIds = fetch(ROOT + "illus/anim.json").then((r) => (r.ok ? r.json() : [])).catch(() => []).then((a) => (this.animIds = new Set(Array.isArray(a) ? a : [])));
+    }
+    if (this.animIds instanceof Promise) { this.animIds.then(() => this.animate(this.animI)); return; }
+    const card = this.cards.get(i);
+    if (card) this.moving(card);
+  }
+  moving(card) {
+    const e = this.stops[card.it.i].raw, id = e.illus || e.id;
+    const img = card.el.querySelector(".pic > img:not(.photo)");
+    if (!img || !(this.animIds instanceof Set) || !this.animIds.has(id)) return;
+    img.addEventListener("error", () => this.still(card), { once: true });
+    img.src = `${ROOT}illus/${id}.anim.svg#r${++this.animN}`; // a fresh fragment restarts the clock
+    card.anim = true;
+  }
+  still(card) {
+    if (!card || !card.anim) return;
+    card.anim = false;
+    const e = this.stops[card.it.i].raw;
+    const img = card.el.querySelector(".pic > img:not(.photo)");
+    if (img) img.src = `${ROOT}illus/${e.illus || e.id}.svg`;
+  }
   focus(i) { this.mark("kfocus", this.focused, i); this.focused = i; }
   mark(cls, from, to) {
     const a = this.cards.get(from), b = this.cards.get(to);
@@ -213,6 +243,7 @@ export class World {
     this.layer.appendChild(d);
     const card = { el: d, lod: "", filled: false, fs: 0, title: d.querySelector(".t"), it };
     this.picture(card);
+    if (it.i === this.animI && this.animIds instanceof Set) this.moving(card);
     return card;
   }
 

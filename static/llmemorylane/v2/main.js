@@ -132,6 +132,7 @@ async function boot() {
       if (location.hash !== url) history.replaceState(null, "", url);
       const s = stops[i];
       live.textContent = `${s.dateLabel || s.year}. ${s.raw.title}. Stop ${i + 1} of ${n}.`;
+      if (cur === i && !free) world.animate(i);
     }, 120);
   }
 
@@ -140,6 +141,7 @@ async function boot() {
     i = Math.max(0, Math.min(n - 1, i));
     const prev = cur;
     cur = i; free = false; pending = i;
+    world.animate(-1);
     readout.arrive(i, prev);
     listEl.current(i);
     world.current(i);
@@ -148,6 +150,7 @@ async function boot() {
     else camera.fly(frame(i));
   }
   function showOverview() {
+    world.animate(-1);
     free = cur >= 0;
     controls();
     if (still.matches) camera.cut(overview()); else camera.fly(overview(), { max: 1600 });
@@ -167,6 +170,7 @@ async function boot() {
   }
   function takeOver() {
     camera.stop();
+    world.animate(-1);
     pending = -1;
     if (!free) { free = true; controls(); }
   }

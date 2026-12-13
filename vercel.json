@@ -10,6 +10,8 @@
     { "source": "/writing/llmemorylane/:path*", "destination": "/writing/history-of-ai/:path*", "permanent": true },
     { "source": "/llmemorylane/og.png", "destination": "/writing/history-of-ai/og.png", "permanent": true },
     { "source": "/llmemorylane/v3/og.png", "destination": "/writing/history-of-ai/og.png", "permanent": true },
+    { "source": "/llmemorylane/", "destination": "/writing/history-of-ai/", "permanent": true },
+    { "source": "/llmemorylane/:path*/", "destination": "/writing/history-of-ai/", "permanent": true },
     { "source": "/llmemorylane/:path*", "destination": "/writing/history-of-ai/", "permanent": true }
   ],
   "headers": [

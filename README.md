@@ -37,9 +37,10 @@ It writes `static/writing/my-slug/` and prints a project card for `static/index.
 On the homepage, put the new card first in “Things I’ve made”. Use the `cover` class for a full-width
 thumbnail and `intro` for the personal note under it.
 
-LLMemoryLane is an interactive article. Build it with `npm run build:article` in the LLMemoryLane
-project and copy its generated `dist/writing/llmemorylane/` folder to `static/writing/llmemorylane/`.
-The earlier previews in `static/llmemorylane/` remain unlisted.
+**A history of AI** is an interactive article. Run `npm run build:article` in the timeline
+project and copy its generated `dist/writing/history-of-ai/` folder to `static/writing/history-of-ai/`.
+The earlier previews are local archives. Vercel redirects their public URLs to the article.
+Keep those redirects when updating the article so old bookmarks and sharing cards still work.
 
 ## Notes
 

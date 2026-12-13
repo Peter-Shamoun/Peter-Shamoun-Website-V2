@@ -169,7 +169,6 @@ svg.icon {
   margin-inline: var(--inset);
 }
 .masthead,
-.masthead h1,
 .masthead nav,
 .brand,
 .transport,
@@ -185,30 +184,23 @@ svg.icon {
   border-bottom: 1px solid var(--hair);
 }
 .masthead h1 {
-  font-weight: normal;
+  flex: none;
 }
 .brand {
   font: 560 clamp(25px, 2.2vw, 37px)/1 var(--serif);
-  letter-spacing: -0.06em;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
   text-decoration: none;
   padding-top: 0.15em;
+  min-height: 44px;
 }
 .brand img {
   width: 1.16em;
   height: 1.16em;
   margin: -0.22em 0.36em 0 0;
 }
-.brand span {
-  font-style: italic;
-  font-weight: 490;
-}
-.subtitle {
-  color: #585750;
-  letter-spacing: -0.015em;
-  font-size: clamp(14px, 1.06vw, 19px);
-  margin-left: 1.55em;
-  padding-left: 1.55em;
-  border-left: 1px solid var(--hair);
+.brand i {
+  font-weight: 440;
 }
 .masthead nav {
   gap: clamp(24px, 2.7vw, 54px);
@@ -567,18 +559,11 @@ figcaption .number::after {
   .masthead nav {
     gap: 18px;
   }
-  .subtitle {
-    padding-left: 1em;
-    margin-left: 1em;
-  }
   .title {
     font-size: min(4.45vw, 6vh);
   }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .subtitle {
-    display: none;
-  }
   .masthead button {
     min-width: 36px;
     font-size: 15px;
@@ -588,6 +573,14 @@ figcaption .number::after {
     gap: 12px;
   }
 }
+@media (max-width: 525px), (max-width: 760px) and (min-height: 511px), (max-aspect-ratio: 4/5) {
+  #open-about span {
+    display: none;
+  }
+  #open-about {
+    margin-right: -6px;
+  }
+}
 
 /* Portrait. The plate sits between time and title without changing the
    reading order of the article. Small browser bars use the stable viewport. */
@@ -595,26 +588,8 @@ figcaption .number::after {
   .masthead {
     height: clamp(57px, 8.3 * var(--phone-vh), 85px);
   }
-  .masthead h1 {
-    display: block;
-    min-width: 0;
-  }
   .brand {
     font-size: clamp(22px, 6.25vw, 33px);
-  }
-  .subtitle {
-    display: block;
-    border: none;
-    padding: 0;
-    margin: 2px 0 0 3.2em;
-    font-size: clamp(11px, 2.85vw, 14px);
-    line-height: 1;
-  }
-  #open-about span {
-    display: none;
-  }
-  #open-about {
-    margin-right: -6px;
   }
   .stop {
     grid-template-columns: 100%;
@@ -758,9 +733,6 @@ figcaption .number::after {
   .brand {
     font-size: clamp(18px, 6.9vw, 22px);
   }
-  .subtitle {
-    margin-left: 0;
-  }
 }
 @media (max-width: 300px) {
   .cue {
@@ -775,10 +747,7 @@ figcaption .number::after {
     height: clamp(42px, 12vh, 54px);
   }
   .brand {
-    font-size: 22px;
-  }
-  .subtitle {
-    display: none;
+    font-size: clamp(18px, 6.9vw, 22px);
   }
   .stop {
     grid-template-columns: 54% 46%;

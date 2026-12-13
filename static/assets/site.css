@@ -10,7 +10,6 @@
   --canvas: #ffffff;
   color-scheme: light;
 }
-@view-transition { navigation: auto; }
 * { box-sizing: border-box; }
 html { background: var(--canvas); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); font: 1.0625rem/1.7 var(--sans); }

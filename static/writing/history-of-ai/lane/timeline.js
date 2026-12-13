@@ -21,6 +21,7 @@
   const matches = laneNavigation.search(events);
   const nameOf = (i) => year(events[i]) + ' · ' + events[i].title;
   const pageTitle = document.title;
+  const timelineTitle = $('.brand').textContent.trim();
   const datedName = (i) => fullDate(events[i].date) + ' · ' + events[i].title;
   const stops = new Map();
   let index = -1,
@@ -211,7 +212,7 @@
     if (target !== index) {
       index = target;
       updateURL();
-      document.title = index === 0 ? pageTitle : nameOf(index) + ' — LLMemoryLane';
+      document.title = index === 0 ? pageTitle : nameOf(index) + ' — ' + timelineTitle;
       $('.controls').classList.toggle('at-end', index === last);
       $('#prev').disabled = !index;
       const again = index === last;
@@ -369,7 +370,7 @@
   function showIndex() {
     openPanel(
       'index',
-      'LLMemoryLane',
+      timelineTitle,
       `
       <h2 id="panel-title">Index</h2>
       <label class="find">${icon('search')}<input id="search-events" type="search" placeholder="Find a year, name or idea" aria-label="Search events" autocomplete="off"></label>
@@ -422,10 +423,10 @@
   $('#open-about').addEventListener('click', () => {
     openPanel(
       'about',
-      'LLMemoryLane',
+      timelineTitle,
       `
       <time datetime="2026-12">December 2026</time>
-      <h2 id="panel-title">A history of machine learning</h2>
+      <h2 id="panel-title">About the timeline</h2>
       <div class="prose">
         <p>In 1943, two researchers drew a nerve cell as a switch. By 2026, a mathematician was working with a language model on a question about primes that had been open for 167 years.</p>
         <p>There are ${events.length} stories here. Each comes with sources. In three of them you can try the idea yourself. Flip a switch in 1943, place a point in 1967 or replay Lee Sedol’s second game against AlphaGo in 2016.</p>

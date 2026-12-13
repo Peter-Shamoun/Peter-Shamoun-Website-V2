@@ -51,9 +51,12 @@ a:hover { text-decoration-color: currentColor; }
 .links a.icon:hover { color: var(--blue); transform: translateY(-2px) rotate(-3deg); }
 @media (prefers-reduced-motion: reduce) { .links a.icon { transition: color .2s; } .links a.icon:hover { transform: none; } }
 
-.writings { position: relative; margin-top: 70px; }
-.label { margin: 0 0 22px; font: 1.6rem var(--hand); }
+.projects { margin-top: 70px; }
+.label { display: flex; align-items: flex-start; gap: 22px; margin: 0 0 22px; font: 1.6rem var(--hand); }
 .card { display: block; padding: 20px 22px 22px; color: var(--ink); text-decoration: none; }
+.card + .card { margin-top: 32px; }
+.card .cover { display: block; width: 100%; height: auto; margin-top: 18px; border-radius: 3px; }
+.card .intro { display: block; margin-top: 16px; font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
 .card .title { display: block; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
 .card time { display: block; margin-top: 2px; font: .98rem var(--hand); color: var(--ink-soft); }
 .card .pair { display: flex; gap: 12px; height: 230px; margin-top: 18px; }
@@ -61,18 +64,32 @@ a:hover { text-decoration-color: currentColor; }
 .card .pair img:first-child { flex: 1; min-width: 0; object-fit: cover; object-position: center 45%; }
 .card .pair img:last-child { width: auto; background: #000; }
 .card:hover .title { color: var(--blue); }
-.arrow { position: absolute; left: 7.2em; top: -6px; width: 130px; height: 60px; overflow: visible; pointer-events: none; }
+.arrow { flex: none; margin: -6px 0 -34px; width: 130px; height: 60px; overflow: visible; pointer-events: none; }
 
 .site-foot { padding: 72px 0 56px; font: 1rem var(--hand); color: var(--ink-soft); }
 
+@media (min-width: 561px) {
+  .home { padding-top: clamp(40px, 6vh, 92px); }
+  .tagline { margin: 24px 0 8px; }
+  .projects { margin-top: clamp(32px, 4.4vh, 70px); }
+}
+
 @media (max-width: 560px) {
-  .home { padding-top: 60px; }
+  .home { padding-top: clamp(32px, 6vh, 60px); }
   .home h1 { font-size: 2.2rem; }
   .photo img { width: 92px; height: 92px; }
   .hello { gap: 18px; }
+  .tagline { margin: 22px 0 6px; }
+  .projects { margin-top: 40px; }
   .card { padding: 16px; }
   .card .pair { height: 170px; }
   .arrow { display: none; }
+}
+@media (max-width: 330px) {
+  .hello { gap: 12px; }
+  .photo img { width: 76px; height: 76px; }
+  .home h1 { font-size: 1.9rem; }
+  .tagline { font-size: 1.1rem; }
 }
 
 /* ---------- 404 ---------- */

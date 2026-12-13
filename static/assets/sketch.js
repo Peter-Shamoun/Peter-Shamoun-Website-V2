@@ -31,7 +31,7 @@
       const s = svgIn(fig, "box", x - 3, y - 3, w + 6, h + 6);
       s.appendChild(rough.svg(s).rectangle(3, 3, w, h, Object.assign({}, base, { seed: seed++ })));
     });
-    // the arrow from "Writings" to the card
+    // the arrow from the section heading to the first card
     const a = document.querySelector("svg.arrow");
     if (a) {
       a.innerHTML = "";

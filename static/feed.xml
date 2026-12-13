@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Peter Shamoun: Writings</title>
+  <title>Peter Shamoun · Things I’ve made</title>
   <subtitle>Sharing what I think is cool</subtitle>
   <link href="https://petershamoun.com/"/>
   <link rel="self" href="https://petershamoun.com/feed.xml"/>
   <id>https://petershamoun.com/</id>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-12-13T20:00:00Z</updated>
   <author><name>Peter Shamoun</name></author>
+  <entry>
+    <title>A trip down LLMemoryLane</title>
+    <link href="https://www.petershamoun.com/writing/llmemorylane/"/>
+    <id>https://www.petershamoun.com/writing/llmemorylane/</id>
+    <published>2026-12-13T20:00:00Z</published>
+    <updated>2026-12-13T20:00:00Z</updated>
+    <summary>I got curious about the history of AI and went all the way back to 1943. I made this timeline so you can take the trip with me.</summary>
+  </entry>
   <entry>
     <title>Checkm8-Chat: Local model inference on an iPhone 6s Plus</title>
     <link href="https://petershamoun.com/writing/checkm8-chat/"/>

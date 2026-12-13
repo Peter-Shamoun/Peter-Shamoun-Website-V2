@@ -5,7 +5,7 @@ Plain static files. There is no framework and no build step: Vercel publishes `s
 
 ```
 static/
-  index.html                 home page: intro and the index of writings
+  index.html                 home page: intro and the index of projects
   404.html
   assets/site.css            every page
   assets/post.css            posts only
@@ -31,12 +31,15 @@ embedded as base64). Then:
 python3 tools/import-post.py path/to/post.html my-slug --date 2026-12 --description "One sentence."
 ```
 
-It writes `static/writing/my-slug/` and prints three snippets to paste: the row for the Writings
-list in `static/index.html`, the entry for `static/feed.xml`, and the line for
-`static/sitemap.xml`. Run it again with the same slug to refresh a post after editing the source.
+It writes `static/writing/my-slug/` and prints a project card for `static/index.html`, an entry for
+`static/feed.xml` and a URL for `static/sitemap.xml`. Run it again with the same slug to refresh a post.
 
-To feature a different post in the viewer on the home page, change the two images, the caption and
-the links inside `<section class="viewer">` in `static/index.html`.
+On the homepage, put the new card first in “Things I’ve made”. Use the `cover` class for a full-width
+thumbnail and `intro` for the personal note under it.
+
+LLMemoryLane is an interactive article. Build it with `npm run build:article` in the LLMemoryLane
+project and copy its generated `dist/writing/llmemorylane/` folder to `static/writing/llmemorylane/`.
+The earlier previews in `static/llmemorylane/` remain unlisted.
 
 ## Notes
 

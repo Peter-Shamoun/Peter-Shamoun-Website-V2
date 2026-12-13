@@ -40,7 +40,7 @@ PAGE = """<!doctype html>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="alternate" type="application/atom+xml" title="{author}: Writings" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="{author} · Things I’ve made" href="/feed.xml">
 <meta property="og:site_name" content="{author}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
@@ -67,7 +67,7 @@ PAGE = """<!doctype html>
 <article class="sheet glass">
 {article}
   <footer class="post-end">
-    <a href="/">&larr; All writings</a>
+    <a href="/">&larr; Back to the homepage</a>
   </footer>
 </article>
 </main>
@@ -185,10 +185,13 @@ def main():
     when = datetime.strptime(args.date[:7], "%Y-%m")
     stamp = (args.date if len(args.date) == 10 else args.date + "-01") + "T00:00:00Z"
     print(f"wrote {out_dir.relative_to(ROOT)}/index.html and {count} media files\n")
-    print("Add to the Writings list in static/index.html:\n")
-    print(f'      <li>\n        <a class="work" href="/writing/{args.slug}/">\n'
-          f"          <span>{esc(title)}</span>\n"
-          f'          <time datetime="{args.date}">{when:%b %Y}</time>\n        </a>\n      </li>\n')
+    print("Add a card to the projects section in static/index.html:\n")
+    print(f'    <a class="card" data-rough="box" href="/writing/{args.slug}/">\n'
+          f'      <span class="title">{esc(title)}</span>\n'
+          f'      <time datetime="{args.date}">{when:%B %Y}</time>')
+    if first_image:
+        print(f'      <img class="cover" src="/writing/{args.slug}/media/{first_image}" alt="">')
+    print(f'      <span class="intro">{esc(description)}</span>\n    </a>\n')
     print("Add to static/feed.xml (and bump the feed's <updated>):\n")
     print(f"  <entry>\n    <title>{esc(title)}</title>\n    <link href=\"{url}\"/>\n    <id>{url}</id>\n"
           f"    <published>{stamp}</published>\n    <updated>{stamp}</updated>\n"

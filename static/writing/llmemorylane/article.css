@@ -1,0 +1,93 @@
+/* The standalone timeline works without a parent site. This return link
+   belongs only to the article on Peter’s site. */
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 510;
+  font-size: clamp(15px, 1.09vw, 19px);
+  text-decoration: none;
+  margin-right: clamp(16px, 1.8vw, 36px);
+}
+.home-link svg {
+  transform: rotate(180deg);
+}
+.home-link:hover {
+  color: var(--hot);
+}
+.masthead h1 {
+  margin-right: auto;
+}
+@media (min-width: 950px) {
+  .home-link::after {
+    content: "";
+    width: 1px;
+    height: 1.35em;
+    margin-left: clamp(6px, 1.1vw, 30px);
+    background: var(--hair);
+  }
+}
+@media (max-width: 949px) {
+  .home-link {
+    justify-content: center;
+    width: 44px;
+    margin-left: -10px;
+    margin-right: 8px;
+    flex: none;
+  }
+  .home-link span {
+    display: none;
+  }
+}
+@media (max-width: 525px) {
+  .home-link {
+    margin-right: 0;
+  }
+  .brand img {
+    display: none;
+  }
+  .subtitle {
+    margin-left: 0;
+  }
+}
+@media (max-width: 360px) {
+  .home-link {
+    margin-left: -12px;
+    margin-right: -1px;
+  }
+  .brand {
+    font-size: clamp(18px, 6.6vw, 22px);
+  }
+}
+@media (max-width: 317px) {
+  .subtitle {
+    display: none;
+  }
+}
+.transcript {
+  max-width: 42rem;
+  margin: 3rem auto;
+  line-height: 1.6;
+  padding-inline: 24px;
+}
+.transcript h2,
+.transcript h3 {
+  font-family: var(--serif);
+  margin-top: 2rem;
+}
+.transcript p {
+  margin-bottom: 1rem;
+}
+@media (scripting: none) {
+  #stage {
+    user-select: text;
+    cursor: auto;
+    touch-action: auto;
+  }
+  .controls,
+  .masthead nav {
+    display: none;
+  }
+}

@@ -14,7 +14,7 @@
 
 - `static/assets/img/bubble.webp`: rendered for the earlier build of the site.
 - `static/assets/img/favicon.svg`, `apple-touch-icon.png`, `static/favicon.ico`: "PS" in the Virgil handwriting; the SVG turns white in dark browsers.
-- `static/assets/img/peter.webp`, `featured-checkm8-*`, and the media in each post: Peter's own photos and screenshots.
+- `static/assets/img/peter.webp`, `featured-checkm8-*` and the media in the Checkm8-Chat post are Peter's photos and screenshots.
 
 ## Font
 
@@ -42,3 +42,7 @@ rough.js 4.6.6, `static/assets/rough.js`: draws the sketched circle, boxes, arro
 GitHub and LinkedIn icons on the home page: traced from Feather icons (`github`, `linkedin`) and redrawn as wobbly pen strokes.
 
 - Licence: MIT, Copyright (c) 2013-2017 Cole Bemis (https://github.com/feathericons/feather)
+
+## LLMemoryLane
+
+The card and sharing image for [A trip down LLMemoryLane](static/writing/llmemorylane/) combine an original neuron illustration with [Elliott & Fry’s 1951 portrait of Alan Turing](https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg), public domain. Each sourced image in the timeline has its own credit and licence link in the reader. Font licences for Newsreader, DM Sans and IBM Plex Mono are in the article’s `lane/fonts/` directory.

@@ -19,7 +19,10 @@ else if (LINK.test(home)) errors.push(`static/index.html links /llmemorylane/: $
 for (const f of ["sitemap.xml", "feed.xml"]) {
   const t = read(f);
   if (t == null) { warnings.push(`static/${f} not found`); continue; }
-  if (/llmemorylane/i.test(t)) errors.push(`static/${f} lists llmemorylane`);
+  // The public article is /writing/llmemorylane/. Only the earlier previews
+  // directly under /llmemorylane/ must remain absent from the feed and sitemap.
+  if (LINK.test(t) || /<(?:loc|id|link)>\s*(?:https?:\/\/(?:www\.)?petershamoun\.com)?\/?llmemorylane\b/i.test(t))
+    errors.push(`static/${f} lists the unlisted /llmemorylane/ preview`);
 }
 
 const page = read("llmemorylane/index.html");

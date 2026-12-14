@@ -12,7 +12,7 @@ const events = [
         "url": "https://www.cs.cmu.edu/~cdm/resources/McCullochPitts1943.pdf"
       }
     ],
-    "caption": "A neuron and its binary output",
+    "caption": "Neuron with binary output",
     "alt": "An ink drawing of a branching nerve cell. Its axon leads to a single pulse marked 1 and 0."
   },
   {
@@ -63,7 +63,7 @@ const events = [
       "rights": "https://commons.wikimedia.org/wiki/Template:PD-USNavy",
       "url": "https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg"
     },
-    "caption": "The Mark I Perceptron, 1960",
+    "caption": "Mark I Perceptron camera, 1960",
     "alt": "A technician adjusts the camera of the Mark I, which faces a large letter C."
   },
   {
@@ -82,7 +82,7 @@ const events = [
         "url": "https://www.ibm.com/history/early-games"
       }
     ],
-    "caption": "A jump in checkers",
+    "caption": "Single jump in checkers",
     "alt": "An illustrated checkerboard shows one piece jumping over an opposing piece to capture it."
   },
   {
@@ -101,7 +101,7 @@ const events = [
         "url": "https://cs.nyu.edu/home/people/in_memoriam/roweis/csc2515-2006/readings/fix_hodges_51.pdf"
       }
     ],
-    "caption": "Which mark is closest?",
+    "caption": "Voronoi diagram of 19 points",
     "alt": "A new point takes the label of the closest dot in a scatter of circles and crosses."
   },
   {
@@ -120,7 +120,7 @@ const events = [
         "url": "https://aclanthology.org/www.mt-archive.info/CL-2009-Jelinek.pdf"
       }
     ],
-    "caption": "One sound, two readings",
+    "caption": "Speech waveform and word boundaries",
     "alt": "A stylised sound wave is split two ways, into “ice cream” and “I scream”."
   },
   {
@@ -135,7 +135,7 @@ const events = [
         "url": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"
       }
     ],
-    "caption": "An error travels backwards",
+    "caption": "Neural network with three hidden layers",
     "alt": "A highlighted path points backwards through the layers of a neural network, from its output towards its inputs."
   },
   {
@@ -154,7 +154,7 @@ const events = [
         "url": "https://www.cs.princeton.edu/courses/archive/spring08/cos598B/Readings/Fukushima1980.pdf"
       }
     ],
-    "caption": "One digit, 16 pixels across",
+    "caption": "Handwritten 4 on a 16 × 16 grid",
     "alt": "An envelope stamped Buffalo, New York, and a magnified grid showing a handwritten digit."
   },
   {
@@ -169,7 +169,7 @@ const events = [
         "url": "https://homepages.math.uic.edu/~lreyzin/papers/cortes95.pdf"
       }
     ],
-    "caption": "A margin with one exception",
+    "caption": "SVM decision boundary and margin",
     "alt": "A line separates circles from squares. One square inside the dotted margin is ringed in black."
   },
   {
@@ -188,7 +188,7 @@ const events = [
         "url": "https://research.google/blog/google-voice-search-faster-and-more-accurate/"
       }
     ],
-    "caption": "A memory cell and its gates",
+    "caption": "LSTM cell with input and output gates",
     "alt": "A looping pathway holds a signal between an input gate and an output gate."
   },
   {
@@ -207,7 +207,7 @@ const events = [
         "url": "https://www.amazon.science/the-history-of-amazons-recommendation-algorithm"
       }
     ],
-    "caption": "Books bought together",
+    "caption": "Moby-Dick, Lord Jim and Kidnapped",
     "alt": "An illustration of three books connected by arcs representing purchases in common."
   },
   {
@@ -235,7 +235,7 @@ const events = [
       "url": "https://commons.wikimedia.org/wiki/File:DARPAGrandChallenge2005-StanleyAward.jpg",
       "note": "Car detail, shown in monochrome."
     },
-    "caption": "Stanley, Mojave Desert, 2005",
+    "caption": "Stanford’s Volkswagen Touareg, 2005",
     "alt": "Stanford’s Volkswagen, with cameras and sensors on its roof."
   },
   {
@@ -302,7 +302,7 @@ const events = [
         "url": "https://arxiv.org/abs/1406.2661"
       }
     ],
-    "caption": "A generator and its critic",
+    "caption": "GAN training on handwritten digits",
     "alt": "A generator draws imitation digits. The critic sees samples and sends feedback to the generator."
   },
   {
@@ -342,7 +342,7 @@ const events = [
       "url": "https://commons.wikimedia.org/wiki/File:LG전자,_이세돌_9단과_함께_학생들의_꿈_그린다.jpg",
       "note": "Cropped and shown in monochrome."
     },
-    "caption": "Game two, move 37 · Lee Sedol, May 2016",
+    "caption": "Lee Sedol and the board after move 37",
     "alt": "The board after move 37, with AlphaGo’s black stone marked at P10, beside a portrait of Lee Sedol two months after the match."
   },
   {
@@ -365,7 +365,7 @@ const events = [
         "url": "https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/"
       }
     ],
-    "caption": "How “river” helps explain “bank”",
+    "caption": "Attention between “river” and “bank”",
     "alt": "Attention arcs link the word “bank” to other words in a sentence, especially “river”."
   },
   {
@@ -384,7 +384,7 @@ const events = [
         "url": "https://dspace.mit.edu/entities/publication/779028c1-e9bb-4ae5-b961-0f1a6a2fc537"
       }
     ],
-    "caption": "IBM’s classification errors, 2018",
+    "caption": "IBM’s gender classification error rates",
     "alt": "Gender classification error rates for IBM were 34.7% for darker-skinned women, 12% for darker-skinned men, 7.1% for lighter-skinned women and 0.3% for lighter-skinned men."
   },
   {
@@ -399,7 +399,7 @@ const events = [
         "url": "https://arxiv.org/abs/2005.14165"
       }
     ],
-    "caption": "A few examples in a prompt",
+    "caption": "Four English–French word pairs",
     "alt": "English words and their French translations. The last pair reads moon and lune."
   },
   {
@@ -426,7 +426,7 @@ const events = [
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10767828/"
       }
     ],
-    "caption": "AlphaFold’s prediction for human GDF15, 2021",
+    "caption": "Predicted structure of GDF15, 2021",
     "alt": "A folded ribbon of deep blue and turquoise loops with yellow and orange strands between them.",
     "photo": {
       "file": "lane/media/alphafold2.png",
@@ -466,7 +466,7 @@ const events = [
       "url": "https://commons.wikimedia.org/wiki/File:A_depiction_of_an_astronaut_riding_a_horse_2022-08-28.png",
       "note": "The left edge is overlaid with an illustration of noise."
     },
-    "caption": "A Stable Diffusion image, August 2022",
+    "caption": "Astronaut on horseback, August 2022",
     "alt": "An astronaut on horseback in an example produced by the diffusion model."
   },
   {
@@ -489,7 +489,7 @@ const events = [
         "url": "https://science.nasa.gov/exoplanets/what-is-a-light-year/"
       }
     ],
-    "caption": "A follow-up question",
+    "caption": "Sample chat about light-years",
     "alt": "An example conversation. Asked what a light-year is, a chatbot defines it, then gives the distance in kilometres when asked."
   },
   {
@@ -504,7 +504,7 @@ const events = [
         "url": "https://openai.com/index/learning-to-reason-with-llms/"
       }
     ],
-    "caption": "Average score on the 2024 AIME",
+    "caption": "2024 AIME scores for GPT-4o and o1",
     "alt": "Of 15 possible marks, GPT-4o averaged 1.8 and the research version of o1 averaged 11.1, with one answer per question."
   },
   {
@@ -571,7 +571,7 @@ const events = [
         "url": "https://arxiv.org/pdf/2501.12948v2#page=37"
       }
     ],
-    "caption": "Aider’s coding test, 24 January 2025",
+    "caption": "Aider test results, 24 January 2025",
     "alt": "A receipt comparing two runs of Aider’s coding test. DeepSeek-R1 solved 56.9% for $5.42. OpenAI’s o1 at high reasoning effort solved 61.7% for $186.50."
   },
   {
@@ -598,7 +598,7 @@ const events = [
         "url": "https://www.anthropic.com/features/claude-on-mars"
       }
     ],
-    "caption": "Perseverance’s tracks on Mars, December 2025",
+    "caption": "Mars rover tracks, 10 December 2025",
     "alt": "Tracks and a rover’s shadow on the rocky surface of Mars, photographed on the second drive day.",
     "photo": {
       "file": "lane/media/perseverance.webp",
@@ -633,7 +633,7 @@ const events = [
         "url": "https://github.com/tristanbuckmaster/navier-stokes"
       }
     ],
-    "caption": "A vortex stretches as it tightens",
+    "caption": "Diagram of a stretching vortex",
     "alt": "A sketch of a vortex. Loops of fluid wind closer to the axis as they stretch along it."
   },
   {
@@ -672,7 +672,7 @@ const events = [
       "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "url": "https://commons.wikimedia.org/wiki/File:RiemannPrim1859.djvu"
     },
-    "caption": "Riemann’s paper on primes, 1859",
+    "caption": "First page of Riemann’s 1859 paper",
     "alt": "The first page of Riemann’s printed paper, with a row of prime numbers alongside it."
   },
   {
@@ -699,7 +699,7 @@ const events = [
         "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
       }
     ],
-    "caption": "The joint warning, 5 December 2026",
+    "caption": "OpenAI–Anthropic joint statement",
     "alt": "An illustration of a sealed envelope and a padlock in front of a dated statement from OpenAI and Anthropic."
   }
 ];

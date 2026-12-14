@@ -4,7 +4,7 @@ const events = [
     "id": "mcculloch-pitts",
     "date": "1943-12",
     "title": "The artificial neuron",
-    "line": "A nerve cell fires or it doesn’t. Warren McCulloch and Walter Pitts showed how to do logic with those two states.",
+    "line": "Warren McCulloch and Walter Pitts modelled nerve cells as switches that could form simple logic circuits.",
     "story": "Draw two wires into a cell. If it takes a signal on both wires to make the cell fire, you’ve drawn an AND gate. Let either wire do the job and you’ve got OR.\nMcCulloch and Pitts could follow a signal through a whole network of these switches, one step at a time. The network couldn’t learn yet. Whoever drew the diagram chose the wiring.",
     "sources": [
       {
@@ -19,7 +19,7 @@ const events = [
     "id": "turing-test",
     "date": "1950-10",
     "title": "Turing’s child machine",
-    "line": "Alan Turing thought a computer might learn the way a child does. Sending it to school posed a problem.",
+    "line": "Alan Turing suggested teaching a computer the way we teach a child.",
     "story": "In the imitation game, a questioner tries to tell two hidden players apart by their written replies. Could a machine pass for a person?\nTowards the end of the same paper, Turing wondered whether it might be easier to program a child’s mind and then give it an education. He had one objection to an ordinary school. The other children would make fun of the machine.",
     "sources": [
       {
@@ -43,7 +43,7 @@ const events = [
     "id": "perceptron",
     "date": "1958-07",
     "title": "The perceptron",
-    "line": "After 50 tries, Frank Rosenblatt’s program could tell whether a mark was on the left or right of a card.",
+    "line": "Frank Rosenblatt trained a program to tell whether a mark was on the left or right half of a card.",
     "story": "The machine that learnt this trick was an IBM 704. It took up a room. Rosenblatt, a psychologist at Cornell, used it to simulate his perceptron. Each time the program made a mistake, it adjusted how much each input counted towards the answer. Those numbers are called weights.\nThe camera in the photograph came later. It belongs to Cornell’s Mark I Perceptron, now in the Smithsonian.",
     "sources": [
       {
@@ -70,7 +70,7 @@ const events = [
     "id": "samuel-checkers",
     "date": "1959-07",
     "title": "Learning by playing",
-    "line": "Arthur Samuel let his checkers program play both sides of the board. It got better than he was.",
+    "line": "Arthur Samuel’s checkers program learnt to judge board positions by playing against itself.",
     "story": "At IBM, Samuel tried giving his program a memory for positions it had seen before. But what if the pieces never landed that way again?\nHe also let it revise how it scored a board. When a promising move turned out badly a few turns later, the program could change how much weight it gave each feature of the position. Samuel put “machine learning” in the title of his paper.",
     "sources": [
       {
@@ -89,7 +89,7 @@ const events = [
     "id": "nearest-neighbour",
     "date": "1967-01",
     "title": "The nearest neighbour",
-    "line": "Should the new point be a circle or a cross? Give it the same label as its closest neighbour.",
+    "line": "A new point gets the same label as the closest example in the training data.",
     "story": "In 1951, Evelyn Fix and Joseph Hodges studied how to classify a point by letting several neighbours vote. Thomas Cover and Peter Hart wondered how much worse you’d do if you asked just one.\nThey worked out a limit. Under the conditions in their paper, as the number of examples grows without bound, the error rate settles at no more than twice the best possible rate.",
     "sources": [
       {
@@ -108,7 +108,7 @@ const events = [
     "id": "jelinek-speech",
     "date": "1976-04",
     "title": "Recognising speech",
-    "line": "“Ice cream” and “I scream” sound much the same. Put “a scoop of” in front and the odds change.",
+    "line": "IBM’s speech recogniser used the surrounding words to tell similar-sounding phrases apart.",
     "story": "People seldom pause between words. Frederick Jelinek’s team at IBM weighed whole sentences, asking how well each one fitted the sounds and how likely anyone was to say it.\nFor English, John Cocke suggested a shortcut. Count how often a word follows the previous two in print. The team then had to allow for perfectly good phrases that had never turned up in their sample.",
     "sources": [
       {
@@ -127,8 +127,8 @@ const events = [
     "id": "backprop",
     "date": "1986-10-09",
     "title": "Backpropagation",
-    "line": "Colin had two aunts. Could a neural network name them both?",
-    "story": "Margaret and Jennifer. They’re in one of the two family trees that David Rumelhart, Geoffrey Hinton and Ronald Williams taught their network.\nEach time it gave a wrong answer, the researchers worked backwards through the layers to calculate how much each connection affected the error. After training, one of the cells inside the network distinguished the generations. Nobody had given it a list of who belonged to which one.",
+    "line": "Researchers trained a neural network by tracing errors backwards through its layers.",
+    "story": "In one experiment, David Rumelhart, Geoffrey Hinton and Ronald Williams used two family trees. Given “Colin” and “aunt”, the network had to identify Margaret and Jennifer.\nEach time it gave a wrong answer, the researchers worked backwards through the layers to calculate how much each connection affected the error. After training, one of the cells inside the network distinguished the generations. Nobody had given it a list of who belonged to which one.",
     "sources": [
       {
         "label": "Rumelhart, Hinton and Williams · Learning representations by back-propagating errors",
@@ -142,7 +142,7 @@ const events = [
     "id": "lenet",
     "date": "1989-12",
     "title": "Reading the mail",
-    "line": "Yann LeCun’s team taught a network to read individual digits cut from handwritten ZIP codes.",
+    "line": "Yann LeCun’s team trained a neural network on 7,291 digits from handwritten ZIP codes.",
     "story": "The digits came from envelopes that passed through Buffalo, New York. Each digit fitted into a square just 16 pixels across.\nAt Bell Labs, LeCun’s team used backpropagation to teach a network to spot a small shape in different parts of that square. Kunihiko Fukushima had tried a similar design in Japan in 1980 with his Neocognitron. After 7,291 practice digits, the researchers tried 2,007 fresh ones. The network misread 102.",
     "sources": [
       {
@@ -161,7 +161,7 @@ const events = [
     "id": "svm",
     "date": "1995-09",
     "title": "Support vector machines",
-    "line": "Some handwritten fours look like nines. Insisting on getting every one right can make the next envelope harder to read.",
+    "line": "Allowing a few mistakes gave the model more room to draw a line between handwritten fours and nines.",
     "story": "Plot the fours and nines as dots on a page. One stray four can force the dividing line right up against a row of nines.\nCorinna Cortes and Vladimir Vapnik let their classifier pay a penalty for that four if it gained enough room on either side of the line. That room is the margin. The points that pin the line in place are the support vectors.",
     "sources": [
       {
@@ -176,7 +176,7 @@ const events = [
     "id": "lstm",
     "date": "1997-11-15",
     "title": "A longer memory",
-    "line": "In a series of puzzles, an LSTM network could hold on to a clue for more than a thousand steps.",
+    "line": "In tests, an LSTM network could remember an input for more than 1,000 steps.",
     "story": "Sepp Hochreiter and Jürgen Schmidhuber called their design long short-term memory. Gates in each memory cell learnt when to let information in and when to read it out.\nYears later, Google’s voice search team had to teach an LSTM to hurry up. It had discovered it could identify a sound more accurately by listening for another 300 milliseconds.",
     "sources": [
       {
@@ -195,7 +195,7 @@ const events = [
     "id": "amazon-item-to-item",
     "date": "1998",
     "title": "Customers also bought",
-    "line": "By the time you put a book in your basket, Amazon already had a list of titles to suggest.",
+    "line": "Amazon based its book recommendations on which titles people tended to buy together.",
     "story": "Looking for readers who shared your taste meant sifting through millions of shopping histories while you waited. Amazon did the sums in advance. For each title, it worked out which other books the same people tended to buy.\nGreg Linden, Brent Smith and Jeremy York described the method in 2003, years after Amazon started using it.",
     "sources": [
       {
@@ -214,7 +214,7 @@ const events = [
     "id": "darpa-grand-challenge",
     "date": "2005-10-08",
     "title": "Stanley takes the wheel",
-    "line": "No vehicle finished DARPA’s first driverless race. A year later five did, led by Stanford’s Stanley.",
+    "line": "Stanford’s self-driving Volkswagen won DARPA’s 132-mile race through the Mojave Desert.",
     "story": "The colour of a desert road can change along the way. Stanley, a Volkswagen with lasers on its roof, learnt what colour to look for as it drove. The lasers picked out a patch of safe ground close by. The camera could then look much further ahead for ground of a similar colour. Stanley covered 132 miles of the Mojave Desert in just under seven hours.",
     "sources": [
       {
@@ -242,7 +242,7 @@ const events = [
     "id": "imagenet",
     "date": "2009-06",
     "title": "ImageNet",
-    "line": "Fei-Fei Li’s team sorted 3.2 million pictures into 5,247 categories. Dogs alone accounted for 147.",
+    "line": "Fei-Fei Li’s team sorted 3.2 million pictures into 5,247 categories for the first ImageNet dataset.",
     "story": "Is this a Burmese cat? In the ImageNet paper, six people agreed about one photograph and split three to three on another.\nJia Deng and his colleagues paid people to check batches of pictures from the web. They soon learnt to budget for more votes on “Burmese cat” than on “cat”.",
     "sources": [
       {
@@ -266,7 +266,7 @@ const events = [
     "id": "alexnet",
     "date": "2012-10-13",
     "title": "AlexNet",
-    "line": "Each team got five guesses per photo. Toronto missed 15.3% of the time. The runners-up missed 26.2%.",
+    "line": "In the ImageNet contest, AlexNet ranked the correct label among its top five choices for 84.7% of photos.",
     "story": "Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton split a neural network across two graphics cards. Training it on 1.2 million pictures took five or six days. For the ImageNet competition, the Toronto team combined the predictions of seven networks to draw up its shortlist of five labels for each photograph.",
     "sources": [
       {
@@ -294,7 +294,7 @@ const events = [
     "id": "gans",
     "date": "2014-06-10",
     "title": "GANs learn to draw",
-    "line": "One network drew imitation handwriting. A second tried to pick the fakes out of a pile of real digits.",
+    "line": "One neural network generated images of handwritten digits. A second learnt to spot the imitations.",
     "story": "Ian Goodfellow and his colleagues trained the two together. As the judge got better at spotting fakes, its verdicts helped the generator make better ones. The researchers called the pair a generative adversarial network, or GAN.\nThere’s a handy check for copying in the paper. Beside a selection of generated images, the authors printed the closest matches they could find in the training set.",
     "sources": [
       {
@@ -309,7 +309,7 @@ const events = [
     "id": "alphago",
     "date": "2016-03-10",
     "title": "AlphaGo’s move 37",
-    "line": "AlphaGo beat Lee Sedol 4–1. In game two, a move that looked like a mistake made sense a hundred moves later.",
+    "line": "DeepMind’s AlphaGo won four of five games against Go champion Lee Sedol in Seoul.",
     "story": "DeepMind’s team started AlphaGo on thousands of games played by human experts. Then the program played against itself, using the results to improve its play. That’s reinforcement learning. Its neural networks helped it choose which moves to explore and judge who was ahead.\nIn Seoul, the surprise in game two was AlphaGo’s move 37. In game four it was Lee’s turn. His 78th move helped him win the one game AlphaGo lost.",
     "sources": [
       {
@@ -349,7 +349,7 @@ const events = [
     "id": "transformer",
     "date": "2017-06-12",
     "title": "The Transformer",
-    "line": "In “The river rose over the bank”, the word that gives away the meaning of “bank” is four places back.",
+    "line": "Self-attention let the Transformer compare each word in a sentence with all the others at once.",
     "story": "In 2014, Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio gave a translation program a way to look back at the original sentence as it wrote each word.\nAshish Vaswani and seven co-authors put a version of that idea to work inside a single sentence. With self-attention, “bank” could draw directly on “river”. The Transformer could make those connections for many words at once during training.",
     "sources": [
       {
@@ -372,7 +372,7 @@ const events = [
     "id": "gender-shades",
     "date": "2018-02",
     "title": "Gender Shades",
-    "line": "IBM’s software got 12.1% of gender labels wrong overall. For darker-skinned women it missed 34.7%.",
+    "line": "IBM’s gender classifier had an error rate of 34.7% for darker-skinned women and 0.3% for lighter-skinned men.",
     "story": "Joy Buolamwini and Timnit Gebru collected portraits of 1,270 members of parliament from six countries in Africa and Europe. Three companies sold software that labelled people in photographs male or female. The researchers tried all three.\nIBM’s error rate for lighter-skinned men was 0.3%. It was over a hundred times higher for darker-skinned women. All three companies updated their software within seven months. When Inioluwa Raji and Buolamwini ran the tests again, the gaps had narrowed.",
     "sources": [
       {
@@ -391,7 +391,7 @@ const events = [
     "id": "gpt-3",
     "date": "2020-05-28",
     "title": "GPT-3 by example",
-    "line": "Give GPT-3 a few English words beside their French translations. Leave a gap after “moon” and it could fill in “lune”.",
+    "line": "With a few examples in the prompt, GPT-3 could translate English words into French.",
     "story": "The examples did the work of explaining the task. Swap the translations for a few anagrams and their solutions, and the same model could try unscrambling words.\nOpenAI’s researchers switched tasks this way without changing a single one of GPT-3’s 175 billion weights. To the model, the examples were just the beginning of a piece of text it had to finish.",
     "sources": [
       {
@@ -406,7 +406,7 @@ const events = [
     "id": "alphafold2",
     "date": "2020-11-30",
     "title": "AlphaFold 2",
-    "line": "Could AlphaFold predict the shape of a protein before the scientists who’d measured it published their results?",
+    "line": "In a blind test, most of AlphaFold’s predictions came close to the protein structures measured in the lab.",
     "story": "For a competition called CASP, scientists agreed to keep the protein structures they’d measured under wraps until the predictions came in. DeepMind’s AlphaFold 2 took the order of amino acids in a protein and predicted how the chain folded in three dimensions.\nIn most cases it came close to experimental accuracy. Two years later, DeepMind and the European Bioinformatics Institute made over 200 million predictions freely available.",
     "sources": [
       {
@@ -441,7 +441,7 @@ const events = [
     "id": "stable-diffusion",
     "date": "2022-08-22",
     "title": "Stable Diffusion",
-    "line": "An astronaut on horseback was the sort of thing you could now ask your home computer to draw.",
+    "line": "Stable Diffusion generated this picture of an astronaut on horseback from a text prompt.",
     "story": "The astronaut and the horse started out as random noise. Guided by the words in a prompt, Stable Diffusion cleared away a little noise at a time. It did most of the work on a compressed version of the picture and turned the result into pixels at the end.\nThe researchers released their code and the trained model. If you had a good enough graphics card, you could run it yourself.",
     "sources": [
       {
@@ -473,7 +473,7 @@ const events = [
     "id": "chatgpt",
     "date": "2022-11-30",
     "title": "ChatGPT",
-    "line": "OpenAI put a free chat box on the web. A million people tried it in five days.",
+    "line": "A million people tried ChatGPT in the five days after OpenAI released it for free.",
     "story": "Ask what a light-year is, then ask for the answer in kilometres. ChatGPT could follow the thread without another mention of light-years.\nTo teach it that give and take, human trainers wrote both halves of sample conversations. They also ranked possible replies. OpenAI used those preferences to fine-tune a GPT-3.5 model through reinforcement learning. The launch announcement warned that even a convincing answer could be wrong.",
     "sources": [
       {
@@ -496,7 +496,7 @@ const events = [
     "id": "o1",
     "date": "2024-09-12",
     "title": "Time to think",
-    "line": "On a 15-question maths exam, GPT-4o averaged fewer than two correct answers. OpenAI’s o1 averaged eleven.",
+    "line": "On a 15-question maths exam, a research version of o1 averaged 11.1 correct answers. GPT-4o averaged 1.8.",
     "story": "OpenAI used reinforcement learning to teach o1 to spot mistakes and try another approach. On hard problems, the longer it spent working on an answer, the more often it got it right.\nThe scores here come from the American Invitational Mathematics Examination. Each model got one try per question. OpenAI tested a research version of o1 and let the public try an earlier version that September.",
     "sources": [
       {
@@ -511,7 +511,7 @@ const events = [
     "id": "nobel-2024",
     "date": "2024-10-09",
     "title": "A Nobel for AlphaFold",
-    "line": "John Jumper had just told his wife, “Well, not this year.” Then he got a call from Sweden.",
+    "line": "Demis Hassabis and John Jumper shared half the Nobel Prize in Chemistry for predicting protein structures.",
     "story": "The Nobel committee reached Demis Hassabis through his wife. She was at work and ignored the first few calls on Microsoft Teams.\nHassabis and Jumper, both at Google DeepMind, shared half the Nobel Prize in Chemistry for predicting protein structures. David Baker won the other half for tackling the problem backwards. He started with a shape and worked out which string of amino acids would fold into it.",
     "sources": [
       {
@@ -543,7 +543,7 @@ const events = [
     "id": "deepseek-r1",
     "date": "2025-01-20",
     "title": "DeepSeek-R1",
-    "line": "Aider spent $5.42 running R1 through 225 coding exercises. The same test cost $186.50 with OpenAI’s o1.",
+    "line": "Running Aider’s 225 coding exercises cost $5.42 with R1 and $186.50 with OpenAI’s o1.",
     "story": "Four days after R1 came out, Aider published the scores alongside the API bills. R1 solved 56.9% of the exercises. OpenAI’s o1, with its reasoning effort set to high, solved 61.7%.\nDeepSeek charged $2.19 for a million output tokens. To generate one token, a small piece of text, R1 picked a few specialist networks to do the work. Only 37 billion of its 671 billion parameters were active for that token.\nDeepSeek later put the computing cost of teaching R1 to reason at $294,000. That estimate excluded earlier experiments and the training of the underlying model, DeepSeek-V3-Base.",
     "sources": [
       {
@@ -578,7 +578,7 @@ const events = [
     "id": "claude-code",
     "date": "2025-02-24",
     "title": "Coding agents",
-    "line": "Claude Code could edit a program and run the tests. NASA engineers put it to work planning drives on Mars.",
+    "line": "Anthropic released Claude Code, a programming tool NASA later used to help plan rover drives on Mars.",
     "story": "Tell Claude Code about a bug and it could search your project, edit the files and run your tests. If a test failed, it could read the error and try again. Princeton’s SWE-agent had tried much the same thing on GitHub a year earlier.\nIn December, engineers at NASA’s Jet Propulsion Laboratory asked Claude Code to help plot a route for Perseverance. They tried it in a simulator on Earth and made a few corrections. On Mars the rover covered 456 metres in two drives.",
     "sources": [
       {
@@ -613,7 +613,7 @@ const events = [
     "id": "ns-forced-blowup",
     "date": "2026-09-08",
     "title": "Navier–Stokes blowup",
-    "line": "In OpenAI’s proof, a fluid starts at rest. A smooth force sets it spinning. Its speed grows without limit.",
+    "line": "In OpenAI’s example, a smooth external force makes the speed of a vortex grow without bound in finite time.",
     "story": "As the vortex spins faster, its centre gets thinner. The fastest part shrinks so much that the total energy stays finite, even as the speed grows beyond any limit in a finite time. Mathematicians call this blowup.\nOpenAI’s agents found the example in the Navier–Stokes equations for a fluid in three dimensions. Zhen Lei and Xiao Ren posted a shorter proof in November. Both proofs need an outside force. A separate claim about flow without one still lacks the data needed for a full check.",
     "sources": [
       {
@@ -640,7 +640,7 @@ const events = [
     "id": "riemann-alpoge",
     "date": "2026-11-20",
     "title": "Riemann’s 167‑year riddle",
-    "line": "Levent Alpöge and Claude found a proof of the Riemann hypothesis. It ran to 17 million lines of code.",
+    "line": "Levent Alpöge worked with Claude to prove the Riemann hypothesis. The proof was checked in Lean.",
     "story": "One exception would have proved Riemann wrong. In 1859 he predicted that every nontrivial zero of his zeta function lies on one vertical line. Their positions tell us how far the count of prime numbers can stray from its expected value. The first ten trillion had all lined up.\n“Claude far outpaced me near the finish line,” Alpöge wrote. On 21 November the Lean and Mathlib teams certified the proof. Explaining it to people was harder. Michael Rubinstein’s December outline still relies on the computer-checked proof for three central theorems.",
     "sources": [
       {
@@ -679,7 +679,7 @@ const events = [
     "id": "crypto-weakness",
     "date": "2026-12-05",
     "title": "A cryptography warning",
-    "line": "OpenAI and Anthropic found weaknesses in internet cryptography while testing unreleased AI models.",
+    "line": "OpenAI and Anthropic found flaws in internet cryptography while testing unreleased AI models.",
     "story": "The teams made their discoveries independently and alerted the US government. They said the weaknesses lay in the underlying maths and posed no immediate threat to the public. They didn’t name the affected systems. On 8 December, Anthropic barred people from using Claude to develop new attacks on widely used cryptography.\nThe findings left the newer US standards for post-quantum cryptography untouched. Both labs had expected their own switch to those standards to take several more years. They now plan to finish by mid-2027.",
     "sources": [
       {

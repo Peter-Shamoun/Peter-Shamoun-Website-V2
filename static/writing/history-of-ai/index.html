@@ -45,10 +45,6 @@
       <symbol viewBox="0 0 24 24" id="contents">
         <path d="M8 5h13M8 12h13M8 19h13M2.5 5h1M2.5 12h1M2.5 19h1" />
       </symbol>
-      <symbol viewBox="0 0 24 24" id="info">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="M12 11v6M12 7v.5" />
-      </symbol>
       <symbol viewBox="0 0 24 24" id="add"><path d="M5 12h14M12 5v14" /></symbol>
       <symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M5 19 19 5" /></symbol>
       <symbol viewBox="0 0 24 24" id="search">
@@ -58,7 +54,9 @@
       <symbol viewBox="0 0 24 24" id="copy">
         <path d="m8 16 8-8M10 6l2-2a5.6 5.6 0 0 1 8 8l-2 2M14 18l-2 2a5.6 5.6 0 0 1-8-8l2-2" />
       </symbol>
-      <symbol viewBox="0 0 24 24" id="again"><path d="M7 4v5h-5M7 9a8 8 0 1 1-1 8" /></symbol>
+      <symbol viewBox="0 0 24 24" id="restart">
+        <path d="M4.2 15.2a8.7 8.7 0 1 0 2-9L3 9.4M3 3.4v6h6" stroke-width="1.85" />
+      </symbol>
       <symbol viewBox="0 0 24 24" id="drag">
         <path d="M1 12h22M6 7l-5 5 5 5M18 7l5 5-5 5" />
       </symbol>
@@ -66,20 +64,12 @@
     <div class="journey">
       <div class="exhibition">
         <header class="masthead">
-          <a class="home-link" href="/" aria-label="Peter Shamoun’s homepage">
-            <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg><span>Peter Shamoun</span>
-          </a>
           <h1>
-            <a class="brand" href="#mcculloch-pitts" aria-label="A history of AI, back to 1943">
-              <img src="lane/mark.svg" alt="" width="36" height="36" /><span>A history of AI</span>
-            </a>
+            <a class="brand" href="#mcculloch-pitts" aria-label="A history of AI, back to 1943">A history of AI</a>
           </h1>
           <nav aria-label="Exhibition">
             <button id="open-index" aria-haspopup="dialog">
               <svg aria-hidden="true"><use href="#contents" /></svg>Index
-            </button>
-            <button id="open-about" aria-haspopup="dialog" aria-label="About">
-              <svg aria-hidden="true"><use href="#info" /></svg><span>About</span>
             </button>
           </nav>
         </header>

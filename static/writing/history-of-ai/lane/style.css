@@ -194,14 +194,6 @@ svg.icon {
   padding-top: 0.15em;
   min-height: 44px;
 }
-.brand img {
-  width: 1.16em;
-  height: 1.16em;
-  margin: -0.22em 0.36em 0 0;
-}
-.masthead nav {
-  gap: clamp(24px, 2.7vw, 54px);
-}
 .masthead button {
   font-weight: 510;
   font-size: clamp(15px, 1.09vw, 19px);
@@ -556,9 +548,6 @@ figcaption .number::after {
   .stop {
     padding-inline: calc(var(--inset) + 1vw);
   }
-  .masthead nav {
-    gap: 18px;
-  }
   .title {
     font-size: min(4.45vw, 6vh);
   }
@@ -568,17 +557,6 @@ figcaption .number::after {
     min-width: 36px;
     font-size: 15px;
     gap: 6px;
-  }
-  .masthead nav {
-    gap: 12px;
-  }
-}
-@media (max-width: 525px), (max-width: 760px) and (min-height: 511px), (max-aspect-ratio: 4/5) {
-  #open-about span {
-    display: none;
-  }
-  #open-about {
-    margin-right: -6px;
   }
 }
 
@@ -710,9 +688,6 @@ figcaption .number::after {
   :root {
     --inset: max(16px, var(--safe-side) + 10px);
   }
-  .masthead nav {
-    gap: 4px;
-  }
   .stepper {
     gap: 7px;
   }
@@ -721,9 +696,6 @@ figcaption .number::after {
   }
   .cue {
     font-size: 12px;
-  }
-  #open-index svg {
-    display: none;
   }
 }
 @media (max-width: 320px) {
@@ -964,17 +936,14 @@ body:has(dialog[open]) {
   padding: 0;
 }
 .sources li,
-.entries li,
-.keys div {
+.entries li {
   border-top: 1px solid var(--hair);
 }
 .sources li:last-child,
-.entries li:last-child,
-.keys div:last-child {
+.entries li:last-child {
   border-bottom: 1px solid var(--hair);
 }
-.sources a,
-.keys div {
+.sources a {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -993,16 +962,6 @@ body:has(dialog[open]) {
   line-height: 1.5;
   color: #4d4c46;
   margin-top: 6px;
-}
-.keys {
-  margin: 0 0 36px;
-}
-.keys dd {
-  margin: 0;
-  text-align: right;
-}
-.byline {
-  font-size: 16px;
 }
 .find {
   display: flex;

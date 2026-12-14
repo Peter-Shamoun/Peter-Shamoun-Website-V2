@@ -216,7 +216,7 @@
       $('.controls').classList.toggle('at-end', index === last);
       $('#prev').disabled = !index;
       const again = index === last;
-      $('#next use').setAttribute('href', again ? '#again' : '#arrow');
+      $('#next use').setAttribute('href', again ? '#restart' : '#arrow');
       $('#next').setAttribute('aria-label', again ? 'Back to 1943' : 'Next event');
       $('#next').title = again ? 'Back to 1943' : nameOf(index + 1);
       $('#prev').title = index ? nameOf(index - 1) : '';
@@ -328,7 +328,7 @@
       <button id="copy-url">${icon('copy')}<span>Copy link to this event</span></button>
       <div class="sources"><h3>Sources</h3><ol>${links}</ol></div>
       ${credit}
-      <button id="next-story">${i === last ? 'Back to 1943' : 'Next · ' + events[i + 1].title}${icon('arrow')}</button>
+      <button id="next-story">${i === last ? 'Back to 1943' : 'Next · ' + events[i + 1].title}${icon(i === last ? 'restart' : 'arrow')}</button>
     `
     );
     if (example) example($('.experiment'));
@@ -420,30 +420,6 @@
     if (matchMedia('(pointer:fine)').matches) query.focus({ preventScroll: true });
   }
   $('#open-index').addEventListener('click', showIndex);
-  $('#open-about').addEventListener('click', () => {
-    openPanel(
-      'about',
-      timelineTitle,
-      `
-      <time datetime="2026-12">December 2026</time>
-      <h2 id="panel-title">About the timeline</h2>
-      <div class="prose">
-        <p>In 1943, two researchers drew a nerve cell as a switch. By 2026, a mathematician was working with a language model on a question about primes that had been open for 167 years.</p>
-        <p>There are ${events.length} stories here. Each comes with sources. In three of them you can try the idea yourself. Flip a switch in 1943, place a point in 1967 or replay Lee Sedol’s second game against AlphaGo in 2016.</p>
-      </div>
-      <h3>Exploring the timeline</h3>
-      <dl class="keys">
-        <div><dt>Go forward</dt><dd>Drag left or scroll down</dd></div>
-        <div><dt>Go back</dt><dd>Drag right or scroll up</dd></div>
-        <div><dt>One event at a time</dt><dd>← &nbsp; →</dd></div>
-        <div><dt>First or last event</dt><dd>Home &nbsp; End</dd></div>
-        <div><dt>Jump to a year</dt><dd>Click or drag the ruler</dd></div>
-        <div><dt>Close a panel</dt><dd>Esc</dd></div>
-      </dl>
-      <p class="byline">A project by <a href="https://www.petershamoun.com/" target="_blank" rel="noopener">Peter Shamoun</a></p>
-    `
-    );
-  });
 
   function hashIndex() {
     const alias = {

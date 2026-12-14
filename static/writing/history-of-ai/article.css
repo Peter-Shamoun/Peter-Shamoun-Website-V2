@@ -1,3 +1,48 @@
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  gap: 0.6rem;
+  margin-right: clamp(16px, 1.8vw, 36px);
+  text-decoration: none;
+  font-size: clamp(15px, 1.09vw, 19px);
+  font-weight: 510;
+}
+.home-link svg {
+  transform: rotate(180deg);
+}
+.home-link:hover {
+  color: var(--hot);
+}
+.masthead h1 {
+  margin-right: auto;
+}
+@media (min-width: 640px) {
+  .home-link::after {
+    content: "";
+    width: 1px;
+    height: 1.35em;
+    margin-left: clamp(6px, 1.1vw, 30px);
+    background: var(--hair);
+  }
+}
+@media (max-width: 639px) {
+  .home-link {
+    width: 44px;
+    margin-left: -10px;
+    margin-right: 4px;
+    justify-content: center;
+  }
+  .home-link span {
+    display: none;
+  }
+}
+@media (max-width: 315px) {
+  #open-index svg {
+    display: none;
+  }
+}
 .transcript {
   max-width: 42rem;
   margin: 3rem auto;

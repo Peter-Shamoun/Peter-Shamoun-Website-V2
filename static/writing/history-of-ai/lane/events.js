@@ -543,8 +543,8 @@ const events = [
     "id": "deepseek-r1",
     "date": "2025-01-20",
     "title": "DeepSeek-R1",
-    "line": "Running Aider’s 225 coding exercises cost $5.42 with R1 and $186.50 with OpenAI’s o1.",
-    "story": "Four days after R1 came out, Aider published the scores alongside the API bills. R1 solved 56.9% of the exercises. OpenAI’s o1, with its reasoning effort set to high, solved 61.7%.\nDeepSeek charged $2.19 for a million output tokens. To generate one token, a small piece of text, R1 picked a few specialist networks to do the work. Only 37 billion of its 671 billion parameters were active for that token.\nDeepSeek later put the computing cost of teaching R1 to reason at $294,000. That estimate excluded earlier experiments and the training of the underlying model, DeepSeek-V3-Base.",
+    "line": "R1 solved 56.9% of Aider’s 225 coding exercises for $5.42. OpenAI’s o1 solved 61.7% for $186.50.",
+    "story": "Aider tested each model on its own across six programming languages. With its reasoning effort set to high, o1 scored 4.8 percentage points above R1 and cost about 34 times as much.\nDeepSeek charged $2.19 for a million output tokens. To generate one token, a small piece of text, R1 picked a few specialist networks to do the work. Only 37 billion of its 671 billion parameters were active for that token.\nDeepSeek later put the computing cost of teaching R1 to reason at $294,000. That estimate excluded earlier experiments and the training of the underlying model, DeepSeek-V3-Base.",
     "sources": [
       {
         "label": "DeepSeek · Launch prices, 20 January 2025",

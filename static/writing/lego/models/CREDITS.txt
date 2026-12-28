@@ -1,0 +1,331 @@
+Model and render credits
+========================
+
+Each entry covers the MPD source, compiled poses, meshes, completed model
+preview and picker thumbnails. The MPDs are in the models/ directory of the
+source archive. All models come from the LDraw Official Model Repository.
+Camera angles, lighting and covers were prepared by the project contributors.
+The browser streams and shared parts library repackage those poses and
+meshes losslessly. The same model and part credits apply to these files.
+The studio lighting is baked from Three.js RoomEnvironment (MIT). See
+licenses.txt for the Three.js notice and ldraw/CREDITS.txt for the parts.
+
+4019-1 | Aeroplane | CC BY 2.0
+Merlijn Wissink [Legolijntje]
+https://library.ldraw.org/omr/sets/137
+The original single-file model is wrapped in an MPD file header.
+
+10143-1 | Death Star II | CC BY 2.0
+Jude Parrill [theJudeAbides]
+OMR preparation by [technicbasics]
+https://library.ldraw.org/omr/sets/696
+The comparison displays this model’s render through a stud-shaped mask.
+
+10248-1 | Ferrari F40 | CC BY 2.0
+Magnus Forsberg [MagFors]
+https://library.ldraw.org/omr/sets/1187
+
+21019-1 | Eiffel Tower | CC BY 2.0
+Damien Roux [Darats]
+Orion Pobursky [OrionP]
+Earlier flexible parts by [legolijntje]
+https://library.ldraw.org/omr/sets/81
+
+31066-1 | Space Shuttle Explorer | CC BY 2.0
+Philippe Hurbain [Philo]
+https://library.ldraw.org/omr/sets/555
+
+21042-1 | Statue of Liberty | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/913
+
+21013-1 | Big Ben | CC BY 2.0
+Greg Teft [gregteft]
+OMR preparation and part updates by [Holly-Wood] and [legolijntje]
+https://library.ldraw.org/omr/sets/17
+
+7181-1 | TIE Interceptor | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/994
+
+10174-1 | Imperial AT-ST | CC BY 2.0
+Roland Dahl [RolandD]
+https://library.ldraw.org/omr/sets/310
+Subfiles without an author line are credited to the model author.
+
+10175-1 | Darth Vader’s TIE Advanced | CC BY 2.0
+Roland Dahl [RolandD]
+https://library.ldraw.org/omr/sets/483
+Subfiles without an author line are credited to the model author.
+
+10179-1 | Millennium Falcon | CC BY 2.0
+Roland Dahl [RolandD]
+Papacharly
+original 47996 by William Howard [WilliamH], modified by Papacharly
+Original 47996 by William Howard [WilliamH], modified by Papacharly
+William Howard [WilliamH], modified by Papacharly
+https://library.ldraw.org/omr/sets/320
+
+10182-1 | Café Corner | CC BY 2.0
+Max Martin Richter [MMR1988]
+Kevin Clague [kclague]
+Model history contributors [Holly-Wood] [GuyVivan]
+https://library.ldraw.org/omr/sets/865
+
+10220-1 | Volkswagen T1 Camper Van | CC BY 2.0
+Stan Isachenko [angmarec]
+Model history contributors [Mad_Marc]
+https://library.ldraw.org/omr/sets/1294
+Undefined curtain base color normalized to white under the printed pattern.
+
+10240-1 | Red Five X-wing Starfighter | CC BY 2.0
+Roland Dahl [RolandD]
+https://library.ldraw.org/omr/sets/321
+Subfiles without an author line are credited to the model author.
+
+10242-1 | MINI Cooper | CC BY 2.0
+Magnus Forsberg [MagFors]
+https://library.ldraw.org/omr/sets/1192
+
+10252-1 | Volkswagen Beetle | CC BY 2.0
+Roland Dahl [RolandD]
+Roland Dahl
+https://library.ldraw.org/omr/sets/309
+Subfiles without an author line are credited to the model author.
+
+10256-1 | Taj Mahal | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1372
+
+10258-1 | London Bus | CC BY 2.0
+Philippe Hurbain [Philo]
+https://library.ldraw.org/omr/sets/871
+
+10262-1 | James Bond Aston Martin DB5 | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1377
+
+10265-1 | Ford Mustang | CC BY 2.0
+Ulrich Röder [UR]
+https://library.ldraw.org/omr/sets/1380
+
+10269-1 | Harley-Davidson Fat Boy | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1373
+
+10271-1 | Fiat 500 | CC BY 2.0
+Magnus Forsberg [MagFors]
+https://library.ldraw.org/omr/sets/1155
+
+10272-1 | Old Trafford | CC BY 2.0
+Orion Pobursky [OrionP]
+Vincent Messenet [Cheenzo]
+https://library.ldraw.org/omr/sets/1148
+
+10276-1 | Colosseum | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1381
+
+10281-1 | Bonsai Tree | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1383
+
+10283-1 | NASA Space Shuttle Discovery | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1443
+
+10294-1 | Titanic | CC BY 2.0
+Jens Brühl [jb70]
+LDCad
+https://library.ldraw.org/omr/sets/1444
+
+10295-1 | Porsche 911 Targa | CC BY 2.0
+Ulrich Röder {UR}
+https://library.ldraw.org/omr/sets/1384
+
+10298-1 | Vespa 125 | CC BY 2.0
+Philippe Hurbain [Philo]
+https://library.ldraw.org/omr/sets/1445
+
+21006-1 | The White House | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/74
+
+21011-1 | Brandenburg Gate | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/16
+
+21012-1 | Sydney Opera House | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/76
+
+21015-1 | Leaning Tower of Pisa | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/78
+
+21020-1 | Trevi Fountain | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/82
+
+21022-1 | Lincoln Memorial | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/84
+
+21024-1 | Louvre | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/86
+
+21026-1 | Venice | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/87
+
+21028-1 | New York City | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/258
+Subfiles without an author line are credited to the model author.
+
+21029-1 | Buckingham Palace | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/470
+
+21030-1 | United States Capitol | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/469
+
+21031-1 | Burj Khalifa | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/88
+
+21033-1 | Chicago | CC BY 2.0
+Damien Roux [Darats]
+https://library.ldraw.org/omr/sets/466
+
+21034-1 | London | CC BY 2.0
+Damien Roux [Darats]
+Willy Tschager [Holly-Wood]
+Kevin Clague [kclague]
+Model history contributors [GuyVivan]
+https://library.ldraw.org/omr/sets/465
+
+21035-1 | Guggenheim Museum | CC BY 2.0
+Philippe Hurbain [Philo]
+https://library.ldraw.org/omr/sets/468
+
+21036-1 | Arc de Triomphe | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/911
+Subfiles without an author line are credited to the model author.
+
+21041-1 | Great Wall of China | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/912
+
+21043-1 | San Francisco | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/914
+
+21045-1 | Trafalgar Square | CC BY 2.0
+Orion Pobursky [OrionP]
+Gerald Lasser [GeraldLasser]
+https://library.ldraw.org/omr/sets/988
+
+21046-1 | Empire State Building | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/987
+
+21047-1 | Las Vegas | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/915
+
+21052-1 | Dubai | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1162
+
+21060-1 | Himeji Castle | CC BY 4.0
+Marc Giraudet [Mad_Marc]
+N. W. Perry [Plastikean]
+https://library.ldraw.org/omr/sets/5836
+
+21302-1 | The Big Bang Theory | CC BY 2.0
+Vincent Messenet [Cheenzo]
+https://library.ldraw.org/omr/sets/1285
+
+21309-1 | NASA Apollo Saturn V | CC BY 2.0
+Jaco van der Molen [Jaco]
+https://library.ldraw.org/omr/sets/875
+
+21318-1 | Tree House | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1286
+
+21319-1 | Central Perk | CC BY 2.0
+Vincent Messenet [Cheenzo]
+https://library.ldraw.org/omr/sets/1287
+
+21321-1 | International Space Station | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1146
+
+21323-1 | Grand Piano | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1288
+
+75060-1 | Boba Fett’s Slave I | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1000
+
+75878-1 | Bugatti Chiron | CC BY 2.0
+Magnus Forsberg [MagFors]
+https://library.ldraw.org/omr/sets/1296
+
+75892-1 | McLaren Senna | CC BY 2.0
+Adrien Pennamen [AdrienPennamen]
+Model history contributors [Adrien Pennamen]
+https://library.ldraw.org/omr/sets/1117
+
+75948-1 | Hogwarts Clock Tower | CC BY 2.0
+Stefan Frenz [smf]
+Evert-Jan Boer [ejboer]
+https://library.ldraw.org/omr/sets/1217
+
+75954-1 | Hogwarts Great Hall | CC BY 2.0
+Stefan Frenz [smf]
+https://library.ldraw.org/omr/sets/1216
+
+75968-1 | 4 Privet Drive | CC BY 2.0
+Stefan Frenz [smf]
+https://library.ldraw.org/omr/sets/1221
+
+76042-1 | S.H.I.E.L.D. Helicarrier | CC BY 2.0
+Marc Giraudet [Mad_Marc]
+https://library.ldraw.org/omr/sets/1202
+
+76139-1 | 1989 Batmobile | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1094
+
+76161-1 | 1989 Batwing | CC BY 2.0
+Orion Pobursky [OrionP]
+https://library.ldraw.org/omr/sets/1226
+
+Creative Commons Attribution 2.0
+https://creativecommons.org/licenses/by/2.0/
+Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+The project contributors normalized line endings and part references,
+replaced embedded parts with their official LDraw equivalents when available,
+restored the Statue of Liberty name tile, Ferrari F40 license plate and
+steering wheel badge, and added a custom display plaque to Death Star II.
+Model-specific part names are namespaced by set ID. Flexible assemblies
+and embedded geometry are retained as individual parts. Obsolete Technic
+frame references use the orientation of their original assembly.
+Nested assemblies were flattened into transforms, part and color counts
+tabulated, and the geometry triangulated, compressed, lit and rendered.
+Rearrangements made in the app are derivatives of the models.
+
+Part geometry, patterns and color definitions come from the Official LDraw
+Parts Library. See ../ldraw/CREDITS.txt for the individual authors, applicable
+licenses and source, ../ldraw/CAreadme.txt for the contributor agreement,
+and ../ldraw/CAlicense.txt and ../ldraw/CAlicense4.txt for license texts.
+No LEGO box photography is used. No endorsement is implied.

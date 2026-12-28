@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many ways can you build a LEGO set? · Peter Shamoun</title>
+<meta name="description" content="Counting distinct LEGO builds, from 22 ways to join two pieces to proven lower and upper bounds for a 17-piece plane and 66 other sets.">
+<meta name="author" content="Peter Shamoun">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.petershamoun.com/writing/lego/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Peter Shamoun · Things I’ve made" href="/feed.xml">
+<meta property="og:site_name" content="Peter Shamoun">
+<meta property="og:title" content="How many ways can you build a LEGO set?">
+<meta property="og:description" content="I tried building a LEGO set without the instructions and started wondering how many ways I could put the pieces together. Could I brute force it?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.petershamoun.com/writing/lego/">
+<meta property="og:image" content="https://www.petershamoun.com/writing/lego/media/tray.jpg">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:author" content="Peter Shamoun">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How many ways can you build a LEGO set?", "description": "I tried building a LEGO set without the instructions and started wondering how many ways I could put the pieces together. Could I brute force it?", "datePublished": "2026-12-28", "image": "https://www.petershamoun.com/writing/lego/media/tray.jpg", "url": "https://www.petershamoun.com/writing/lego/", "mainEntityOfPage": "https://www.petershamoun.com/writing/lego/", "author": {"@type": "Person", "name": "Peter Shamoun", "url": "https://petershamoun.com/"}}
+</script>
+<link rel="license" href="/assets/licenses/lego.txt">
+<link rel="license" href="/writing/lego/models/CREDITS.txt">
+<link rel="license" href="/writing/lego/ldraw/CREDITS.txt">
+  <script type="module" crossorigin src="/writing/lego/assets/index-BUr-gI2q.js"></script>
+  <link rel="modulepreload" crossorigin href="/writing/lego/assets/react-ByNzMZYD.js">
+  <link rel="modulepreload" crossorigin href="/writing/lego/assets/style-CMlKahcy.js">
+  <link rel="stylesheet" crossorigin href="/writing/lego/assets/style-BlpvtP_0.css">
+  <link rel="stylesheet" crossorigin href="/writing/lego/assets/index-C3aE1Ubv.css">
+</head>
+<body>
+<header class="site-bar">
+  <div class="mast"><a href="https://www.petershamoun.com/">Peter Shamoun</a></div>
+</header>
+<main class="post" id="content">
+<article>
+<div class="sheet glass">
+  <header>
+    <h1>How many ways can you build a LEGO set?</h1>
+    <p class="date">Peter Shamoun &middot; December 2026</p>
+  </header>
+
+  <section>
+    <p>I had this LEGO set and thought it would be fun to see how far I could get without the instruction manual. So I dumped all the pieces into a tray and gave it a shot.</p>
+    <figure id="tray">
+      <img class="tall" src="/writing/lego/media/tray.jpg" srcset="/writing/lego/media/tray-small.webp 660w, /writing/lego/media/tray.jpg 1200w" sizes="(max-width: 456px) calc(100vw - 48px), 408px" alt="Orange LEGO pieces scattered in a wooden tray, with an eye on a curved piece near the bottom right" width="1200" height="1600" fetchpriority="high">
+    </figure>
+    <p>As I was building it, I started wondering how many different ways I could put those pieces together and if I could go through every permutation and brute force my way to the picture on the box.</p>
+    <p>It reminded me of chess. Given a position, I can work out all my legal moves. Could I do the same thing with the pieces left in my tray?</p>
+  </section>
+
+  <section>
+    <h2>Starting with 17 pieces</h2>
+    <p>I figured I’d start with this Japanese airplane set for kids.</p>
+    <figure id="aeroplane-box">
+      <img class="tall" src="/writing/lego/media/aeroplane-box.webp" alt="Front of the LEGO Creator Aeroplane box showing a red plane with a green wing and yellow propeller" width="486" height="600" style="max-height:22rem" loading="lazy" decoding="async">
+    </figure>
+    <p>A red 2 × 2 brick can overhang either end of the plane’s black 2 × 6 plate. That leaves 7 positions along the length and 3 across the width.</p>
+    <figure id="placements">
+      <img src="/writing/lego/media/placements.svg" alt="Top views of the 21 placements of the red brick on the black plate, in 3 rows of 7." width="1400" height="360" loading="lazy">
+    </figure>
+    <div class="formula">
+      <math display="block" aria-label="One centered placement plus 20 divided by 2 gives 11 distinct builds with the brick on top">
+        <mn>1</mn><mo>+</mo><mfrac><mrow><mn>7</mn><mo>×</mo><mn>3</mn><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>11</mn>
+      </math>
+    </div>
+    <p>If we put the plate on top instead, we get another 11. That gives us <strong>22 builds</strong>.</p>
+    <div class="viewer" id="gallery-two"></div>
+  </section>
+
+  <section>
+    <h2>What changes with a second red brick?</h2>
+    <p>The plane only has one red 2 × 2 brick. Suppose we had two. For each of the 22 builds above, the second brick has 42 positions against the plate and 18 against the first brick.</p>
+    <div class="viewer" id="gallery"></div>
+  </section>
+
+  <section>
+    <h2>Where does 631 come from?</h2>
+    <p>It’s easier to count the overlaps first. For now, we’ll label the bricks and keep the long edge of the plate horizontal. Two bricks on the same face overlap if their positions differ by at most 1 stud along each axis. The bricks can share a column in 7 ways or occupy adjacent columns in 6 ways per direction. For the rows, we get 3 and 2 respectively.</p>
+    <div class="formula">
+      <math display="block" aria-label="On each face there are 19 times 7, or 133, overlapping ordered pairs">
+        <mo>(</mo><mn>7</mn><mo>+</mo><mn>12</mn><mo>)</mo><mo>(</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>133</mn>
+      </math>
+    </div>
+    <p>If both bricks attach to the plate, we subtract 133 overlaps per face.</p>
+    <div class="formula">
+      <math display="block" aria-label="Both bricks on the plate give 42 squared minus 266, or 1,498 placements">
+        <msup><mn>42</mn><mn>2</mn></msup><mo>−</mo><mn>266</mn><mo>=</mo><mn>1,498</mn>
+      </math>
+    </div>
+    <p>If only one brick attaches to the plate, we have 2 choices for which brick it is. The second brick has 18 positions against the first. The same 266 overlaps now correspond to collisions with the plate.</p>
+    <div class="formula">
+      <math display="block" aria-label="One brick on the plate gives 2 times the difference between 42 times 18 and 266, or 980 placements">
+        <mn>2</mn><mo>(</mo><mn>42</mn><mo>×</mo><mn>18</mn><mo>−</mo><mn>266</mn><mo>)</mo><mo>=</mo><mn>980</mn>
+      </math>
+    </div>
+    <p>Removing the labels leaves (1,498 + 980) / 2 = 1,239 placements. A half turn fixes 10 opposite pairs on each face, 1 centered pair on opposite faces and 2 centered stacks. Burnside’s lemma gives</p>
+    <div class="formula">
+      <math display="block" aria-label="1,239 plus 23, divided by 2, equals 631">
+        <mfrac><mrow><mn>1,239</mn><mo>+</mo><mn>23</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>631</mn>
+      </math>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why is counting so hard?</h2>
+    <p>Even counting 11 identical 2 × 4 bricks took <a href="https://www.ku.dk/news/all-news/danish-lego-enthusiast-and-mathematician-reaches-his-goal-after-20-years">about 65,000 CPU-hours</a> on a supercomputer. Mixed heights, slopes and asymmetric parts make it harder to reuse the same calculation.</p>
+    <p><a href="https://www.cs.princeton.edu/courses/archive/spring06/cos522/count.pdf#page=2">#P</a> (“sharp P”) is the class of functions that count solutions of polynomial length verifiable in polynomial time. The build count belongs to #P when the input lists the units and their grids explicitly.</p>
+  </section>
+
+  <section>
+    <h2>Finding a formula</h2>
+    <p>For an arbitrary inventory 𝕍, we can use the same trick of giving identical pieces distinct labels. We measure position in studs horizontally and plate heights vertically. Each unit can take any of its allowed upright orientations. A valid placement has no overlaps or blocked studs, and its contact graph is connected. Each pair of units that snap together contributes one edge, regardless of how many studs engage.</p>
+    <p>A spanning tree connects all the units without a loop.</p>
+    <div class="viewer" id="spanning-trees"></div>
+    <p>For each labeled tree <math data-tex="T"><mi>T</mi></math>, let <math data-tex="\mathbb{P}(T)"><mi mathvariant="normal">ℙ</mi><mo>(</mo><mi>T</mi><mo>)</mo></math> contain all placements on the stud grid that realize its edges without collisions or blocked studs. To account for translations, we keep the first unit at the origin but allow all its orientations. If the finished build <math data-tex="x"><mi>x</mi></math> has <math data-tex="\tau(x)"><mi>τ</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> spanning trees, each occurrence receives weight <math data-tex="1/\tau(x)"><mn>1</mn><mo>/</mo><mi>τ</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>.</p>
+    <div class="formula">
+      <math display="block" aria-label="B of V is the sum over labeled trees and valid placements of s of x divided by tau of x, all divided by four times the product of the quantity factorials">
+        <mi>B</mi><mo>(</mo><mi mathvariant="normal">𝕍</mi><mo>)</mo><mo>=</mo>
+        <mfrac><mn>1</mn><mrow><mn>4</mn><munder><mo>∏</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mo>!</mo></mrow></mfrac>
+        <munder><mo>∑</mo><mi>T</mi></munder>
+        <munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi mathvariant="normal">ℙ</mi><mo>(</mo><mi>T</mi><mo>)</mo></mrow></munder>
+        <mfrac><mrow><mi>s</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>τ</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac>
+      </math>
+    </div>
+    <p>By the matrix-tree theorem, any principal cofactor of the contact graph’s Laplacian equals the number of spanning trees. The factorials account for the <math data-tex="q_{i}"><msub><mi>q</mi><mi>i</mi></msub></math> identical copies of each design and color. If <math data-tex="s(x)"><mi>s</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> of the 4 upright rotations preserve the unlabeled build, it has <math data-tex="4/s(x)"><mn>4</mn><mo>/</mo><mi>s</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> distinct orientations.</p>
+    <h3>Upper and lower bounds</h3>
+    <p>We can replace the <i>τ</i>(<i>x</i>) terms of weight 1/<i>τ</i>(<i>x</i>) with a single term of weight 1. The trick is to pick the same spanning tree every time we encounter a placement.</p>
+    <p>From a given face, we follow connections at that height through all reachable unvisited units. Together with the starting unit, they form a group. Each new group shares one unit with the earlier groups. A fixed order for the faces gives us a unique tree of groups <i>G</i>, and a fixed order for the edges picks one spanning tree within each group.</p>
+    <p>Suppose two branches <i>A</i> and <i>C</i> share a plate. Once we fix the plate, we can multiply the two counts. That gives us every pair, including pairs that overlap, block a stud or make a connection that belongs to an earlier group.</p>
+    <p>Let <i>ℓ</i> and <i>u</i> bound the fraction of combinations that survive. For the upper bound, we can ignore checks between the branches. For the lower bound, we need an upper bound <i>F</i> on the fraction of all combinations that pass within each branch but fail between them.</p>
+    <div class="formula">
+      <math display="block" aria-label="The lower bound for this split is the maximum of zero and ell A times ell C minus F.">
+        <msub><mi>ℓ</mi><mrow><mi>A</mi><mo>,</mo><mi>C</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>ℓ</mi><mi>A</mi></msub><msub><mi>ℓ</mi><mi>C</mi></msub><mo>−</mo><mi>F</mi><mo>)</mo>
+      </math>
+      <math display="block" aria-label="The upper bound for this split is u A times u C.">
+        <msub><mi>u</mi><mrow><mi>A</mi><mo>,</mo><mi>C</mi></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>A</mi></msub><msub><mi>u</mi><mi>C</mi></msub>
+      </math>
+    </div>
+    <p>We bound <i>F</i> by grouping pairs by the first check they fail and adding the maximum loss for each group. A check depends only on the path between the two units, so we can count short paths exactly and combine checks on disjoint paths. Across all splits and path checks, we keep the largest lower bound and smallest upper bound.</p>
+    <p>If <i>w</i><sub>G</sub> is the number of combinations before checking between groups, the bounds on labeled placements are</p>
+    <div class="formula">
+      <math display="block" aria-label="L equals the sum over G of w G times ell G. U equals the sum over G of w G times u G.">
+        <mi>L</mi><mo>=</mo><munder><mo>∑</mo><mi>G</mi></munder><msub><mi>w</mi><mi>G</mi></msub><msub><mi>ℓ</mi><mi>G</mi></msub>
+        <mspace width="1.3em"/>
+        <mi>U</mi><mo>=</mo><munder><mo>∑</mo><mi>G</mi></munder><msub><mi>w</mi><mi>G</mi></msub><msub><mi>u</mi><mi>G</mi></msub>
+      </math>
+    </div>
+  </section>
+
+  <section>
+    <h2>How many builds does the plane have?</h2>
+    <p>If we keep the 6 wheel pieces together and do the same for the 3 propeller pieces, the plane’s 17 pieces give us 10 units.</p>
+    <p>We start each tree at the wheels. For groups of up to 7 units, the placement count is exact. For larger groups, we sum over possible spanning trees, checking for collisions between units two edges apart. A placement can appear under several trees, so these groups contribute only to the upper bound.</p>
+    <p>For each tree, we multiply its count by the lower and upper bounds on the fraction that survives. The sums below are rounded outward.</p>
+    <div class="formula" id="plane-sums">
+      <math display="block" aria-label="L, the sum over G of w G times ell G, is at least 2.39330 times 10 to the 22nd power.">
+        <mi>L</mi><mo>=</mo><munder><mo>∑</mo><mi>G</mi></munder><msub><mi>w</mi><mi>G</mi></msub><msub><mi>ℓ</mi><mi>G</mi></msub><mo>≥</mo><mn>2.39330</mn><mo>×</mo><msup><mn>10</mn><mn>22</mn></msup>
+      </math>
+      <math display="block" aria-label="U, the sum over G of w G times u G, is at most 7.85140 times 10 to the 22nd power.">
+        <mi>U</mi><mo>=</mo><munder><mo>∑</mo><mi>G</mi></munder><msub><mi>w</mi><mi>G</mi></msub><msub><mi>u</mi><mi>G</mi></msub><mo>≤</mo><mn>7.85140</mn><mo>×</mo><msup><mn>10</mn><mn>22</mn></msup>
+      </math>
+    </div>
+    <p>The propeller distinguishes all 4 rotations, and the 3 identical black plates have 3! labelings. Each build appears 4 × 3! = 24 times, so we divide both sums by 24.</p>
+    <div class="formula">
+      <math display="block" aria-label="The ceiling of L over 24 is at most B of V, which is at most the floor of U over 24.">
+        <mo>⌈</mo><mfrac><mi>L</mi><mn>24</mn></mfrac><mo>⌉</mo><mo>≤</mo><mi>B</mi><mo>(</mo><mi mathvariant="normal">𝕍</mi><mo>)</mo><mo>≤</mo><mo>⌊</mo><mfrac><mi>U</mi><mn>24</mn></mfrac><mo>⌋</mo>
+      </math>
+    </div>
+    <div class="range" aria-label="Certified interval for the Aeroplane">
+      9.97 × 10<sup>20</sup> ≤ <i>B</i>(𝕍) ≤ 3.28 × 10<sup>21</sup>
+    </div>
+    <h3>What about bigger sets?</h3>
+    <p>For larger sets, counting stacks with side branches gives a lower bound. For the upper bound, we give each unit except the root one parent and rule out attachments that reuse the same spot on a face. Some impossible combinations remain, but every valid build is included.</p>
+    <dl class="bounds-list">
+      <dt>Space Shuttle Explorer · 199 units</dt>
+      <dd>2.23 × 10<sup>474</sup> ≤ <i>B</i>(𝕍) ≤ 3.96 × 10<sup>694</sup></dd>
+      <dt>Death Star II · 2,812 units</dt>
+      <dd>2.57 × 10<sup>8708</sup> ≤ <i>B</i>(𝕍) ≤ 2.13 × 10<sup>11272</sup></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>What can I build with all 17 pieces?</h2>
+    <p>Here’s the <a href="https://library.ldraw.org/omr/sets/137">original plane</a>. I kept the wheels and propeller on their mounts so they move as units.</p>
+    <noscript><p>Turn on JavaScript to rotate the models and generate builds.</p></noscript>
+  </section>
+</div>
+<div class="viewer" id="4019-1"><noscript><img src="/writing/lego/models/4019-1.webp" alt="The 17-piece Aeroplane with a green wing and yellow propeller"></noscript></div>
+<div class="sheet">
+  <p>Next I tried the 290 pieces from Space Shuttle Explorer. Try rotating the result to see where the wings ended up.</p>
+</div>
+<div class="viewer" id="31066-1"><noscript><img src="/writing/lego/models/31066-1.webp" alt="Space Shuttle Explorer" loading="lazy"></noscript></div>
+<div class="sheet">
+  <p>Then I tried all 3,457 pieces from the <a href="https://library.ldraw.org/omr/sets/696">Death Star II</a>.</p>
+</div>
+<div class="viewer" id="10143-1"><noscript><img src="/writing/lego/models/10143-1.webp" alt="Death Star II" loading="lazy"></noscript></div>
+<div class="sheet">
+  <p>Each dot below stands for one decimal digit. For the three sets I use the upper bounds.</p>
+</div>
+<div class="viewer" id="scale"></div>
+<div class="sheet">
+    <p>You can try building with 64 more sets below. I’d start with the biggest ones, the Titanic and the Colosseum.</p>
+</div>
+<div id="root"></div>
+<div class="sheet">
+  <footer class="post-end">
+    <a href="https://www.petershamoun.com/">&larr; Back to the homepage</a>
+  </footer>
+</div>
+</article>
+</main>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

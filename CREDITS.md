@@ -46,3 +46,9 @@ GitHub and LinkedIn icons on the home page: traced from Feather icons (`github`,
 ## A history of AI
 
 The card and sharing image for [A history of AI](static/writing/history-of-ai/) combine an original neuron illustration with [Elliott & Fry’s 1951 portrait of Alan Turing](https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg), public domain. Each sourced image in the timeline has its own credit and licence link in the reader. Font licences for Newsreader, DM Sans and IBM Plex Mono are in the article’s `lane/fonts/` directory.
+
+## How many ways can you build a LEGO set?
+
+The [Aeroplane box image](static/writing/lego/media/aeroplane-box.webp) for LEGO Creator set 4019 was supplied by mike_28 on [BrickLink](https://www.bricklink.com/v2/catalog/catalogitem.page?S=4019-1) and converted to WebP.
+
+See the [model credits](static/writing/lego/models/CREDITS.txt), [part credits](static/writing/lego/ldraw/CREDITS.txt) and [software licenses](static/assets/licenses/lego.txt).

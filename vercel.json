@@ -5,6 +5,12 @@
   "outputDirectory": "static",
   "trailingSlash": true,
   "redirects": [
+    {
+      "source": "/writing/lego/media/:file",
+      "has": [{ "type": "header", "key": "sec-fetch-dest", "value": "document" }],
+      "destination": "/writing/lego/",
+      "permanent": false
+    },
     { "source": "/writing/llmemorylane/", "destination": "/writing/history-of-ai/", "permanent": true },
     { "source": "/writing/llmemorylane/index.html", "destination": "/writing/history-of-ai/", "permanent": true },
     { "source": "/writing/llmemorylane/:path*", "destination": "/writing/history-of-ai/:path*", "permanent": true },

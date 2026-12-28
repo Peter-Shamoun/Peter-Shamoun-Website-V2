@@ -5,8 +5,16 @@
   <link href="https://petershamoun.com/"/>
   <link rel="self" href="https://petershamoun.com/feed.xml"/>
   <id>https://petershamoun.com/</id>
-  <updated>2026-12-13T21:02:22Z</updated>
+  <updated>2026-12-28T16:29:00Z</updated>
   <author><name>Peter Shamoun</name></author>
+  <entry>
+    <title>How many ways can you build a LEGO set?</title>
+    <link href="https://www.petershamoun.com/writing/lego/"/>
+    <id>https://www.petershamoun.com/writing/lego/</id>
+    <published>2026-12-28T16:29:00Z</published>
+    <updated>2026-12-28T16:29:00Z</updated>
+    <summary>I tried building a LEGO set without the instructions and started wondering how many ways I could put the pieces together. Could I brute force it?</summary>
+  </entry>
   <entry>
     <title>A history of AI</title>
     <link href="https://www.petershamoun.com/writing/history-of-ai/"/>

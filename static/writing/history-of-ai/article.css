@@ -1,3 +1,30 @@
+:root {
+  --paper: #fff;
+}
+body::after {
+  content: none;
+}
+#sheet[data-mode="story"] .companion {
+  background: var(--paper);
+}
+.post-end {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.post-end:hover {
+  color: var(--hot);
+}
+.at-end .cue {
+  display: flex;
+}
+@media (max-width: 360px) {
+  .at-end .counter {
+    display: none;
+  }
+}
 .home-link {
   display: inline-flex;
   align-items: center;
